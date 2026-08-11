@@ -1,4 +1,6 @@
-# SupervisionPlatform UI 框架规范文件包 v1.3.1
+# 平台建设规范文件
+
+> SupervisionPlatform UI 框架规范文件包 v1.3.1
 
 > 本包为正式规范交付物。只保留可维护、可引用、可直接参与页面生成的规范文件。  
 > 仓库事实源：`songluo-ctyl/SupervisionPlatform`  
