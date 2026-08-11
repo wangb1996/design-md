@@ -1,0 +1,122 @@
+@import "../../../01-设计Token.css";
+
+/* Application global actions - trigger geometry + overlay shell contract. */
+
+:where([data-component-id="application-global-action-panel"]) {
+  flex: 0 0 auto;
+  height: var(--ui-shell-global-actions-height);
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--ui-shell-global-actions-gap);
+  padding-right: var(--ui-shell-global-actions-padding-right);
+  border-right: var(--ui-shell-action-divider-strong-border);
+  color: var(--application-text);
+  font-family: var(--application-font-family);
+}
+
+:where([data-component-id="application-global-action-panel"]) [data-component-part="global-action-group"] {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ui-shell-global-action-group-gap);
+}
+
+:where([data-component-id="application-global-action-panel"]) [data-component-part="global-action-group"] + [data-component-part="global-action-group"] {
+  padding-left: var(--ui-shell-global-action-group-padding-left);
+  border-left: var(--ui-shell-action-divider-soft-border);
+}
+
+:where([data-component-id="application-global-action-panel"]) [data-component-part="global-action"] {
+  flex: 0 0 auto;
+  width: var(--ui-shell-global-action-size);
+  max-width: var(--ui-shell-global-action-size);
+  height: var(--ui-shell-global-action-size);
+  min-width: var(--ui-shell-global-action-size);
+  min-height: var(--ui-shell-global-action-size);
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ui-shell-global-action-radius);
+  background: transparent;
+  color: var(--application-text);
+  box-shadow: none;
+  position: relative;
+}
+
+:where([data-component-id="application-global-action-panel"]) [data-component-part="global-action"] svg {
+  width: var(--ui-shell-global-action-icon-size);
+  height: var(--ui-shell-global-action-icon-size);
+  flex: 0 0 var(--ui-shell-global-action-icon-size);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  color: currentColor;
+}
+
+:where([data-component-id="application-global-action-panel"]) [data-component-part="global-action"]:hover,
+:where([data-component-id="application-global-action-panel"]) [data-component-part="global-action"]:focus-visible {
+  background: var(--ds-color-hover-neutral);
+  color: var(--application-text);
+}
+
+:where([data-component-id="application-global-action-panel"]) [data-component-part="global-action"].active,
+:where([data-component-id="application-global-action-panel"]) [data-component-part="global-action"][data-state="open"] {
+  background: var(--ui-shell-global-action-active-background);
+  color: var(--ui-shell-global-action-active-text);
+}
+
+:where([data-component-id="application-global-action-panel"]) [data-component-part="global-action-tooltip"] {
+  position: absolute;
+  top: calc(100% + var(--ui-shell-global-action-tooltip-offset));
+  left: 50%;
+  z-index: var(--ui-z-popover);
+  min-width: max-content;
+  height: var(--ui-shell-global-action-tooltip-height);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--ui-shell-global-action-tooltip-padding-inline);
+  border-radius: var(--ui-shell-global-action-tooltip-radius);
+  background: var(--ui-shell-global-action-tooltip-background);
+  color: var(--ui-shell-global-action-tooltip-foreground);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, calc(var(--ui-shell-global-action-tooltip-shift) * -1));
+  pointer-events: none;
+}
+
+:where([data-component-id="application-global-action-panel"]) [data-component-part="global-action"]:hover [data-component-part="global-action-tooltip"],
+:where([data-component-id="application-global-action-panel"]) [data-component-part="global-action"]:focus-visible [data-component-part="global-action-tooltip"] {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+:where([data-component-id="application-global-action-panel"]) [data-component-part="global-action"].active [data-component-part="global-action-tooltip"],
+:where([data-component-id="application-global-action-panel"]) [data-component-part="global-action"][aria-expanded="true"] [data-component-part="global-action-tooltip"] {
+  opacity: 0;
+  visibility: hidden;
+}
+
+:where([data-component-id="application-global-action-panel"]) [data-component-part="global-action-popover"] {
+  width: min(
+    var(--ui-shell-global-action-popover-width),
+    calc(100vw - (var(--ui-shell-global-action-popover-viewport-gutter) * 2))
+  );
+  max-width: calc(100vw - (var(--ui-shell-global-action-popover-viewport-gutter) * 2));
+  max-height: min(var(--ui-shell-global-action-panel-max-height), calc(100vh - var(--ui-shell-global-action-panel-viewport-offset)));
+  padding: 0;
+  gap: 0;
+  overflow: auto;
+  border: 0;
+  border-radius: var(--ui-shell-global-action-popover-radius);
+  background: var(--application-surface);
+  color: var(--application-text);
+}
+
+:where([data-component-id="application-global-action-panel"]) [data-component-part="global-action-popover"][hidden] {
+  display: none;
+}

@@ -1,0 +1,69 @@
+@import "../01-设计Token.css";
+@import "../components/02-application-atomic/top-navigation-primary-bar/top-navigation-primary-bar.css";
+@import "../components/02-application-atomic/application-primary-navigation/application-primary-navigation.css";
+@import "../components/02-application-atomic/application-secondary-navigation/application-secondary-navigation.css";
+
+/* Application Outer Shell - controls only fixed-region stacking. */
+
+.ui-application-shell {
+  width: 100vw;
+  height: 100vh;
+  min-width: var(--ui-viewport-min-width);
+  min-height: var(--ui-viewport-min-height);
+  position: relative;
+  overflow: hidden;
+  background: var(--application-canvas);
+  color: var(--application-text);
+  font-family: var(--application-font-family);
+}
+
+.ui-application-shell__navigation {
+  position: fixed;
+  inset: 0 0 auto;
+  width: 100%;
+  height: var(--ui-shell-application-total-height);
+  display: grid;
+  grid-template-rows:
+    var(--ui-shell-primary-height)
+    var(--ui-shell-application-title-height)
+    var(--ui-shell-application-subnav-height);
+  overflow: visible;
+  background: var(--application-canvas);
+  z-index: var(--ui-shell-navigation-z);
+}
+
+.ui-application-shell__top,
+.ui-application-shell__primary,
+.ui-application-shell__secondary {
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+}
+
+.ui-application-shell__top { height: var(--ui-shell-primary-height); }
+.ui-application-shell__primary { height: var(--ui-shell-application-title-height); }
+.ui-application-shell__secondary { height: var(--ui-shell-application-subnav-height); }
+
+.ui-application-shell__canvas {
+  position: fixed;
+  top: var(--ui-shell-application-total-height);
+  right: 0;
+  bottom: 0;
+  left: 0;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  padding: 0;
+  background: var(--ui-shell-content-background);
+  /* The fixed Canvas host does not add a second gutter. It provides the
+     standard 12px page-content spacing to the mounted page layout. */
+  --ui-page-gutter: var(--ui-shell-content-padding);
+  --ui-section-gap: var(--ui-shell-content-gap);
+}
+
+.ui-application-shell__canvas > [data-page-layout],
+.ui-application-shell__canvas > [data-ui-page-layout],
+.ui-application-shell__canvas > [data-integration-mode="embedded"] {
+  min-width: 0;
+  min-height: 100%;
+}

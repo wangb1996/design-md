@@ -1,0 +1,250 @@
+@import "../../../01-设计Token.css";
+
+/* APPLICATION.SECONDARY_NAV - deterministic documentation CSS. */
+
+:where([data-component-id="application-secondary-navigation"]) {
+  min-width: 0;
+  width: 100%;
+  height: var(--ui-shell-application-subnav-height);
+  display: flex;
+  align-items: center;
+  gap: var(--ui-shell-module-row-gap);
+  padding: var(--ui-shell-module-row-padding-block) var(--ui-shell-module-row-padding-inline);
+  border: 0;
+  border-bottom: var(--ui-shell-divider);
+  background: var(--application-canvas);
+  color: var(--application-text);
+  font-family: var(--application-font-family);
+  overflow: visible;
+}
+
+:where([data-component-id="application-secondary-navigation"]) [data-component-part="module-heading"] {
+  flex: 0 0 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  position: relative;
+}
+
+:where([data-component-id="application-secondary-navigation"]) [data-component-part="module-switch-trigger"] {
+  width: auto;
+  min-width: var(--ui-shell-module-switch-trigger-min-width);
+  height: var(--ui-shell-module-switch-trigger-height);
+  min-height: var(--ui-shell-module-switch-trigger-height);
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--ui-shell-module-switch-trigger-gap);
+  padding:
+    var(--ui-shell-module-switch-trigger-padding-top)
+    var(--ui-shell-module-switch-trigger-padding-right)
+    var(--ui-shell-module-switch-trigger-padding-bottom)
+    var(--ui-shell-module-switch-trigger-padding-left);
+  border: 0;
+  border-radius: var(--ds-radius-12);
+  background: transparent;
+  color: var(--application-text);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+:where([data-component-id="application-secondary-navigation"]) [data-component-part="module-switch-trigger"]:hover,
+:where([data-component-id="application-secondary-navigation"]) [data-component-part="module-switch-trigger"]:focus-visible,
+:where([data-component-id="application-secondary-navigation"]) [data-component-part="module-switch-trigger"][aria-expanded="true"] {
+  background: transparent;
+  color: var(--application-text);
+  box-shadow: none;
+}
+
+/* Immutable project visual: module switch icon box never follows application accent. */
+:where([data-component-id="application-secondary-navigation"]) [data-component-part="module-switch-icon"] {
+  width: var(--ui-shell-module-switch-icon-box-size);
+  height: var(--ui-shell-module-switch-icon-box-size);
+  flex: 0 0 var(--ui-shell-module-switch-icon-box-size);
+  display: inline-grid;
+  place-items: center;
+  border-radius: var(--ds-radius-8);
+  background: var(--ui-shell-module-switch-icon-background);
+  color: var(--ui-shell-module-switch-icon-foreground);
+}
+
+:where([data-component-id="application-secondary-navigation"]) [data-component-part="module-switch-icon"] svg {
+  width: var(--ui-shell-module-switch-icon-glyph-size);
+  height: var(--ui-shell-module-switch-icon-glyph-size);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  color: currentColor;
+}
+
+:where([data-component-id="application-secondary-navigation"]) [data-component-part="module-switch-copy"] {
+  min-width: 0;
+  display: grid;
+  gap: var(--ui-shell-module-switch-copy-gap);
+  text-align: left;
+}
+
+:where([data-component-id="application-secondary-navigation"]) [data-component-part="module-switch-label"] {
+  color: var(--application-text);
+  font-size: var(--application-font-size-title);
+  line-height: var(--application-line-height-body);
+  font-weight: var(--ds-font-weight-bold);
+  white-space: nowrap;
+}
+
+:where([data-component-id="application-secondary-navigation"]) [data-component-part="module-switch-chevron"] {
+  margin-left: auto;
+  flex: 0 0 var(--ui-shell-module-switch-chevron-size);
+  width: var(--ui-shell-module-switch-chevron-size);
+  height: var(--ui-shell-module-switch-chevron-size);
+  display: inline-grid;
+  place-items: center;
+  color: var(--application-text);
+}
+
+:where([data-component-id="application-secondary-navigation"]) [data-component-part="module-switch-chevron"] svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  color: currentColor;
+}
+
+:where([data-component-id="application-secondary-navigation"]) [data-component-part="module-switch-panel"] {
+  position: fixed;
+  top: var(--ui-shell-application-total-height);
+  right: auto;
+  bottom: 0;
+  left: 0;
+  width: var(--ui-shell-module-switch-panel-width);
+  max-width: min(
+    var(--ui-shell-module-switch-panel-width),
+    calc(100vw - (var(--ui-overlay-viewport-gutter) * 2))
+  );
+  height: calc(100vh - var(--ui-shell-application-total-height));
+  max-height: none;
+  display: grid;
+  align-content: start;
+  gap: var(--ui-shell-module-switch-panel-gap);
+  padding: var(--ui-shell-module-switch-panel-padding);
+  border: 0;
+  border-right: var(--ui-shell-module-switch-panel-border-rule);
+  border-radius: var(--ds-radius-0);
+  background: var(--ui-shell-module-switch-panel-background);
+  box-shadow: none;
+  overflow-y: auto;
+  z-index: var(--ui-z-popover);
+}
+
+:where([data-component-id="application-secondary-navigation"]) [data-component-part="module-switch-panel"][hidden] {
+  display: none;
+}
+
+:where([data-component-id="application-secondary-navigation"]) [data-component-part="module-switch-item"] {
+  width: 100%;
+  min-height: var(--ui-shell-module-switch-item-min-height);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--ui-shell-module-switch-item-gap);
+  padding: var(--ui-shell-module-switch-item-padding-block) var(--ui-shell-module-switch-item-padding-inline);
+  border: 0;
+  border-radius: var(--ds-radius-12);
+  background: transparent;
+  color: var(--application-text);
+  font-size: var(--application-font-size-body);
+  line-height: var(--ui-shell-module-switch-item-line-height);
+  font-weight: var(--ds-font-weight-regular);
+  text-align: left;
+  box-shadow: none;
+}
+
+:where([data-component-id="application-secondary-navigation"]) [data-component-part="module-switch-item"]:hover,
+:where([data-component-id="application-secondary-navigation"]) [data-component-part="module-switch-item"]:focus-visible {
+  background: var(--ui-shell-module-switch-item-hover);
+  color: var(--application-text);
+}
+
+:where([data-component-id="application-secondary-navigation"]) [data-component-part="module-switch-item"][aria-current="page"] {
+  background: var(--ui-shell-module-switch-item-active);
+  color: var(--ui-shell-module-switch-item-active-text);
+  font-weight: var(--ds-font-weight-bold);
+}
+
+:where([data-component-id="application-secondary-navigation"]) [data-component-part="tabs-viewport"] {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+}
+
+:where([data-component-id="application-secondary-navigation"]) [data-component-part="tabs-list"] {
+  min-width: 0;
+  height: var(--ui-shell-application-subnav-height);
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--ui-shell-tabs-gap);
+  padding: 0;
+  border: 0;
+  border-radius: var(--ds-radius-0);
+  background: transparent;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+:where([data-component-id="application-secondary-navigation"]) [data-component-part="tabs-list"]::-webkit-scrollbar {
+  display: none;
+}
+
+:where([data-component-id="application-secondary-navigation"]) [data-component-part="tab"] {
+  flex: 0 0 auto;
+  min-height: var(--ui-shell-tab-height);
+  height: var(--ui-shell-tab-height);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ui-shell-tab-gap);
+  padding: var(--ui-shell-tab-padding-block) var(--ui-shell-tab-padding-inline);
+  border: 0;
+  border-radius: var(--ds-radius-0);
+  background: transparent;
+  color: var(--application-label);
+  font-size: var(--application-font-size-body);
+  line-height: var(--application-line-height-body);
+  font-weight: var(--ds-font-weight-regular);
+  white-space: nowrap;
+  position: relative;
+  box-shadow: none;
+}
+
+:where([data-component-id="application-secondary-navigation"]) [data-component-part="tab"]::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: var(--ui-shell-tab-indicator-offset);
+  width: var(--ui-shell-tab-indicator-width);
+  height: var(--ui-shell-tab-indicator-height);
+  background: var(--application-text);
+  opacity: 0;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+:where([data-component-id="application-secondary-navigation"]) [data-component-part="tab"]:hover,
+:where([data-component-id="application-secondary-navigation"]) [data-component-part="tab"][aria-selected="true"] {
+  background: transparent;
+  color: var(--application-text);
+  font-weight: var(--ds-font-weight-bold);
+}
+
+:where([data-component-id="application-secondary-navigation"]) [data-component-part="tab"][aria-selected="true"]::after {
+  opacity: 1;
+}

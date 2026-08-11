@@ -1,0 +1,22 @@
+@import "../../01-设计Token.css";
+
+.ui-page-layout[data-page-layout="detail"] {
+  min-width: 0;
+  min-height: 100%;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: var(--ui-section-gap);
+  padding: var(--ui-page-gutter);
+  background: transparent;
+  color: var(--application-text);
+  font-family: var(--application-font-family);
+}
+
+.ui-page-layout[data-page-layout="detail"] [data-region="detail-surface"] {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  border: var(--ui-border-default);
+  border-radius: var(--ds-radius-16);
+  background: var(--application-surface);
+}
