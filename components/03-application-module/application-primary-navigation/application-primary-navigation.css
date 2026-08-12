@@ -1,7 +1,169 @@
 @import "../../../01-设计Token.css";
+@import "../application-global-action-panel/application-global-action-panel.css";
+
+/* APPLICATION.PRIMARY_NAV - deterministic documentation CSS. */
 
 :where([data-component-id="application-primary-navigation"]) {
-  font-family: var(--application-font-family);
-  color: var(--application-text);
+  min-width: 0;
+  width: 100%;
+  height: var(--ui-shell-application-title-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ui-shell-application-row-gap);
+  padding: var(--ui-shell-application-row-padding-block) var(--ui-shell-application-row-padding-inline);
+  border: 0;
+  border-bottom: var(--ui-shell-divider);
   background: var(--application-canvas);
+  color: var(--application-text);
+  font-family: var(--application-font-family);
+  overflow: visible;
+}
+
+:where([data-component-id="application-primary-navigation"]) [data-component-part="application-identity"] {
+  width: auto;
+  max-width: none;
+  height: var(--ui-shell-application-identity-height);
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--ui-shell-application-identity-gap);
+  padding: 0;
+}
+
+:where([data-component-id="application-primary-navigation"]) [data-component-part="application-logo-wrap"] {
+  width: var(--ui-shell-application-logo-size);
+  height: var(--ui-shell-application-logo-size);
+  flex: 0 0 var(--ui-shell-application-logo-size);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: var(--ds-radius-12);
+  background: var(--ui-shell-application-logo-background);
+  color: var(--ui-shell-application-logo-foreground);
+}
+
+:where([data-component-id="application-primary-navigation"]) [data-component-part="application-logo"],
+:where([data-component-id="application-primary-navigation"]) [data-component-part="application-logo-mock"] {
+  grid-area: 1 / 1;
+  width: var(--ui-shell-application-logo-size);
+  height: var(--ui-shell-application-logo-size);
+}
+
+:where([data-component-id="application-primary-navigation"]) [data-component-part="application-logo"] {
+  display: block;
+  object-fit: contain;
+}
+
+:where([data-component-id="application-primary-navigation"]) [data-component-part="application-logo-mock"] {
+  display: none;
+  place-items: center;
+  border-radius: var(--ds-radius-12);
+  background: transparent;
+  color: var(--ui-shell-application-logo-foreground);
+}
+
+:where([data-component-id="application-primary-navigation"]) [data-logo-mode="mock"] [data-component-part="application-logo"] {
+  display: none;
+}
+
+:where([data-component-id="application-primary-navigation"]) [data-logo-mode="mock"] [data-component-part="application-logo-mock"] {
+  display: grid;
+}
+
+:where([data-component-id="application-primary-navigation"]) [data-component-part="application-logo-mock"] svg {
+  width: var(--ui-shell-application-logo-mock-glyph-size);
+  height: var(--ui-shell-application-logo-mock-glyph-size);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  color: currentColor;
+}
+
+:where([data-component-id="application-primary-navigation"]) [data-component-part="application-copy"] {
+  min-width: 0;
+  display: grid;
+  align-content: center;
+  gap: 0;
+  padding: 0;
+}
+
+:where([data-component-id="application-primary-navigation"]) [data-component-part="application-title-line"] {
+  min-width: 0;
+  max-width: 100%;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ui-shell-title-line-gap);
+}
+
+:where([data-component-id="application-primary-navigation"]) [data-component-part="application-title"] {
+  min-width: 0;
+  display: block;
+  color: var(--application-text);
+  font-size: var(--application-font-size-title);
+  line-height: var(--application-line-height-title);
+  font-weight: var(--ds-font-weight-bold);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+:where([data-component-id="application-primary-navigation"]) [data-component-part="application-summary"] {
+  min-width: 0;
+  display: block;
+  color: var(--ds-color-text-tertiary);
+  font-size: var(--application-font-size-meta);
+  line-height: var(--application-line-height-meta);
+  font-weight: var(--ds-font-weight-regular);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+:where([data-component-id="application-primary-navigation"]) [data-component-part="application-actions"] {
+  width: auto;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--ui-shell-actions-gap);
+}
+
+:where([data-component-id="application-primary-navigation"]) [data-component-part="utility-action"] {
+  width: var(--ui-shell-control-size);
+  height: var(--ui-shell-control-size);
+  min-width: var(--ui-shell-control-size);
+  min-height: var(--ui-shell-control-size);
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ds-radius-16);
+  background: transparent;
+  color: var(--application-text);
+}
+
+:where([data-component-id="application-primary-navigation"]) [data-component-part="utility-action"]:hover,
+:where([data-component-id="application-primary-navigation"]) [data-component-part="utility-action"]:focus-visible,
+:where([data-component-id="application-primary-navigation"]) [data-component-part="utility-action"][aria-pressed="true"] {
+  background: var(--ui-shell-control-hover);
+}
+
+:where([data-component-id="application-primary-navigation"]) [data-component-part="utility-action"] svg {
+  width: var(--ui-shell-utility-icon-size);
+  height: var(--ui-shell-utility-icon-size);
+  color: currentColor;
+}
+
+@media (max-width: 1180px), (max-height: 720px) {
+  :where([data-component-id="application-primary-navigation"]) [data-component-part="application-summary"] {
+    display: none;
+  }
+
+  :where([data-component-id="application-primary-navigation"]) [data-component-part="application-title"] {
+    max-width: var(--ui-application-title-max-width-compact);
+  }
 }
