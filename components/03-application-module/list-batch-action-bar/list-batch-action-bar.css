@@ -1,0 +1,17 @@
+@import "../../../01-设计Token.css";
+
+/* list-batch-action-bar / application-module documentation contract */
+:where([data-component-id="list-batch-action-bar"]) {
+  --component-token-01: var(--application-surface);
+  --component-token-02: var(--application-elevated);
+  --component-token-03: var(--application-text);
+  --component-token-04: var(--application-label);
+  --component-token-05: var(--application-muted);
+  --component-token-06: var(--application-border);
+  --component-token-07: var(--application-accent);
+  --component-token-08: var(--application-space-2);
+  --component-token-09: var(--ds-radius-4);
+  --component-token-10: var(--ds-radius-16);
+  font-family: var(--application-font-family);
+  color: var(--application-text);
+}
