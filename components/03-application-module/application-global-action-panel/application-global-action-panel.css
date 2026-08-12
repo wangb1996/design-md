@@ -1,0 +1,7 @@
+@import "../../../01-设计Token.css";
+
+:where([data-component-id="application-global-action-panel"]) {
+  font-family: var(--application-font-family);
+  color: var(--application-text);
+  background: var(--application-surface);
+}
