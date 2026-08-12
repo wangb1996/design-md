@@ -29,7 +29,6 @@ components/
 - 本次组件目录复核基线：`4578a991d960f226019c3c7fd08be2b8675b3cfa`（`main`，2026-08-12）
 - 基础组件：`apps/web/src/features/ui-component-center/data/foundationComponentCatalog.js`
 - 产品组件：`apps/web/src/features/ui-component-center/data/productionComponentCatalog.js`
-- 组件中心聚合：`apps/web/src/features/ui-component-center/data/uiComponentCenterData.js`
 - Foundation 合同测试：`foundationComponentCatalog.test.mjs`
 - Production 分层合同测试：`productionComponentCatalog.test.mjs`
 
