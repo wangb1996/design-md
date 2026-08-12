@@ -5,7 +5,7 @@
 > Catalog：`apps/web/src/features/ui-component-center/data/productionComponentCatalog.js`  
 > 本次目录复核基线：`4578a991d960f226019c3c7fd08be2b8675b3cfa`
 
-Application Module 是由 Foundation / Application Atomic 组合形成的**受控产品结构组件**。当前项目 Catalog 正式登记 **24 个模块组件**。Module 仍属于 Component Layer，不等于 Page Layout、Page Type 或 Application Template。
+Application Module 是由 Foundation / Application Atomic 组合形成的**受控产品结构组件**。当前项目 Catalog 正式登记 **24 个模块组件**。本层只依据 `productionComponentCatalog` 与组件源码/测试同步，不读取项目中的页面类型、模板或内容架构数据。
 
 ## 1. 当前组件
 
@@ -57,10 +57,10 @@ Module 通常满足以下一项或多项：
 
 - 组合多个原子能力形成完整任务结构；
 - 对内部区域顺序、状态协作或动作归属有稳定合同；
-- 可以作为多个页面的整块能力直接复用；
-- 由 shared/widget/feature Owner 维护，不允许业务页面复制内部结构。
+- 可以作为多个业务界面的整块能力直接复用；
+- 由 shared/widget/feature Owner 维护，不允许调用方复制内部结构。
 
-但 Module 不拥有 Page Layout 分类权。LIST / SPLIT / BOARD 等页面空间组织仍由 `03-页面布局/` 决定。
+Module 仍然属于 Component Layer；页面空间组织继续由 `03-页面布局/` 独立维护。
 
 ## 3. 文件规则
 
