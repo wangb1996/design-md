@@ -2,57 +2,37 @@
 component_id: search-field
 system_layer: application-atomic
 category: entry-components
-repository_commit: e67d2387539a07c08766c493885d0ac52bd489c3
+repository_commit: 4578a991d960f226019c3c7fd08be2b8675b3cfa
 ---
 
 # 搜索框 / SearchField
 
 ## 1. 组件定位
 
-- **类型**：应用原子组件（Application Atomic）
-- **组件 ID**：`search-field`
-- **仓库分类**：`entry-components`
-- **用途**：基于 InputGroup 的全局紧凑工作栏搜索入口。
+基于 InputGroup 的共享紧凑搜索入口，统一搜索图标、受控值、可访问名称与工作栏尺寸。
 
-## 2. 仓库来源
+## 2. 项目来源
 
-- 组件目录来源：`apps/web/src/features/ui-component-center/data/productionComponentCatalog.js`
-- 组件源码：`apps/web/src/shared/ui/common/SearchField.jsx`
-- 生产样式来源：`apps/web/src/shared/ui/common/SearchField.module.css`、`apps/web/src/components/ui/input-group.tsx`、`apps/web/index.css`
-- 同步提交：`e67d238`
+- Catalog：`apps/web/src/features/ui-component-center/data/productionComponentCatalog.js`
+- 源码：`apps/web/src/shared/ui/common/SearchField.jsx`
+- 样式：`apps/web/src/shared/ui/common/SearchField.module.css`、`apps/web/src/components/ui/input-group.tsx`、`apps/web/index.css`
+- Owner：`shared/ui/common`
 
-> 本地 `search-field.css` 是组件样式规范合同，不直接复制生产 CSS。组件真实实现仍以仓库源码和生产 CSS 为准。
+## 3. Props 合同
 
-## 3. Design Token
+- `value?: string`
+- `onChange(event)`
+- `placeholder?: string`
+- `ariaLabel: string`
+- `inputProps` 透传普通搜索输入属性
 
-- `--application-surface`
-- `--application-text`
-- `--application-muted`
-- `--application-border`
-- `--application-accent`
-- `--application-focus`
-- `--ds-radius-12`
-- `--ds-radius-16`
+## 4. 交互合同
 
-规则：应用原子组件优先消费 `--application-*` 语义 Token；仅组件几何需要时读取 `--ds-radius-*` 等 Foundation Token。禁止在本地组件 CSS 中写独立颜色值。
-
-## 4. 组成与依赖
-
-- 组件自身是可独立复用的产品语义能力。
-- 若内部组合 Foundation 组件，其交互与基础行为由 Foundation 提供，业务语义由本组件负责。
-- 页面结构只引用本组件，不复制本组件内部实现。
+- 支持受控与非受控输入；
+- 统一紧凑工作栏高度、hover 与 focus 状态；
+- 组件不持有业务过滤状态；
+- 查询提交策略由所属 Module / feature 决定。
 
 ## 5. 使用边界
 
-- 不在组件内部固化页面级业务数据、跨模块路由或权限策略。
-- 样式变更应先更新仓库生产组件，再同步本规范，不以本地文档 CSS 反向覆盖生产实现。
-
-## 6. 交互规范
-
-- 输入、筛选和搜索状态由业务页面持有。
-- 组件只回传用户意图，不直接写业务数据。
-
-## 7. 使用场景建议
-
-- 用于搜索、筛选、查询和视图控制。
-- 若页面只需要更底层能力，才继续下沉到 `components/01-foundation/`。
+产品级检索入口优先复用本组件，不复制搜索图标、输入外壳或局部搜索视觉。
