@@ -50,6 +50,7 @@
   grid-template-rows: auto minmax(0, 1fr);
 }
 
+.ui-page-layout[data-page-layout="split"][data-layout-variant="locator-presentation"] [data-region="main"],
 .ui-page-layout[data-page-layout="split"][data-layout-variant="master-detail"] [data-region="main"],
 .ui-page-layout[data-page-layout="split"][data-layout-variant="master-summary"] [data-region="main"],
 .ui-page-layout[data-page-layout="split"][data-layout-variant="master-chart"] [data-region="main"],
