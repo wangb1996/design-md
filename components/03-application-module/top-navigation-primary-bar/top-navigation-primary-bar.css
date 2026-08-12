@@ -1,0 +1,8 @@
+@import "../../../01-设计Token.css";
+
+/* Documentation contract only. Production styles live in apps/web/styles/02-navigation.css. */
+:where([data-component-id="top-navigation-primary-bar"]) {
+  font-family: var(--application-font-family);
+  color: var(--application-text);
+  background: var(--application-canvas);
+}
