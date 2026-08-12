@@ -1,8 +1,9 @@
 /*
- * SupervisionPlatform Design Token v1.0.4
+ * SupervisionPlatform Design Token v1.0.5
  * Repository-synced token baseline for the UI framework package.
  * Baseline: desktop / light theme.
  * Framework v1.3.0 adds package-level responsive semantic tokens and media overrides.
+ * v1.0.5 adds a 20-hue shared categorical palette for charts and reusable category colors.
  * These viewport adaptation additions are normative for this file package and are not claimed as repository-synced production facts.
  * Repository: songluo-ctyl/SupervisionPlatform
  * Commit: 86c161d401a14425d3b3cb9e2e8a5e8faad4bd0c (feat: 可视化组件中心设计 Token)
@@ -82,6 +83,30 @@
   --ds-color-orange-1: #ff9e00;
   --ds-color-red-1: #f23030;
 
+  /* Shared categorical palette: 20 evenly spaced hues, fixed at S=24%, L=53%.
+     Use for chart series, categories, tags, and other non-semantic differentiation.
+     Do not replace success/warning/danger/info colors with these categorical tokens. */
+  --ds-color-categorical-01: hsl(0, 24%, 53%);
+  --ds-color-categorical-02: hsl(18, 24%, 53%);
+  --ds-color-categorical-03: hsl(36, 24%, 53%);
+  --ds-color-categorical-04: hsl(54, 24%, 53%);
+  --ds-color-categorical-05: hsl(72, 24%, 53%);
+  --ds-color-categorical-06: hsl(90, 24%, 53%);
+  --ds-color-categorical-07: hsl(108, 24%, 53%);
+  --ds-color-categorical-08: hsl(126, 24%, 53%);
+  --ds-color-categorical-09: hsl(144, 24%, 53%);
+  --ds-color-categorical-10: hsl(162, 24%, 53%);
+  --ds-color-categorical-11: hsl(180, 24%, 53%);
+  --ds-color-categorical-12: hsl(198, 24%, 53%);
+  --ds-color-categorical-13: hsl(216, 24%, 53%);
+  --ds-color-categorical-14: hsl(234, 24%, 53%);
+  --ds-color-categorical-15: hsl(252, 24%, 53%);
+  --ds-color-categorical-16: hsl(270, 24%, 53%);
+  --ds-color-categorical-17: hsl(288, 24%, 53%);
+  --ds-color-categorical-18: hsl(306, 24%, 53%);
+  --ds-color-categorical-19: hsl(324, 24%, 53%);
+  --ds-color-categorical-20: hsl(342, 24%, 53%);
+
   /* =========================
      4. Foundation semantic aliases
      Do not bypass these aliases in page-layout / integration CSS.
@@ -144,6 +169,27 @@
   --application-default-warning: var(--ds-color-warning);
   --application-default-danger: var(--ds-color-danger);
   --application-default-info: var(--ds-color-info);
+
+  --application-default-categorical-01: var(--ds-color-categorical-01);
+  --application-default-categorical-02: var(--ds-color-categorical-02);
+  --application-default-categorical-03: var(--ds-color-categorical-03);
+  --application-default-categorical-04: var(--ds-color-categorical-04);
+  --application-default-categorical-05: var(--ds-color-categorical-05);
+  --application-default-categorical-06: var(--ds-color-categorical-06);
+  --application-default-categorical-07: var(--ds-color-categorical-07);
+  --application-default-categorical-08: var(--ds-color-categorical-08);
+  --application-default-categorical-09: var(--ds-color-categorical-09);
+  --application-default-categorical-10: var(--ds-color-categorical-10);
+  --application-default-categorical-11: var(--ds-color-categorical-11);
+  --application-default-categorical-12: var(--ds-color-categorical-12);
+  --application-default-categorical-13: var(--ds-color-categorical-13);
+  --application-default-categorical-14: var(--ds-color-categorical-14);
+  --application-default-categorical-15: var(--ds-color-categorical-15);
+  --application-default-categorical-16: var(--ds-color-categorical-16);
+  --application-default-categorical-17: var(--ds-color-categorical-17);
+  --application-default-categorical-18: var(--ds-color-categorical-18);
+  --application-default-categorical-19: var(--ds-color-categorical-19);
+  --application-default-categorical-20: var(--ds-color-categorical-20);
 
   --application-default-button-height: 32px;
   --application-default-button-height-compact: 32px;
@@ -437,6 +483,27 @@
   --application-warning: var(--application-default-warning);
   --application-danger: var(--application-default-danger);
   --application-info: var(--application-default-info);
+
+  --application-categorical-01: var(--application-default-categorical-01);
+  --application-categorical-02: var(--application-default-categorical-02);
+  --application-categorical-03: var(--application-default-categorical-03);
+  --application-categorical-04: var(--application-default-categorical-04);
+  --application-categorical-05: var(--application-default-categorical-05);
+  --application-categorical-06: var(--application-default-categorical-06);
+  --application-categorical-07: var(--application-default-categorical-07);
+  --application-categorical-08: var(--application-default-categorical-08);
+  --application-categorical-09: var(--application-default-categorical-09);
+  --application-categorical-10: var(--application-default-categorical-10);
+  --application-categorical-11: var(--application-default-categorical-11);
+  --application-categorical-12: var(--application-default-categorical-12);
+  --application-categorical-13: var(--application-default-categorical-13);
+  --application-categorical-14: var(--application-default-categorical-14);
+  --application-categorical-15: var(--application-default-categorical-15);
+  --application-categorical-16: var(--application-default-categorical-16);
+  --application-categorical-17: var(--application-default-categorical-17);
+  --application-categorical-18: var(--application-default-categorical-18);
+  --application-categorical-19: var(--application-default-categorical-19);
+  --application-categorical-20: var(--application-default-categorical-20);
 
   --application-button-height: var(--application-default-button-height);
   --application-button-height-compact: var(--application-default-button-height-compact);
