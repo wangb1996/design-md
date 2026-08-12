@@ -1,0 +1,8 @@
+@import "../../../01-设计Token.css";
+
+:where([data-component-id="application-metric-trend"]) {
+  color: var(--application-text);
+  background: var(--application-surface);
+  border-color: var(--application-border);
+  border-radius: var(--ds-radius-16);
+}
