@@ -33,7 +33,11 @@ components/
 - Foundation 合同测试：`foundationComponentCatalog.test.mjs`
 - Production 分层合同测试：`productionComponentCatalog.test.mjs`
 
-项目当前明确登记三层组件：
+### 本轮明确排除
+
+本轮只同步**组件事实**。项目仓库中的 Page Type / 页面类型、Application Template、Content Architecture 等登记均不参与组件分类与组件文档判断；即使这些数据存在，也不能反向改变本文件包中的组件层级。
+
+项目当前组件 Catalog 明确登记三层：
 
 ```text
 foundation
@@ -41,7 +45,7 @@ application-atomic
 application-module
 ```
 
-其中 `application-module` 是由原子组件组合形成、具有稳定产品结构合同的组件层；它仍然是 Component，不等于 Page Layout，也不等于 Page Type。
+其中 `application-module` 是由原子组件组合形成、具有稳定产品结构合同的组件层；它仍然是 Component，不等于页面空间布局。
 
 ## 分类原则
 
@@ -81,7 +85,7 @@ application-module
 4. Application Atomic / Module CSS 优先读取 `--application-*`，必要时读取已登记的 `--ds-radius-*` 等基础 Token。
 5. CSS 是规范合同，不复制仓库生产 CSS；真实 `sourcePath / stylePaths / testPaths / propsContract / interactionContract` 始终以项目仓库当前 Catalog 为事实源。
 6. `application-module` 可以维护受控组件内部结构，但不得创建新的 Page Layout；页面结构仍归 `03-页面布局/`。
-7. `application-template` 不进入本目录；模板、内容架构与 Page Layout 继续由各自 Owner 管理。
+7. 模板与内容架构不进入本目录，也不作为本轮组件同步事实源。
 8. 所有组件共同继承 `../06-基础通用规范/01-视口适配/视口适配.md`；组件自己的响应行为由组件 Owner 持有，不在业务页面复制。
 
 ## 当前数量
