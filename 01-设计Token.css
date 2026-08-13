@@ -1,14 +1,14 @@
 /*
- * SupervisionPlatform Design Token v1.1.0
+ * SupervisionPlatform Design Token v1.2.0
  * Repository-synced token baseline for the UI framework package.
  * Baseline: desktop / light + dark theme.
  * Framework v1.3.0 adds package-level responsive semantic tokens and media overrides.
  * v1.0.5 adds a 20-hue shared categorical palette for charts and reusable category colors.
- * v1.1.0 syncs numeric typography scales, theme/status separation, on-status semantics,
- * dark-mode foundation overrides, and current project token naming.
- * Package viewport adaptation and public categorical aliases remain normative package extensions.
+ * v1.1.0 synchronized numeric typography scales, theme/status separation and dark-mode semantics.
+ * v1.2.0 synchronizes the consolidated neutral palette and the direct application semantic interface.
+ * Package viewport adaptation, categorical aliases and explicitly marked compatibility aliases remain package extensions.
  * Repository: songluo-ctyl/SupervisionPlatform
- * Commit: b36b9854dfe4d66384072e28b340afba0ec1c449 (token更新)
+ * Commit: c1ba59c49399490e077a6b1e1150ef123f28e474 (refactor: 收敛应用 Token 与全局 CSS)
  *
  * Runtime sources of truth:
  * - apps/web/index.css
@@ -21,8 +21,9 @@
  * - Page-layout / integration CSS consumes public semantic tokens first.
  * - Page-layout / integration CSS must not redefine global color/type/spacing/radius values.
  * - Foundation primitives may change; application semantic aliases should stay stable.
- * - New package docs use the canonical numeric typography tokens (--ds-font-size-14, etc.).
- * - Retired semantic typography aliases remain temporarily for existing package documents only.
+ * - New package docs use canonical numeric typography tokens (--ds-font-size-14, etc.).
+ * - Application semantics resolve directly through Foundation; do not recreate an application-default forwarding layer.
+ * - Deprecated package-only aliases exist only to keep older component contracts readable while they are migrated.
  */
 
 :root {
@@ -55,7 +56,7 @@
   --ds-font-weight-semibold: 600;
   --ds-font-weight-bold: 700;
 
-  /* Deprecated package-only compatibility aliases.
+  /* Deprecated package-only typography aliases.
      Project production code has retired these names; do not use them in new specs. */
   --ds-font-size-caption: var(--ds-font-size-12);
   --ds-font-size-body: var(--ds-font-size-14);
@@ -77,34 +78,40 @@
   --ds-space-3: 12px;
   --ds-space-4: 16px;
   --ds-space-5: 24px;
-  --ds-button-padding-inline: 10px;
-  --ds-button-content-gap: 6px;
+
+  /* Deprecated package-only Button aliases.
+     Current project Button uses gap=space-1 and horizontal padding=space-3 directly. */
+  --ds-button-padding-inline: var(--ds-space-3);
+  --ds-button-content-gap: var(--ds-space-1);
 
   /* =========================
      3. Color primitives
      Repository structure: family first, light -> deep.
      ========================= */
   --ds-color-bg-1: #ffffff;
-  --ds-color-bg-2: #fbfaf8;
-  --ds-color-bg-3: #f6f5f2;
-  --ds-color-bg-4: #eceae5;
-  --ds-color-bg-5: #e4e2dd;
-  --ds-color-bg-6: #dbd8cf;
-  --ds-color-static-white: #ffffff;
+  --ds-color-bg-2: #FAFAF9;
+  --ds-color-bg-3: #F2F2EF;
+  --ds-color-bg-4: #E7E6E2;
+  --ds-color-bg-5: #DAD9D3;
+  --ds-color-bg-6: #B5A86D;
 
-  --ds-color-fg-1: #c8c8bf;
-  --ds-color-fg-2: #99998c;
-  --ds-color-fg-3: #6d6b63;
+  --ds-color-fg-1: #B2B1AE;
+  --ds-color-fg-2: #878682;
+  --ds-color-fg-3: #53534E;
   --ds-color-fg-4: #282722;
 
   --ds-color-blue-1: #0080ff;
-  --ds-color-blue-2: #0071e3;
+  --ds-color-primary: #0071e3;
   --ds-color-green-1: #1fc16b;
   --ds-color-orange-1: #ff9e00;
   --ds-color-red-1: #f23030;
 
+  /* Deprecated package-only primitive aliases removed from project production tokens. */
+  --ds-color-blue-2: var(--ds-color-primary);
+  --ds-color-static-white: #ffffff;
+
   /* Project theme is independent from functional status colors. */
-  --ds-color-theme-primary: var(--ds-color-blue-2);
+  --ds-color-theme-primary: var(--ds-color-primary);
   --ds-color-theme-gradient-start: color-mix(in srgb, var(--ds-color-theme-primary) 18%, transparent);
   --ds-color-theme-gradient-end: color-mix(in srgb, var(--ds-color-theme-primary) 92%, transparent);
   --ds-color-theme-gradient-strong: color-mix(in srgb, var(--ds-color-theme-primary) 82%, var(--ds-color-bg-6));
@@ -114,9 +121,8 @@
   --ds-color-status-warning: var(--ds-color-orange-1);
   --ds-color-status-danger: var(--ds-color-red-1);
 
-  /* Shared categorical palette: 20 evenly spaced hues, fixed at S=24%, L=53%.
-     Values align with the current project chart palette. The package exposes stable
-     ds/application categorical aliases so page specs do not depend on chart-library names. */
+  /* Shared categorical palette: package-level public aliases aligned to the current chart palette.
+     Use for charts/categories only; do not replace functional status colors with categorical colors. */
   --ds-color-categorical-01: hsl(0, 24%, 53%);
   --ds-color-categorical-02: hsl(18, 24%, 53%);
   --ds-color-categorical-03: hsl(36, 24%, 53%);
@@ -150,10 +156,8 @@
   --ds-color-text-secondary: var(--ds-color-fg-3);
   --ds-color-text-tertiary: var(--ds-color-fg-2);
   --ds-color-text-placeholder: var(--ds-color-fg-1);
-  --ds-color-border: var(--ds-color-bg-6);
-  --ds-color-divider: var(--ds-color-bg-4);
-  --ds-color-drawer-border: var(--ds-color-divider);
-  --ds-color-action-neutral: var(--ds-color-text);
+  --ds-color-border: var(--ds-color-bg-5);
+  --ds-color-divider: var(--ds-color-bg-5);
   --ds-color-application-accent: var(--ds-color-theme-primary);
   --ds-color-on-accent: var(--ds-color-bg-1);
   --ds-color-on-status: #11110f;
@@ -164,6 +168,10 @@
   --ds-color-hover-neutral: color-mix(in srgb, var(--ds-color-text) 6%, transparent);
   --ds-color-disabled: color-mix(in srgb, var(--ds-color-text) 38%, transparent);
   --ds-color-overlay: color-mix(in srgb, var(--ds-color-text) 24%, transparent);
+
+  /* Deprecated package-only same-value aliases removed by the project consolidation. */
+  --ds-color-drawer-border: var(--ds-color-divider);
+  --ds-color-action-neutral: var(--ds-color-text);
 
   /* =========================
      5. Radius foundation
@@ -176,85 +184,85 @@
   --ds-radius-20: 20px;
 
   /* =========================
-     6. Application defaults
-     Mirrors the repository application semantic layer.
+     6. Application semantic interface
+     Mirrors the repository: application tokens resolve directly through Foundation.
      ========================= */
-  --application-default-canvas: var(--ds-color-canvas);
-  --application-default-surface: var(--ds-color-surface);
-  --application-default-elevated: var(--ds-color-surface-subtle);
-  --application-default-text: var(--ds-color-text);
-  --application-default-label: var(--ds-color-text-label);
-  --application-default-muted: var(--ds-color-text-secondary);
-  --application-default-placeholder: var(--ds-color-text-placeholder);
-  --application-default-border: var(--ds-color-border);
-  --application-default-divider: var(--ds-color-divider);
-  --application-default-table-header: var(--application-default-elevated);
-  --application-default-drawer-action-secondary-border: var(--ds-color-drawer-border);
-  --application-default-drawer-action-secondary-text: var(--ds-color-action-neutral);
-  --application-default-accent: var(--ds-color-application-accent);
-  --application-default-on-accent: var(--ds-color-on-accent);
-  --application-default-on-status: var(--ds-color-on-status);
-  --application-default-hover: color-mix(in srgb, var(--ds-color-application-accent) 8%, transparent);
-  --application-default-selected: color-mix(in srgb, var(--ds-color-application-accent) 8%, transparent);
-  --application-default-disabled: var(--ds-color-disabled);
-  --application-default-focus: var(--ds-color-application-accent);
-  --application-default-success: var(--ds-color-success);
-  --application-default-warning: var(--ds-color-warning);
-  --application-default-danger: var(--ds-color-danger);
-  --application-default-info: var(--ds-color-info);
+  --application-canvas: var(--ds-color-canvas);
+  --application-surface: var(--ds-color-surface);
+  --application-elevated: var(--ds-color-surface-subtle);
+  --application-text: var(--ds-color-text);
+  --application-label: var(--ds-color-text-label);
+  --application-muted: var(--ds-color-text-secondary);
+  --application-placeholder: var(--ds-color-text-placeholder);
+  --application-border: var(--ds-color-border);
+  --application-divider: var(--ds-color-divider);
+  --application-table-header: var(--ds-color-surface-subtle);
+  --application-drawer-action-secondary-border: var(--ds-color-divider);
+  --application-drawer-action-secondary-text: var(--ds-color-text);
+  --application-accent: var(--ds-color-theme-primary);
+  --application-on-accent: var(--ds-color-on-accent);
+  --application-on-status: var(--ds-color-on-status);
+  --application-hover: color-mix(in srgb, var(--ds-color-theme-primary) 8%, transparent);
+  --application-selected: color-mix(in srgb, var(--ds-color-theme-primary) 8%, transparent);
+  --application-disabled: var(--ds-color-disabled);
+  --application-focus: var(--ds-color-theme-primary);
+  --application-success: var(--ds-color-success);
+  --application-warning: var(--ds-color-warning);
+  --application-danger: var(--ds-color-danger);
+  --application-info: var(--ds-color-info);
 
-  --application-default-categorical-01: var(--ds-color-categorical-01);
-  --application-default-categorical-02: var(--ds-color-categorical-02);
-  --application-default-categorical-03: var(--ds-color-categorical-03);
-  --application-default-categorical-04: var(--ds-color-categorical-04);
-  --application-default-categorical-05: var(--ds-color-categorical-05);
-  --application-default-categorical-06: var(--ds-color-categorical-06);
-  --application-default-categorical-07: var(--ds-color-categorical-07);
-  --application-default-categorical-08: var(--ds-color-categorical-08);
-  --application-default-categorical-09: var(--ds-color-categorical-09);
-  --application-default-categorical-10: var(--ds-color-categorical-10);
-  --application-default-categorical-11: var(--ds-color-categorical-11);
-  --application-default-categorical-12: var(--ds-color-categorical-12);
-  --application-default-categorical-13: var(--ds-color-categorical-13);
-  --application-default-categorical-14: var(--ds-color-categorical-14);
-  --application-default-categorical-15: var(--ds-color-categorical-15);
-  --application-default-categorical-16: var(--ds-color-categorical-16);
-  --application-default-categorical-17: var(--ds-color-categorical-17);
-  --application-default-categorical-18: var(--ds-color-categorical-18);
-  --application-default-categorical-19: var(--ds-color-categorical-19);
-  --application-default-categorical-20: var(--ds-color-categorical-20);
+  --application-button-height: 32px;
+  --application-button-height-compact: 32px;
+  --application-font-family: var(--ds-font-family);
+  --application-font-size-meta: var(--ds-font-size-12);
+  --application-font-size-body: var(--ds-font-size-14);
+  --application-font-size-title: var(--ds-font-size-16);
+  --application-font-size-heading: var(--ds-font-size-20);
+  --application-font-size-metric: var(--ds-font-size-24);
+  --application-metric-trend-up: var(--ds-color-text-tertiary);
+  --application-line-height-meta: var(--ds-line-height-16);
+  --application-line-height-body: var(--ds-line-height-20);
+  --application-line-height-title: var(--ds-line-height-24);
+  --application-line-height-heading: var(--ds-line-height-28);
+  --application-space-0: var(--ds-space-0);
+  --application-space-1: var(--ds-space-1);
+  --application-space-2: var(--ds-space-2);
+  --application-space-3: var(--ds-space-3);
+  --application-space-4: var(--ds-space-4);
+  --application-space-5: var(--ds-space-5);
+  --application-form-dialog-width-small: 720px;
+  --application-form-dialog-width-large: 960px;
+  --application-content-header-height: 48px;
+  --application-metric-strip-height: 84px;
+  --application-toolbar-height: 32px;
+  --application-drawer-width: 1280px;
 
-  --application-default-button-height: 32px;
-  --application-default-button-height-compact: 32px;
-  --application-default-button-padding-inline: var(--ds-button-padding-inline);
-  --application-default-button-content-gap: var(--ds-button-content-gap);
+  /* Package categorical aliases. */
+  --application-categorical-01: var(--ds-color-categorical-01);
+  --application-categorical-02: var(--ds-color-categorical-02);
+  --application-categorical-03: var(--ds-color-categorical-03);
+  --application-categorical-04: var(--ds-color-categorical-04);
+  --application-categorical-05: var(--ds-color-categorical-05);
+  --application-categorical-06: var(--ds-color-categorical-06);
+  --application-categorical-07: var(--ds-color-categorical-07);
+  --application-categorical-08: var(--ds-color-categorical-08);
+  --application-categorical-09: var(--ds-color-categorical-09);
+  --application-categorical-10: var(--ds-color-categorical-10);
+  --application-categorical-11: var(--ds-color-categorical-11);
+  --application-categorical-12: var(--ds-color-categorical-12);
+  --application-categorical-13: var(--ds-color-categorical-13);
+  --application-categorical-14: var(--ds-color-categorical-14);
+  --application-categorical-15: var(--ds-color-categorical-15);
+  --application-categorical-16: var(--ds-color-categorical-16);
+  --application-categorical-17: var(--ds-color-categorical-17);
+  --application-categorical-18: var(--ds-color-categorical-18);
+  --application-categorical-19: var(--ds-color-categorical-19);
+  --application-categorical-20: var(--ds-color-categorical-20);
 
-  --application-default-font-family: var(--ds-font-family);
-  --application-default-font-size-meta: var(--ds-font-size-12);
-  --application-default-font-size-body: var(--ds-font-size-14);
-  --application-default-font-size-title: var(--ds-font-size-16);
-  --application-default-font-size-heading: var(--ds-font-size-20);
-  --application-default-font-size-metric: var(--ds-font-size-24);
-  --application-default-metric-trend-up: var(--ds-color-text-tertiary);
-
-  --application-default-line-height-meta: var(--ds-line-height-16);
-  --application-default-line-height-body: var(--ds-line-height-20);
-  --application-default-line-height-title: var(--ds-line-height-24);
-  --application-default-line-height-heading: var(--ds-line-height-28);
-
-  --application-default-space-0: var(--ds-space-0);
-  --application-default-space-1: var(--ds-space-1);
-  --application-default-space-2: var(--ds-space-2);
-  --application-default-space-3: var(--ds-space-3);
-  --application-default-space-4: var(--ds-space-4);
-  --application-default-space-5: var(--ds-space-5);
-
-  --application-default-form-dialog-width-small: 720px;
-  --application-default-form-dialog-width-large: 960px;
-  --application-default-content-header-height: 48px;
-  --application-default-metric-strip-height: 84px;
-  --application-default-toolbar-height: 32px;
-  --application-default-drawer-width: 1280px;
+  /* Deprecated package-only Button aliases for existing component contracts.
+     New specs use --application-space-3 / --application-space-1 directly. */
+  --application-button-padding-inline: var(--application-space-3);
+  --application-button-content-gap: var(--application-space-1);
 
   /* =========================
      7. Shell / layout baseline
@@ -288,8 +296,8 @@
   --ui-shell-application-row-padding-inline: var(--ds-space-3);
   --ui-shell-application-identity-height: 48px;
   --ui-shell-application-logo-size: 48px;
-  --ui-shell-application-logo-background: color-mix(in srgb, var(--application-default-accent) 8%, var(--application-default-surface));
-  --ui-shell-application-logo-foreground: var(--application-default-accent);
+  --ui-shell-application-logo-background: color-mix(in srgb, var(--application-accent) 8%, var(--application-surface));
+  --ui-shell-application-logo-foreground: var(--application-accent);
   --ui-shell-application-identity-gap: var(--ds-space-2);
   --ui-shell-title-line-gap: var(--ds-space-2);
   --ui-shell-actions-gap: var(--ds-space-2);
@@ -307,7 +315,7 @@
   --ui-shell-global-action-tooltip-padding-inline: 10px;
   --ui-shell-global-action-tooltip-radius: var(--ds-radius-8);
   --ui-shell-global-action-tooltip-shift: 2px;
-  --ui-shell-global-action-popover-width: var(--application-default-form-dialog-width-small);
+  --ui-shell-global-action-popover-width: var(--application-form-dialog-width-small);
   --ui-shell-global-action-popover-viewport-gutter: var(--ds-space-4);
   --ui-shell-global-action-popover-radius: var(--ds-radius-20);
   --ui-shell-global-action-panel-max-height: 680px;
@@ -333,11 +341,11 @@
   --ui-shell-action-divider-strong-border: 1px solid var(--ui-shell-action-divider-strong);
   --ui-shell-action-divider-soft-border: 1px solid var(--ui-shell-action-divider-soft);
 
-  --ui-shell-content-background: var(--application-default-elevated);
+  --ui-shell-content-background: var(--application-elevated);
   --ui-shell-content-padding: var(--ds-space-3);
   --ui-shell-content-gap: var(--ds-space-3);
   --ui-shell-brand-fallback-mark-size: 28px;
-  --ui-shell-brand-fallback-mark-background: var(--application-default-text);
+  --ui-shell-brand-fallback-mark-background: var(--application-text);
   --ui-shell-brand-fallback-mark-radius: var(--ds-radius-4);
   --ui-shell-brand-fallback-name-gap: var(--ds-space-2);
   --ui-shell-brand-fallback-name-size: var(--ds-font-size-14);
@@ -372,8 +380,8 @@
   --ui-shell-module-switch-item-active-text: var(--ds-color-application-accent);
   --ui-shell-global-action-active-background: color-mix(in srgb, var(--ds-color-application-accent) 12%, transparent);
   --ui-shell-global-action-active-text: var(--ds-color-application-accent);
-  --ui-shell-global-action-tooltip-background: color-mix(in srgb, var(--application-default-text) 92%, transparent);
-  --ui-shell-global-action-tooltip-foreground: var(--application-default-surface);
+  --ui-shell-global-action-tooltip-background: color-mix(in srgb, var(--application-text) 92%, transparent);
+  --ui-shell-global-action-tooltip-foreground: var(--application-surface);
 
   --ui-sidebar-list-width: 360px;
   --ui-card-columns-default: 5;
@@ -419,24 +427,23 @@
 .dark {
   color-scheme: dark;
 
-  --ds-color-bg-1: #11110f;
-  --ds-color-bg-2: #161613;
-  --ds-color-bg-3: #1d1c19;
-  --ds-color-bg-4: #25241f;
-  --ds-color-bg-5: #2e2d28;
-  --ds-color-bg-6: #383730;
-  --ds-color-static-white: #ffffff;
-  --ds-color-fg-1: #6a6250;
-  --ds-color-fg-2: #847b67;
-  --ds-color-fg-3: #a09885;
-  --ds-color-fg-4: #d3cdc1;
+  --ds-color-bg-1: #161613;
+  --ds-color-bg-2: #201F1C;
+  --ds-color-bg-3: #272623;
+  --ds-color-bg-4: #31302C;
+  --ds-color-bg-5: #3E3D37;
+  --ds-color-bg-6: #3E3B2B;
+  --ds-color-fg-1: #676662;
+  --ds-color-fg-2: #878681;
+  --ds-color-fg-3: #ACABA5;
+  --ds-color-fg-4: #D2D1CA;
   --ds-color-blue-1: #337dcc;
-  --ds-color-blue-2: #0f60bc;
+  --ds-color-primary: #0071e3;
   --ds-color-green-1: #1d9354;
   --ds-color-orange-1: #cc8d17;
   --ds-color-red-1: #c43439;
 
-  --ds-color-theme-primary: var(--ds-color-blue-2);
+  --ds-color-theme-primary: var(--ds-color-primary);
   --ds-color-theme-gradient-start: color-mix(in srgb, var(--ds-color-theme-primary) 18%, transparent);
   --ds-color-theme-gradient-end: color-mix(in srgb, var(--ds-color-theme-primary) 92%, transparent);
   --ds-color-theme-gradient-strong: color-mix(in srgb, var(--ds-color-theme-primary) 82%, var(--ds-color-bg-6));
@@ -453,13 +460,11 @@
   --ds-color-text-secondary: var(--ds-color-fg-3);
   --ds-color-text-tertiary: var(--ds-color-fg-2);
   --ds-color-text-placeholder: var(--ds-color-fg-1);
-  --ds-color-border: var(--ds-color-bg-6);
-  --ds-color-divider: var(--ds-color-bg-4);
-  --ds-color-drawer-border: var(--ds-color-divider);
-  --ds-color-action-neutral: var(--ds-color-text);
+  --ds-color-border: var(--ds-color-bg-5);
+  --ds-color-divider: var(--ds-color-bg-5);
   --ds-color-application-accent: var(--ds-color-theme-primary);
-  --ds-color-on-accent: var(--ds-color-fg-4);
-  --ds-color-on-status: var(--ds-color-bg-1);
+  --ds-color-on-accent: #ffffff;
+  --ds-color-on-status: #11110f;
   --ds-color-success: var(--ds-color-status-success);
   --ds-color-warning: var(--ds-color-status-warning);
   --ds-color-danger: var(--ds-color-status-danger);
@@ -528,97 +533,6 @@
     --ui-sidebar-list-width: 300px;
     --ui-overlay-viewport-gutter: var(--ds-space-2);
 
-    --application-default-font-size-metric: var(--ds-font-size-20);
+    --application-font-size-metric: var(--ds-font-size-20);
   }
-}
-
-/*
- * Public application semantics consumed by page-layout / integration CSS.
- * `.ui-page-layout` / `.ui-integration-mode` are added by this package as documentation/demo scopes;
- * repository production code uses the data-ui-layer/data-application-theme scopes.
- */
-:where(
-  [data-ui-layer='application'],
-  [data-ui-layer='application-atomic'],
-  [data-ui-layer='application-module'],
-  [data-application-theme],
-  .ui-page-layout,
-  .ui-integration-mode
-) {
-  --application-canvas: var(--application-default-canvas);
-  --application-surface: var(--application-default-surface);
-  --application-elevated: var(--application-default-elevated);
-  --application-text: var(--application-default-text);
-  --application-label: var(--application-default-label);
-  --application-muted: var(--application-default-muted);
-  --application-placeholder: var(--application-default-placeholder);
-  --application-border: var(--application-default-border);
-  --application-divider: var(--application-default-divider);
-  --application-table-header: var(--application-default-table-header);
-  --application-drawer-action-secondary-border: var(--application-default-drawer-action-secondary-border);
-  --application-drawer-action-secondary-text: var(--application-default-drawer-action-secondary-text);
-  --application-accent: var(--application-default-accent);
-  --application-on-accent: var(--application-default-on-accent);
-  --application-on-status: var(--application-default-on-status);
-  --application-hover: var(--application-default-hover);
-  --application-selected: var(--application-default-selected);
-  --application-disabled: var(--application-default-disabled);
-  --application-focus: var(--application-default-focus);
-  --application-success: var(--application-default-success);
-  --application-warning: var(--application-default-warning);
-  --application-danger: var(--application-default-danger);
-  --application-info: var(--application-default-info);
-
-  --application-categorical-01: var(--application-default-categorical-01);
-  --application-categorical-02: var(--application-default-categorical-02);
-  --application-categorical-03: var(--application-default-categorical-03);
-  --application-categorical-04: var(--application-default-categorical-04);
-  --application-categorical-05: var(--application-default-categorical-05);
-  --application-categorical-06: var(--application-default-categorical-06);
-  --application-categorical-07: var(--application-default-categorical-07);
-  --application-categorical-08: var(--application-default-categorical-08);
-  --application-categorical-09: var(--application-default-categorical-09);
-  --application-categorical-10: var(--application-default-categorical-10);
-  --application-categorical-11: var(--application-default-categorical-11);
-  --application-categorical-12: var(--application-default-categorical-12);
-  --application-categorical-13: var(--application-default-categorical-13);
-  --application-categorical-14: var(--application-default-categorical-14);
-  --application-categorical-15: var(--application-default-categorical-15);
-  --application-categorical-16: var(--application-default-categorical-16);
-  --application-categorical-17: var(--application-default-categorical-17);
-  --application-categorical-18: var(--application-default-categorical-18);
-  --application-categorical-19: var(--application-default-categorical-19);
-  --application-categorical-20: var(--application-default-categorical-20);
-
-  --application-button-height: var(--application-default-button-height);
-  --application-button-height-compact: var(--application-default-button-height-compact);
-  --application-button-padding-inline: var(--application-default-button-padding-inline);
-  --application-button-content-gap: var(--application-default-button-content-gap);
-
-  --application-font-family: var(--application-default-font-family);
-  --application-font-size-meta: var(--application-default-font-size-meta);
-  --application-font-size-body: var(--application-default-font-size-body);
-  --application-font-size-title: var(--application-default-font-size-title);
-  --application-font-size-heading: var(--application-default-font-size-heading);
-  --application-font-size-metric: var(--application-default-font-size-metric);
-  --application-metric-trend-up: var(--application-default-metric-trend-up);
-
-  --application-line-height-meta: var(--application-default-line-height-meta);
-  --application-line-height-body: var(--application-default-line-height-body);
-  --application-line-height-title: var(--application-default-line-height-title);
-  --application-line-height-heading: var(--application-default-line-height-heading);
-
-  --application-space-0: var(--application-default-space-0);
-  --application-space-1: var(--application-default-space-1);
-  --application-space-2: var(--application-default-space-2);
-  --application-space-3: var(--application-default-space-3);
-  --application-space-4: var(--application-default-space-4);
-  --application-space-5: var(--application-default-space-5);
-
-  --application-form-dialog-width-small: var(--application-default-form-dialog-width-small);
-  --application-form-dialog-width-large: var(--application-default-form-dialog-width-large);
-  --application-content-header-height: var(--application-default-content-header-height);
-  --application-metric-strip-height: var(--application-default-metric-strip-height);
-  --application-toolbar-height: var(--application-default-toolbar-height);
-  --application-drawer-width: var(--application-default-drawer-width);
 }
