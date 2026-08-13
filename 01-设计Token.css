@@ -1,27 +1,34 @@
 /*
- * SupervisionPlatform Design Token v1.0.5
+ * SupervisionPlatform Design Token v1.1.0
  * Repository-synced token baseline for the UI framework package.
- * Baseline: desktop / light theme.
+ * Baseline: desktop / light + dark theme.
  * Framework v1.3.0 adds package-level responsive semantic tokens and media overrides.
  * v1.0.5 adds a 20-hue shared categorical palette for charts and reusable category colors.
- * These viewport adaptation additions are normative for this file package and are not claimed as repository-synced production facts.
+ * v1.1.0 syncs numeric typography scales, theme/status separation, on-status semantics,
+ * dark-mode foundation overrides, and current project token naming.
+ * Package viewport adaptation and public categorical aliases remain normative package extensions.
  * Repository: songluo-ctyl/SupervisionPlatform
- * Commit: 86c161d401a14425d3b3cb9e2e8a5e8faad4bd0c (feat: 可视化组件中心设计 Token)
+ * Commit: b36b9854dfe4d66384072e28b340afba0ec1c449 (token更新)
  *
  * Runtime sources of truth:
  * - apps/web/index.css
  * - apps/web/src/features/ui-component-center/data/designSystemFoundationContract.test.mjs
  * - apps/web/src/features/ui-component-center/data/uiTokenRegistry.js
+ * - apps/web/scripts/design-token-guard.mjs
+ * - apps/web/src/shared/ui/darkModeThemeContract.test.mjs
  *
  * Rule:
  * - Page-layout / integration CSS consumes public semantic tokens first.
  * - Page-layout / integration CSS must not redefine global color/type/spacing/radius values.
  * - Foundation primitives may change; application semantic aliases should stay stable.
+ * - New package docs use the canonical numeric typography tokens (--ds-font-size-14, etc.).
+ * - Retired semantic typography aliases remain temporarily for existing package documents only.
  */
 
 :root {
   /* =========================
      1. Typography foundation
+     Canonical repository naming is numeric.
      ========================= */
   --ds-font-family:
     'PingFang SC',
@@ -31,22 +38,35 @@
     Arial,
     sans-serif;
 
-  --ds-font-size-caption: 12px;
-  --ds-font-size-body: 14px;
-  --ds-font-size-title: 16px;
-  --ds-font-size-heading: 20px;
-  --ds-font-size-page-title: 24px;
+  --ds-font-size-12: 12px;
+  --ds-font-size-14: 14px;
+  --ds-font-size-16: 16px;
+  --ds-font-size-20: 20px;
+  --ds-font-size-24: 24px;
 
-  --ds-line-height-caption: 16px;
-  --ds-line-height-body: 20px;
-  --ds-line-height-title: 24px;
-  --ds-line-height-heading: 28px;
-  --ds-line-height-page-title: 32px;
+  --ds-line-height-16: 16px;
+  --ds-line-height-20: 20px;
+  --ds-line-height-24: 24px;
+  --ds-line-height-28: 28px;
+  --ds-line-height-32: 32px;
 
   --ds-font-weight-regular: 400;
   --ds-font-weight-medium: 500;
   --ds-font-weight-semibold: 600;
   --ds-font-weight-bold: 700;
+
+  /* Deprecated package-only compatibility aliases.
+     Project production code has retired these names; do not use them in new specs. */
+  --ds-font-size-caption: var(--ds-font-size-12);
+  --ds-font-size-body: var(--ds-font-size-14);
+  --ds-font-size-title: var(--ds-font-size-16);
+  --ds-font-size-heading: var(--ds-font-size-20);
+  --ds-font-size-page-title: var(--ds-font-size-24);
+  --ds-line-height-caption: var(--ds-line-height-16);
+  --ds-line-height-body: var(--ds-line-height-20);
+  --ds-line-height-title: var(--ds-line-height-24);
+  --ds-line-height-heading: var(--ds-line-height-28);
+  --ds-line-height-page-title: var(--ds-line-height-32);
 
   /* =========================
      2. Spacing foundation
@@ -62,8 +82,7 @@
 
   /* =========================
      3. Color primitives
-     Latest repository structure:
-     family first, light -> deep.
+     Repository structure: family first, light -> deep.
      ========================= */
   --ds-color-bg-1: #ffffff;
   --ds-color-bg-2: #fbfaf8;
@@ -71,6 +90,7 @@
   --ds-color-bg-4: #eceae5;
   --ds-color-bg-5: #e4e2dd;
   --ds-color-bg-6: #dbd8cf;
+  --ds-color-static-white: #ffffff;
 
   --ds-color-fg-1: #c8c8bf;
   --ds-color-fg-2: #99998c;
@@ -83,9 +103,20 @@
   --ds-color-orange-1: #ff9e00;
   --ds-color-red-1: #f23030;
 
+  /* Project theme is independent from functional status colors. */
+  --ds-color-theme-primary: var(--ds-color-blue-2);
+  --ds-color-theme-gradient-start: color-mix(in srgb, var(--ds-color-theme-primary) 18%, transparent);
+  --ds-color-theme-gradient-end: color-mix(in srgb, var(--ds-color-theme-primary) 92%, transparent);
+  --ds-color-theme-gradient-strong: color-mix(in srgb, var(--ds-color-theme-primary) 82%, var(--ds-color-bg-6));
+
+  --ds-color-status-info: var(--ds-color-blue-1);
+  --ds-color-status-success: var(--ds-color-green-1);
+  --ds-color-status-warning: var(--ds-color-orange-1);
+  --ds-color-status-danger: var(--ds-color-red-1);
+
   /* Shared categorical palette: 20 evenly spaced hues, fixed at S=24%, L=53%.
-     Use for chart series, categories, tags, and other non-semantic differentiation.
-     Do not replace success/warning/danger/info colors with these categorical tokens. */
+     Values align with the current project chart palette. The package exposes stable
+     ds/application categorical aliases so page specs do not depend on chart-library names. */
   --ds-color-categorical-01: hsl(0, 24%, 53%);
   --ds-color-categorical-02: hsl(18, 24%, 53%);
   --ds-color-categorical-03: hsl(36, 24%, 53%);
@@ -115,7 +146,7 @@
   --ds-color-surface: var(--ds-color-bg-1);
   --ds-color-surface-subtle: var(--ds-color-bg-3);
   --ds-color-text: var(--ds-color-fg-4);
-  --ds-color-text-label: var(--ds-color-fg-3);
+  --ds-color-text-label: var(--ds-color-fg-2);
   --ds-color-text-secondary: var(--ds-color-fg-3);
   --ds-color-text-tertiary: var(--ds-color-fg-2);
   --ds-color-text-placeholder: var(--ds-color-fg-1);
@@ -123,12 +154,13 @@
   --ds-color-divider: var(--ds-color-bg-4);
   --ds-color-drawer-border: var(--ds-color-divider);
   --ds-color-action-neutral: var(--ds-color-text);
-  --ds-color-application-accent: var(--ds-color-blue-2);
+  --ds-color-application-accent: var(--ds-color-theme-primary);
   --ds-color-on-accent: var(--ds-color-bg-1);
-  --ds-color-success: var(--ds-color-green-1);
-  --ds-color-warning: var(--ds-color-orange-1);
-  --ds-color-danger: var(--ds-color-red-1);
-  --ds-color-info: var(--ds-color-blue-1);
+  --ds-color-on-status: #11110f;
+  --ds-color-success: var(--ds-color-status-success);
+  --ds-color-warning: var(--ds-color-status-warning);
+  --ds-color-danger: var(--ds-color-status-danger);
+  --ds-color-info: var(--ds-color-status-info);
   --ds-color-hover-neutral: color-mix(in srgb, var(--ds-color-text) 6%, transparent);
   --ds-color-disabled: color-mix(in srgb, var(--ds-color-text) 38%, transparent);
   --ds-color-overlay: color-mix(in srgb, var(--ds-color-text) 24%, transparent);
@@ -161,6 +193,7 @@
   --application-default-drawer-action-secondary-text: var(--ds-color-action-neutral);
   --application-default-accent: var(--ds-color-application-accent);
   --application-default-on-accent: var(--ds-color-on-accent);
+  --application-default-on-status: var(--ds-color-on-status);
   --application-default-hover: color-mix(in srgb, var(--ds-color-application-accent) 8%, transparent);
   --application-default-selected: color-mix(in srgb, var(--ds-color-application-accent) 8%, transparent);
   --application-default-disabled: var(--ds-color-disabled);
@@ -197,17 +230,17 @@
   --application-default-button-content-gap: var(--ds-button-content-gap);
 
   --application-default-font-family: var(--ds-font-family);
-  --application-default-font-size-meta: var(--ds-font-size-caption);
-  --application-default-font-size-body: var(--ds-font-size-body);
-  --application-default-font-size-title: var(--ds-font-size-title);
-  --application-default-font-size-heading: var(--ds-font-size-heading);
-  --application-default-font-size-metric: var(--ds-font-size-page-title);
+  --application-default-font-size-meta: var(--ds-font-size-12);
+  --application-default-font-size-body: var(--ds-font-size-14);
+  --application-default-font-size-title: var(--ds-font-size-16);
+  --application-default-font-size-heading: var(--ds-font-size-20);
+  --application-default-font-size-metric: var(--ds-font-size-24);
   --application-default-metric-trend-up: var(--ds-color-text-tertiary);
 
-  --application-default-line-height-meta: var(--ds-line-height-caption);
-  --application-default-line-height-body: var(--ds-line-height-body);
-  --application-default-line-height-title: var(--ds-line-height-title);
-  --application-default-line-height-heading: var(--ds-line-height-heading);
+  --application-default-line-height-meta: var(--ds-line-height-16);
+  --application-default-line-height-body: var(--ds-line-height-20);
+  --application-default-line-height-title: var(--ds-line-height-24);
+  --application-default-line-height-heading: var(--ds-line-height-28);
 
   --application-default-space-0: var(--ds-space-0);
   --application-default-space-1: var(--ds-space-1);
@@ -225,8 +258,7 @@
 
   /* =========================
      7. Shell / layout baseline
-     Synchronized from apps/web/styles/00-base.css and UED page patterns.
-     These are structure tokens for this file package, not new colors.
+     Package structure tokens; values are aligned to current repository components where verified.
      ========================= */
   --ui-shell-primary-height: 52px;
   --ui-shell-secondary-height: 44px;
@@ -238,7 +270,6 @@
     var(--ui-shell-application-subnav-height)
   );
 
-  /* Application Outer Shell: repository-synchronized desktop geometry. */
   --ui-shell-navigation-z: 10;
   --ui-shell-topbar-gap: var(--ds-space-5);
   --ui-shell-topbar-padding-block: var(--ds-space-3);
@@ -263,7 +294,6 @@
   --ui-shell-title-line-gap: var(--ds-space-2);
   --ui-shell-actions-gap: var(--ds-space-2);
 
-  /* Application primary-nav global actions: repository-synchronized geometry. */
   --ui-shell-global-actions-height: var(--ui-shell-control-size);
   --ui-shell-global-actions-gap: var(--ds-space-2);
   --ui-shell-global-actions-padding-right: var(--ds-space-2);
@@ -297,13 +327,12 @@
   --ui-shell-tab-indicator-height: 2px;
   --ui-shell-tab-indicator-offset: -8px;
   --ui-shell-divider: 1px solid var(--ds-color-border);
-  --ui-shell-control-hover: color-mix(in srgb, var(--ds-color-text) 12%, transparent);
+  --ui-shell-control-hover: color-mix(in srgb, var(--ds-color-surface-subtle) 12%, transparent);
   --ui-shell-action-divider-strong: color-mix(in srgb, var(--ds-color-text) 12%, transparent);
   --ui-shell-action-divider-soft: color-mix(in srgb, var(--ds-color-text) 10%, transparent);
   --ui-shell-action-divider-strong-border: 1px solid var(--ui-shell-action-divider-strong);
   --ui-shell-action-divider-soft-border: 1px solid var(--ui-shell-action-divider-soft);
 
-  /* Shell fidelity snapshot: exact current navigation/module-switch implementation values. */
   --ui-shell-content-background: var(--application-default-elevated);
   --ui-shell-content-padding: var(--ds-space-3);
   --ui-shell-content-gap: var(--ds-space-3);
@@ -311,8 +340,8 @@
   --ui-shell-brand-fallback-mark-background: var(--application-default-text);
   --ui-shell-brand-fallback-mark-radius: var(--ds-radius-4);
   --ui-shell-brand-fallback-name-gap: var(--ds-space-2);
-  --ui-shell-brand-fallback-name-size: var(--ds-font-size-body);
-  --ui-shell-brand-fallback-name-line-height: var(--ds-line-height-body);
+  --ui-shell-brand-fallback-name-size: var(--ds-font-size-14);
+  --ui-shell-brand-fallback-name-line-height: var(--ds-line-height-20);
   --ui-shell-application-logo-mock-glyph-size: 24px;
   --ui-shell-module-switch-trigger-min-width: 168px;
   --ui-shell-module-switch-trigger-height: 40px;
@@ -325,7 +354,7 @@
   --ui-shell-module-switch-icon-box-size: 32px;
   --ui-shell-module-switch-icon-glyph-size: 18px;
   --ui-shell-module-switch-chevron-size: 14px;
-  --ui-shell-module-switch-panel-width: 392px;
+  --ui-shell-module-switch-panel-width: 320px;
   --ui-shell-module-switch-panel-padding: var(--ds-space-3);
   --ui-shell-module-switch-panel-gap: 2px;
   --ui-shell-module-switch-item-min-height: 40px;
@@ -333,18 +362,16 @@
   --ui-shell-module-switch-item-padding-block: var(--ds-space-2);
   --ui-shell-module-switch-item-padding-inline: var(--ds-space-3);
   --ui-shell-module-switch-item-line-height: 22px;
-  /* Current repository still uses these literals inside 02-navigation.css; centralized here so component CSS stays Token-only. */
-  --ui-shell-module-switch-icon-background: #171717;
-  --ui-shell-module-switch-icon-foreground: #ffffff;
-  --ui-shell-module-switch-panel-background: #ffffff;
-  --ui-shell-module-switch-panel-border: rgba(226, 232, 240, 0.92);
+  --ui-shell-module-switch-icon-background: var(--ds-color-bg-4);
+  --ui-shell-module-switch-icon-foreground: var(--ds-color-fg-4);
+  --ui-shell-module-switch-panel-background: var(--ds-color-canvas);
+  --ui-shell-module-switch-panel-border: var(--ds-color-border);
   --ui-shell-module-switch-panel-border-rule: 1px solid var(--ui-shell-module-switch-panel-border);
-  --ui-shell-module-switch-item-hover: rgba(57, 57, 57, 0.06);
-  --ui-shell-module-switch-item-active: rgba(57, 57, 57, 0.12);
-  --ui-shell-module-switch-item-active-text: #2652f1;
-  /* Current global-action active state is still literal in 02-navigation.css; centralize it here. */
-  --ui-shell-global-action-active-background: rgba(38, 82, 241, 0.12);
-  --ui-shell-global-action-active-text: #2652f1;
+  --ui-shell-module-switch-item-hover: var(--ds-color-hover-neutral);
+  --ui-shell-module-switch-item-active: color-mix(in srgb, var(--ds-color-surface-subtle) 12%, transparent);
+  --ui-shell-module-switch-item-active-text: var(--ds-color-application-accent);
+  --ui-shell-global-action-active-background: color-mix(in srgb, var(--ds-color-application-accent) 12%, transparent);
+  --ui-shell-global-action-active-text: var(--ds-color-application-accent);
   --ui-shell-global-action-tooltip-background: color-mix(in srgb, var(--application-default-text) 92%, transparent);
   --ui-shell-global-action-tooltip-foreground: var(--application-default-surface);
 
@@ -386,7 +413,64 @@
 }
 
 /* =========================
-   8. Global desktop viewport adaptation
+   8. Dark theme foundation overrides
+   Mirrors apps/web/index.css .dark. Public application aliases resolve automatically.
+   ========================= */
+.dark {
+  color-scheme: dark;
+
+  --ds-color-bg-1: #11110f;
+  --ds-color-bg-2: #161613;
+  --ds-color-bg-3: #1d1c19;
+  --ds-color-bg-4: #25241f;
+  --ds-color-bg-5: #2e2d28;
+  --ds-color-bg-6: #383730;
+  --ds-color-static-white: #ffffff;
+  --ds-color-fg-1: #6a6250;
+  --ds-color-fg-2: #847b67;
+  --ds-color-fg-3: #a09885;
+  --ds-color-fg-4: #d3cdc1;
+  --ds-color-blue-1: #337dcc;
+  --ds-color-blue-2: #0f60bc;
+  --ds-color-green-1: #1d9354;
+  --ds-color-orange-1: #cc8d17;
+  --ds-color-red-1: #c43439;
+
+  --ds-color-theme-primary: var(--ds-color-blue-2);
+  --ds-color-theme-gradient-start: color-mix(in srgb, var(--ds-color-theme-primary) 18%, transparent);
+  --ds-color-theme-gradient-end: color-mix(in srgb, var(--ds-color-theme-primary) 92%, transparent);
+  --ds-color-theme-gradient-strong: color-mix(in srgb, var(--ds-color-theme-primary) 82%, var(--ds-color-bg-6));
+  --ds-color-status-info: #3780cd;
+  --ds-color-status-success: var(--ds-color-green-1);
+  --ds-color-status-warning: var(--ds-color-orange-1);
+  --ds-color-status-danger: #d05d61;
+
+  --ds-color-canvas: var(--ds-color-bg-2);
+  --ds-color-surface: var(--ds-color-bg-1);
+  --ds-color-surface-subtle: var(--ds-color-bg-3);
+  --ds-color-text: var(--ds-color-fg-4);
+  --ds-color-text-label: var(--ds-color-fg-3);
+  --ds-color-text-secondary: var(--ds-color-fg-3);
+  --ds-color-text-tertiary: var(--ds-color-fg-2);
+  --ds-color-text-placeholder: var(--ds-color-fg-1);
+  --ds-color-border: var(--ds-color-bg-6);
+  --ds-color-divider: var(--ds-color-bg-4);
+  --ds-color-drawer-border: var(--ds-color-divider);
+  --ds-color-action-neutral: var(--ds-color-text);
+  --ds-color-application-accent: var(--ds-color-theme-primary);
+  --ds-color-on-accent: var(--ds-color-fg-4);
+  --ds-color-on-status: var(--ds-color-bg-1);
+  --ds-color-success: var(--ds-color-status-success);
+  --ds-color-warning: var(--ds-color-status-warning);
+  --ds-color-danger: var(--ds-color-status-danger);
+  --ds-color-info: var(--ds-color-status-info);
+  --ds-color-hover-neutral: color-mix(in srgb, var(--ds-color-text) 8%, transparent);
+  --ds-color-disabled: color-mix(in srgb, var(--ds-color-text) 38%, transparent);
+  --ds-color-overlay: color-mix(in srgb, var(--ds-color-text) 32%, transparent);
+}
+
+/* =========================
+   9. Global desktop viewport adaptation
    Reference: 1920x1080. Formal minimum: 1024x576.
    Do not scale the page. Only semantic density / geometry tokens change here.
    ========================= */
@@ -444,7 +528,7 @@
     --ui-sidebar-list-width: 300px;
     --ui-overlay-viewport-gutter: var(--ds-space-2);
 
-    --application-default-font-size-metric: var(--ds-font-size-heading);
+    --application-default-font-size-metric: var(--ds-font-size-20);
   }
 }
 
@@ -475,6 +559,7 @@
   --application-drawer-action-secondary-text: var(--application-default-drawer-action-secondary-text);
   --application-accent: var(--application-default-accent);
   --application-on-accent: var(--application-default-on-accent);
+  --application-on-status: var(--application-default-on-status);
   --application-hover: var(--application-default-hover);
   --application-selected: var(--application-default-selected);
   --application-disabled: var(--application-default-disabled);
