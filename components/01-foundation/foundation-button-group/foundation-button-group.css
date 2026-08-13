@@ -14,10 +14,10 @@
   --component-token-04: var(--ds-color-application-accent);
   --component-token-05: var(--ds-color-on-accent);
   --component-token-06: var(--ds-color-danger);
-  --component-token-07: var(--ds-font-size-body);
-  --component-token-08: var(--ds-line-height-body);
-  --component-token-09: var(--ds-button-padding-inline);
-  --component-token-10: var(--ds-button-content-gap);
+  --component-token-07: var(--ds-font-size-14);
+  --component-token-08: var(--ds-line-height-20);
+  --component-token-09: var(--ds-space-3);
+  --component-token-10: var(--ds-space-1);
   --component-token-11: var(--ds-radius-16);
   font-family: var(--ds-font-family);
   color: var(--ds-color-text);

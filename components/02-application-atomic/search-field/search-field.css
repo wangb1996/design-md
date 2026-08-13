@@ -11,11 +11,10 @@
   --component-token-01: var(--application-surface);
   --component-token-02: var(--application-text);
   --component-token-03: var(--application-muted);
-  --component-token-04: var(--application-border);
-  --component-token-05: var(--application-accent);
-  --component-token-06: var(--application-focus);
-  --component-token-07: var(--ds-radius-12);
-  --component-token-08: var(--ds-radius-16);
+  --component-token-04: var(--application-accent);
+  --component-token-05: var(--application-focus);
+  --component-token-06: var(--application-toolbar-height);
+  --component-token-07: var(--ds-radius-16);
   font-family: var(--application-font-family);
   color: var(--application-text);
 }
@@ -23,3 +22,8 @@
 :where([data-component-id="search-field"]):focus-visible {
   outline-color: var(--application-focus);
 }
+
+/*
+ * SearchField 仅有紧凑工作栏形态：生产实现最小高度 32px、16px 圆角。
+ * 上层模块只可控制宽度/flex/布局，不得重新定义搜索外壳颜色、背景、圆角或 focus 视觉。
+ */

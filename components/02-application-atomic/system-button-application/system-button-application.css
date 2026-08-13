@@ -16,9 +16,10 @@
   --component-token-06: var(--application-focus);
   --component-token-07: var(--application-disabled);
   --component-token-08: var(--application-danger);
-  --component-token-09: var(--application-button-padding-inline);
-  --component-token-10: var(--application-button-content-gap);
-  --component-token-11: var(--ds-radius-16);
+  --component-token-09: var(--application-button-height-compact);
+  --component-token-10: var(--ds-space-3);
+  --component-token-11: var(--ds-space-1);
+  --component-token-12: var(--ds-radius-16);
   font-family: var(--application-font-family);
   color: var(--application-text);
 }
@@ -26,3 +27,9 @@
 :where([data-component-id="system-button-application"]):focus-visible {
   outline-color: var(--application-focus);
 }
+
+/*
+ * 正式间距合同直接继承 Foundation Button：
+ * padding-inline = --ds-space-3；icon/content gap = --ds-space-1。
+ * 不再使用 application-button-padding-inline / application-button-content-gap 作为正式组件 Token。
+ */

@@ -12,9 +12,18 @@
   --component-token-02: var(--ds-color-text);
   --component-token-03: var(--ds-color-text-secondary);
   --component-token-04: var(--ds-color-border);
-  --component-token-05: var(--ds-radius-16);
+  --component-token-05: var(--ds-space-4);
+  --component-token-06: var(--ds-space-3);
+  --component-token-07: var(--ds-radius-16);
   font-family: var(--ds-font-family);
   color: var(--ds-color-text);
+  background: var(--ds-color-surface);
   border-color: var(--ds-color-border);
 }
 
+/*
+ * 稳定合同：
+ * - default 使用 --ds-space-4（16px）节奏；sm 使用 --ds-space-3（12px）节奏。
+ * - 两档统一使用 --ds-radius-16。
+ * - 生产 Card 默认无装饰性阴影；本规范合同不建立 shadow Token。
+ */

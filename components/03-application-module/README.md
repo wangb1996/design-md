@@ -3,9 +3,9 @@
 > System Layer：`application-module`  
 > 项目仓库：`songluo-ctyl/SupervisionPlatform`  
 > Catalog：`apps/web/src/features/ui-component-center/data/productionComponentCatalog.js`  
-> 本次目录复核基线：`4578a991d960f226019c3c7fd08be2b8675b3cfa`
+> 本次目录复核基线：`32c20377d947425c223b1da2c7c9c7efb9f935bc`
 
-Application Module 是由 Foundation / Application Atomic 组合形成的**受控产品结构组件**。当前项目 Catalog 正式登记 **24 个模块组件**。本层只依据 `productionComponentCatalog` 与组件源码/测试同步，不读取项目中的页面类型、模板或内容架构数据。
+Application Module 是由 Foundation / Application Atomic 组合形成的**受控产品结构组件**。当前项目 Catalog 正式登记 **24 个模块组件**，本次增量复核未改变 Module 数量或目录。本层只依据 `productionComponentCatalog` 与组件源码/测试同步，不读取项目中的页面类型、模板或内容架构数据。
 
 ## 1. 当前组件
 
@@ -62,7 +62,11 @@ Module 通常满足以下一项或多项：
 
 Module 仍然属于 Component Layer；页面空间组织继续由 `03-页面布局/` 独立维护。
 
-## 3. 文件规则
+## 3. 本次增量变化
+
+当前 Production 分层仍为 **7 Atomic + 24 Module = 31 个正式 Production Component**。本次不迁移、不重建任何 Module，只同步与当前基础组件所有权有关的现有合同：例如 `ApplicationQueryToolbar` 中的查询组合继续复用 Atomic `SearchField`，模块负责业务提交、清除、筛选和动作编排，不重新定义 SearchField 的视觉外壳。
+
+## 4. 文件规则
 
 ```text
 <component-id>/
@@ -70,15 +74,4 @@ Module 仍然属于 Component Layer；页面空间组织继续由 `03-页面布�
 └─ <component-id>.css
 ```
 
-MD 必须记录 `system_layer: application-module`、Catalog Category、项目源码与维护边界；CSS 只维护规范合同并消费正式 Token。
-
-## 4. 本轮迁移
-
-旧文件包曾把部分完整结构组件放在 `02-application-atomic/`。本轮按项目 `productionComponentCatalog` 和合同测试将其迁移至本目录，并新增项目当前已有但旧文件包缺失的 6 个 Module：
-
-- `application-module-switcher`
-- `application-metric-trend`
-- `application-metric-chart`
-- `application-metric-primary-secondary`
-- `application-metric-status`
-- `application-filter-list`
+每个 Module 只保留当前这一份 MD + CSS 合同。同步只更新现有文件，不删除、不重建、不创建副本。MD 必须记录 `system_layer: application-module`、Catalog Category、项目源码与维护边界；CSS 只维护规范合同并消费正式 Token。

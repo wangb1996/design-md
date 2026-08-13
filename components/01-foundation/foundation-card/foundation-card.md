@@ -2,7 +2,7 @@
 component_id: foundation-card
 system_layer: foundation
 category: data-content-layout
-repository_commit: e67d2387539a07c08766c493885d0ac52bd489c3
+repository_commit: 32c20377d947425c223b1da2c7c9c7efb9f935bc
 ---
 
 # Card / 卡片
@@ -12,44 +12,51 @@ repository_commit: e67d2387539a07c08766c493885d0ac52bd489c3
 - **类型**：基础组件（Foundation）
 - **仓库登记状态**：已接入
 - **目录分类**：数据、内容与布局
-- **用途**：卡片的 shadcn/ui 基础实现，作为原子组件与业务模块的可复用底座。
+- **用途**：可独立阅读、重复出现或需要内容分组时使用的基础内容表面；`apps/web/src/components/ui/card.tsx` 是 Card 基础视觉的唯一 Owner。
 
 ## 2. 仓库来源
 
 - 组件目录来源：`apps/web/src/features/ui-component-center/data/foundationComponentCatalog.js`
 - 组件源码：`apps/web/src/components/ui/card.tsx`
-- 生产样式来源：`apps/web/index.css`、`apps/web/styles/13-shadcn-adapter.css`
-- 同步提交：`e67d238`
+- 生产主题来源：`apps/web/index.css`
+- 同步提交：`32c20377`
 
 > 本地 `foundation-card.css` 是规范 CSS，不复制仓库 Tailwind/shadcn 实现；它只声明本组件允许消费的 Design Token。
 
 ## 3. Design Token
 
-- `--ds-color-surface`
-- `--ds-color-text`
-- `--ds-color-text-secondary`
-- `--ds-color-border`
-- `--ds-radius-16`
+当前生产 Catalog 的 Card 合同重点为：
 
-规则：基础组件优先读取 `--ds-*` Foundation Token；业务页面不得在组件外重新定义其颜色、字体、间距或圆角。
+- `--card` / `--card-foreground` — shadcn 兼容语义，最终由 Foundation 主题解析
+- `--ds-space-4` — default 密度的 16px 内容与分区节奏
+- `--ds-space-3` — sm 密度的 12px 内容与分区节奏
+- `--ds-radius-16` — 两档密度统一圆角
 
-## 4. 组成与状态
+本地规范 CSS 使用对应的 `--ds-color-surface / --ds-color-text` 等 Foundation 语义表达主题关系，不复制 shadcn 映射层。
+
+## 4. Props 与状态
 
 - 主导出：`Card`
-- 源模块：`card.tsx`
-- 常见状态：默认、hover/focus、active/open、disabled；具体状态以生产源码可用能力为准。
+- 结构导出：`CardHeader / CardTitle / CardDescription / CardAction / CardContent / CardFooter`
+- `size: 'default' | 'sm'`
+- `className` 只用于补充网格、宽高、内容排列与真实业务状态，不用于重定义 Card 表面、圆角、阴影或内部间距。
+- 状态：`default`、`sm`、`with-action`、`with-footer`。
 
-## 5. 使用边界
+## 5. 稳定视觉合同
 
-- 基础组件只提供通用 UI 能力，不持有业务权限、业务路由和业务数据口径。
-- 业务侧需要更稳定的产品语义时，应优先使用已登记的 `application-atomic` 组件，而不是在页面内重复封装。
+- default：使用 16px 间距节奏。
+- sm：使用 12px 间距节奏。
+- 两档都使用 `--ds-radius-16`。
+- Card 默认**不制造装饰性阴影**；信息层级不依赖默认漂浮效果。
+- Card 的基础表面、内部 padding 与分区间距由组件自身拥有，业务 CSS 不应重新换皮。
 
-## 6. 交互规范
+## 6. 使用边界
 
-- 内容和数据状态由父级驱动。
-- 纯展示组件不自行持有业务状态。
+- Card 用于真实的重复业务内容表面或独立可阅读内容分组。
+- 普通记录列表、表格壳、页面 Canvas 和简单布局块不应为了“卡片感”机械包裹 Card；应继续使用各自正确的共享列表/表面或布局结构。
+- 业务页面可以控制 Card 的网格位置、跨度、宽高、点击行为与真实状态，但不得重定义其基础颜色、圆角、阴影、边框和内部节奏。
+- 基础组件不持有业务权限、路由和数据口径。
 
-## 7. 使用场景建议
+## 7. 交互规范
 
-- 用于承载内容、组织布局或呈现数据。
-- 只有在上层没有对应 `application-atomic` 语义组件时，才直接组合 Foundation 组件。
+Card 本身不强制业务交互。若 Card 被业务定义为可点击对象，应由调用方补充真实的可访问语义、键盘行为与状态；不要仅通过 hover 装饰暗示不存在的交互。
