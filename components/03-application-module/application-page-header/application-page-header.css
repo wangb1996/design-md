@@ -1,20 +1,149 @@
 @import "../../../01-设计Token.css";
 
 /*
- * application-page-header 样式规范合同
- * 文档层级：application-module
- * 该文件用于记录 Token 消费边界，不替代仓库生产 CSS。
- * 禁止在此文件写入独立颜色、字体、间距或圆角字面值。
+ * application-page-header / ApplicationPageHeader
+ * Deterministic generation contract synchronized from:
+ * songluo-ctyl/SupervisionPlatform@32c20377d947425c223b1da2c7c9c7efb9f935bc
+ *
+ * Production CSS Module class names are intentionally not copied. Stable geometry
+ * and hierarchy are expressed through design-md data-component-part markers.
  */
 
 :where([data-component-id="application-page-header"]) {
-  --component-token-01: var(--application-surface);
-  --component-token-02: var(--application-text);
-  --component-token-03: var(--application-muted);
-  --component-token-04: var(--application-border);
-  --component-token-05: var(--application-accent);
-  --component-token-06: var(--application-space-3);
-  --component-token-07: var(--ds-radius-16);
-  font-family: var(--application-font-family);
+  min-width: 0;
+  min-height: var(--application-content-header-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--application-space-3);
+  padding-bottom: var(--application-space-2);
+  border-bottom: 1px solid var(--application-border);
   color: var(--application-text);
+  font-family: var(--application-font-family);
 }
+
+:where([data-component-id="application-page-header"][data-variant="compact"]) {
+  margin-inline: calc(var(--application-space-3) * -1);
+  padding-inline: var(--application-space-3);
+}
+
+:where([data-component-id="application-page-header"] [data-component-part="leading"]),
+:where([data-component-id="application-page-header"] [data-component-part="update-group"]),
+:where([data-component-id="application-page-header"] [data-component-part="actions"]) {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+
+:where([data-component-id="application-page-header"] [data-component-part="leading"]) {
+  gap: var(--application-space-4);
+}
+
+:where([data-component-id="application-page-header"] [data-component-part="header-lead"]) {
+  min-width: 0;
+}
+
+:where([data-component-id="application-page-header"] [data-component-part="update-group"]) {
+  gap: var(--application-space-2);
+}
+
+:where([data-component-id="application-page-header"] [data-component-part="update-icon"]) {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 32px;
+  border-radius: var(--ds-radius-16);
+  background: color-mix(in srgb, var(--application-warning) 12%, transparent);
+  color: var(--application-warning);
+}
+
+:where([data-component-id="application-page-header"] [data-component-part="update-icon"] svg) {
+  width: 18px;
+  height: 18px;
+}
+
+:where([data-component-id="application-page-header"] [data-component-part="update-copy"]) {
+  min-width: 0;
+  display: grid;
+  row-gap: var(--application-space-0);
+}
+
+:where([data-component-id="application-page-header"] [data-component-part="update-label"]),
+:where([data-component-id="application-page-header"] [data-component-part="updated-meta"]) {
+  color: var(--application-muted);
+  font-size: var(--application-font-size-meta);
+  line-height: var(--application-line-height-meta);
+}
+
+:where([data-component-id="application-page-header"] [data-component-part="updated-meta"]) {
+  white-space: nowrap;
+}
+
+:where([data-component-id="application-page-header"] [data-component-part="time-row"]) {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--application-space-2);
+}
+
+:where([data-component-id="application-page-header"] [data-component-part="updated-time"]) {
+  overflow: hidden;
+  color: var(--application-text);
+  font-size: var(--application-font-size-title);
+  font-weight: 700;
+  line-height: 20px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:where([data-component-id="application-page-header"] [data-component-part="refresh"]) {
+  width: 20px;
+  height: 20px;
+  min-height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  flex: 0 0 20px;
+  border-radius: var(--ds-radius-16);
+}
+
+:where([data-component-id="application-page-header"] [data-component-part="refresh"] svg) {
+  width: 14px;
+  height: 14px;
+}
+
+:where([data-component-id="application-page-header"] [data-component-part="actions"]) {
+  justify-content: flex-end;
+  gap: var(--application-space-2);
+}
+
+:where([data-component-id="application-page-header"] [data-component-part="header-supplement"]),
+:where([data-component-id="application-page-header"] [data-component-part="view-mode-compat"]) {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+
+:where([data-component-id="application-page-header"][data-variant="compact"] [data-component-part="update-icon"]),
+:where([data-component-id="application-page-header"][data-variant="compact"] [data-component-part="updated-meta"]) {
+  display: none;
+}
+
+:where([data-component-id="application-page-header"][data-variant="compact"] [data-component-part="update-copy"]) {
+  display: flex;
+  align-items: center;
+  gap: var(--application-space-2);
+}
+
+/*
+ * Subcomponent ownership:
+ * - primary-action uses the shared Application Primary Button contract.
+ * - refresh / more-action use shared icon-button semantics.
+ * - view-mode-compat, when needed to reproduce current production behavior,
+ *   delegates to ApplicationViewModeMenu.
+ * - DropdownMenu panel geometry and keyboard behavior remain owned by the
+ *   shared overlay component rather than being redefined here.
+ */
