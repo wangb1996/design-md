@@ -1,6 +1,6 @@
 # SupervisionPlatform UI 规范文件包
 
-当前规范基线：**应用 UI 框架总纲 v1.4.0**  
+当前规范基线：**应用 UI 框架总纲 v1.4.2**  
 对齐依据：**UI 全局设计规范 v1.6（2026-08-13）**
 
 本仓库用于维护 PC 端业务应用的 UI 架构、Design Token、Shell、页面模式、Page Type、基础通用规范与可复用组件合同。
@@ -118,7 +118,7 @@ Canvas
 ├─ Context Area
 ├─ Metrics（optional）
 ├─ Data Control
-└─ Data Display
+└─ Data Display / Page Mode Surface
 ```
 
 对应核心组件：
@@ -131,44 +131,92 @@ Canvas
 
 ---
 
-## 5. Data Control
+## 5. Page Mode、Data Control 与展示设置
+
+### Page Mode
+
+Page Mode Switch 是页面级全局控制，统一放在 `ApplicationPageHeader / Context Area` 右侧、页面动作组之后。
+
+规则：
+
+- 只在页面真实开放两个及以上 Page Mode 时出现；
+- LIST / CARD / SPLIT / BOARD / CALENDAR 下保持同一物理位置；
+- 当前模式必须有明确 Selected / Current 状态；
+- 页面只开放一种模式时不渲染且不留空位；
+- 不在 Data Control、SPLIT Left Sidebar 或 Right Content 重复渲染第二组 Page Mode Switch。
+
+### Data Control
 
 `ApplicationQueryToolbar` 采用三行结构：
 
 1. Business View Tabs；
-2. Result Summary ｜ Search + Common Filters + More ｜ Sort + Page Mode + View Mode + View Settings；
+2. Result Summary ｜ Search + Common Filters + More ｜ Sort + 当前 Presentation 的专属设置；
 3. Applied Filter Tags（有已应用筛选时出现）。
 
 搜索默认通过 Enter 或明确搜索动作提交，不采用逐字实时请求。
 
-Page Mode Switch、SPLIT View Mode Switch、View Settings 是三个不同概念，禁止合并成模糊的“视图”入口。
+### Presentation-specific Settings
+
+用户可见设置按钮必须随当前 Data Presentation 变化：
+
+- `DataTable / list` → **列设置**；
+- `CardList` → **卡片设置**；
+- `KanbanBoard` → **看板设置**；
+- `Calendar` → **日历设置**；
+- `Chart` → **图表设置**；
+- `Timeline` → **时间轴设置**。
+
+当前 Presentation 没有真实可配置项时，设置按钮不渲染且不留空位。各 Presentation 的设置状态独立保存，不互相污染。
 
 ---
 
 ## 6. SPLIT
 
-SPLIT 采用：
+`03-页面布局/03-分栏布局/分栏布局.md` 是当前唯一 SPLIT Markdown 规范入口。
+
+标准结构：
 
 ```text
-Left Sidebar
-  Directory Search
-  Page Mode Switch
-  Locator / Directory
-  Directory Settings
+Context Area
+└─ Right
+   ├─ Page Actions
+   └─ Page Mode Switch (optional, page-global)
 
-Right Content
-  View Mode Switch
-  View Settings
-  Data Display
+Data Control
+└─ Business View / Search / Filters / Sort
+
+Split Surface
+├─ Left Sidebar
+│  ├─ Directory Search (optional)
+│  ├─ Locator / Directory
+│  └─ Directory Settings (optional)
+└─ Right Content
+   ├─ Content Tabs (optional)
+   ├─ View Mode Switch (optional)
+   ├─ Presentation Settings Button (optional)
+   └─ Data Display / Work Surface
 ```
 
-详细规则见 `03-页面布局/03-分栏布局/SPLIT-模式补充.md`。
+核心边界：
+
+- Page Mode Switch 固定在 Context Area，不进入左右分栏；
+- Left Sidebar 只负责目录与定位；
+- Right Content 的 View Mode 只修改 `dataPresentation`，不会退出 SPLIT；
+- Content Tabs 只有真实 Tab 项时才渲染；没有 Tabs 时不保留空 Tab 行、Divider、固定高度或额外 gap；
+- 右侧展示为列表时显示“列设置”，卡片显示“卡片设置”，看板显示“看板设置”，其它展示同理；
+- 当右侧没有 Tabs、View Mode 或 Presentation Settings 时，Data Display 直接成为 Right Content 的首个内容区域。
+
+详细规则见：
+
+`03-页面布局/03-分栏布局/分栏布局.md`
 
 ---
 
 ## 7. Context Area 与 Metrics
 
-Context Area 负责页面标题、数据状态/刷新和页面级动作。搜索、筛选、排序和模式切换不放在 Header。
+Context Area 负责页面标题、数据状态/刷新、页面级动作，以及页面开放多个 Page Mode 时的全局 Page Mode Switch。
+
+搜索、筛选、排序、SPLIT View Mode 和 Presentation Settings 不放在 Header。
 
 Metrics 默认只读、整卡不可点击、`cursor: default`。统一 numeric / icon / primary-secondary / status / progress 五类语义；同一区域建议 4–6 张且等高。
 
@@ -227,8 +275,12 @@ Drawer 与独立详情页共享同一业务详情内容：
 - 固定五种 Page Mode；
 - DETAIL / COMPOSITE 降为特殊物理结构资产；
 - 补齐 MANAGEMENT / ANALYSIS / REPORT / DETAIL Page Type 文档；
-- DataControl 升级为三行结构；
-- 补齐 PageLayoutContainer、DataDisplay、SPLIT 双切换/双设置；
+- Page Mode Switch 收口到 Context Area 页面动作组右侧；
+- Data Control 收口为 Business View / Search / Filters / Sort / Presentation-specific Settings；
+- SPLIT 左侧只负责 Locator，右侧只负责 Content / View Mode / Presentation Settings / Data Display；
+- `03-页面布局/03-分栏布局/` 的 Markdown 合并为单一 `分栏布局.md` 规范入口；
+- Content Tabs 改为按需渲染，无真实 Tabs 时不留空位；
+- 展示设置按钮按 Data Presentation 显示“列设置 / 卡片设置 / 看板设置 / 日历设置 / 图表设置 / 时间轴设置”；
 - Context Area、Metrics、详情复用规则收口；
 - 新增系统状态页面与验收治理规范；
-- 去除 README 中已失效的组件数量和旧目录描述，避免索引继续漂移。
+- 去除 README 中已失效的 SPLIT 补充文档链接和旧 Page Mode 位置描述。
