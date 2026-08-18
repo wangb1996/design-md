@@ -1,35 +1,78 @@
----
-component_id: application-detail-drawer
-system_layer: application-module
-category: application-content-components
-repository_commit: 4578a991d960f226019c3c7fd08be2b8675b3cfa
----
+# 业务详情抽屉 / ApplicationDetailDrawer
 
-# 应用详情抽屉 / ApplicationDetailDrawer
+> 组件角色：以 Overlay 形态承载 DETAIL 业务能力。  
+> 原则：Drawer 与独立详情页复用同一份业务详情内容，不维护两套完全相同的页面。
 
-## 1. 组件定位
+## 1. 默认形态
 
-全视口业务详情抽屉模块，稳定承载标题、副标题、头部动作、可选 Tabs 与业务详情内容。
+- 标准宽度：`680px`；
+- 占满可用高度；
+- Header 固定；
+- Content 独立滚动；
+- Bottom Actions 固定；
+- 支持遮罩关闭、关闭按钮和 Escape，具体关闭能力可按业务风险收紧。
 
-## 2. 项目来源
+## 2. 内容复用
 
-- Catalog：`apps/web/src/features/ui-component-center/data/productionComponentCatalog.js`
-- 源码：`apps/web/src/shared/ui/application/ApplicationPagePrimitives.jsx`
-- 样式：`apps/web/src/shared/ui/application/ApplicationPagePrimitives.module.css`、`apps/web/index.css`
-- Owner：`shared/ui/application`
+推荐结构：
 
-## 3. Props 合同
+```text
+ApplicationDetailDrawer
+├─ Drawer Header
+├─ ApplicationRecordDetailBody   ← 与独立详情页复用
+└─ Fixed Bottom Actions
+```
 
-- `open: boolean`
-- `onOpenChange(open)`
-- `title / subtitle?`
-- `tabs?: string[]`
-- `actions?: Action[]`
+独立详情路由与 Drawer 应共享：
 
-## 4. 交互合同
+- 字段定义；
+- 分区结构；
+- 权限判断；
+- 业务动作；
+- 加载/错误/空状态；
+- 记录刷新逻辑。
 
-- 抽屉使用受控打开状态与统一遮罩；
-- Escape、关闭和焦点回归由组件壳层处理；
-- Tabs 可选，空数组时不渲染空导航；
-- 完整业务字段交给 `ApplicationRecordDetailBody` 或 feature 内容；
-- 头部动作只承载显式业务操作，不持有业务提交逻辑。
+## 3. Drawer 与独立详情页边界
+
+### Drawer
+
+适合从列表、卡片、看板、日历或 SPLIT 中快速查看/处理对象。关闭后仍处于来源页面上下文。
+
+### 独立详情页
+
+适合深链接、跨区域操作、长时间停留、复杂信息浏览。使用“返回”而不是“关闭”。
+
+深链接只指向独立详情路由；Drawer 不作为可分享的独立 URL 事实源。
+
+## 4. 来源状态恢复
+
+Drawer 关闭或独立详情返回时，需要恢复：
+
+- Business View；
+- 搜索条件；
+- 已应用筛选；
+- 排序；
+- 分页语义；
+- Page Mode；
+- 当前对象/来源；
+- 滚动位置。
+
+## 5. 专用 Drawer 版本的例外
+
+默认禁止复制一套与独立详情完全相同的 Drawer 页面。只有满足以下一项或多项时才允许建立专用版本：
+
+- 信息区块超过 3 个；
+- 字段超过 15 个；
+- Drawer 与独立页操作流程明显不同；
+- 性能要求使完整详情无法合理加载。
+
+专用 Drawer 只保留核心信息与高频操作，完整内容仍由独立详情页承载。
+
+## 6. 可访问性与状态
+
+- 打开后焦点进入 Drawer；
+- 关闭后焦点返回触发元素；
+- 内容区域支持键盘滚动；
+- 加载失败提供重试；
+- 无权限时不得短暂闪现敏感数据；
+- 200% 浏览器缩放时固定操作区不得遮挡核心内容。
