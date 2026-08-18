@@ -1,56 +1,101 @@
----
-component_id: application-query-toolbar
-system_layer: application-module
-category: application-content-components
-repository_commit: 32c20377d947425c223b1da2c7c9c7efb9f935bc
----
+# 应用查询工具栏 / ApplicationQueryToolbar
 
-# 搜索筛选与视图切换 / ApplicationQueryToolbar
+> 组件角色：Canvas 内 L3 Business View + L4 Data Control 的统一控制组件。  
+> 适用：LIST / CARD / BOARD / CALENDAR，以及 SPLIT 的右侧控制区。
 
-## 1. 组件定位
+## 1. 结构
 
-企业应用查询工具栏模块。当前默认是双行结构：第一行承载任务/分类 Tabs 与顶部动作组，第二行承载结果摘要、排序、快捷筛选、更多筛选与搜索；存在已选条件时输出筛选反馈。
+默认采用三行结构：
 
-本模块负责**查询结构与业务组合**，不重新拥有基础搜索输入的视觉实现。
+```text
+ApplicationQueryToolbar
+├─ Row 1  Business View Tabs
+├─ Row 2  Result Summary | Search + Common Filters + More | Sort + Page Mode + View Mode + View Settings
+└─ Row 3  Applied Filter Tags（有已应用筛选时出现）
+```
 
-## 2. 项目来源
+### Row 1 — Business View
 
-- Catalog：`apps/web/src/features/ui-component-center/data/productionComponentCatalog.js`
-- 源码：`apps/web/src/shared/ui/application/ApplicationPagePrimitives.jsx`
-- 样式：`apps/web/src/shared/ui/application/ApplicationPagePrimitives.module.css`、`apps/web/index.css`
-- 搜索原子：`apps/web/src/shared/ui/common/SearchField.jsx`
-- Owner：`shared/ui/application`
-- 同步提交：`32c20377`
+- 建议 2–4 个业务视图；
+- 业务视图表达工作口径，不等于单字段状态筛选；
+- 可记忆用户最近使用的默认视图；
+- 切换时默认保留搜索、筛选和排序。
 
-## 3. 主要子能力
+### Row 2 — 主控制行
 
-- `ApplicationQuerySummary`
-- `ApplicationQueryActionGroup`
-- `ApplicationFilterTrigger`
-- `ApplicationAdvancedFilterMenu`
-- `ApplicationFilterFeedback`
-- `ApplicationQuerySearchControl`
-- `ApplicationFilterMenu`
-- `ApplicationViewModeMenu`
+分为三个控制组：
 
-其中 `ApplicationQuerySearchControl` 组合 Atomic `SearchField`，负责业务记录查询的提交、清除与按钮关系；SearchField 自身继续拥有输入外壳、图标、圆角、颜色与 focus 视觉。
+1. **结果摘要**：总数、当前结果范围等；
+2. **查询组**：Search、2–3 个 Common Filters、More Filters；
+3. **展示组**：Sort、Page Mode Switch、View Mode Switch、View Settings。
 
-## 4. 交互合同
+组之间使用明确间距或分隔，不把所有按钮视觉上挤成一组。
 
-- 排序统一复用 `ApplicationFilterMenu`；
-- 普通筛选与更多筛选统一使用共享 Trigger，不由业务页自建；
-- 搜索是受控输入，企业列表变体通过按钮或 Enter 显式提交；
-- 已选条件统一由 `ApplicationFilterFeedback` 输出移除与重置；
-- 标准记录页的刷新、视图与列设置统一由 `ApplicationQueryActionGroup` 输出；
-- 切换组件内视图呈现时不得清空已应用查询条件；
-- Module 不得通过自己的 CSS 重写 SearchField 的 border、radius、background、color、font-size 或 focus-within 外观。
+#### Search
 
-## 5. Token 与视觉边界
+- 默认通过 Enter 或明确搜索按钮提交；
+- 不默认使用逐字实时搜索；
+- 清空后需有明确重置行为。
 
-- Module 自身使用 `--application-*` 语义 Token 组织结果摘要、筛选、动作和布局。
-- SearchField 使用当前 `--application-accent / surface / text / muted` 与 `--ds-radius-16`，其视觉合同由 `search-field` Atomic 持有。
-- Application 语义直接回指 Foundation；本模块不建立 `application-default-*` 转发层。
+#### Common Filters
 
-## 6. 边界
+- 常驻 2–3 个最高频筛选；
+- 低频筛选进入 More Filters。
 
-查询状态由调用方持有；组件负责稳定结构与子组件编排，不持有业务过滤口径、数据请求和页面级路由。页面可以决定具体筛选字段、选项和查询语义，但不得复制本 Module 或其 Atomic 子组件的基础视觉实现。
+#### More Filters
+
+- 包含 Search 及完整可筛选维度；
+- 使用“应用”统一提交；
+- 已应用条件回写到 Row 3。
+
+#### Sort
+
+只负责排序，不承载分组、筛选或视图切换。
+
+#### Page Mode Switch
+
+只允许：`LIST / CARD / SPLIT / BOARD / CALENDAR`。
+
+进入 SPLIT 后，Page Mode Switch 移至左侧 Sidebar，避免右侧控制区同时出现两个页面级入口。
+
+#### View Mode Switch
+
+只在 SPLIT 右侧出现，只改变右侧 Data Presentation，不改变 Page Mode。
+
+#### View Settings
+
+只调整当前展示方式的显示参数，例如列显隐、密度、分组、图表展示项。
+
+### Row 3 — Applied Filter Tags
+
+- 仅在存在已应用筛选条件时显示；
+- Tag 默认只显示值，不重复字段名；
+- 支持逐项移除；
+- 提供 Reset All；
+- 移除后立即刷新结果并同步 More Filters 状态。
+
+## 2. 状态保持
+
+以下操作默认保留已应用查询上下文：
+
+- Business View 切换；
+- Page Mode 切换；
+- SPLIT 右侧 View Mode 切换；
+- 打开并关闭详情后返回来源页。
+
+需要保留：`businessView / search / filters / sort / pagination semantics / source context`。
+
+## 3. 响应式
+
+- 最低支持 1024px；
+- 窄屏优先保留 Search、More Filters 和当前模式；
+- 低频控制可折叠进 More；
+- 折叠只改变入口，不允许丢失能力。
+
+## 4. 禁止事项
+
+- 禁止两行结构把 Business View 和页面级动作混在同一行；
+- 禁止把 Page Mode、View Mode、View Settings 合并成一个模糊的“视图”菜单；
+- 禁止 Search 默认逐字请求；
+- 禁止把筛选控制移动到 Shell；
+- 禁止在非 SPLIT 页面出现 View Mode Switch。
