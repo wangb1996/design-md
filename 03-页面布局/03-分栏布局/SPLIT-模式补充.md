@@ -20,7 +20,7 @@ SPLIT
 └─ Right Content
    ├─ Content Tabs (optional)
    ├─ View Mode Switch (optional)
-   ├─ View Settings (optional)
+   ├─ Presentation Settings Button (optional)
    └─ Data Display
 ```
 
@@ -67,6 +67,40 @@ View Mode Switch 是 SPLIT 右侧局部展示切换入口：
 - 右侧切换到 Table / List Presentation 时，页面仍然保持 `pageMode = SPLIT`；
 - 不承担离开 SPLIT 的职责，也不能替代 Context Area 的 Page Mode Switch。
 
+### Presentation Settings Button
+
+SPLIT 右侧的展示设置按钮必须与当前 Data Presentation 一一对应，不能固定显示通用的“视图设置”。
+
+默认映射：
+
+| 当前 Data Presentation | 用户可见按钮 |
+| --- | --- |
+| `DataTable / structured list` | **列设置** |
+| `CardList` | **卡片设置** |
+| `KanbanBoard` | **看板设置** |
+| `Calendar` | **日历设置** |
+| `Chart` | **图表设置** |
+| `Timeline` | **时间轴设置** |
+
+推荐组合：
+
+```text
+View Mode: [列表✓] [卡片] [看板]    [列设置]
+View Mode: [列表] [卡片✓] [看板]    [卡片设置]
+View Mode: [列表] [卡片] [看板✓]    [看板设置]
+```
+
+规则：
+
+- View Mode 切换成功后，专属设置按钮必须同步更新文案和设置面板；
+- `列设置` 只配置表格/列表展示，例如列显隐、顺序、固定列和密度；
+- `卡片设置` 只配置卡片展示，例如字段、摘要和密度；
+- `看板设置` 只配置看板展示，例如泳道展示、卡片字段和密度；
+- 其它 Presentation 以同样原则提供专属设置；
+- 当前 Presentation 没有可配置项时，不渲染该设置按钮，也不保留占位；
+- 各 Presentation 的设置状态分别保存，切回对应 View Mode 时恢复对应设置；
+- 设置按钮不能修改 `pageMode`、Business View、Search 或 Filters。
+
 ### 状态边界
 
 ```text
@@ -77,9 +111,13 @@ Context Area / Page Mode Switch
 Right Content / View Mode Switch
 → splitState.dataPresentation / splitState.viewMode
 → PageState.pageMode 始终保持 SPLIT
+
+Right Content / Presentation Settings
+→ splitState.presentationSettings[currentPresentation]
+→ 只改变当前展示参数
 ```
 
-禁止两组切换共用同一个状态字段。
+禁止这些控制共用或覆盖错误的状态字段。
 
 ## 3. 右侧 Content Tabs 条件渲染
 
@@ -89,22 +127,22 @@ Right Content / View Mode Switch
 
 - `contentTabs.length > 0` 时才渲染 Tab Navigation；
 - 没有 Tab 时，不渲染 Tab 容器、Tab 行、空白栏、Divider 或为 Tabs 预留的固定高度；
-- 没有 Tab 时，后续存在的 View Mode / View Settings / Data Display 应直接上移，占用原 Tab 区域；
+- 没有 Tab 时，后续存在的 View Mode / Presentation Settings / Data Display 应直接上移，占用原 Tab 区域；
 - 不允许用空 `<div>`、透明 Tab、占位 skeleton 或固定 `min-height` 保持一条“空 Tab 行”；
 - Tabs 是否存在不得改变右侧内容区的基础 padding，只取消 Tabs 自身及其后置 gap；
 - Content Tabs 与 View Mode Switch 语义不同：Tabs 切换右侧业务内容上下文，View Mode Switch 只切换当前内容的展示方式；
-- 没有 Content Tabs 不影响右侧 View Mode Switch、View Settings 或 Data Display 的正常存在。
+- 没有 Content Tabs 不影响右侧 View Mode Switch、Presentation Settings 或 Data Display 的正常存在。
 
 无 Tab 的合法结构：
 
 ```text
 Right Content
 ├─ View Mode Switch (optional)
-├─ View Settings (optional)
+├─ Presentation Settings Button (optional)
 └─ Data Display
 ```
 
-如果 View Mode Switch 和 View Settings 也都不存在，则进一步收敛为：
+如果 View Mode Switch 和 Presentation Settings 也都不存在，则进一步收敛为：
 
 ```text
 Right Content
@@ -119,9 +157,9 @@ Right Content
 
 只负责左侧目录：显示字段、分组、排序、展开策略等。
 
-### View Settings
+### Presentation Settings
 
-只负责右侧展示：表格列、卡片密度、图表项、时间轴选项等。
+只负责右侧当前 Data Presentation，并使用对应的专属按钮名称，例如 `列设置 / 卡片设置 / 看板设置 / 日历设置 / 图表设置 / 时间轴设置`。
 
 两个设置入口必须视觉上分别贴近其控制对象，不允许合并为一个无法判断作用域的“设置”。
 
@@ -148,7 +186,14 @@ PageState
    ├─ contentTab (optional)
    ├─ viewMode
    ├─ dataPresentation
-   └─ viewSettings
+   ├─ presentationSettings
+   │  ├─ DataTable
+   │  ├─ CardList
+   │  ├─ KanbanBoard
+   │  ├─ Calendar
+   │  ├─ Chart
+   │  └─ Timeline
+   └─ presentationState
 ```
 
 Page Mode Switch 操作 `PageState.pageMode`，不得把页面级模式复制成 `splitState.pageMode`。
@@ -164,8 +209,15 @@ Page Mode Switch 操作 `PageState.pageMode`，不得把页面级模式复制成
 - Left Sidebar 不重复出现 Page Mode Switch；
 - 右侧 View Mode Switch 只改变右侧 Data Presentation；
 - 右侧切换到列表/表格展示不会退出 SPLIT；
-- Page Mode 与 View Mode 不覆盖彼此状态；
-- Directory Settings 与 View Settings 作用域清晰；
+- 当前为列表/表格展示时显示 `列设置`；
+- 当前为卡片展示时显示 `卡片设置`；
+- 当前为看板展示时显示 `看板设置`；
+- 其它 Data Presentation 使用对应的专属设置按钮；
+- View Mode 切换后设置按钮和面板内容同步更新；
+- 当前 Presentation 无设置项时不显示设置按钮、不留空位；
+- 各 Presentation 的设置状态互不污染；
+- Page Mode、View Mode、Presentation Settings 不覆盖彼此状态；
+- Directory Settings 与 Presentation Settings 作用域清晰；
 - 有 Content Tabs 时才渲染右侧 Tab Navigation；
 - 无 Content Tabs 时不保留空 Tab 行、固定高度、Divider 或额外 gap；
 - 无 Content Tabs 时 View Controls / Data Display 自动上移；
