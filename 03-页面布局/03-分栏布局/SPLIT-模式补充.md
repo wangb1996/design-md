@@ -4,11 +4,17 @@
 
 ## 1. 标准结构
 
+Page Mode Switch 不属于 SPLIT 左右分栏内部。页面开放多个 Page Mode 时，它固定由上方 `Context Area` 承载：
+
 ```text
+Context Area
+└─ Right
+   ├─ Page Actions
+   └─ Page Mode Switch (optional, page-global)
+
 SPLIT
 ├─ Left Sidebar
-│  ├─ Directory Search
-│  ├─ Page Mode Switch
+│  ├─ Directory Search (optional)
 │  ├─ Locator / Directory
 │  └─ Directory Settings
 └─ Right Content
@@ -18,31 +24,37 @@ SPLIT
    └─ Data Display
 ```
 
-进入 SPLIT 后，Page Mode Switch 只是从页面主 Data Control 移入左侧 Sidebar，**不是隐藏或删除**。如果业务开放多个 Page Mode，左侧必须持续提供页面级模式切换能力。
+进入 SPLIT 后，Page Mode Switch **保持在 Context Area 原位置**，不隐藏、不下移到 Data Control，也不迁移进 Left Sidebar。
+
+左侧只负责目录与定位；右侧只负责当前内容及其 Data Presentation。
 
 右侧 `Content Tabs` 是按业务需要出现的局部内容导航，不是 SPLIT 的固定占位。只有存在真实 Tab 项时才渲染对应区域。
 
-## 2. 双切换
+## 2. Page Mode 与 View Mode 分层
 
 ### Page Mode Switch
 
-Page Mode Switch 是页面级切换入口：
+Page Mode Switch 是页面级全局入口：
 
-- 固定位于左侧 Sidebar；
-- 必须包含当前 `SPLIT` 的 Selected / Current 状态；
+- 位于 `ApplicationPageHeader / Context Area` 右侧，紧邻页面动作组右侧；
+- 在 LIST / CARD / SPLIT / BOARD / CALENDAR 下保持同一位置；
+- 当前 `SPLIT` 必须显示 Selected / Current 状态；
 - 同时显示其它实际开放的 Page Mode；
 - 标准可选集合为 `LIST / CARD / SPLIT / BOARD / CALENDAR`，只渲染业务实际开放项；
 - 点击其它模式时更新页面根 `pageMode` 并离开 SPLIT；
 - 保留 Business View、搜索、筛选、排序和当前对象语义；
-- 不得因为进入 SPLIT 后右侧已有 View Mode Switch，就省略左侧 Page Mode Switch。
+- 不得在 Left Sidebar、Right Content 或 Data Control 再复制一组 Page Mode Switch。
 
-如果页面只开放 LIST 与 SPLIT，最小合法结构仍然是：
+如果页面只开放 LIST 与 SPLIT，最小合法页面级控制仍然是：
 
 ```text
-[列表] [分栏✓]
+Context Area
+└─ Right
+   ├─ Page Actions
+   └─ [列表] [分栏✓]
 ```
 
-进入分栏后必须可以通过左侧按钮直接切回列表。
+进入分栏后可以从同一个固定位置直接切回列表。
 
 ### View Mode Switch
 
@@ -53,21 +65,21 @@ View Mode Switch 是 SPLIT 右侧局部展示切换入口：
 - 不改变页面根 `pageMode`；
 - 不改变左侧定位目录与目录选择；
 - 右侧切换到 Table / List Presentation 时，页面仍然保持 `pageMode = SPLIT`；
-- 不承担离开 SPLIT 的职责，也不能替代左侧 Page Mode Switch。
+- 不承担离开 SPLIT 的职责，也不能替代 Context Area 的 Page Mode Switch。
 
 ### 状态边界
 
 ```text
-Left Page Mode Switch
-→ pageMode
+Context Area / Page Mode Switch
+→ PageState.pageMode
 → 可以离开 SPLIT
 
-Right View Mode Switch
-→ dataPresentation / viewMode
-→ pageMode 始终保持 SPLIT
+Right Content / View Mode Switch
+→ splitState.dataPresentation / splitState.viewMode
+→ PageState.pageMode 始终保持 SPLIT
 ```
 
-禁止左右两组切换共用同一个状态字段。
+禁止两组切换共用同一个状态字段。
 
 ## 3. 右侧 Content Tabs 条件渲染
 
@@ -117,7 +129,7 @@ Right Content
 
 左侧 Directory Search 只用于定位目录/对象，不替代页面 Data Control Search。右侧数据查询继续继承页面 Business View 与已应用筛选。
 
-进入 SPLIT 后，页面级公共 Data Control 可以继续位于 Split Surface 上方，但其中不再重复渲染 Page Mode Switch；页面级 Page Mode Switch 的唯一可见入口移至左侧 Sidebar。
+页面级公共 Data Control 可以继续位于 Split Surface 上方，但只负责 Business View、结果摘要、Search、Filters、Sort 和已应用筛选反馈；不重复渲染 Page Mode Switch。
 
 ## 6. 状态保持
 
@@ -145,13 +157,14 @@ Page Mode Switch 操作 `PageState.pageMode`，不得把页面级模式复制成
 
 ## 7. 验收
 
-- 进入 SPLIT 后左侧 Page Mode Switch 仍可见；
+- 进入 SPLIT 后 Context Area 的 Page Mode Switch 仍可见且位置不变；
 - 当前 SPLIT 有明确 Selected / Current 状态；
-- 可从左侧切回 LIST 等已开放 Page Mode；
-- 左侧切换改变 `pageMode`；
+- 可从 Context Area 切回 LIST 等已开放 Page Mode；
+- Page Mode Switch 改变页面根 `pageMode`；
+- Left Sidebar 不重复出现 Page Mode Switch；
 - 右侧 View Mode Switch 只改变右侧 Data Presentation；
 - 右侧切换到列表/表格展示不会退出 SPLIT；
-- 左右切换互不覆盖状态；
+- Page Mode 与 View Mode 不覆盖彼此状态；
 - Directory Settings 与 View Settings 作用域清晰；
 - 有 Content Tabs 时才渲染右侧 Tab Navigation；
 - 无 Content Tabs 时不保留空 Tab 行、固定高度、Divider 或额外 gap；
