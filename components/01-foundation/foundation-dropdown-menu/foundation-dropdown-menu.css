@@ -1,21 +1,25 @@
 @import "../../../01-设计Token.css";
 
-/*
- * foundation-dropdown-menu 样式规范合同
- * 文档层级：foundation
- * 该文件用于记录 Token 消费边界，不替代仓库生产 CSS。
- * 禁止在此文件写入独立颜色、字体、间距或圆角字面值。
- */
+/* Derived / Non-normative. Normative owner: foundation-dropdown-menu.md */
 
-:where([data-component-id="foundation-dropdown-menu"]) {
-  --component-token-01: var(--ds-color-surface);
-  --component-token-02: var(--ds-color-text);
-  --component-token-03: var(--ds-color-border);
-  --component-token-04: var(--ds-color-overlay);
-  --component-token-05: var(--ds-color-danger);
-  --component-token-06: var(--ds-radius-20);
+:where([data-component-id="foundation-dropdown-menu"] [data-component-part="content"]) {
+  background: var(--ds-color-bg-1);
+  color: var(--ds-color-fg-4);
+  border-color: var(--ds-color-bg-5);
+  border-radius: var(--ds-radius-16);
   font-family: var(--ds-font-family);
-  color: var(--ds-color-text);
-  border-color: var(--ds-color-border);
+  font-size: var(--ds-font-size-14);
+  line-height: var(--ds-line-height-20);
 }
 
+:where([data-component-id="foundation-dropdown-menu"] [data-component-part="item"])[data-highlighted="true"] {
+  background: var(--ds-color-bg-3);
+}
+
+:where([data-component-id="foundation-dropdown-menu"] [data-component-part="shortcut"]) {
+  color: var(--ds-color-fg-2);
+}
+
+:where([data-component-id="foundation-dropdown-menu"] [data-component-part="item"])[data-destructive="true"] {
+  color: var(--ds-color-red-1);
+}
