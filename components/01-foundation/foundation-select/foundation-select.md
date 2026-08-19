@@ -2,58 +2,43 @@
 component_id: foundation-select
 system_layer: foundation
 category: input-selection
-repository_commit: e67d2387539a07c08766c493885d0ac52bd489c3
+spec_version: v2.0.0-draft
 ---
 
 # Select / 选择器
 
-## 1. 组件定位
+## 1. 定位
 
-- **类型**：基础组件（Foundation）
-- **仓库登记状态**：已接入
-- **目录分类**：输入与选择
-- **用途**：选择器的 shadcn/ui 基础实现，作为原子组件与业务模块的可复用底座。
+基础单选下拉 Primitive，负责 Trigger、展开列表、选项选择、键盘导航与基础状态。业务选项来源、筛选规则和提交逻辑由上层 Owner 持有。
 
-## 2. 仓库来源
+## 2. Foundation Token 映射
 
-- 组件目录来源：`apps/web/src/features/ui-component-center/data/foundationComponentCatalog.js`
-- 组件源码：`apps/web/src/components/ui/select.tsx`
-- 生产样式来源：`apps/web/index.css`、`apps/web/styles/13-shadcn-adapter.css`
-- 同步提交：`e67d238`
+| 语义 | Foundation Token | Value |
+| --- | --- | --- |
+| Font | `font.family.default` | PingFang SC / Microsoft YaHei / Arial / sans-serif |
+| Body | `font.size.14 / line.height.20` | 14 / 20px |
+| Trigger / panel Surface | `color.neutral.bg.1` | #FFFFFF |
+| Text | `color.neutral.fg.4` | #282722 |
+| Placeholder / disabled | `color.neutral.fg.2` | #878682 |
+| Hover / active option | `color.neutral.bg.3` | #F2F2EF |
+| Border | `color.neutral.bg.5` | #DAD9D3 |
+| Focus / selected cue | `color.blue.2` | #0071E3 |
+| Invalid | `color.red.1` | #F23030 |
+| Trigger radius | `radius.12` | 12px |
+| Panel radius | `radius.16` | 16px |
+| Option gap / padding rhythm | `space.2 / space.3` | 8 / 12px |
 
-> 本地 `foundation-select.css` 是规范 CSS，不复制仓库 Tailwind/shadcn 实现；它只声明本组件允许消费的 Design Token。
+## 3. States
 
-## 3. Design Token
+`default / hover / open / focus-visible / disabled / invalid / selected-option`
 
-- `--ds-color-surface`
-- `--ds-color-text`
-- `--ds-color-text-placeholder`
-- `--ds-color-border`
-- `--ds-color-application-accent`
-- `--ds-color-danger`
-- `--ds-radius-12`
-- `--ds-radius-16`
+- Trigger 与展开 Panel 使用不同圆角层级；
+- Focus 使用 blue.2；
+- Hover / active option 使用 bg.3；
+- Selected 必须有明确勾选或等价状态，不只依赖颜色。
 
-规则：基础组件优先读取 `--ds-*` Foundation Token；业务页面不得在组件外重新定义其颜色、字体、间距或圆角。
+## 4. Boundary
 
-## 4. 组成与状态
-
-- 主导出：`Select`
-- 源模块：`select.tsx`
-- 常见状态：默认、hover/focus、active/open、disabled；具体状态以生产源码可用能力为准。
-
-## 5. 使用边界
-
-- 基础组件只提供通用 UI 能力，不持有业务权限、业务路由和业务数据口径。
-- 业务侧需要更稳定的产品语义时，应优先使用已登记的 `application-atomic` 组件，而不是在页面内重复封装。
-
-## 6. 交互规范
-
-- 输入、选择与焦点状态遵循控件原生语义。
-- 校验和提交由业务表单或页面容器负责。
-- 字段与展开列表的圆角层级必须通过 Design Token 区分。
-
-## 7. 使用场景建议
-
-- 用于采集、编辑、筛选和选择业务数据。
-- 只有在上层没有对应 `application-atomic` 语义组件时，才直接组合 Foundation 组件。
+- Select 不持有业务数据请求、权限、筛选提交或字段级业务规则；
+- 下拉 Panel 属于本组件 Overlay，不由页面重新复制；
+- 禁止使用已删除的 `--ds-color-surface / text / text-placeholder / border / application-accent / danger` 等旧 alias。
