@@ -2,30 +2,52 @@
 component_id: contacts-collaboration-workspace
 system_layer: application-module
 category: collaboration-workbench
-repository_commit: 4578a991d960f226019c3c7fd08be2b8675b3cfa
+spec_version: v2.0.0-draft
 ---
 
 # 通讯录协同工作台 / Contacts Collaboration Workspace
 
-## 1. 组件定位
+## 1. 定位
 
-组织树、人员表、人员详情与会话/日程流转组成的通讯录工作区模块，保持 feature-owned。
+由组织树、人员列表、人员详情和会话/日程流转组成的完整通讯录工作区 Module。
 
-## 2. 项目来源
+## 2. Foundation Token 映射
 
-- Catalog：`apps/web/src/features/ui-component-center/data/productionComponentCatalog.js`
-- 源码：`apps/web/src/pages/collaboration/ui/ContactsTool.jsx`
-- 样式：`apps/web/src/pages/collaboration/ui/ContactsTool.css`
-- Owner：`pages/collaboration/ui`
+| 语义 | Foundation Token | Value |
+| --- | --- | --- |
+| Font | `font.family.default` | PingFang SC / Microsoft YaHei / Arial / sans-serif |
+| Title | `font.size.16 / line.height.24` | 16 / 24px |
+| Body | `font.size.14 / line.height.20` | 14 / 20px |
+| Meta | `font.size.12 / line.height.16` | 12 / 16px |
+| Surface | `color.neutral.bg.1` | #FFFFFF |
+| Subtle / Hover | `color.neutral.bg.3` | #F2F2EF |
+| Text | `color.neutral.fg.4` | #282722 |
+| Secondary | `color.neutral.fg.3` | #53534E |
+| Muted | `color.neutral.fg.2` | #878682 |
+| Border / Divider | `color.neutral.bg.5` | #DAD9D3 |
+| Active / Focus | `color.blue.2` | #0071E3 |
+| Region gap | `space.3` | 12px |
+| Item gap | `space.2` | 8px |
+| Surface padding | `space.4` | 16px |
+| Radius | `radius.16` | 16px |
 
-## 3. 交互合同
+组织树宽度、人员表列宽、详情面板宽度等属于本 Workspace 或内部组件局部几何，不进入 Foundation Token。
 
-- 组织树只影响当前人员列表筛选；
+## 3. 交互
+
+- 组织树只改变当前人员数据作用域；
 - 点击人员行打开详情；
-- 会话和日程动作不得触发行详情；
-- 人员选择优先复用共享 `PeoplePickerDialog`；
-- 跨协同能力的动作通过稳定 intent / 回调流转，不在组件内直接写路由。
+- 会话和日程动作不得冒泡触发行详情；
+- 人员选择优先复用 `PeoplePickerDialog`；
+- 跨协同能力通过明确 intent / callback 流转；
+- 业务数据、权限和组织模型由调用方负责。
 
-## 4. 边界
+## 4. 响应式
 
-该组件是完整协同工作区 Module；通讯录业务数据、权限与组织模型保持 feature owner 所有。
+区域从多列向少列重排，不缩小 Body 字号；人员表承担必要横向滚动。1024px 与 200% zoom 下组织定位、人员列表和详情操作可访问。
+
+## 5. 禁止事项
+
+- 禁止消费 `--application-* / --ui-*`；
+- 禁止依赖外部源码决定视觉；
+- 禁止在工作区重定义 PeoplePicker / Table 等子组件 Token。
