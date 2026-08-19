@@ -1,7 +1,63 @@
 @import "../../../01-设计Token.css";
 
+/* Derived / Non-normative. Normative owner: application-secondary-navigation.md */
+
 :where([data-component-id="application-secondary-navigation"]) {
-  font-family: var(--application-font-family);
-  color: var(--application-text);
-  background: var(--application-canvas);
+  min-width: 0;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-3);
+  background: var(--ds-color-bg-2);
+  color: var(--ds-color-fg-4);
+  font-family: var(--ds-font-family);
+  border-bottom: 1px solid var(--ds-color-bg-5);
+}
+
+:where([data-component-id="application-secondary-navigation"] [data-component-part="business-tabs"]) {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+:where([data-component-id="application-secondary-navigation"] [data-component-part="tab"]) {
+  position: relative;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-1);
+  padding-inline: var(--ds-space-3);
+  color: var(--ds-color-fg-4);
+  font-size: var(--ds-font-size-14);
+  line-height: var(--ds-line-height-20);
+}
+
+:where([data-component-id="application-secondary-navigation"] [data-component-part="tab-icon"]) {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+}
+
+:where([data-component-id="application-secondary-navigation"] [data-component-part="tab"]:hover) {
+  background: var(--ds-color-bg-3);
+}
+
+:where([data-component-id="application-secondary-navigation"] [data-component-part="tab"][aria-selected="true"]) {
+  color: var(--ds-color-blue-2);
+  box-shadow: inset 0 -2px 0 var(--ds-color-blue-2);
+}
+
+:where([data-component-id="application-secondary-navigation"] [data-component-part="tab"]:focus-visible) {
+  outline: 2px solid var(--ds-color-blue-2);
+  outline-offset: 2px;
+}
+
+@media (max-width: 1180px), (max-height: 720px) {
+  :where([data-component-id="application-secondary-navigation"]) {
+    height: 40px;
+    gap: var(--ds-space-2);
+  }
 }
