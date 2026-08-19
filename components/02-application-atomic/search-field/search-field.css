@@ -1,29 +1,58 @@
 @import "../../../01-设计Token.css";
 
-/*
- * search-field 样式规范合同
- * 文档层级：application-atomic
- * 该文件用于记录 Token 消费边界，不替代仓库生产 CSS。
- * 禁止在此文件写入独立颜色、字体、间距或圆角字面值。
- */
+/* Derived / Non-normative. Normative owner: search-field.md */
 
 :where([data-component-id="search-field"]) {
-  --component-token-01: var(--application-surface);
-  --component-token-02: var(--application-text);
-  --component-token-03: var(--application-muted);
-  --component-token-04: var(--application-accent);
-  --component-token-05: var(--application-focus);
-  --component-token-06: var(--application-toolbar-height);
-  --component-token-07: var(--ds-radius-16);
-  font-family: var(--application-font-family);
-  color: var(--application-text);
+  min-width: 0;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-1);
+  padding-inline: var(--ds-space-3);
+  border: 1px solid var(--ds-color-bg-5);
+  border-radius: var(--ds-radius-16);
+  background: var(--ds-color-bg-1);
+  color: var(--ds-color-fg-4);
+  font-family: var(--ds-font-family);
+  font-size: var(--ds-font-size-14);
+  line-height: var(--ds-line-height-20);
 }
 
-:where([data-component-id="search-field"]):focus-visible {
-  outline-color: var(--application-focus);
+:where([data-component-id="search-field"]):hover {
+  background: var(--ds-color-bg-3);
 }
 
-/*
- * SearchField 仅有紧凑工作栏形态：生产实现最小高度 32px、16px 圆角。
- * 上层模块只可控制宽度/flex/布局，不得重新定义搜索外壳颜色、背景、圆角或 focus 视觉。
- */
+:where([data-component-id="search-field"]):focus-within {
+  border-color: var(--ds-color-blue-2);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--ds-color-blue-2) 18%, transparent);
+}
+
+:where([data-component-id="search-field"] [data-component-part="search-icon"]) {
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  color: var(--ds-color-fg-2);
+}
+
+:where([data-component-id="search-field"] [data-component-part="input"]) {
+  min-width: 0;
+  flex: 1 1 auto;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ds-color-fg-4);
+  font: inherit;
+}
+
+:where([data-component-id="search-field"] [data-component-part="input"]::placeholder) {
+  color: var(--ds-color-fg-2);
+}
+
+:where([data-component-id="search-field"] [data-component-part="clear"]) {
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  background: transparent;
+  color: var(--ds-color-fg-3);
+}
