@@ -1,20 +1,16 @@
 @import "../../../01-设计Token.css";
 
-/*
- * foundation-kbd 样式规范合同
- * 文档层级：foundation
- * 该文件用于记录 Token 消费边界，不替代仓库生产 CSS。
- * 禁止在此文件写入独立颜色、字体、间距或圆角字面值。
- */
+/* Derived / Non-normative. Normative owner: foundation-kbd.md */
 
 :where([data-component-id="foundation-kbd"]) {
-  --component-token-01: var(--ds-color-surface);
-  --component-token-02: var(--ds-color-text);
-  --component-token-03: var(--ds-color-text-secondary);
-  --component-token-04: var(--ds-color-border);
-  --component-token-05: var(--ds-radius-16);
+  display: inline-flex;
+  align-items: center;
+  padding: var(--ds-space-1) var(--ds-space-2);
+  background: var(--ds-color-bg-3);
+  color: var(--ds-color-fg-3);
+  border-color: var(--ds-color-bg-5);
+  border-radius: var(--ds-radius-8);
   font-family: var(--ds-font-family);
-  color: var(--ds-color-text);
-  border-color: var(--ds-color-border);
+  font-size: var(--ds-font-size-12);
+  line-height: var(--ds-line-height-16);
 }
-
