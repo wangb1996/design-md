@@ -1,29 +1,64 @@
 @import "../../../01-设计Token.css";
 
-/*
- * foundation-button 样式规范合同
- * 文档层级：foundation
- * 该文件用于记录 Token 消费边界，不替代仓库生产 CSS。
- * 禁止在此文件写入独立颜色、字体、间距或圆角字面值。
- */
+/* Derived / Non-normative. Normative owner: foundation-button.md */
 
 :where([data-component-id="foundation-button"]) {
-  --component-token-01: var(--ds-color-surface);
-  --component-token-02: var(--ds-color-text);
-  --component-token-03: var(--ds-color-border);
-  --component-token-04: var(--ds-color-application-accent);
-  --component-token-05: var(--ds-color-on-accent);
-  --component-token-06: var(--ds-color-danger);
-  --component-token-07: var(--ds-font-size-14);
-  --component-token-08: var(--ds-line-height-20);
-  --component-token-09: var(--ds-space-3);
-  --component-token-10: var(--ds-space-1);
-  --component-token-11: var(--ds-radius-16);
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-space-1);
+  padding-inline: var(--ds-space-3);
+  border: 1px solid var(--ds-color-bg-5);
+  border-radius: var(--ds-radius-16);
+  background: var(--ds-color-bg-1);
+  color: var(--ds-color-fg-4);
   font-family: var(--ds-font-family);
-  color: var(--ds-color-text);
-  border-color: var(--ds-color-border);
+  font-size: var(--ds-font-size-14);
+  line-height: var(--ds-line-height-20);
+  font-weight: var(--ds-font-weight-regular);
 }
 
-:where([data-component-id="foundation-button"]):focus-visible {
-  outline-color: var(--ds-color-application-accent);
+:where([data-component-id="foundation-button"][data-variant="primary"]) {
+  border-color: var(--ds-color-blue-2);
+  background: var(--ds-color-blue-2);
+  color: var(--ds-color-bg-1);
+}
+
+:where([data-component-id="foundation-button"][data-variant="secondary"]:hover),
+:where([data-component-id="foundation-button"][data-variant="outline"]:hover),
+:where([data-component-id="foundation-button"][data-variant="ghost"]:hover) {
+  background: var(--ds-color-bg-3);
+}
+
+:where([data-component-id="foundation-button"][data-variant="ghost"]),
+:where([data-component-id="foundation-button"][data-variant="link"]) {
+  border-color: transparent;
+  background: transparent;
+}
+
+:where([data-component-id="foundation-button"][data-variant="link"]) {
+  color: var(--ds-color-blue-2);
+}
+
+:where([data-component-id="foundation-button"][data-variant="destructive"]) {
+  border-color: var(--ds-color-red-1);
+  color: var(--ds-color-red-1);
+}
+
+:where([data-component-id="foundation-button"][data-size="icon"]) {
+  width: 32px;
+  padding-inline: 0;
+}
+
+:where([data-component-id="foundation-button"]:focus-visible) {
+  outline: 2px solid var(--ds-color-blue-2);
+  outline-offset: 2px;
+}
+
+:where([data-component-id="foundation-button"]:disabled),
+:where([data-component-id="foundation-button"][aria-disabled="true"]) {
+  border-color: var(--ds-color-bg-5);
+  background: var(--ds-color-bg-3);
+  color: var(--ds-color-fg-2);
 }
