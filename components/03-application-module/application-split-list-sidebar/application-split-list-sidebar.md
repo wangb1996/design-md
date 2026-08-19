@@ -2,37 +2,72 @@
 component_id: application-split-list-sidebar
 system_layer: application-module
 category: application-content-components
-repository_commit: 4578a991d960f226019c3c7fd08be2b8675b3cfa
+spec_version: v2.0.0-draft
 ---
 
-# 分栏分组导航 / ApplicationSplitListSidebar
+# 分栏定位导航 / ApplicationSplitListSidebar
 
-## 1. 组件定位
+## 1. 定位
 
-标准分栏内容中的左侧分组导航模块，提供标题、搜索/筛选入口、分组卡片与当前分组状态。
+SPLIT Left Sidebar 中的定位/目录模块，提供标题、目录搜索、分组/对象列表、当前选择和可选目录设置。
 
-## 2. 项目来源
+它不是 SPLIT 布局本身，不拥有页面级 Page Mode Switch。
 
-- Catalog：`apps/web/src/features/ui-component-center/data/productionComponentCatalog.js`
-- 源码：`apps/web/src/shared/ui/application/ApplicationSplitListSidebar.jsx`
-- 样式：`apps/web/src/shared/ui/application/ApplicationSplitListSidebar.module.css`
-- Owner：`shared/ui/application`
+## 2. 标准结构
 
-## 3. Props 合同
+```text
+ApplicationSplitListSidebar
+├─ Title / Summary (optional)
+├─ Directory Search (optional)
+├─ Locator / Directory Items
+└─ Directory Settings (optional)
+```
+
+## 3. Props
 
 - `items: SplitSidebarItem[]`
 - `activeItemId?: string`
 - `onItemSelect(item)`
 - `title?: string`
-- 搜索或筛选相关受控参数由调用方传入
+- 搜索/目录参数由调用方受控传入
 
-## 4. 交互合同
+## 4. Foundation Token 映射
 
-- 分组选择只通过回调上报；
-- 默认搜索入口不自行持有页面查询状态；
-- 筛选变体只上报选中条件；
-- 页面级更新时间与主操作不进入该 Sidebar。
+| 语义 | Foundation Token | Value |
+| --- | --- | --- |
+| Font | `font.family.default` | PingFang SC / Microsoft YaHei / Arial / sans-serif |
+| Title | `font.size.16 / line.height.24` | 16 / 24px |
+| Body | `font.size.14 / line.height.20` | 14 / 20px |
+| Meta | `font.size.12 / line.height.16` | 12 / 16px |
+| Surface | `color.neutral.bg.1` | #FFFFFF |
+| Hover | `color.neutral.bg.3` | #F2F2EF |
+| Text | `color.neutral.fg.4` | #282722 |
+| Secondary | `color.neutral.fg.3` | #53534E |
+| Muted | `color.neutral.fg.2` | #878682 |
+| Border / Divider | `color.neutral.bg.5` | #DAD9D3 |
+| Active / Focus | `color.blue.2` | #0071E3 |
+| Item gap | `space.2` | 8px |
+| Section gap | `space.3` | 12px |
+| Item padding | `space.2` | 8px |
+| Item radius | `radius.16` | 16px |
 
-## 5. 边界
+Sidebar 360px / 300px 宽度由 SPLIT Layout Owner 持有，本组件不重复定义。
 
-这是内容区 Module，不代表页面空间布局本身。调用方负责把它放入适当的分栏结构。
+## 5. 交互
+
+- Item 选择只通过回调上报；
+- Directory Search 不自行持有页面级 Query 状态；
+- 当前选择使用 `color.blue.2 (#0071E3)` 或明确选中标记；
+- 页面级更新时间、页面主动作、Page Mode 不进入 Sidebar；
+- 右侧 View Mode / Presentation Settings 不进入 Sidebar。
+
+## 6. 响应式
+
+组件填满 SPLIT 分配的 Sidebar 宽度；内容过长时本区域可有受控纵向滚动。Compact 宽度由 SPLIT Owner 从 360px 调整为 300px，本组件只保证内容在该宽度下可读。
+
+## 7. 禁止事项
+
+- 禁止把 Page Mode Switch 放入 Left Sidebar；
+- 禁止消费 `--application-* / --ui-*`；
+- 禁止本组件定义 SPLIT 根宽度；
+- 禁止依赖外部源码决定颜色/间距。
