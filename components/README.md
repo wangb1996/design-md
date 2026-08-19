@@ -66,7 +66,7 @@ Gap = space.2 (8px)
 Radius = radius.12 (12px)
 Surface = color.neutral.bg.1 (#FFFFFF)
 Text = color.neutral.fg.4 (#282722)
-Accent = color.blue.2 (#0071E3)
+Focus = color.blue.2 (#0071E3)
 ```
 
 ### 3.1 组件局部几何
@@ -84,18 +84,39 @@ Table row height
 Component-specific breakpoint behavior
 ```
 
-### 3.2 禁止历史 alias
+### 3.2 禁止历史 alias / 转发层
 
-Normative MD 禁止：
+Normative MD 与 Derived CSS 都不得重新建立隐藏的语义 Token 层。
+
+禁止：
 
 ```text
 --application-*
 --ui-*
+--component-token-*
 application-default-*
-var(...) 作为唯一设计说明
+--ds-color-surface
+--ds-color-text
+--ds-color-text-secondary
+--ds-color-text-placeholder
+--ds-color-border
+--ds-color-hover-neutral
+--ds-color-application-accent
+--ds-color-overlay
+--ds-color-danger
+var(...) 作为 Normative MD 的唯一设计说明
 ```
 
-Derived CSS 只允许消费 `01-设计Token.css` 中对应的 `--ds-*` Foundation mirror，或者使用组件 Owner 已登记的局部字面值。
+语义需要在组件 MD 中直接映射到 Foundation Token ID + resolved value，例如：
+
+```text
+Surface = color.neutral.bg.1 (#FFFFFF)
+Text = color.neutral.fg.4 (#282722)
+Border = color.neutral.bg.5 (#DAD9D3)
+Focus = color.blue.2 (#0071E3)
+```
+
+Derived CSS 只允许消费 `01-设计Token.css` 中当前真实存在的 `--ds-*` Foundation mirror，或者使用组件 Owner 已登记的局部字面值。
 
 ---
 
@@ -132,9 +153,9 @@ acceptance checklist
 规则：
 
 1. 只导入根 `01-设计Token.css`；
-2. 只使用 `--ds-*` Foundation mirror；
+2. 只使用当前实际存在的 `--ds-*` Foundation mirror；
 3. 组件局部几何可以使用 Owner MD 已登记的字面值；
-4. 不定义第二套全局 Token；
+4. 不定义第二套全局 Token 或组件级 Token 转发层；
 5. 不通过外部 CSS Module 或第三方框架默认样式补齐缺口；
 6. CSS 与 MD 冲突时，修正 CSS，使其符合 Normative MD。
 
@@ -142,19 +163,21 @@ acceptance checklist
 
 ## 6. 状态色与语义色
 
-Foundation Token 只提供基础色值，不提供全局 `success / warning / danger / accent / surface` alias。
+Foundation Token 只提供基础色值，不提供全局 `success / warning / danger / accent / surface / focus / overlay` alias。
 
 组件若需要语义映射，必须在自己的 MD 中明确登记，例如：
 
 ```text
-Primary Action Accent = color.blue.2 (#0071E3)
-Success State = color.green.1 (#1FC16B)
-Warning State = color.orange.1 (#FF9E00)
-Danger State = color.red.1 (#F23030)
+Primary / Focus = color.blue.2 (#0071E3)
+Success = color.green.1 (#1FC16B)
+Warning = color.orange.1 (#FF9E00)
+Danger = color.red.1 (#F23030)
 Surface = color.neutral.bg.1 (#FFFFFF)
 ```
 
 不同 Owner 不得通过隐藏 alias 建立第二套不可见的全局语义层。
+
+如果组件需要 Foundation 未登记的新基础色值，先视为 Spec Gap；只有确认其已经具备跨组件、跨页面的 Foundation 价值后，才修改 `01-设计Token.md`。
 
 ---
 
@@ -180,9 +203,11 @@ Surface = color.neutral.bg.1 (#FFFFFF)
 
 - [ ] 不依赖外部仓库/源码/Catalog；
 - [ ] MD Token 全部来自 `01-设计Token.md`；
-- [ ] 不再使用 `--application-* / --ui-*`；
+- [ ] Normative Token 引用包含 resolved value；
+- [ ] 不再使用 `--application-* / --ui-* / --component-token-*`；
+- [ ] 不再使用已删除的 `--ds-color-surface / text / border / application-accent` 等旧 alias；
 - [ ] 局部几何由组件 Owner 明确登记；
-- [ ] CSS 只消费 `--ds-*` Foundation mirror；
+- [ ] CSS 只消费当前存在的 `--ds-*` Foundation mirror；
 - [ ] 状态、Responsive、A11y、验收完整；
 - [ ] 1024px 和 200% zoom 有确定行为；
 - [ ] 单独提供 design-md 即可还原组件。
