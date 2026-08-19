@@ -1,26 +1,35 @@
 @import "../../../01-设计Token.css";
 
-/*
- * foundation-select 样式规范合同
- * 文档层级：foundation
- * 该文件用于记录 Token 消费边界，不替代仓库生产 CSS。
- * 禁止在此文件写入独立颜色、字体、间距或圆角字面值。
- */
+/* Derived / Non-normative. Normative owner: foundation-select.md */
 
 :where([data-component-id="foundation-select"]) {
-  --component-token-01: var(--ds-color-surface);
-  --component-token-02: var(--ds-color-text);
-  --component-token-03: var(--ds-color-text-placeholder);
-  --component-token-04: var(--ds-color-border);
-  --component-token-05: var(--ds-color-application-accent);
-  --component-token-06: var(--ds-color-danger);
-  --component-token-07: var(--ds-radius-12);
-  --component-token-08: var(--ds-radius-16);
   font-family: var(--ds-font-family);
-  color: var(--ds-color-text);
-  border-color: var(--ds-color-border);
+  font-size: var(--ds-font-size-14);
+  line-height: var(--ds-line-height-20);
+  color: var(--ds-color-fg-4);
 }
 
-:where([data-component-id="foundation-select"]):focus-visible {
-  outline-color: var(--ds-color-application-accent);
+:where([data-component-id="foundation-select"] [data-component-part="trigger"]) {
+  background: var(--ds-color-bg-1);
+  border-color: var(--ds-color-bg-5);
+  border-radius: var(--ds-radius-12);
+}
+
+:where([data-component-id="foundation-select"] [data-component-part="content"]) {
+  background: var(--ds-color-bg-1);
+  border-color: var(--ds-color-bg-5);
+  border-radius: var(--ds-radius-16);
+}
+
+:where([data-component-id="foundation-select"] [data-component-part="item"]):hover,
+:where([data-component-id="foundation-select"] [data-component-part="item"][data-highlighted="true"]) {
+  background: var(--ds-color-bg-3);
+}
+
+:where([data-component-id="foundation-select"] [data-component-part="trigger"]):focus-visible {
+  outline-color: var(--ds-color-blue-2);
+}
+
+:where([data-component-id="foundation-select"])[aria-invalid="true"] [data-component-part="trigger"] {
+  border-color: var(--ds-color-red-1);
 }
