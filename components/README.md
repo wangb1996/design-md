@@ -1,109 +1,188 @@
-# Components 组件文档
+# Components / v2.0 Component Contracts
 
-本目录是正式组件规范层。`components/` 按项目组件中心的 **System Layer** 维护 Foundation、Application Atomic 与 Application Module；页面空间结构仍由 `03-页面布局/` 独立维护，组件分类不得替代 Page Layout。
+> 状态：Normative / v2.0.0-draft  
+> Foundation Token：`../01-设计Token.md`  
+> 全局生成合同：`../GENERATIVE-SPEC.md`
 
-## 目录
+---
+
+## 1. 定位
+
+`components/` 是可复用组件的正式规范层。
+
+组件规范必须做到：**只凭本仓库即可确定组件结构、视觉、状态、交互和响应式行为。**
+
+不得要求生成器访问外部源码、Catalog、Registry、测试文件或第三方 UI Framework 才能还原组件。
+
+---
+
+## 2. 目录层级
 
 ```text
 components/
-├─ 01-foundation/           # foundationComponentCatalog：58 个
-│  ├─ README.md             # 5 个 Foundation Category 与接入状态
-│  └─ <component-id>/
-│     ├─ <component-id>.md
-│     └─ <component-id>.css
-├─ 02-application-atomic/   # productionComponentCatalog：7 个原子组件
-│  ├─ README.md             # Atomic Category 与组件清单
-│  └─ <component-id>/
-│     ├─ <component-id>.md
-│     └─ <component-id>.css
-└─ 03-application-module/   # productionComponentCatalog：24 个模块组件
-   ├─ README.md             # Module Category 与组件清单
-   └─ <component-id>/
-      ├─ <component-id>.md
-      └─ <component-id>.css
+├─ 01-foundation/
+├─ 02-application-atomic/
+└─ 03-application-module/
 ```
-
-## 同步事实源
-
-- 项目仓库：`songluo-ctyl/SupervisionPlatform`
-- 本次组件增量复核基线：`32c20377d947425c223b1da2c7c9c7efb9f935bc`（`main`，2026-08-13）
-- 基础组件：`apps/web/src/features/ui-component-center/data/foundationComponentCatalog.js`
-- 产品组件：`apps/web/src/features/ui-component-center/data/productionComponentCatalog.js`
-- Foundation 合同测试：`foundationComponentCatalog.test.mjs`
-- Production 分层合同测试：`productionComponentCatalog.test.mjs`
-
-### 明确排除
-
-组件同步只读取**组件事实**。项目仓库中的 Page Type / 页面类型、Application Template、Content Architecture 等登记不参与组件分类与组件文档判断；这些数据不能反向改变本文件包中的组件层级。
-
-项目当前组件 Catalog 仍登记三层：
-
-```text
-foundation
-application-atomic
-application-module
-```
-
-其中 `application-module` 是由原子组件组合形成、具有稳定产品结构合同的组件层；它仍然是 Component，不等于页面空间布局。
-
-## 分类原则
 
 ### Foundation
 
-项目当前固定 5 个 Category：
+最基础的 UI Primitive，例如 Button、Card、Dialog、Input、Tabs 等。
 
-1. `actions` / 动作组件
-2. `input-selection` / 输入与选择
-3. `navigation-command` / 导航与命令
-4. `data-content-layout` / 数据、内容与布局
-5. `feedback-overlay` / 反馈与浮层
+### Application Atomic
 
-### Application Atomic / Module
+带有稳定应用语义但仍可独立复用的原子能力，例如 SearchField、FilterMenu、Selection Checkbox。
 
-两层共同读取 `productionComponentCategories`。Category 表达产品能力域，System Layer 表达复用粒度；同一 Category 可以同时包含 Atomic 和 Module。
+### Application Module
 
-当前 Production Category：
+由多个 Primitive / Atomic 能力组合出的稳定应用结构，例如 Page Header、Query Toolbar、Secondary Navigation、Metric、Detail Drawer。
 
-- `top-navigation`
-- `workbench-sidebar`
-- `entry-components`
-- `collaboration-workbench`
-- `application-primary-navigation`
-- `application-secondary-navigation`
-- `application-overlays`
-- `application-lists`
-- `application-statistics`
-- `application-content-components`
-- `button-color-system`
+组件层不创建 Page Type 或 Page Mode；页面空间结构由 `03-页面布局/` 持有。
 
-## CSS 文档规则
+---
 
-1. 每个正式组件文件夹只维护现有的独立 MD 与 CSS 规范合同，不为同步建立副本。
-2. CSS 首先导入根 `01-设计Token.css`；路径随 System Layer 文件夹深度保持一致。
-3. Foundation CSS 优先读取当前 `--ds-*` Foundation Token；新规范不再使用已退役的语义字号、Button 专属间距或重复颜色别名。
-4. Application Atomic / Module CSS 优先读取 `--application-*`，需要基础几何时直接读取 `--ds-space-*`、`--ds-radius-*` 等 Foundation Token。
-5. CSS 是规范合同，不复制仓库生产 CSS；真实 `sourcePath / stylePaths / testPaths / propsContract / interactionContract` 始终以项目仓库当前 Catalog 与生产合同为事实源。
-6. `application-module` 可以维护受控组件内部结构，但不得创建新的 Page Layout；页面结构仍归 `03-页面布局/`。
-7. 模板与内容架构不进入本目录，也不作为组件同步事实源。
-8. 所有组件共同继承 `../06-基础通用规范/01-视口适配/视口适配.md`；组件自己的响应行为由组件 Owner 持有，不在业务页面复制。
+## 3. v2.0 Token 规则
 
-## 当前数量
+组件 Normative MD 只使用 `01-设计Token.md` 的 Foundation Token：
 
-| System Layer | 数量 | 说明 |
-| --- | ---: | --- |
-| Foundation | 58 | 41 个已接入、17 个可用未接入 |
-| Application Atomic | 7 | 可独立复用的产品级 UI 能力 |
-| Application Module | 24 | 由原子/基础组件组合形成的受控产品结构 |
-| **合计** | **89** | 正式组件目录 |
+```text
+Typography
+Spacing
+Radius
+Color Primitive
+```
 
-按每个组件 `1 MD + 1 CSS` 计算，共 **178 份组件规范文件**，另含各层 README 索引文档。
+统一写法：
 
-## 本次增量同步
+```text
+<Token ID> (<resolved value>)
+```
 
-本次不重建目录、不删除组件、不建立副本，只在现有文件上更新已经被当前项目事实明确改变的合同：
+例如：
 
-- `ButtonGroup` 从“可用未接入”更新为“已接入”；Foundation 接入统计因此变为 41 / 17。
-- `Button / ButtonGroup / SystemButton` 的文字与间距合同迁移到数值型排版 Token 与 `--ds-space-3 / --ds-space-1`，不再把已退役的 Button 专属间距别名作为正式合同。
-- `Card` 明确只有 `default / sm` 两档密度，分别使用 16px / 12px 间距节奏，统一 16px 圆角且默认无装饰性阴影。
-- `SearchField` 明确只保留紧凑工作栏形态，32px 高、16px 圆角，并作为普通文本检索视觉外壳的共享 Owner；上层 Application 组件只负责业务组合与布局。
-- Application 组件继续直接消费当前 `--application-*` 语义接口；不恢复已移除的 `application-default-*` 转发层。
+```text
+Body = font.size.14 (14px) / line.height.20 (20px)
+Gap = space.2 (8px)
+Radius = radius.12 (12px)
+Surface = color.neutral.bg.1 (#FFFFFF)
+Text = color.neutral.fg.4 (#282722)
+Accent = color.blue.2 (#0071E3)
+```
+
+### 3.1 组件局部几何
+
+以下内容不写回 Foundation Token，而由组件自己登记：
+
+```text
+Control height
+Component width
+Icon size
+Indicator thickness
+Grid columns
+Drawer / Dialog width
+Table row height
+Component-specific breakpoint behavior
+```
+
+### 3.2 禁止历史 alias
+
+Normative MD 禁止：
+
+```text
+--application-*
+--ui-*
+application-default-*
+var(...) 作为唯一设计说明
+```
+
+Derived CSS 只允许消费 `01-设计Token.css` 中对应的 `--ds-*` Foundation mirror，或者使用组件 Owner 已登记的局部字面值。
+
+---
+
+## 4. 组件 MD 最低合同
+
+每个 v2 Ready 组件至少回答：
+
+```text
+component_id
+role / responsibility
+anatomy
+reference DOM
+content / data contract
+variants
+states
+interaction
+foundation token mapping
+local geometry
+responsive behavior
+accessibility
+allowed composition
+forbidden behavior
+acceptance checklist
+```
+
+如果缺少其中一项且影响确定性生成，应标记 Spec Gap。
+
+---
+
+## 5. CSS 角色
+
+组件 CSS 是 **Derived / Non-normative Reference CSS**。
+
+规则：
+
+1. 只导入根 `01-设计Token.css`；
+2. 只使用 `--ds-*` Foundation mirror；
+3. 组件局部几何可以使用 Owner MD 已登记的字面值；
+4. 不定义第二套全局 Token；
+5. 不通过外部 CSS Module 或第三方框架默认样式补齐缺口；
+6. CSS 与 MD 冲突时，修正 CSS，使其符合 Normative MD。
+
+---
+
+## 6. 状态色与语义色
+
+Foundation Token 只提供基础色值，不提供全局 `success / warning / danger / accent / surface` alias。
+
+组件若需要语义映射，必须在自己的 MD 中明确登记，例如：
+
+```text
+Primary Action Accent = color.blue.2 (#0071E3)
+Success State = color.green.1 (#1FC16B)
+Warning State = color.orange.1 (#FF9E00)
+Danger State = color.red.1 (#F23030)
+Surface = color.neutral.bg.1 (#FFFFFF)
+```
+
+不同 Owner 不得通过隐藏 alias 建立第二套不可见的全局语义层。
+
+---
+
+## 7. 响应式
+
+所有组件继承：
+
+`../06-基础通用规范/01-视口适配/视口适配.md`
+
+组件只登记自身响应行为，例如：
+
+- 是否换行；
+- 哪些辅助信息可隐藏；
+- 自身局部宽度如何压缩；
+- 是否拥有横向滚动；
+- 200% zoom 下如何保持可访问。
+
+组件不得重新定义全局 viewport breakpoint。
+
+---
+
+## 8. v2 Ready 门禁
+
+- [ ] 不依赖外部仓库/源码/Catalog；
+- [ ] MD Token 全部来自 `01-设计Token.md`；
+- [ ] 不再使用 `--application-* / --ui-*`；
+- [ ] 局部几何由组件 Owner 明确登记；
+- [ ] CSS 只消费 `--ds-*` Foundation mirror；
+- [ ] 状态、Responsive、A11y、验收完整；
+- [ ] 1024px 和 200% zoom 有确定行为；
+- [ ] 单独提供 design-md 即可还原组件。
