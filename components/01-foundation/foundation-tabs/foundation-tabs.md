@@ -2,55 +2,40 @@
 component_id: foundation-tabs
 system_layer: foundation
 category: navigation-command
-repository_commit: e67d2387539a07c08766c493885d0ac52bd489c3
+spec_version: v2.0.0-draft
 ---
 
 # Tabs / 标签页
 
-## 1. 组件定位
+## 1. 定位
 
-- **类型**：基础组件（Foundation）
-- **仓库登记状态**：已接入
-- **目录分类**：导航与命令
-- **用途**：标签页的 shadcn/ui 基础实现，作为原子组件与业务模块的可复用底座。
+基础同层内容切换 Primitive，负责 TabList、Tab Trigger、Tab Panel、selected 与键盘导航。Business View、二级导航、状态 Tabs 等具体业务语义由上层 Owner 持有。
 
-## 2. 仓库来源
+## 2. Foundation Token 映射
 
-- 组件目录来源：`apps/web/src/features/ui-component-center/data/foundationComponentCatalog.js`
-- 组件源码：`apps/web/src/components/ui/tabs.tsx`
-- 生产样式来源：`apps/web/index.css`、`apps/web/styles/13-shadcn-adapter.css`
-- 同步提交：`e67d238`
+| 语义 | Foundation Token | Value |
+| --- | --- | --- |
+| Font / body | `font.family.default / font.size.14 / line.height.20` | default / 14 / 20px |
+| Text | `color.neutral.fg.4` | #282722 |
+| Inactive | `color.neutral.fg.2` | #878682 |
+| Hover | `color.neutral.bg.3` | #F2F2EF |
+| Divider / border | `color.neutral.bg.5` | #DAD9D3 |
+| Selected / focus | `color.blue.2` | #0071E3 |
+| Trigger radius | `radius.16` | 16px |
+| Trigger gap | `space.2` | 8px |
 
-> 本地 `foundation-tabs.css` 是规范 CSS，不复制仓库 Tailwind/shadcn 实现；它只声明本组件允许消费的 Design Token。
+## 3. States / A11y
 
-## 3. Design Token
+`inactive / hover / selected / focus-visible / disabled`
 
-- `--ds-color-surface`
-- `--ds-color-text`
-- `--ds-color-text-secondary`
-- `--ds-color-border`
-- `--ds-color-hover-neutral`
-- `--ds-radius-16`
+- Selected 必须通过 `aria-selected` 或等价 Tabs 语义表达；
+- Inactive 使用 fg.2，Selected 使用 fg.4 + blue.2 选中提示；
+- Hover 使用 bg.3，Focus 使用 blue.2；
+- 键盘左右键在 TabList 中切换焦点。
 
-规则：基础组件优先读取 `--ds-*` Foundation Token；业务页面不得在组件外重新定义其颜色、字体、间距或圆角。
+## 4. Boundary
 
-## 4. 组成与状态
-
-- 主导出：`Tabs`
-- 源模块：`tabs.tsx`
-- 常见状态：默认、hover/focus、active/open、disabled；具体状态以生产源码可用能力为准。
-
-## 5. 使用边界
-
-- 基础组件只提供通用 UI 能力，不持有业务权限、业务路由和业务数据口径。
-- 业务侧需要更稳定的产品语义时，应优先使用已登记的 `application-atomic` 组件，而不是在页面内重复封装。
-
-## 6. 交互规范
-
-- 支持键盘导航与可访问焦点管理。
-- 路由跳转或命令执行由业务层负责。
-
-## 7. 使用场景建议
-
-- 用于定位、切换页面/内容区域或提供命令入口。
-- 只有在上层没有对应 `application-atomic` 语义组件时，才直接组合 Foundation 组件。
+- Foundation Tabs 不决定 Tab 的业务含义、路由同步或内容数据；
+- Application Secondary Navigation 的“Icon + Label”是其 Module 专属合同，不自动扩展到所有 Foundation Tabs；
+- Page Mode / View Mode / Business View 不得因为视觉相似而合并成同一状态；
+- 禁止使用已删除的 `--ds-color-surface / text / text-secondary / border / hover-neutral / application-accent` 等旧 alias。
