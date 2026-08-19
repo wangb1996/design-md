@@ -1,41 +1,34 @@
 @import "../../../01-设计Token.css";
 
-/*
- * application-metric-chart / ChartMetricCard
- * Deterministic generation contract synchronized from:
- * songluo-ctyl/SupervisionPlatform@32c20377d947425c223b1da2c7c9c7efb9f935bc
- *
- * This file does not copy production class names. It records stable geometry,
- * hierarchy and visual ownership using design-md data-component-part markers.
- */
+/* Derived / Non-normative. Normative owner: application-metric-chart.md */
 
 :where([data-component-id="application-metric-chart"]) {
   width: min(100%, 560px);
   min-width: 0;
-  color: var(--application-text);
-  font-family: var(--application-font-family);
+  color: var(--ds-color-fg-4);
+  font-family: var(--ds-font-family);
 }
 
-:where([data-component-id="application-metric-chart"] [data-component-part="trigger"]) {
+:where([data-component-id="application-metric-chart"] [data-component-part="metric-content"]) {
   width: 100%;
   min-height: 144px;
   display: grid;
   grid-template-columns: 36px minmax(0, 1fr);
   align-items: center;
-  gap: var(--application-space-3);
-  padding: var(--application-space-3) 0;
-  border: 0;
-  background: transparent;
+  gap: var(--ds-space-3);
+  padding: var(--ds-space-3) 0;
   color: inherit;
-  text-align: left;
 }
 
-:where([data-component-id="application-metric-chart"][data-presentation="cards"] [data-component-part="trigger"]) {
-  padding: var(--application-space-4);
+:where([data-component-id="application-metric-chart"][data-presentation="cards"] [data-component-part="metric-content"]) {
+  padding: var(--ds-space-4);
+  border: 1px solid var(--ds-color-bg-5);
+  border-radius: var(--ds-radius-16);
+  background: var(--ds-color-bg-1);
 }
 
-:where([data-component-id="application-metric-chart"] [data-component-part="trigger"]):focus-visible {
-  outline: 2px solid var(--application-focus);
+:where([data-component-id="application-metric-chart"] [data-component-part="metric-content"]:focus-visible) {
+  outline: 2px solid var(--ds-color-blue-2);
   outline-offset: 2px;
 }
 
@@ -46,8 +39,8 @@
   align-items: center;
   justify-content: center;
   border-radius: var(--ds-radius-12);
-  background: color-mix(in srgb, var(--application-accent) 10%, transparent);
-  color: var(--application-accent);
+  background: color-mix(in srgb, var(--ds-color-blue-2) 10%, transparent);
+  color: var(--ds-color-blue-2);
 }
 
 :where([data-component-id="application-metric-chart"] [data-component-part="icon"] svg) {
@@ -60,66 +53,60 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(180px, 0.9fr);
   align-items: center;
-  gap: var(--application-space-4);
+  gap: var(--ds-space-4);
 }
 
 :where([data-component-id="application-metric-chart"] [data-component-part="chart-summary"]) {
   min-width: 0;
   display: grid;
-  align-content: start;
-  gap: var(--application-space-1);
+  gap: var(--ds-space-1);
 }
 
 :where([data-component-id="application-metric-chart"] [data-component-part="label"]),
 :where([data-component-id="application-metric-chart"] [data-component-part="detail"]) {
-  color: var(--application-muted);
-  font-size: var(--application-font-size-meta);
-  line-height: var(--application-line-height-meta);
-}
-
-:where([data-component-id="application-metric-chart"] [data-component-part="value-row"]) {
-  min-width: 0;
-  display: flex;
-  align-items: center;
-  gap: var(--application-space-2);
+  color: var(--ds-color-fg-2);
+  font-size: var(--ds-font-size-12);
+  line-height: var(--ds-line-height-16);
 }
 
 :where([data-component-id="application-metric-chart"] [data-component-part="value"]) {
   overflow: hidden;
-  color: var(--application-text);
-  font-size: var(--application-font-size-metric);
-  font-weight: 700;
-  line-height: var(--ds-line-height-24);
   text-overflow: ellipsis;
   white-space: nowrap;
+  color: var(--ds-color-fg-4);
+  font-size: var(--ds-font-size-24);
+  line-height: var(--ds-line-height-32);
+  font-weight: var(--ds-font-weight-bold);
 }
 
 :where([data-component-id="application-metric-chart"] [data-component-part="chart-panel"]) {
   min-width: 180px;
-  display: flex;
-  align-items: center;
 }
 
 :where([data-component-id="application-metric-chart"] [data-component-part="trend-chart"]) {
   width: 100%;
   height: 64px;
-  color: var(--application-accent);
+  color: var(--ds-color-blue-2);
 }
 
 :where([data-component-id="application-metric-chart"] [data-component-part="chart-area"]) {
-  fill: color-mix(in srgb, var(--application-accent) 12%, transparent);
+  fill: color-mix(in srgb, var(--ds-color-blue-2) 12%, transparent);
 }
 
 :where([data-component-id="application-metric-chart"] [data-component-part="chart-line"]) {
   fill: none;
   stroke: currentColor;
+  stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
-  stroke-width: 2;
 }
 
-/*
- * Presentation ownership:
- * - default: no local Card surface is created by this component.
- * - cards: the outer surface / radius / density belongs to Foundation Card size="sm".
- */
+@media (max-width: 700px) {
+  :where([data-component-id="application-metric-chart"] [data-component-part="content"]) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  :where([data-component-id="application-metric-chart"] [data-component-part="chart-panel"]) {
+    min-width: 0;
+  }
+}
