@@ -1,78 +1,115 @@
+---
+component_id: application-detail-drawer
+system_layer: application-module
+category: application-overlays
+spec_version: v2.0.0-draft
+---
+
 # 业务详情抽屉 / ApplicationDetailDrawer
 
-> 组件角色：以 Overlay 形态承载 DETAIL 业务能力。  
-> 原则：Drawer 与独立详情页复用同一份业务详情内容，不维护两套完全相同的页面。
+> 以 Overlay 形态承载 DETAIL 业务能力；与独立详情页默认复用同一业务详情 Body。
 
-## 1. 默认形态
-
-- 标准宽度：`680px`；
-- 占满可用高度；
-- Header 固定；
-- Content 独立滚动；
-- Bottom Actions 固定；
-- 支持遮罩关闭、关闭按钮和 Escape，具体关闭能力可按业务风险收紧。
-
-## 2. 内容复用
-
-推荐结构：
+## 1. 标准结构
 
 ```text
 ApplicationDetailDrawer
 ├─ Drawer Header
-├─ ApplicationRecordDetailBody   ← 与独立详情页复用
+├─ Scrollable Content
+│  └─ ApplicationRecordDetailBody
 └─ Fixed Bottom Actions
 ```
 
-独立详情路由与 Drawer 应共享：
+## 2. Foundation Token 映射
+
+| 语义 | Foundation Token | Value |
+| --- | --- | --- |
+| Font | `font.family.default` | PingFang SC / Microsoft YaHei / Arial / sans-serif |
+| Body | `font.size.14 / line.height.20` | 14 / 20px |
+| Title | `font.size.16 / line.height.24` | 16 / 24px |
+| Meta | `font.size.12 / line.height.16` | 12 / 16px |
+| Surface | `color.neutral.bg.1` | #FFFFFF |
+| Subtle section | `color.neutral.bg.3` | #F2F2EF |
+| Primary text | `color.neutral.fg.4` | #282722 |
+| Secondary text | `color.neutral.fg.3` | #53534E |
+| Muted | `color.neutral.fg.2` | #878682 |
+| Border / Divider | `color.neutral.bg.5` | #DAD9D3 |
+| Focus / Primary action | `color.blue.2` | #0071E3 |
+| Content padding | `space.4` | 16px |
+| Compact padding | `space.3` | 12px |
+| Action gap | `space.2` | 8px |
+| Drawer leading radius | `radius.20` | 20px |
+
+Overlay mask 可由 Drawer Owner 使用 `color.neutral.fg.4 (#282722)` 的受控透明混合生成，不建立全局 Overlay Token alias。
+
+## 3. Local Geometry
+
+```text
+standard width = 680px
+height         = available viewport height
+header         = fixed within drawer
+content        = independent vertical scroll owner
+bottom actions = fixed within drawer
+```
+
+680px 是 Drawer Owner 的局部宽度，不进入 Foundation Token。
+
+实际宽度必须满足：
+
+```text
+actual width <= viewport width - 2 × viewport gutter
+```
+
+Viewport gutter 读取全局视口规范：Standard `space.4 (16px)`；Compact `space.2 (8px)`。
+
+## 4. 内容复用
+
+Drawer 与独立详情共享：
 
 - 字段定义；
 - 分区结构；
-- 权限判断；
+- 权限；
 - 业务动作；
-- 加载/错误/空状态；
+- Loading / Empty / Error；
 - 记录刷新逻辑。
 
-## 3. Drawer 与独立详情页边界
+独立详情适合深链接、长时间停留和复杂操作；Drawer 适合快速查看/处理。Drawer 使用“关闭”，独立页使用“返回”。
 
-### Drawer
+## 5. 来源状态恢复
 
-适合从列表、卡片、看板、日历或 SPLIT 中快速查看/处理对象。关闭后仍处于来源页面上下文。
+关闭/返回后恢复：
 
-### 独立详情页
+```text
+Business View
+Search / Filters / Sort
+Pagination semantics
+Page Mode
+Current object / origin
+Scroll position
+```
 
-适合深链接、跨区域操作、长时间停留、复杂信息浏览。使用“返回”而不是“关闭”。
+## 6. 专用 Drawer 例外
 
-深链接只指向独立详情路由；Drawer 不作为可分享的独立 URL 事实源。
+只有以下场景才允许精简 Drawer Body：
 
-## 4. 来源状态恢复
+- 信息区块 > 3；
+- 字段 > 15；
+- Drawer 与独立页操作流明显不同；
+- 性能要求使完整详情不适合加载。
 
-Drawer 关闭或独立详情返回时，需要恢复：
+精简版本仍不得成为第二套完整业务事实源。
 
-- Business View；
-- 搜索条件；
-- 已应用筛选；
-- 排序；
-- 分页语义；
-- Page Mode；
-- 当前对象/来源；
-- 滚动位置。
-
-## 5. 专用 Drawer 版本的例外
-
-默认禁止复制一套与独立详情完全相同的 Drawer 页面。只有满足以下一项或多项时才允许建立专用版本：
-
-- 信息区块超过 3 个；
-- 字段超过 15 个；
-- Drawer 与独立页操作流程明显不同；
-- 性能要求使完整详情无法合理加载。
-
-专用 Drawer 只保留核心信息与高频操作，完整内容仍由独立详情页承载。
-
-## 6. 可访问性与状态
+## 7. A11y / Responsive
 
 - 打开后焦点进入 Drawer；
-- 关闭后焦点返回触发元素；
-- 内容区域支持键盘滚动；
-- 加载失败提供重试；
-- 无权限时不得短暂闪现敏感数据；
-- 200% 浏览器缩放时固定操作区不得遮挡核心内容。
+- 关闭后返回触发元素；
+- Escape / Mask Close 是否启用可按业务风险收紧；
+- Content 支持键盘滚动；
+- 200% zoom 时 Header / Bottom Actions 不遮挡核心内容；
+- 1024px 下宽度自动受 viewport gutter 约束。
+
+## 8. 禁止事项
+
+- 禁止使用已废弃的全局 Drawer width Token；
+- 禁止消费 `--application-* / --ui-*`；
+- 禁止复制完整独立详情形成双事实源；
+- 禁止 Drawer 改变来源页 Page Mode 或查询状态。
