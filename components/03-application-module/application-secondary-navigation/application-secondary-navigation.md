@@ -2,63 +2,94 @@
 component_id: application-secondary-navigation
 system_layer: application-module
 category: application-secondary-navigation
-repository_commit: 4578a991d960f226019c3c7fd08be2b8675b3cfa
+spec_version: v2.0.0-draft
 ---
 
-# 应用二级导航 / TopNavigationSecondaryNav · Module Row
+# 应用二级导航 / ApplicationSecondaryNavigation
 
-## 1. 组件定位
+## 1. 定位
 
-应用二级导航装配模块切换器、模块右侧业务 Tabs 与当前模块状态，是 Application Shell 的稳定 Module。
-
-标准结构：
+Application Secondary Navigation 是 Shell 的稳定二级导航模块，装配左侧 Module Switcher 与右侧模块内业务 Tabs。
 
 ```text
 Application Secondary Navigation
-├─ Module Switcher
-└─ Module Tabs
-   ├─ Tab Item = Icon + Label
-   ├─ Tab Item = Icon + Label
+├─ Left  Module Switcher
+└─ Right Business Tabs
+   ├─ Icon + Label
+   ├─ Icon + Label
    └─ ...
 ```
 
-## 2. 项目来源
+## 2. Foundation Token 映射
 
-- Catalog：`apps/web/src/features/ui-component-center/data/productionComponentCatalog.js`
-- 源码：`apps/web/src/widgets/navigation/ui/TopNavigationSecondaryNav.jsx`
-- 样式：`apps/web/styles/02-navigation.css`
-- Owner：`widgets/navigation`
+| 语义 | Foundation Token | Value |
+| --- | --- | --- |
+| Font | `font.family.default` | PingFang SC / Microsoft YaHei / Arial / sans-serif |
+| Body | `font.size.14 / line.height.20` | 14 / 20px |
+| Text | `color.neutral.fg.4` | #282722 |
+| Muted | `color.neutral.fg.2` | #878682 |
+| Navigation background | `color.neutral.bg.2` | #FAFAF9 |
+| Hover | `color.neutral.bg.3` | #F2F2EF |
+| Divider | `color.neutral.bg.5` | #DAD9D3 |
+| Active / Focus | `color.blue.2` | #0071E3 |
+| Tab group gap | `space.2` | 8px |
+| Icon / Label gap | `space.1` | 4px |
+| Tab inline padding | `space.3` | 12px |
 
-## 3. Tab 导航结构合同
+## 3. Local Geometry
 
-模块右侧的业务 Tab 导航统一使用：
+与 Outer Shell Owner 对齐：
 
 ```text
-[Icon][Tab Label]
+Secondary Navigation height = 48px Standard / 40px Compact
+Business Tab height          = 32px
+Tab Icon                      = 16 × 16px
+Active indicator              = 2px bottom line
 ```
 
-约束：
+这些值属于 Shell / Secondary Navigation，不进入 Foundation Token。
 
-- **每个 Tab 菜单项左侧必须显示 Icon，右侧显示文字 Label；**
-- 不允许新增纯文字 Tab；
-- Icon 与 Label 共同构成可识别导航项，Icon 不替代文字 Label；
-- 同一 Tab 的 Icon 语义必须稳定，不因 Active / Hover 状态切换成另一含义的图标；
-- Icon 使用框架已登记的标准图标资产或固定 SVG 几何，不使用 Emoji、系统字体符号或临时第三方图标替代；
-- Icon 与 Label 的间距、尺寸、颜色和 Active / Hover / Focus 状态读取二级导航与图标相关 Token / 组件规则，不在业务页面局部硬编码；
-- 空间不足时优先保证当前 Tab 的 Icon 与 Label 可识别，不通过隐藏全部 Icon 把导航退化为纯文字 Tabs。
+## 4. Business Tab 合同
 
-## 4. 交互合同
+每个右侧业务 Tab 强制：
+
+```text
+[Icon][Visible Label]
+```
+
+规则：
+
+- Icon 固定在 Label 左侧；
+- 禁止纯文字 Tab；
+- Icon 不能替代可见 Label；
+- Icon 语义在 Default / Hover / Active 中保持稳定；
+- 使用仓库内正式 Icon/SVG 几何，不使用 Emoji、系统字体符号或临时第三方图标；
+- Icon + Label 作为一个完整交互单元响应 Hover / Active / Focus / Disabled；
+- Active 使用 `color.blue.2 (#0071E3)` + 2px 下划线，不使用胶囊 Active 背景；
+- Hover 使用 `color.neutral.bg.3 (#F2F2EF)`。
+
+Icon 要求只适用于本组件右侧业务 Tabs，不自动扩展到 Business View Tabs、状态 Tabs 或页面局部 Tabs。
+
+## 5. 交互
 
 - Tabs 使用受控切换；
-- 当前 Tab 的 Active 状态必须来自真实路由或模块状态；
-- 当前模块菜单项不重复导航；
-- 模块切换交给 `ApplicationModuleSwitcher`；
-- Tab 点击只切换模块内业务导航，不承载页面级 Page Mode、搜索、筛选或对象操作；
-- 业务回调不上浮为预览 hash 写入；
-- 键盘 Focus 状态必须与 Active / Hover 可区分。
+- Active 来自真实模块/路由状态；
+- 当前项不重复导航；
+- Module 切换由 `ApplicationModuleSwitcher` 持有；
+- Tab 点击只切换模块内业务导航，不承载 Page Mode、Search、Filters 或对象操作；
+- Focus 与 Active / Hover 必须可区分。
 
-## 5. 边界
+## 6. 响应式
 
-二级导航属于 Shell Module；模块内页面模式、查询条件和对象操作不得进入该层。
+- Tabs 保持单行；
+- 空间不足时 Right Tabs 自己横向滚动；
+- Active Tab 可滚入可见区；
+- Compact 下仍保持 Icon + Label，不通过隐藏全部 Icon 获得空间；
+- 200% zoom 下当前 Tab、Module Switcher 与键盘焦点仍可访问。
 
-Icon 要求只适用于**应用二级导航中模块右侧的 Tab 导航**，不自动扩展为全局所有 Tabs 的通用规则。Business View Tabs、状态 Tabs、页面局部 Tabs 继续遵循各自组件合同。
+## 7. 禁止事项
+
+- 禁止纯文字业务 Tab；
+- 禁止使用 `--application-* / --ui-*`；
+- 禁止把 Page Mode / Business View / Search 放进 Secondary Navigation；
+- 禁止依赖外部项目源码决定 Tab 几何或状态。
