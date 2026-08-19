@@ -2,60 +2,37 @@
 component_id: foundation-toggle
 system_layer: foundation
 category: actions
-repository_commit: e67d2387539a07c08766c493885d0ac52bd489c3
+spec_version: v2.0.0-draft
 ---
 
 # Toggle / 切换按钮
 
-## 1. 组件定位
+## 定位
 
-- **类型**：基础组件（Foundation）
-- **仓库登记状态**：可用未接入
-- **目录分类**：动作组件
-- **用途**：切换按钮的 shadcn/ui 基础实现，作为原子组件与业务模块的可复用底座。
+用于切换一个局部状态的基础按钮 Primitive。
 
-## 2. 仓库来源
+## Foundation Token 映射
 
-- 组件目录来源：`apps/web/src/features/ui-component-center/data/foundationComponentCatalog.js`
-- 组件源码：`apps/web/src/components/ui/toggle.tsx`
-- 生产样式来源：`apps/web/index.css`、`apps/web/styles/13-shadcn-adapter.css`
-- 同步提交：`e67d238`
+- Body：`font.size.14 (14px) / line.height.20 (20px)`；
+- Surface：`color.neutral.bg.1 (#FFFFFF)`；
+- Text：`color.neutral.fg.4 (#282722)`；
+- Hover：`color.neutral.bg.3 (#F2F2EF)`；
+- Border：`color.neutral.bg.5 (#DAD9D3)`；
+- Pressed / Focus：`color.blue.2 (#0071E3)`；
+- Padding：`space.3 (12px)`；
+- Content gap：`space.1 (4px)`；
+- Radius：`radius.16 (16px)`。
 
-> 本地 `foundation-toggle.css` 是规范 CSS，不复制仓库 Tailwind/shadcn 实现；它只声明本组件允许消费的 Design Token。
+## Local Geometry
 
-## 3. Design Token
+默认高度 `32px`。Icon-only 为 `32 × 32px`。这些尺寸属于 Toggle Owner，不进入 Foundation Token。
 
-- `--ds-color-surface`
-- `--ds-color-text`
-- `--ds-color-border`
-- `--ds-color-application-accent`
-- `--ds-color-on-accent`
-- `--ds-color-danger`
-- `--ds-font-size-body`
-- `--ds-line-height-body`
-- `--ds-button-padding-inline`
-- `--ds-button-content-gap`
-- `--ds-radius-16`
+## State / Interaction
 
-规则：基础组件优先读取 `--ds-*` Foundation Token；业务页面不得在组件外重新定义其颜色、字体、间距或圆角。
+状态：`default / hover / pressed / focus-visible / disabled`。
 
-## 4. 组成与状态
+`aria-pressed` 或等价受控状态必须与视觉 Selected 一致。Disabled 不触发动作。Pressed 不能仅靠颜色表达，应保留形状、Icon 或状态属性可识别性。
 
-- 主导出：`Toggle`
-- 源模块：`toggle.tsx`
-- 常见状态：默认、hover/focus、active/open、disabled；具体状态以生产源码可用能力为准。
+## 禁止事项
 
-## 5. 使用边界
-
-- 基础组件只提供通用 UI 能力，不持有业务权限、业务路由和业务数据口径。
-- 业务侧需要更稳定的产品语义时，应优先使用已登记的 `application-atomic` 组件，而不是在页面内重复封装。
-
-## 6. 交互规范
-
-- 支持鼠标与键盘触发。
-- 禁用状态不得继续触发动作。
-
-## 7. 使用场景建议
-
-- 用于触发操作、切换状态或组织动作组。
-- 只有在上层没有对应 `application-atomic` 语义组件时，才直接组合 Foundation 组件。
+禁止使用旧 `--ds-color-surface / text / border / application-accent`、`--ds-font-size-body` 等 alias，也不得依赖外部 UI 框架默认值。
