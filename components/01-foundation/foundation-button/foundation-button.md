@@ -2,66 +2,60 @@
 component_id: foundation-button
 system_layer: foundation
 category: actions
-repository_commit: 32c20377d947425c223b1da2c7c9c7efb9f935bc
+spec_version: v2.0.0-draft
 ---
 
 # Button / 按钮
 
-## 1. 组件定位
+## 1. 定位
 
-- **类型**：基础组件（Foundation）
-- **仓库登记状态**：已接入
-- **目录分类**：动作组件
-- **用途**：项目 shadcn/ui Button 的基础实现，是按钮视觉、尺寸和基础交互的唯一 Foundation Owner。
+基础动作 Primitive，负责按钮的排版、间距、圆角、基础 Variant 与状态。业务页面不得建立第二套按钮基础视觉；Application 级动作语义优先由 `system-button-application` 组合。
 
-## 2. 仓库来源
+## 2. Foundation Token 映射
 
-- 组件目录来源：`apps/web/src/features/ui-component-center/data/foundationComponentCatalog.js`
-- 组件源码：`apps/web/src/components/ui/button.tsx`
-- 生产样式来源：`apps/web/index.css` 与 `button.tsx` Tailwind classes
-- 同步提交：`32c20377`
+| 语义 | Foundation Token | Value |
+| --- | --- | --- |
+| Font | `font.family.default` | PingFang SC / Microsoft YaHei / Arial / sans-serif |
+| Body | `font.size.14 / line.height.20` | 14 / 20px |
+| Weight | `font.weight.regular` | 400 |
+| Surface | `color.neutral.bg.1` | #FFFFFF |
+| Text | `color.neutral.fg.4` | #282722 |
+| Muted / disabled | `color.neutral.fg.2` | #878682 |
+| Hover neutral | `color.neutral.bg.3` | #F2F2EF |
+| Border | `color.neutral.bg.5` | #DAD9D3 |
+| Primary / Focus | `color.blue.2` | #0071E3 |
+| Danger | `color.red.1` | #F23030 |
+| Horizontal padding | `space.3` | 12px |
+| Icon / label gap | `space.1` | 4px |
+| Radius | `radius.16` | 16px |
 
-> 本地 `foundation-button.css` 是规范 CSS，不复制仓库 Tailwind/shadcn 实现；它只声明本组件允许消费的 Design Token。
+## 3. Local Geometry
 
-## 3. Design Token
+```text
+default height = 32px
+icon-only size = 32 × 32px
+focus outline  = 2px
+```
 
-当前基础合同使用：
+其它尺寸 Variant 必须在本组件中显式登记后才能使用；不得以外部框架默认尺寸作为事实源。
 
-- `--ds-font-size-14`
-- `--ds-line-height-20`
-- `--ds-space-3` — 默认文字按钮横向内边距 12px
-- `--ds-space-1` — 默认图标与文字间距 4px
-- `--ds-radius-16`
-- `--ds-color-surface`
-- `--ds-color-text`
-- `--ds-color-border`
-- `--ds-color-application-accent`
-- `--ds-color-on-accent`
-- `--ds-color-danger`
+## 4. Variants / States
 
-旧的 `--ds-font-size-body / --ds-line-height-body / --ds-button-padding-inline / --ds-button-content-gap` 只属于文件包兼容层，不再作为本组件正式合同。
+支持基础动作语义：`primary / secondary / outline / ghost / destructive / link`。
 
-## 4. Props 与状态
+状态：`default / hover / active / focus-visible / disabled / aria-expanded / aria-invalid`。
 
-- 主导出：`Button`
-- 源模块：`button.tsx`
-- `variant`：表达 primary / secondary / outline / ghost / destructive / link 等基础动作外观；以生产源码当前可用值为准。
-- `size`：支持默认、xs、sm、lg 与 icon 系列尺寸；具体集合以生产源码为准。
-- 常见状态：default、hover、active、focus-visible、disabled、aria-expanded / aria-invalid。
+- Primary：blue.2 Surface + bg.1 Text；
+- Secondary / Outline：bg.1 Surface + bg.5 Border + fg.4 Text；
+- Ghost：透明 Surface，Hover 使用 bg.3；
+- Destructive：red.1；
+- Link：blue.2 Text；
+- Focus-visible：2px blue.2 outline。
 
-## 5. 使用边界
+## 5. A11y / Boundary
 
-- Button 拥有基础按钮的排版、间距、圆角与交互表面；业务页面不得通过局部 CSS 建立第二套按钮基础视觉。
-- Application 级动作优先使用 `system-button-application` 作为语义适配器；SystemButton 仍复用本 Foundation Button，而不是复制按钮实现。
-- 基础组件不持有业务权限、业务路由或业务数据口径。
-
-## 6. 交互规范
-
-- 支持鼠标与键盘触发；disabled 状态不得继续触发动作。
-- 默认正文按钮使用 14/20px 排版、12px 横向内边距和 4px 图标文字间距。
-- 等宽高 icon-only 按钮可通过 16px 圆角自然形成圆形，不新增角色型圆角 Token。
-- focus / invalid 等状态使用当前基础或兼容语义 Token，不在业务页复制视觉。
-
-## 7. 使用场景建议
-
-用于基础动作、命令和按钮组合。只有在上层没有稳定 Application 语义适配器时，才由业务组合直接使用 Foundation Button。
+- disabled 不触发动作；
+- icon-only 必须有 `aria-label` 或 `aria-labelledby`；
+- Hover / Focus 不改变控件几何；
+- Foundation Button 不持有业务权限、业务路由或数据状态；
+- 禁止使用已删除的 `--ds-color-surface / text / border / application-accent / on-accent / danger` 等旧 alias。
