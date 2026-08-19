@@ -2,55 +2,41 @@
 component_id: foundation-dropdown-menu
 system_layer: foundation
 category: feedback-overlay
-repository_commit: e67d2387539a07c08766c493885d0ac52bd489c3
+spec_version: v2.0.0-draft
 ---
 
 # DropdownMenu / 下拉菜单
 
-## 1. 组件定位
+## 1. 定位
 
-- **类型**：基础组件（Foundation）
-- **仓库登记状态**：已接入
-- **目录分类**：反馈与浮层
-- **用途**：下拉菜单的 shadcn/ui 基础实现，作为原子组件与业务模块的可复用底座。
+基础触发式命令菜单 Overlay Primitive，负责 Trigger、Content、Item、Group、Separator、Submenu、键盘导航与焦点回归。业务命令、权限、确认和路由由上层 Owner 持有。
 
-## 2. 仓库来源
+## 2. Foundation Token 映射
 
-- 组件目录来源：`apps/web/src/features/ui-component-center/data/foundationComponentCatalog.js`
-- 组件源码：`apps/web/src/components/ui/dropdown-menu.tsx`
-- 生产样式来源：`apps/web/index.css`、`apps/web/styles/13-shadcn-adapter.css`
-- 同步提交：`e67d238`
+| 语义 | Foundation Token | Value |
+| --- | --- | --- |
+| Font / body | `font.family.default / font.size.14 / line.height.20` | default / 14 / 20px |
+| Surface | `color.neutral.bg.1` | #FFFFFF |
+| Text | `color.neutral.fg.4` | #282722 |
+| Secondary / shortcut | `color.neutral.fg.2` | #878682 |
+| Border / divider | `color.neutral.bg.5` | #DAD9D3 |
+| Highlight | `color.neutral.bg.3` | #F2F2EF |
+| Focus / selected cue | `color.blue.2` | #0071E3 |
+| Danger command | `color.red.1` | #F23030 |
+| Panel radius | `radius.16` | 16px |
+| Item padding / gap | `space.2 / space.3` | 8 / 12px |
 
-> 本地 `foundation-dropdown-menu.css` 是规范 CSS，不复制仓库 Tailwind/shadcn 实现；它只声明本组件允许消费的 Design Token。
+## 3. States / A11y
 
-## 3. Design Token
+`closed / open / highlighted / checked / submenu-open / disabled`
 
-- `--ds-color-surface`
-- `--ds-color-text`
-- `--ds-color-border`
-- `--ds-color-overlay`
-- `--ds-color-danger`
-- `--ds-radius-20`
+- Highlighted 使用 bg.3；
+- checked / radio item 必须有结构语义，不只依赖颜色；
+- disabled 命令不得执行；
+- destructive item 可以使用 red.1，但实际确认策略由业务 Owner 决定。
 
-规则：基础组件优先读取 `--ds-*` Foundation Token；业务页面不得在组件外重新定义其颜色、字体、间距或圆角。
+## 4. Boundary
 
-## 4. 组成与状态
-
-- 主导出：`DropdownMenu`
-- 源模块：`dropdown-menu.tsx`
-- 常见状态：默认、hover/focus、active/open、disabled；具体状态以生产源码可用能力为准。
-
-## 5. 使用边界
-
-- 基础组件只提供通用 UI 能力，不持有业务权限、业务路由和业务数据口径。
-- 业务侧需要更稳定的产品语义时，应优先使用已登记的 `application-atomic` 组件，而不是在页面内重复封装。
-
-## 6. 交互规范
-
-- 关闭、Escape 与焦点回归遵循浮层原生行为。
-- 危险动作的确认文案由业务层提供。
-
-## 7. 使用场景建议
-
-- 用于状态反馈、确认、提示及上下文浮层。
-- 只有在上层没有对应 `application-atomic` 语义组件时，才直接组合 Foundation 组件。
+- DropdownMenu 不持有业务权限、命令执行、路由或确认策略；
+- Content 最小/最大宽度与碰撞定位属于组件/调用合同，不提升为 Foundation Token；
+- 禁止使用已删除的 `--ds-color-surface / text / border / overlay / danger` 等旧 alias。
