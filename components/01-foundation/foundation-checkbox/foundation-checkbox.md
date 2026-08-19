@@ -2,57 +2,47 @@
 component_id: foundation-checkbox
 system_layer: foundation
 category: input-selection
-repository_commit: e67d2387539a07c08766c493885d0ac52bd489c3
+spec_version: v2.0.0-draft
 ---
 
 # Checkbox / 复选框
 
-## 1. 组件定位
+## 1. 定位
 
-- **类型**：基础组件（Foundation）
-- **仓库登记状态**：已接入
-- **目录分类**：输入与选择
-- **用途**：复选框的 shadcn/ui 基础实现，作为原子组件与业务模块的可复用底座。
+基础复选 Primitive，负责 unchecked / checked / indeterminate / disabled 与键盘 focus。业务选择集合、批量动作和跨页选择状态由上层 Owner 持有。
 
-## 2. 仓库来源
+## 2. Foundation Token 映射
 
-- 组件目录来源：`apps/web/src/features/ui-component-center/data/foundationComponentCatalog.js`
-- 组件源码：`apps/web/src/components/ui/checkbox.tsx`
-- 生产样式来源：`apps/web/index.css`、`apps/web/styles/13-shadcn-adapter.css`
-- 同步提交：`e67d238`
+| 语义 | Foundation Token | Value |
+| --- | --- | --- |
+| Surface | `color.neutral.bg.1` | #FFFFFF |
+| Border | `color.neutral.bg.5` | #DAD9D3 |
+| Checked / focus | `color.blue.2` | #0071E3 |
+| On checked | `color.neutral.bg.1` | #FFFFFF |
+| Disabled | `color.neutral.fg.2` | #878682 |
+| Invalid | `color.red.1` | #F23030 |
+| Checkbox radius | `radius.4` | 4px |
+| Label gap | `space.2` | 8px |
 
-> 本地 `foundation-checkbox.css` 是规范 CSS，不复制仓库 Tailwind/shadcn 实现；它只声明本组件允许消费的 Design Token。
+## 3. Local Geometry
 
-## 3. Design Token
+```text
+control size = 16 × 16px
+```
 
-- `--ds-color-surface`
-- `--ds-color-text`
-- `--ds-color-text-placeholder`
-- `--ds-color-border`
-- `--ds-color-application-accent`
-- `--ds-color-danger`
-- `--ds-radius-12`
-- `--ds-radius-4`
+该尺寸属于 Checkbox Owner，不提升为 Foundation Token。
 
-规则：基础组件优先读取 `--ds-*` Foundation Token；业务页面不得在组件外重新定义其颜色、字体、间距或圆角。
+## 4. States / A11y
 
-## 4. 组成与状态
+`unchecked / checked / indeterminate / focus-visible / disabled / invalid`
 
-- 主导出：`Checkbox`
-- 源模块：`checkbox.tsx`
-- 常见状态：默认、hover/focus、active/open、disabled；具体状态以生产源码可用能力为准。
+- checked 与 indeterminate 使用 blue.2 控制面；
+- focus-visible 使用 blue.2；
+- 状态必须通过原生/ARIA checked 语义表达，不能只依赖颜色；
+- Invalid 使用 red.1，并配合错误说明。
 
-## 5. 使用边界
+## 5. Boundary
 
-- 基础组件只提供通用 UI 能力，不持有业务权限、业务路由和业务数据口径。
-- 业务侧需要更稳定的产品语义时，应优先使用已登记的 `application-atomic` 组件，而不是在页面内重复封装。
-
-## 6. 交互规范
-
-- 输入、选择与焦点状态遵循控件原生语义。
-- 校验和提交由业务表单或页面容器负责。
-
-## 7. 使用场景建议
-
-- 用于采集、编辑、筛选和选择业务数据。
-- 只有在上层没有对应 `application-atomic` 语义组件时，才直接组合 Foundation 组件。
+- Checkbox 不持有列表 selection、批量动作或业务权限；
+- `ListSelectionCheckbox` 负责业务列表选择语义，但继续复用本基础状态模型；
+- 禁止使用已删除的 `--ds-color-surface / text / border / application-accent / danger` 等旧 alias。
