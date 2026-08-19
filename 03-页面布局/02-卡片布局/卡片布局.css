@@ -1,34 +1,38 @@
-@import "../../01-设计Token.css";
+@import "../../../01-设计Token.css";
 
-.ui-page-layout[data-page-layout="card"] {
-  min-width: 0;
-  min-height: 100%;
-  display: grid;
-  align-content: start;
-  gap: var(--ui-section-gap);
-  padding: var(--ui-page-gutter);
-  background: transparent;
-  color: var(--application-text);
-  font-family: var(--application-font-family);
-}
+/* Derived / Non-normative. Normative owner: 卡片布局.md */
 
-.ui-page-layout[data-page-layout="card"] [data-region="cards"] {
+:where([data-page-mode="CARD"], [data-page-layout="card"]) {
   min-width: 0;
   display: grid;
-  grid-template-columns: repeat(var(--ui-card-columns-default), minmax(var(--ui-card-min-width), 1fr));
-  gap: var(--ui-card-gap);
+  gap: var(--ds-space-3);
+  font-family: var(--ds-font-family);
+  color: var(--ds-color-fg-4);
 }
 
-.ui-page-layout[data-page-layout="card"] [data-card] {
-  min-width: 0;
-  border: var(--ui-border-default);
-  border-radius: var(--ds-radius-16);
-  background: var(--application-surface);
-  padding: var(--ui-surface-padding);
-}
-
-.ui-page-layout[data-page-layout="card"][data-layout-variant="grouped-cards"] [data-group] {
+:where([data-page-mode="CARD"], [data-page-layout="card"]) [data-layout-part="card-grid"] {
   min-width: 0;
   display: grid;
-  gap: var(--application-space-3);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  gap: var(--ds-space-3);
+}
+
+:where([data-page-mode="CARD"], [data-page-layout="card"]) [data-layout-part="card"] {
+  min-width: 0;
+  padding: var(--ds-space-4);
+  background: var(--ds-color-bg-1);
+  border: 1px solid var(--ds-color-bg-5);
+  border-radius: var(--ds-radius-12);
+  color: var(--ds-color-fg-4);
+}
+
+@media (max-width: 1180px), (max-height: 720px) {
+  :where([data-page-mode="CARD"], [data-page-layout="card"]),
+  :where([data-page-mode="CARD"], [data-page-layout="card"]) [data-layout-part="card-grid"] {
+    gap: var(--ds-space-2);
+  }
+
+  :where([data-page-mode="CARD"], [data-page-layout="card"]) [data-layout-part="card"] {
+    padding: var(--ds-space-3);
+  }
 }
