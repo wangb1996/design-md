@@ -1,17 +1,40 @@
 @import "../../../01-设计Token.css";
 
-/* application-record-list / application-module documentation contract */
+/* Derived / Non-normative. Normative owner: application-record-list.md */
+
 :where([data-component-id="application-record-list"]) {
-  --component-token-01: var(--application-surface);
-  --component-token-02: var(--application-elevated);
-  --component-token-03: var(--application-text);
-  --component-token-04: var(--application-label);
-  --component-token-05: var(--application-muted);
-  --component-token-06: var(--application-border);
-  --component-token-07: var(--application-accent);
-  --component-token-08: var(--application-space-2);
-  --component-token-09: var(--ds-radius-4);
-  --component-token-10: var(--ds-radius-16);
-  font-family: var(--application-font-family);
-  color: var(--application-text);
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--ds-color-bg-5);
+  border-radius: var(--ds-radius-16);
+  background: var(--ds-color-bg-1);
+  color: var(--ds-color-fg-4);
+  font-family: var(--ds-font-family);
+  font-size: var(--ds-font-size-14);
+  line-height: var(--ds-line-height-20);
+}
+
+:where([data-component-id="application-record-list"] [data-component-part="table-scroll"]) {
+  min-width: 0;
+  overflow-x: auto;
+}
+
+:where([data-component-id="application-record-list"] thead) {
+  background: var(--ds-color-bg-3);
+}
+
+:where([data-component-id="application-record-list"] th),
+:where([data-component-id="application-record-list"] td) {
+  padding: var(--ds-space-2) var(--ds-space-3);
+  border-bottom: 1px solid var(--ds-color-bg-5);
+  color: var(--ds-color-fg-4);
+}
+
+:where([data-component-id="application-record-list"] tbody tr:hover) {
+  background: var(--ds-color-bg-3);
+}
+
+:where([data-component-id="application-record-list"] [data-component-part="row-action"]:focus-visible) {
+  outline: 2px solid var(--ds-color-blue-2);
+  outline-offset: 2px;
 }
