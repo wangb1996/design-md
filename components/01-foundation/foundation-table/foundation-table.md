@@ -2,54 +2,43 @@
 component_id: foundation-table
 system_layer: foundation
 category: data-content-layout
-repository_commit: e67d2387539a07c08766c493885d0ac52bd489c3
+spec_version: v2.0.0-draft
 ---
 
 # Table / 表格
 
-## 1. 组件定位
+## 1. 定位
 
-- **类型**：基础组件（Foundation）
-- **仓库登记状态**：已接入
-- **目录分类**：数据、内容与布局
-- **用途**：表格的 shadcn/ui 基础实现，作为原子组件与业务模块的可复用底座。
+基础结构化数据表格 Primitive，负责 Table / Header / Body / Row / Cell / Caption 的通用视觉与语义。业务列定义、排序、筛选、选择、固定列、行操作与分页由上层列表 Owner 持有。
 
-## 2. 仓库来源
+## 2. Foundation Token 映射
 
-- 组件目录来源：`apps/web/src/features/ui-component-center/data/foundationComponentCatalog.js`
-- 组件源码：`apps/web/src/components/ui/table.tsx`
-- 生产样式来源：`apps/web/index.css`、`apps/web/styles/13-shadcn-adapter.css`
-- 同步提交：`e67d238`
+| 语义 | Foundation Token | Value |
+| --- | --- | --- |
+| Font / body | `font.family.default / font.size.14 / line.height.20` | default / 14 / 20px |
+| Surface | `color.neutral.bg.1` | #FFFFFF |
+| Header Surface | `color.neutral.bg.2` | #FAFAF9 |
+| Text | `color.neutral.fg.4` | #282722 |
+| Secondary / meta | `color.neutral.fg.2` | #878682 |
+| Border | `color.neutral.bg.5` | #DAD9D3 |
+| Row hover | `color.neutral.bg.3` | #F2F2EF |
+| Focus / selected cue | `color.blue.2` | #0071E3 |
+| Cell padding rhythm | `space.2 / space.3` | 8 / 12px |
 
-> 本地 `foundation-table.css` 是规范 CSS，不复制仓库 Tailwind/shadcn 实现；它只声明本组件允许消费的 Design Token。
+## 3. Local Geometry / States
 
-## 3. Design Token
+Table 的行高、列最小宽度、密度 Variant、sticky header / column 等属于 Table 或上层列表 Owner，不能提升为 Foundation Token。
 
-- `--ds-color-surface`
-- `--ds-color-text`
-- `--ds-color-text-secondary`
-- `--ds-color-border`
-- `--ds-radius-16`
+状态：`default / hover-row / selected-row / focus-within / empty-body`。
 
-规则：基础组件优先读取 `--ds-*` Foundation Token；业务页面不得在组件外重新定义其颜色、字体、间距或圆角。
+- Hover 使用 bg.3；
+- Selected 必须有真实 selection 状态，不只依赖背景色；
+- Header 与 Data Cell 使用正确表格语义；
+- 横向空间不足时由明确的 Table/List 容器承担受控横向滚动。
 
-## 4. 组成与状态
+## 4. Boundary
 
-- 主导出：`Table`
-- 源模块：`table.tsx`
-- 常见状态：默认、hover/focus、active/open、disabled；具体状态以生产源码可用能力为准。
-
-## 5. 使用边界
-
-- 基础组件只提供通用 UI 能力，不持有业务权限、业务路由和业务数据口径。
-- 业务侧需要更稳定的产品语义时，应优先使用已登记的 `application-atomic` 组件，而不是在页面内重复封装。
-
-## 6. 交互规范
-
-- 内容和数据状态由父级驱动。
-- 纯展示组件不自行持有业务状态。
-
-## 7. 使用场景建议
-
-- 用于承载内容、组织布局或呈现数据。
-- 只有在上层没有对应 `application-atomic` 语义组件时，才直接组合 Foundation 组件。
+- Foundation Table 不持有业务列、排序、筛选、选择、分页或数据请求；
+- `ApplicationRecordList` / `DataTable` 等上层组件负责完整业务列表合同；
+- 页面不得复制另一套表格基础 Surface / Border / Hover；
+- 禁止使用已删除的 `--ds-color-surface / text / text-secondary / border` 等旧 alias。
