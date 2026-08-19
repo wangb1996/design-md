@@ -1,83 +1,61 @@
-@import "../../01-设计Token.css";
+@import "../../../01-设计Token.css";
 
-.ui-page-layout[data-page-layout="split"] {
+/* Derived / Non-normative. Normative owner: 分栏布局.md */
+
+:where([data-page-mode="SPLIT"], [data-page-layout="split"]) {
   min-width: 0;
-  min-height: 100%;
-  height: 100%;
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
-  gap: var(--ui-section-gap);
-  padding: var(--ui-page-gutter);
-  background: transparent;
-  color: var(--application-text);
-  font-family: var(--application-font-family);
+  gap: var(--ds-space-3);
+  font-family: var(--ds-font-family);
+  color: var(--ds-color-fg-4);
 }
 
-.ui-page-layout[data-page-layout="split"] [data-region="split"] {
+:where([data-page-mode="SPLIT"], [data-page-layout="split"]) [data-layout-part="split-surface"] {
   min-width: 0;
-  min-height: 0;
   display: grid;
-  grid-template-columns: var(--ui-sidebar-list-width) minmax(0, 1fr);
-  gap: 0;
-  overflow: hidden;
-  background: var(--application-surface);
-}
-
-.ui-page-layout[data-page-layout="split"] [data-region="sidebar"],
-.ui-page-layout[data-page-layout="split"] [data-region="main"] {
-  min-width: 0;
-  min-height: 0;
-}
-
-.ui-page-layout[data-page-layout="split"] [data-region="sidebar"] {
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
-  gap: var(--application-space-3);
-  padding: var(--application-space-3);
-  border-right: var(--ui-divider-default);
+  grid-template-columns: 360px minmax(0, 1fr);
+  background: var(--ds-color-bg-1);
+  border: 1px solid var(--ds-color-bg-5);
+  border-radius: var(--ds-radius-12);
   overflow: hidden;
 }
 
-.ui-page-layout[data-page-layout="split"] [data-region="main"] {
-  display: grid;
-  align-content: start;
-  gap: var(--ui-section-gap);
-  padding: var(--application-space-3);
-  overflow: auto;
-}
-
-.ui-page-layout[data-page-layout="split"][data-layout-variant="workspace"] [data-region="main"] {
-  grid-template-rows: auto minmax(0, 1fr);
-}
-
-.ui-page-layout[data-page-layout="split"][data-layout-variant="locator-presentation"] [data-region="main"],
-.ui-page-layout[data-page-layout="split"][data-layout-variant="master-detail"] [data-region="main"],
-.ui-page-layout[data-page-layout="split"][data-layout-variant="master-summary"] [data-region="main"],
-.ui-page-layout[data-page-layout="split"][data-layout-variant="master-chart"] [data-region="main"],
-.ui-page-layout[data-page-layout="split"][data-layout-variant="master-timeline"] [data-region="main"] {
-  grid-template-rows: auto auto minmax(0, 1fr);
-}
-
-.ui-page-layout[data-page-layout="split"] [data-content-presentation] {
+:where([data-page-mode="SPLIT"], [data-page-layout="split"]) [data-layout-part="left-sidebar"] {
   min-width: 0;
-  min-height: 0;
+  padding: var(--ds-space-3);
+  background: var(--ds-color-bg-1);
+  border-right: 1px solid var(--ds-color-bg-5);
+  overflow-y: auto;
 }
 
+:where([data-page-mode="SPLIT"], [data-page-layout="split"]) [data-layout-part="right-content"] {
+  min-width: 0;
+  padding: var(--ds-space-3);
+  background: var(--ds-color-bg-1);
+}
 
-/* Below the formal 1024px desktop minimum, retain access rather than compressing
-   both panes below readable widths. This is a safety fallback, not a mobile layout. */
-@media (max-width: 900px) {
-  .ui-page-layout[data-page-layout="split"] {
-    height: auto;
+:where([data-page-mode="SPLIT"], [data-page-layout="split"]) [data-layout-part="right-controls"] {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+}
+
+:where([data-page-mode="SPLIT"], [data-page-layout="split"]) [data-layout-part="data-display"] {
+  min-width: 0;
+}
+
+@media (max-width: 1180px), (max-height: 720px) {
+  :where([data-page-mode="SPLIT"], [data-page-layout="split"]) {
+    gap: var(--ds-space-2);
   }
 
-  .ui-page-layout[data-page-layout="split"] [data-region="split"] {
-    grid-template-columns: 1fr;
-    overflow: visible;
+  :where([data-page-mode="SPLIT"], [data-page-layout="split"]) [data-layout-part="split-surface"] {
+    grid-template-columns: 300px minmax(0, 1fr);
   }
 
-  .ui-page-layout[data-page-layout="split"] [data-region="sidebar"] {
-    border-right: 0;
-    border-bottom: var(--ui-divider-default);
+  :where([data-page-mode="SPLIT"], [data-page-layout="split"]) [data-layout-part="left-sidebar"],
+  :where([data-page-mode="SPLIT"], [data-page-layout="split"]) [data-layout-part="right-content"] {
+    padding: var(--ds-space-2);
   }
 }
