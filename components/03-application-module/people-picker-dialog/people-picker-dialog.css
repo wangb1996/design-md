@@ -1,13 +1,38 @@
 @import "../../../01-设计Token.css";
 
-/* people-picker-dialog / application-module documentation contract */
+/* Derived / Non-normative. Normative owner: people-picker-dialog.md */
+
 :where([data-component-id="people-picker-dialog"]) {
-  --component-token-01: var(--application-elevated);
-  --component-token-02: var(--application-text);
-  --component-token-03: var(--application-muted);
-  --component-token-04: var(--application-border);
-  --component-token-05: var(--application-accent);
-  --component-token-06: var(--ds-radius-20);
-  font-family: var(--application-font-family);
-  color: var(--application-text);
+  min-width: 0;
+  display: grid;
+  gap: var(--ds-space-3);
+  padding: var(--ds-space-4);
+  border: 1px solid var(--ds-color-bg-5);
+  border-radius: var(--ds-radius-20);
+  background: var(--ds-color-bg-1);
+  color: var(--ds-color-fg-4);
+  font-family: var(--ds-font-family);
+  font-size: var(--ds-font-size-14);
+  line-height: var(--ds-line-height-20);
+}
+
+:where([data-component-id="people-picker-dialog"] [data-component-part="people-list"]) {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+:where([data-component-id="people-picker-dialog"] [data-component-part="person-item"]) {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  padding: var(--ds-space-2);
+  border-radius: var(--ds-radius-12);
+}
+
+:where([data-component-id="people-picker-dialog"] [data-component-part="person-item"]:hover) {
+  background: var(--ds-color-bg-3);
+}
+
+:where([data-component-id="people-picker-dialog"] [data-component-part="person-item"][aria-selected="true"]) {
+  color: var(--ds-color-blue-2);
 }
