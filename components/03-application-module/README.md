@@ -1,77 +1,110 @@
-# Application Module 应用模块组件索引
+# Application Module / v2.0
 
 > System Layer：`application-module`  
-> 项目仓库：`songluo-ctyl/SupervisionPlatform`  
-> Catalog：`apps/web/src/features/ui-component-center/data/productionComponentCatalog.js`  
-> 本次目录复核基线：`32c20377d947425c223b1da2c7c9c7efb9f935bc`
+> 状态：Normative / v2.0.0-draft  
+> Foundation Token：`../../01-设计Token.md`
 
-Application Module 是由 Foundation / Application Atomic 组合形成的**受控产品结构组件**。当前项目 Catalog 正式登记 **24 个模块组件**，本次增量复核未改变 Module 数量或目录。本层只依据 `productionComponentCatalog` 与组件源码/测试同步，不读取项目中的页面类型、模板或内容架构数据。
+Application Module 由 Foundation / Application Atomic 组合形成稳定应用结构，仍属于 Component Layer，不负责页面空间组织。
 
-## 1. 当前组件
+## 典型组件域
 
-### top-navigation / 最顶部导航（1）
-- `top-navigation-primary-bar`
+```text
+Navigation
+├─ top-navigation-primary-bar
+├─ application-primary-navigation
+├─ application-secondary-navigation
+└─ application-module-switcher
 
-### workbench-sidebar / 工作台左侧菜单（1）
-- `global-sidebar`
+Page Content
+├─ application-page-header
+├─ application-query-toolbar
+├─ application-data-display
+├─ application-page-layout-container
+├─ application-split-list-sidebar
+├─ application-filter-list
+├─ application-record-list
+├─ list-batch-action-bar
+├─ application-detail-drawer
+├─ application-form-dialog
+└─ application-record-detail-body
 
-### collaboration-workbench / 协同工作台（4）
-- `people-picker-dialog`
-- `contacts-collaboration-workspace`
-- `schedule-collaboration-workspace`
-- `files-collaboration-workspace`
+Statistics
+├─ application-metric-strip
+├─ application-metric-trend
+├─ application-metric-chart
+├─ application-metric-primary-secondary
+└─ application-metric-status
 
-### application-primary-navigation / 应用一级导航（1）
-- `application-primary-navigation`
+Other Modules
+├─ application-global-action-panel
+├─ global-sidebar
+├─ people-picker-dialog
+└─ collaboration workspaces
+```
 
-### application-secondary-navigation / 应用二级导航（2）
-- `application-secondary-navigation`
-- `application-module-switcher`
+实际可生成能力以当前目录中的 Normative MD 为准，不依赖外部 Catalog 数量作为生成条件。
 
-### application-overlays / 应用反馈与浮层（1）
-- `application-global-action-panel`
+## Module 判定
 
-### application-lists / 应用列表（2）
-- `application-record-list`
-- `list-batch-action-bar`
+Module 通常满足：
 
-### application-statistics / 应用数据统计（5）
-- `application-metric-strip` — basic
-- `application-metric-trend` — trend
-- `application-metric-chart` — chart
-- `application-metric-primary-secondary` — primary-secondary
-- `application-metric-status` — status
+- 组合多个 Atomic / Foundation 能力形成稳定结构；
+- 对内部顺序、状态协作或动作归属有明确合同；
+- 可作为多个业务界面的整块能力复用；
+- 调用方不得复制内部结构后自行改写 Owner 事实。
 
-### application-content-components / 应用内容组件（7）
-- `application-page-header`
-- `application-split-list-sidebar`
-- `application-query-toolbar`
-- `application-filter-list`
-- `application-detail-drawer`
-- `application-form-dialog`
-- `application-record-detail-body`
+页面结构仍由 `../../03-页面布局/` 持有。
 
-## 2. Module 判定
+## v2 Token 规则
 
-Module 通常满足以下一项或多项：
+Normative MD 只引用 Foundation Token：
 
-- 组合多个原子能力形成完整任务结构；
-- 对内部区域顺序、状态协作或动作归属有稳定合同；
-- 可以作为多个业务界面的整块能力直接复用；
-- 由 shared/widget/feature Owner 维护，不允许调用方复制内部结构。
+```text
+font.*
+line.height.*
+space.*
+radius.*
+color.neutral.*
+color.blue.*
+color.green.*
+color.orange.*
+color.red.*
+```
 
-Module 仍然属于 Component Layer；页面空间组织继续由 `03-页面布局/` 独立维护。
+统一写法：
 
-## 3. 本次增量变化
+```text
+<Token ID> (<resolved value>)
+```
 
-当前 Production 分层仍为 **7 Atomic + 24 Module = 31 个正式 Production Component**。本次不迁移、不重建任何 Module，只同步与当前基础组件所有权有关的现有合同：例如 `ApplicationQueryToolbar` 中的查询组合继续复用 Atomic `SearchField`，模块负责业务提交、清除、筛选和动作编排，不重新定义 SearchField 的视觉外壳。
+Module 自己的局部几何直接登记，例如：
 
-## 4. 文件规则
+```text
+Drawer width = 680px
+Toolbar control height = 32px
+Tab indicator = 2px
+Metric icon box = 36px
+```
+
+这些局部数值不得重新包装成 Foundation Token。
+
+禁止：
+
+```text
+--application-*
+--ui-*
+application-default-*
+外部源码/Catalog/测试文件作为生成事实源
+```
+
+Derived CSS 只消费根 `01-设计Token.css` 的 `--ds-*` mirror 和 Owner 已登记的局部几何。
+
+## 文件合同
 
 ```text
 <component-id>/
-├─ <component-id>.md
-└─ <component-id>.css
+├─ <component-id>.md      # Normative
+└─ <component-id>.css     # Derived / Non-normative（如存在）
 ```
 
-每个 Module 只保留当前这一份 MD + CSS 合同。同步只更新现有文件，不删除、不重建、不创建副本。MD 必须记录 `system_layer: application-module`、Catalog Category、项目源码与维护边界；CSS 只维护规范合同并消费正式 Token。
+v2 Ready MD 至少登记 Anatomy、Reference DOM、Interaction、Foundation Token mapping、Local Geometry、Responsive、A11y 和 Acceptance。
