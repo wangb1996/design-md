@@ -2,58 +2,128 @@
 component_id: search-field
 system_layer: application-atomic
 category: entry-components
-repository_commit: 32c20377d947425c223b1da2c7c9c7efb9f935bc
+spec_version: v2.0.0-draft
 ---
 
 # 搜索框 / SearchField
 
-## 1. 组件定位
+## 1. 定位
 
-基于 InputGroup 的共享紧凑搜索入口，是普通文本检索输入外壳的 Application Atomic Owner。统一搜索图标、受控值、可访问名称、工作栏尺寸、圆角和 focus 视觉；上层 Module / Page 只负责业务查询语义和布局。
+SearchField 是普通文本检索的共享紧凑输入外壳，统一搜索图标、输入框、可访问名称、尺寸、圆角和 Focus 反馈。上层 Module / Page 只负责搜索作用域、提交时机和查询数据。
 
-## 2. 项目来源
+---
 
-- Catalog：`apps/web/src/features/ui-component-center/data/productionComponentCatalog.js`
-- 源码：`apps/web/src/shared/ui/common/SearchField.jsx`
-- 样式：`apps/web/src/shared/ui/common/SearchField.module.css`
-- 基础输入：`apps/web/src/components/ui/input-group.tsx`
-- 合同：`apps/web/src/shared/ui/common/searchFieldContract.test.mjs`
-- Owner：`shared/ui/common`
-- 同步提交：`32c20377`
+## 2. Anatomy
 
-## 3. Props 合同
+```text
+SearchField
+├─ Search Icon
+├─ Input
+└─ Clear Action (conditional)
+```
 
-- `value?: string`
-- `onChange(event)` / 当前生产适配所需的受控查询回调
-- `placeholder?: string`
-- `ariaLabel: string`
-- `inputProps` 透传普通搜索输入属性
-- **不提供 `variant`**；当前 SearchField 只保留一个紧凑工作栏形态。
+Reference DOM：
 
-## 4. 视觉合同
+```html
+<label data-component-id="search-field" data-state="default">
+  <span data-component-part="search-icon" aria-hidden="true"></span>
+  <input data-component-part="input" type="search" />
+  <button data-component-part="clear" type="button" aria-label="清除搜索"></button>
+</label>
+```
 
-- 最小高度：32px。
-- 圆角：`--ds-radius-16`。
-- idle / hover 使用当前 application text 的低强度中性混合反馈。
-- focus-within 使用当前 `--application-surface`、`--application-accent` 边界与同源轻量 ring。
-- 输入 control 本身不再叠加第二个外部矩形 focus ring；focus 由 SearchField 外壳统一表达。
-- 颜色从当前 `--application-accent / surface / text / muted` 语义直接解析，不在页面建立私有色值或第二套主题回退链。
+`Clear Action` 仅在有值且产品允许清除时渲染；不存在时不留占位。
 
-## 5. 交互合同
+---
 
-- 支持受控与非受控输入；
-- 统一紧凑工作栏 hover 与 focus 状态；
-- 组件不持有业务过滤状态；
-- 查询提交策略由所属 Module / feature 决定；
-- 不提供 expandable / collapsed 等历史搜索变体。
+## 3. Foundation Token 映射
 
-## 6. 使用边界
+| 语义 | Foundation Token | Value |
+| --- | --- | --- |
+| Font | `font.family.default` | PingFang SC / Microsoft YaHei / Arial / sans-serif |
+| Text | `color.neutral.fg.4` | #282722 |
+| Placeholder / muted | `color.neutral.fg.2` | #878682 |
+| Surface | `color.neutral.bg.1` | #FFFFFF |
+| Border | `color.neutral.bg.5` | #DAD9D3 |
+| Hover surface | `color.neutral.bg.3` | #F2F2EF |
+| Focus / accent | `color.blue.2` | #0071E3 |
+| Body | `font.size.14 / line.height.20` | 14 / 20px |
+| Horizontal padding | `space.3` | 12px |
+| Internal gap | `space.1` | 4px |
+| Radius | `radius.16` | 16px |
 
-- 普通文本搜索统一复用 SearchField，不直接用原始 `input / Input` 复制搜索外壳。
-- `ApplicationSearchField` 只负责把 SearchField 放入应用工具栏，并可拥有宽度、flex 与高度等布局约束；不得覆盖 SearchField 的颜色、边框、圆角、背景或 focus 视觉。
-- `ApplicationQuerySearchControl` 只负责记录查询的提交、清除和按钮组合；不得复制 SearchField 输入外壳。
-- 页面可以决定搜索作用域、提交时机和查询数据，但不重新设计 SearchField。
+---
 
-## 7. 当前使用场景
+## 4. Local Geometry
 
-项目当前合同覆盖消息、日程、人员与组织、文件、工具/工具市场等普通检索入口。新增同类入口应优先复用本组件。
+以下值属于 SearchField Owner：
+
+```text
+height = 32px
+search icon = 16px
+clear action hit box = 24px
+border = 1px
+focus ring = 2px
+```
+
+只保留一个紧凑工作栏形态，不提供 expandable / collapsed / large 等未登记 Variant。
+
+---
+
+## 5. States
+
+```text
+default
+hover
+focus-within
+disabled
+has-value
+```
+
+- Default：白色 Surface + 1px Border；
+- Hover：使用 `color.neutral.bg.3 (#F2F2EF)` 作为中性反馈，不改变布局；
+- Focus-within：Border 使用 `color.blue.2 (#0071E3)`，并显示 2px 同色 Focus ring；
+- Disabled：保留结构，不允许提交；文字/图标使用弱化中性色，具体透明度不得通过未登记全局 alias 隐式决定；
+- Input 本身不再绘制第二个外部矩形 Focus ring。
+
+---
+
+## 6. 交互合同
+
+- 支持受控或非受控 value；
+- 输入变化只更新输入值；
+- SearchField 不决定“实时搜索还是提交搜索”；
+- 页面标准查询默认由所属 Query Module 在 Enter 或明确搜索动作时提交；
+- Clear Action 仅负责清空输入并向上层回传清除语义；
+- SearchField 不保存业务 Filter 状态。
+
+---
+
+## 7. 使用边界
+
+- 普通文本搜索复用 SearchField，不复制第二套搜索输入外壳；
+- 上层 Module 可以控制宽度、flex 和摆放位置，但不得重新设计 SearchField 的 Surface、Border、Radius 或 Focus；
+- SearchField 不承载筛选、排序、Page Mode 或 Business View；
+- 页面不得使用 `--application-* / --ui-*` 重新覆盖本组件。
+
+---
+
+## 8. 响应式与 A11y
+
+- Compact 下仍保持 32px 高度和 14px Body；
+- 宽度由父容器约束，Input 使用 `min-width: 0`；
+- 200% zoom 下输入、清除按钮和 Focus ring 可访问；
+- 必须有可访问名称，可由可见 Label 或 `aria-label` 提供；
+- Search Icon 为装饰时使用 `aria-hidden="true"`。
+
+---
+
+## 9. 验收
+
+- [ ] 仅使用 Foundation Token + 本地几何即可还原；
+- [ ] 高度 32px、Radius 16px；
+- [ ] Body 14/20px；
+- [ ] Hover 为中性反馈；
+- [ ] Focus-within 使用 blue.2；
+- [ ] 不存在 `--application-* / --ui-*` Normative 依赖；
+- [ ] 不需要外部源码才能确定组件。
