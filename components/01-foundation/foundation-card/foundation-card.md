@@ -2,61 +2,44 @@
 component_id: foundation-card
 system_layer: foundation
 category: data-content-layout
-repository_commit: 32c20377d947425c223b1da2c7c9c7efb9f935bc
+spec_version: v2.0.0-draft
 ---
 
 # Card / 卡片
 
-## 1. 组件定位
+## 1. 定位
 
-- **类型**：基础组件（Foundation）
-- **仓库登记状态**：已接入
-- **目录分类**：数据、内容与布局
-- **用途**：可独立阅读、重复出现或需要内容分组时使用的基础内容表面；`apps/web/src/components/ui/card.tsx` 是 Card 基础视觉的唯一 Owner。
+基础内容 Surface Primitive，用于可独立阅读、重复出现或需要明确内容分组的区域。Card 持有自身 Surface、Border、Radius 与两档内部密度；业务内容、网格位置和交互由上层 Owner 持有。
 
-## 2. 仓库来源
+## 2. Foundation Token 映射
 
-- 组件目录来源：`apps/web/src/features/ui-component-center/data/foundationComponentCatalog.js`
-- 组件源码：`apps/web/src/components/ui/card.tsx`
-- 生产主题来源：`apps/web/index.css`
-- 同步提交：`32c20377`
+| 语义 | Foundation Token | Value |
+| --- | --- | --- |
+| Font | `font.family.default` | default |
+| Surface | `color.neutral.bg.1` | #FFFFFF |
+| Text | `color.neutral.fg.4` | #282722 |
+| Description | `color.neutral.fg.2` | #878682 |
+| Border | `color.neutral.bg.5` | #DAD9D3 |
+| Default density | `space.4` | 16px |
+| Small density | `space.3` | 12px |
+| Radius | `radius.16` | 16px |
 
-> 本地 `foundation-card.css` 是规范 CSS，不复制仓库 Tailwind/shadcn 实现；它只声明本组件允许消费的 Design Token。
+## 3. Variants / Local Contract
 
-## 3. Design Token
+只注册两档密度：
 
-当前生产 Catalog 的 Card 合同重点为：
+```text
+default → 16px internal rhythm
+sm      → 12px internal rhythm
+```
 
-- `--card` / `--card-foreground` — shadcn 兼容语义，最终由 Foundation 主题解析
-- `--ds-space-4` — default 密度的 16px 内容与分区节奏
-- `--ds-space-3` — sm 密度的 12px 内容与分区节奏
-- `--ds-radius-16` — 两档密度统一圆角
+两档统一使用 16px Radius。Card 默认**没有装饰性阴影**；信息层级不得依赖默认漂浮效果。
 
-本地规范 CSS 使用对应的 `--ds-color-surface / --ds-color-text` 等 Foundation 语义表达主题关系，不复制 shadcn 映射层。
+结构可包含：`Header / Title / Description / Action / Content / Footer`。未使用的分区不保留空位。
 
-## 4. Props 与状态
+## 4. Boundary
 
-- 主导出：`Card`
-- 结构导出：`CardHeader / CardTitle / CardDescription / CardAction / CardContent / CardFooter`
-- `size: 'default' | 'sm'`
-- `className` 只用于补充网格、宽高、内容排列与真实业务状态，不用于重定义 Card 表面、圆角、阴影或内部间距。
-- 状态：`default`、`sm`、`with-action`、`with-footer`。
-
-## 5. 稳定视觉合同
-
-- default：使用 16px 间距节奏。
-- sm：使用 12px 间距节奏。
-- 两档都使用 `--ds-radius-16`。
-- Card 默认**不制造装饰性阴影**；信息层级不依赖默认漂浮效果。
-- Card 的基础表面、内部 padding 与分区间距由组件自身拥有，业务 CSS 不应重新换皮。
-
-## 6. 使用边界
-
-- Card 用于真实的重复业务内容表面或独立可阅读内容分组。
-- 普通记录列表、表格壳、页面 Canvas 和简单布局块不应为了“卡片感”机械包裹 Card；应继续使用各自正确的共享列表/表面或布局结构。
-- 业务页面可以控制 Card 的网格位置、跨度、宽高、点击行为与真实状态，但不得重定义其基础颜色、圆角、阴影、边框和内部节奏。
-- 基础组件不持有业务权限、路由和数据口径。
-
-## 7. 交互规范
-
-Card 本身不强制业务交互。若 Card 被业务定义为可点击对象，应由调用方补充真实的可访问语义、键盘行为与状态；不要仅通过 hover 装饰暗示不存在的交互。
+- Card 本身不强制可点击；如果业务把整卡定义为动作，调用方必须补充真实键盘与可访问语义；
+- 普通 Table、Canvas 或简单布局块不应为了“卡片感”机械包裹 Card；
+- 业务页面可以控制 Card 的布局位置、跨度与内容，但不得重定义其基础 Surface、Radius、Border 或内部 density；
+- 禁止使用 `--card`、`--card-foreground`、`--ds-color-surface / text / text-secondary / border` 等实现/旧 alias 作为 v2 正式合同。
