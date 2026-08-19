@@ -2,54 +2,39 @@
 component_id: foundation-resizable
 system_layer: foundation
 category: data-content-layout
-repository_commit: e67d2387539a07c08766c493885d0ac52bd489c3
+spec_version: v2.0.0-draft
 ---
 
 # ResizablePanelGroup / 可调整面板
 
-## 1. 组件定位
+## 1. 定位
 
-- **类型**：基础组件（Foundation）
-- **仓库登记状态**：已接入
-- **目录分类**：数据、内容与布局
-- **用途**：可调整面板的 shadcn/ui 基础实现，作为原子组件与业务模块的可复用底座。
+基础可调整分区 Primitive，负责 Panel Group、Panel 与 Resize Handle 的拖动、键盘调节和基础焦点状态。初始比例、最小/最大尺寸和业务布局语义由上层 Owner 持有。
 
-## 2. 仓库来源
+## 2. Foundation Token 映射
 
-- 组件目录来源：`apps/web/src/features/ui-component-center/data/foundationComponentCatalog.js`
-- 组件源码：`apps/web/src/components/ui/resizable.tsx`
-- 生产样式来源：`apps/web/index.css`、`apps/web/styles/13-shadcn-adapter.css`
-- 同步提交：`e67d238`
+| 语义 | Foundation Token | Value |
+| --- | --- | --- |
+| Divider / handle | `color.neutral.bg.5` | #DAD9D3 |
+| Handle hover | `color.neutral.bg.3` | #F2F2EF |
+| Handle text / icon | `color.neutral.fg.3` | #53534E |
+| Focus / dragging cue | `color.blue.2` | #0071E3 |
+| Handle radius | `radius.8` | 8px |
+| Internal control gap | `space.1` | 4px |
 
-> 本地 `foundation-resizable.css` 是规范 CSS，不复制仓库 Tailwind/shadcn 实现；它只声明本组件允许消费的 Design Token。
+## 3. Local Geometry / Interaction
 
-## 3. Design Token
+```text
+default divider thickness = 1px
+```
 
-- `--ds-color-surface`
-- `--ds-color-text`
-- `--ds-color-text-secondary`
-- `--ds-color-border`
-- `--ds-radius-16`
+- Panel size 由调用方以比例、最小值、最大值等显式配置；
+- 拖动 Resize Handle 只改变当前 Panel Group 的局部尺寸；
+- Handle 必须支持键盘调节和可访问 separator 语义；
+- Focus / dragging 使用 blue.2，不改变 Divider 的基础几何。
 
-规则：基础组件优先读取 `--ds-*` Foundation Token；业务页面不得在组件外重新定义其颜色、字体、间距或圆角。
+## 4. Boundary
 
-## 4. 组成与状态
-
-- 主导出：`ResizablePanelGroup`
-- 源模块：`resizable.tsx`
-- 常见状态：默认、hover/focus、active/open、disabled；具体状态以生产源码可用能力为准。
-
-## 5. 使用边界
-
-- 基础组件只提供通用 UI 能力，不持有业务权限、业务路由和业务数据口径。
-- 业务侧需要更稳定的产品语义时，应优先使用已登记的 `application-atomic` 组件，而不是在页面内重复封装。
-
-## 6. 交互规范
-
-- 内容和数据状态由父级驱动。
-- 纯展示组件不自行持有业务状态。
-
-## 7. 使用场景建议
-
-- 用于承载内容、组织布局或呈现数据。
-- 只有在上层没有对应 `application-atomic` 语义组件时，才直接组合 Foundation 组件。
+- Resizable 不决定 SPLIT Page Mode 的 Sidebar 宽度或业务区域结构；这些值仍由对应 Layout Owner 持有；
+- Panel min/max、默认比例属于调用组件/布局合同，不提升为 Foundation Token；
+- 禁止使用已删除的 `--ds-color-surface / text / text-secondary / border` 等旧 alias。
