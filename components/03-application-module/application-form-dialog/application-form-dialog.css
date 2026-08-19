@@ -1,16 +1,69 @@
 @import "../../../01-设计Token.css";
 
-/* application-form-dialog / application-module documentation contract */
+/* Derived / Non-normative. Normative owner: application-form-dialog.md */
+
 :where([data-component-id="application-form-dialog"]) {
-  --component-token-01: var(--application-elevated);
-  --component-token-02: var(--application-text);
-  --component-token-03: var(--application-muted);
-  --component-token-04: var(--application-border);
-  --component-token-05: var(--application-accent);
-  --component-token-06: var(--application-form-dialog-width-small);
-  --component-token-07: var(--application-form-dialog-width-large);
-  --component-token-08: var(--ds-radius-12);
-  --component-token-09: var(--ds-radius-20);
-  font-family: var(--application-font-family);
-  color: var(--application-text);
+  width: min(720px, calc(100vw - 2 * var(--ds-space-4)));
+  max-height: calc(100vh - 2 * var(--ds-space-4));
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  border: 1px solid var(--ds-color-bg-5);
+  border-radius: var(--ds-radius-20);
+  background: var(--ds-color-bg-1);
+  color: var(--ds-color-fg-4);
+  font-family: var(--ds-font-family);
+}
+
+:where([data-component-id="application-form-dialog"][data-size="large"]) {
+  width: min(960px, calc(100vw - 2 * var(--ds-space-4)));
+}
+
+:where([data-component-id="application-form-dialog"] [data-component-part="header"]),
+:where([data-component-id="application-form-dialog"] [data-component-part="content"]),
+:where([data-component-id="application-form-dialog"] [data-component-part="actions"]) {
+  padding: var(--ds-space-4);
+}
+
+:where([data-component-id="application-form-dialog"] [data-component-part="header"]) {
+  border-bottom: 1px solid var(--ds-color-bg-5);
+}
+
+:where([data-component-id="application-form-dialog"] [data-component-part="content"]) {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+:where([data-component-id="application-form-dialog"] [data-component-part="field-grid"]) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ds-space-3);
+}
+
+:where([data-component-id="application-form-dialog"][data-size="large"] [data-component-part="field-grid"]) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+:where([data-component-id="application-form-dialog"] [data-component-part="actions"]) {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--ds-space-2);
+  border-top: 1px solid var(--ds-color-bg-5);
+}
+
+@media (max-width: 1180px), (max-height: 720px) {
+  :where([data-component-id="application-form-dialog"]),
+  :where([data-component-id="application-form-dialog"][data-size="large"]) {
+    width: min(720px, calc(100vw - 2 * var(--ds-space-2)));
+    max-height: calc(100vh - 2 * var(--ds-space-2));
+  }
+
+  :where([data-component-id="application-form-dialog"] [data-component-part="header"]),
+  :where([data-component-id="application-form-dialog"] [data-component-part="content"]),
+  :where([data-component-id="application-form-dialog"] [data-component-part="actions"]) {
+    padding: var(--ds-space-3);
+  }
+
+  :where([data-component-id="application-form-dialog"][data-size="large"] [data-component-part="field-grid"]) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
