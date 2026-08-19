@@ -1,28 +1,41 @@
 # Embedded 集成模式
 
 > `integrationMode = EMBEDDED`  
-> 本文件描述外部系统/微前端/受控子应用的承载方式，**不属于 Page Type，也不属于 Page Layout**。
+> 状态：Normative / v2.0.0-draft  
+> Foundation Token：`../../01-设计Token.md`
 
-## 1. 集成变体
+---
+
+## 1. 定位
+
+Embedded 描述外部系统、微前端或受控子应用的承载方式。
+
+它不属于 Page Type，也不属于 Page Mode。
+
+---
+
+## 2. 集成变体
 
 | integrationVariant | 中文名 | 宿主保留内容 | 适用场景 |
 | --- | --- | --- | --- |
-| `framed` | 框架内嵌 | Shell + Page Context | 外部页面需保留当前应用上下文 |
+| `framed` | 框架内嵌 | Shell + Host Context | 外部内容需保留当前应用上下文 |
 | `full-canvas` | 画布全占 | Shell | 被嵌内容需要完整 Content Canvas |
-| `bridged` | 桥接内嵌 | Shell + 可选 Page Context | 微前端/受控子应用与宿主交换 route/auth/theme/events |
+| `bridged` | 桥接内嵌 | Shell + 可选 Host Context | 子应用与宿主交换 route/auth/theme/events |
 
-## 2. 结构
+---
 
-### `framed`
+## 3. 结构
+
+### framed
 
 ```text
 Shell
 Content Canvas
-├─ Page Context
+├─ Host Context
 └─ Embedded Surface
 ```
 
-### `full-canvas`
+### full-canvas
 
 ```text
 Shell
@@ -30,7 +43,7 @@ Content Canvas
 └─ Embedded Surface (fills canvas)
 ```
 
-### `bridged`
+### bridged
 
 ```text
 Shell
@@ -41,20 +54,67 @@ Content Canvas
 Host Bridge: route / auth / theme / events / error
 ```
 
-## 3. 与 Page Type / Page Layout 的关系
+---
 
-- 被承载内容仍有自己的业务语义，宿主不得因为“嵌入”而把 `pageType` 改成 Embedded。
-- `full-canvas` 可以直接占据 Canvas，不再套原生 Page Layout。
-- `framed / bridged` 如果宿主还有原生页面区域，应由宿主声明对应 `pageLayout`；Embedded 只负责嵌入 Surface。
+## 4. Foundation Token 映射
 
-## 4. 约束
+宿主只负责 Embedded 外部容器视觉。
 
-- 不允许同时出现宿主和被嵌页面的两套主导航。
-- 必须明确滚动 owner：宿主滚动或内嵌滚动二选一为主。
-- 加载失败、无权限、跨域/鉴权失败必须由宿主提供可恢复状态。
-- `bridged` 优先同步 Design Token 语义，而不是让子应用硬编码宿主颜色。
-- 返回、刷新、深链接必须恢复被嵌应用的稳定 route/state。
+| 语义 | Foundation Token | Value |
+| --- | --- | --- |
+| Host / Surface gap | `space.3` | 12px |
+| Compact gap | `space.2` | 8px |
+| Embedded Surface | `color.neutral.bg.1` | #FFFFFF |
+| Canvas / subtle background | `color.neutral.bg.3` | #F2F2EF |
+| Border | `color.neutral.bg.5` | #DAD9D3 |
+| Primary text | `color.neutral.fg.4` | #282722 |
+| Secondary text | `color.neutral.fg.3` | #53534E |
+| Surface radius | `radius.12` | 12px |
+| Body | `font.size.14 / line.height.20` | 14 / 20px |
 
-## 全局视口适配继承
+子应用自己的视觉系统不由宿主强制覆盖；如果要求视觉统一，必须通过明确的 bridge/theme contract 传递基础值或语义映射，而不是依赖外部项目默认 CSS。
 
-Embedded 同样继承 `../06-基础通用规范/01-视口适配/视口适配.md`。1024×576 下必须继续明确“宿主滚动”或“内嵌内容滚动”的唯一主责任；不得因为空间不足同时启用父页面和内嵌区域的无约束双纵向滚动，也不得通过 iframe / 内容整体缩放替代正式适配。
+---
+
+## 5. 与 Page Type / Page Mode 的关系
+
+- 被承载内容仍保留自己的业务语义；宿主不得因为“嵌入”把 `pageType` 改成 Embedded；
+- `full-canvas` 可直接占据 Canvas，不要求再套 LIST/CARD 等原生 Page Mode；
+- `framed / bridged` 如果宿主还包含原生页面区域，由宿主自己的 Page Type / Page Mode 或特殊结构资产定义；
+- Embedded 只负责嵌入 Surface 与宿主桥接。
+
+---
+
+## 6. 交互与状态
+
+必须明确：
+
+- 主滚动 Owner：宿主或内嵌内容二选一为主；
+- Loading / Error / No Permission / Auth Failure 的宿主反馈；
+- route 同步边界；
+- Back / Refresh / Deep Link 恢复策略；
+- bridge 断开后的可恢复行为。
+
+禁止宿主和被嵌页面同时出现两套主导航。
+
+---
+
+## 7. 响应式
+
+读取 `../06-基础通用规范/01-视口适配/视口适配.md`。
+
+- Standard gap：`space.3 (12px)`；
+- Compact gap：`space.2 (8px)`；
+- 1024×576 下必须保持唯一主纵向 Scroll Owner；
+- 不通过 iframe / 内容整体 scale 替代正式适配；
+- 浏览器 200% zoom 下宿主操作与错误恢复入口仍可访问。
+
+---
+
+## 8. 禁止事项
+
+- 禁止声明 `pageLayout` 作为新的运行时认知字段；
+- 禁止引用 `--application-* / --ui-*` 作为 Normative Token；
+- 禁止依赖外部项目路径/源码来决定 Embedded 容器视觉；
+- 禁止宿主和子应用无约束双纵向滚动；
+- 禁止用整页 scale 适配。
