@@ -1,22 +1,35 @@
-@import "../../01-设计Token.css";
+@import "../../../01-设计Token.css";
 
-.ui-page-layout[data-page-layout="detail"] {
+/* Derived / Non-normative. Normative owner: 独立详情布局.md */
+
+:where([data-structure-asset="independent-detail"], [data-page-layout="detail"]) {
   min-width: 0;
   min-height: 100%;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
-  gap: var(--ui-section-gap);
-  padding: var(--ui-page-gutter);
-  background: transparent;
-  color: var(--application-text);
-  font-family: var(--application-font-family);
+  gap: var(--ds-space-3);
+  padding: var(--ds-space-3);
+  color: var(--ds-color-fg-4);
+  font-family: var(--ds-font-family);
 }
 
-.ui-page-layout[data-page-layout="detail"] [data-region="detail-surface"] {
+:where([data-structure-asset="independent-detail"], [data-page-layout="detail"]) [data-region="detail-surface"] {
   min-width: 0;
   min-height: 0;
   overflow: auto;
-  border: var(--ui-border-default);
+  padding: var(--ds-space-4);
+  border: 1px solid var(--ds-color-bg-5);
   border-radius: var(--ds-radius-16);
-  background: var(--application-surface);
+  background: var(--ds-color-bg-1);
+}
+
+@media (max-width: 1180px), (max-height: 720px) {
+  :where([data-structure-asset="independent-detail"], [data-page-layout="detail"]) {
+    gap: var(--ds-space-2);
+    padding: var(--ds-space-2);
+  }
+
+  :where([data-structure-asset="independent-detail"], [data-page-layout="detail"]) [data-region="detail-surface"] {
+    padding: var(--ds-space-3);
+  }
 }
