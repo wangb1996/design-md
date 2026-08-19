@@ -1,69 +1,86 @@
 @import "../01-设计Token.css";
-@import "../components/02-application-atomic/top-navigation-primary-bar/top-navigation-primary-bar.css";
-@import "../components/02-application-atomic/application-primary-navigation/application-primary-navigation.css";
-@import "../components/02-application-atomic/application-secondary-navigation/application-secondary-navigation.css";
 
-/* Application Outer Shell - controls only fixed-region stacking. */
+/*
+ * Derived / Non-normative Reference CSS
+ * Normative owners:
+ * - 01-设计Token.md
+ * - 02-应用外层框架/应用外层框架.md
+ */
 
 .ui-application-shell {
-  width: 100vw;
+  min-width: 1024px;
+  min-height: 576px;
   height: 100vh;
-  min-width: var(--ui-viewport-min-width);
-  min-height: var(--ui-viewport-min-height);
-  position: relative;
-  overflow: hidden;
-  background: var(--application-canvas);
-  color: var(--application-text);
-  font-family: var(--application-font-family);
+  display: grid;
+  grid-template-rows: 164px minmax(0, 1fr);
+  font-family: var(--ds-font-family);
+  color: var(--ds-color-fg-4);
+  background: var(--ds-color-bg-2);
 }
 
 .ui-application-shell__navigation {
-  position: fixed;
-  inset: 0 0 auto;
-  width: 100%;
-  height: var(--ui-shell-application-total-height);
   display: grid;
-  grid-template-rows:
-    var(--ui-shell-primary-height)
-    var(--ui-shell-application-title-height)
-    var(--ui-shell-application-subnav-height);
-  overflow: visible;
-  background: var(--application-canvas);
-  z-index: var(--ui-shell-navigation-z);
+  grid-template-rows: 52px 64px 48px;
+  min-height: 0;
+  background: var(--ds-color-bg-2);
+  border-bottom: 1px solid var(--ds-color-bg-5);
 }
 
 .ui-application-shell__top,
 .ui-application-shell__primary,
 .ui-application-shell__secondary {
   min-width: 0;
-  min-height: 0;
-  width: 100%;
+  padding-inline: var(--ds-space-3);
 }
 
-.ui-application-shell__top { height: var(--ui-shell-primary-height); }
-.ui-application-shell__primary { height: var(--ui-shell-application-title-height); }
-.ui-application-shell__secondary { height: var(--ui-shell-application-subnav-height); }
+.ui-application-shell__top,
+.ui-application-shell__primary {
+  border-bottom: 1px solid var(--ds-color-bg-5);
+}
 
 .ui-application-shell__canvas {
-  position: fixed;
-  top: var(--ui-shell-application-total-height);
-  right: 0;
-  bottom: 0;
-  left: 0;
   min-width: 0;
   min-height: 0;
   overflow: auto;
-  padding: 0;
-  background: var(--ui-shell-content-background);
-  /* The fixed Canvas host does not add a second gutter. It provides the
-     standard 12px page-content spacing to the mounted page layout. */
-  --ui-page-gutter: var(--ui-shell-content-padding);
-  --ui-section-gap: var(--ui-shell-content-gap);
+  padding: var(--ds-space-3);
+  background: var(--ds-color-bg-3);
 }
 
-.ui-application-shell__canvas > [data-page-layout],
-.ui-application-shell__canvas > [data-ui-page-layout],
-.ui-application-shell__canvas > [data-integration-mode="embedded"] {
-  min-width: 0;
-  min-height: 100%;
+:where([data-shell-slot="application-secondary-navigation"] [role="tab"]) {
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-1);
+  padding-inline: var(--ds-space-3);
+  color: var(--ds-color-fg-4);
+}
+
+:where([data-shell-slot="application-secondary-navigation"] [role="tab"]:hover) {
+  background: var(--ds-color-bg-3);
+}
+
+:where([data-shell-slot="application-secondary-navigation"] [role="tab"][aria-selected="true"]) {
+  color: var(--ds-color-blue-2);
+  box-shadow: inset 0 -2px 0 var(--ds-color-blue-2);
+}
+
+@media (max-width: 1180px), (max-height: 720px) {
+  .ui-application-shell {
+    grid-template-rows: 136px minmax(0, 1fr);
+  }
+
+  .ui-application-shell__navigation {
+    grid-template-rows: 44px 52px 40px;
+  }
+
+  .ui-application-shell__top,
+  .ui-application-shell__primary,
+  .ui-application-shell__secondary,
+  .ui-application-shell__canvas {
+    padding-inline: var(--ds-space-2);
+  }
+
+  .ui-application-shell__canvas {
+    padding-block: var(--ds-space-2);
+  }
 }
