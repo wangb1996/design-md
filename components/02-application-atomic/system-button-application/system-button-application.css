@@ -1,35 +1,65 @@
 @import "../../../01-设计Token.css";
 
-/*
- * system-button-application 样式规范合同
- * 文档层级：application-atomic
- * 该文件用于记录 Token 消费边界，不替代仓库生产 CSS。
- * 禁止在此文件写入独立颜色、字体、间距或圆角字面值。
- */
+/* Derived / Non-normative. Normative owner: system-button-application.md */
 
 :where([data-component-id="system-button-application"]) {
-  --component-token-01: var(--application-surface);
-  --component-token-02: var(--application-text);
-  --component-token-03: var(--application-border);
-  --component-token-04: var(--application-accent);
-  --component-token-05: var(--application-on-accent);
-  --component-token-06: var(--application-focus);
-  --component-token-07: var(--application-disabled);
-  --component-token-08: var(--application-danger);
-  --component-token-09: var(--application-button-height-compact);
-  --component-token-10: var(--ds-space-3);
-  --component-token-11: var(--ds-space-1);
-  --component-token-12: var(--ds-radius-16);
-  font-family: var(--application-font-family);
-  color: var(--application-text);
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-space-1);
+  padding-inline: var(--ds-space-3);
+  border: 1px solid var(--ds-color-bg-5);
+  border-radius: var(--ds-radius-16);
+  background: var(--ds-color-bg-1);
+  color: var(--ds-color-fg-4);
+  font-family: var(--ds-font-family);
+  font-size: var(--ds-font-size-14);
+  line-height: var(--ds-line-height-20);
+  font-weight: var(--ds-font-weight-regular);
 }
 
-:where([data-component-id="system-button-application"]):focus-visible {
-  outline-color: var(--application-focus);
+:where([data-component-id="system-button-application"][data-intent="primary"]) {
+  border-color: var(--ds-color-blue-2);
+  background: var(--ds-color-blue-2);
+  color: var(--ds-color-bg-1);
 }
 
-/*
- * 正式间距合同直接继承 Foundation Button：
- * padding-inline = --ds-space-3；icon/content gap = --ds-space-1。
- * 不再使用 application-button-padding-inline / application-button-content-gap 作为正式组件 Token。
- */
+:where([data-component-id="system-button-application"][data-intent="secondary"]:hover),
+:where([data-component-id="system-button-application"][data-intent="quiet"]:hover),
+:where([data-component-id="system-button-application"][data-intent="icon"]:hover) {
+  background: var(--ds-color-bg-3);
+}
+
+:where([data-component-id="system-button-application"][data-intent="quiet"]),
+:where([data-component-id="system-button-application"][data-intent="icon"]),
+:where([data-component-id="system-button-application"][data-intent="link"]) {
+  border-color: transparent;
+  background: transparent;
+}
+
+:where([data-component-id="system-button-application"][data-intent="link"]) {
+  color: var(--ds-color-blue-2);
+}
+
+:where([data-component-id="system-button-application"][data-intent="destructive"]) {
+  border-color: var(--ds-color-red-1);
+  color: var(--ds-color-red-1);
+}
+
+:where([data-component-id="system-button-application"][data-size="icon"]) {
+  width: 32px;
+  padding-inline: 0;
+}
+
+:where([data-component-id="system-button-application"]:focus-visible) {
+  outline: 2px solid var(--ds-color-blue-2);
+  outline-offset: 2px;
+}
+
+:where([data-component-id="system-button-application"]:disabled),
+:where([data-component-id="system-button-application"][aria-disabled="true"]) {
+  color: var(--ds-color-fg-2);
+  border-color: var(--ds-color-bg-5);
+  background: var(--ds-color-bg-3);
+}
