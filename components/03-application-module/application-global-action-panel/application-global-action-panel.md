@@ -2,29 +2,57 @@
 component_id: application-global-action-panel
 system_layer: application-module
 category: application-overlays
-repository_commit: 4578a991d960f226019c3c7fd08be2b8675b3cfa
+spec_version: v2.0.0-draft
 ---
 
-# 应用全局功能浮层 / ApplicationGlobalActionPopover
+# 应用全局功能浮层 / ApplicationGlobalActionPanel
 
-## 1. 组件定位
+## 1. 定位
 
-在当前应用上下文中统一承载全局动作触发器与受控 Popover，覆盖运行总览、风险预警、消息、待办等应用级能力。
+在当前应用上下文中统一承载运行总览、风险预警、消息、待办等应用级全局能力。属于 Shell Module，不承载页面级 Search、Filters、Page Mode 或对象动作。
 
-## 2. 项目来源
+## 2. Foundation Token 映射
 
-- Catalog：`apps/web/src/features/ui-component-center/data/productionComponentCatalog.js`
-- 源码：`apps/web/src/features/application-global-actions/ui/ApplicationGlobalActionPopover.jsx`
-- 样式：`apps/web/src/features/application-global-actions/ui/ApplicationGlobalActionPopover.module.css`
-- Owner：`features/application-global-actions`
+| 语义 | Foundation Token | Value |
+| --- | --- | --- |
+| Font | `font.family.default` | PingFang SC / Microsoft YaHei / Arial / sans-serif |
+| Body | `font.size.14 / line.height.20` | 14 / 20px |
+| Meta | `font.size.12 / line.height.16` | 12 / 16px |
+| Surface | `color.neutral.bg.1` | #FFFFFF |
+| Subtle / Hover | `color.neutral.bg.3` | #F2F2EF |
+| Text | `color.neutral.fg.4` | #282722 |
+| Secondary | `color.neutral.fg.3` | #53534E |
+| Muted | `color.neutral.fg.2` | #878682 |
+| Border | `color.neutral.bg.5` | #DAD9D3 |
+| Active / Focus | `color.blue.2` | #0071E3 |
+| Panel padding | `space.4` | 16px |
+| Item gap | `space.2` | 8px |
+| Panel radius | `radius.20` | 20px |
+| Tooltip radius | `radius.8` | 8px |
 
-## 3. 交互合同
+## 3. Local Geometry
 
-- 面板动作切换不改变 hash；
+```text
+popover preferred width = 720px
+panel max-height        = min(680px, viewport available height)
+trigger                  = 32 × 32px
+trigger icon             = 18px
+tooltip height           = 28px
+tooltip inline padding   = 10px
+```
+
+实际 Popover 宽高必须受 viewport gutter 与可用高度约束。
+
+## 4. 交互
+
+- 面板内部切换不改变页面 hash；
 - 外部点击与 Escape 关闭受控 Popover；
-- 设置动作继续交由应用抽屉处理；
-- 完整浮层保持 feature-owned，导航层不复制其内部内容。
+- Trigger 与 Panel Focus 关系可恢复；
+- 设置类动作可以交由对应应用 Drawer / Dialog Owner；
+- 导航层只装配入口，不复制 Panel 内部内容。
 
-## 4. 边界
+## 5. 禁止事项
 
-本组件属于应用 Shell 的全局功能 Module；页面级业务动作、筛选和对象操作不得进入这里。
+- 禁止消费 `--application-* / --ui-*`；
+- 禁止把页面级业务动作、筛选、Page Mode 放入本组件；
+- 禁止依赖外部项目源码决定 Panel 几何。
