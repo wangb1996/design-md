@@ -1,25 +1,53 @@
 @import "../../../01-设计Token.css";
 
-/*
- * application-filter-menu 样式规范合同
- * 文档层级：application-atomic
- * 该文件用于记录 Token 消费边界，不替代仓库生产 CSS。
- * 禁止在此文件写入独立颜色、字体、间距或圆角字面值。
- */
+/* Derived / Non-normative. Normative owner: application-filter-menu.md */
 
 :where([data-component-id="application-filter-menu"]) {
-  --component-token-01: var(--application-surface);
-  --component-token-02: var(--application-text);
-  --component-token-03: var(--application-muted);
-  --component-token-04: var(--application-border);
-  --component-token-05: var(--application-accent);
-  --component-token-06: var(--application-focus);
-  --component-token-07: var(--ds-radius-12);
-  --component-token-08: var(--ds-radius-16);
-  font-family: var(--application-font-family);
-  color: var(--application-text);
+  font-family: var(--ds-font-family);
+  color: var(--ds-color-fg-4);
 }
 
-:where([data-component-id="application-filter-menu"]):focus-visible {
-  outline-color: var(--application-focus);
+:where([data-component-id="application-filter-menu"] [data-component-part="trigger"]) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  border: 1px solid var(--ds-color-bg-5);
+  border-radius: var(--ds-radius-12);
+  background: var(--ds-color-bg-1);
+  color: var(--ds-color-fg-4);
+  font-size: var(--ds-font-size-14);
+  line-height: var(--ds-line-height-20);
+}
+
+:where([data-component-id="application-filter-menu"] [data-component-part="trigger"]:hover) {
+  background: var(--ds-color-bg-3);
+}
+
+:where([data-component-id="application-filter-menu"][data-state="active"] [data-component-part="trigger"]),
+:where([data-component-id="application-filter-menu"][data-state="open"] [data-component-part="trigger"]) {
+  border-color: var(--ds-color-blue-2);
+  color: var(--ds-color-blue-2);
+}
+
+:where([data-component-id="application-filter-menu"] [data-component-part="trigger"]:focus-visible) {
+  outline: 2px solid var(--ds-color-blue-2);
+  outline-offset: 2px;
+}
+
+:where([data-component-id="application-filter-menu"] [data-component-part="menu"]) {
+  padding: var(--ds-space-2);
+  border: 1px solid var(--ds-color-bg-5);
+  border-radius: var(--ds-radius-16);
+  background: var(--ds-color-bg-1);
+  color: var(--ds-color-fg-4);
+}
+
+:where([data-component-id="application-filter-menu"] [data-component-part="option"]) {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+}
+
+:where([data-component-id="application-filter-menu"] [data-component-part="option"]:hover) {
+  background: var(--ds-color-bg-3);
 }
