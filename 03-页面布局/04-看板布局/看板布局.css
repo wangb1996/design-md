@@ -1,42 +1,54 @@
-@import "../../01-设计Token.css";
+@import "../../../01-设计Token.css";
 
-.ui-page-layout[data-page-layout="board"] {
+/* Derived / Non-normative. Normative owner: 看板布局.md */
+
+:where([data-page-mode="BOARD"], [data-page-layout="board"]) {
   min-width: 0;
   min-height: 100%;
   display: grid;
-  grid-template-rows: auto auto minmax(0, 1fr);
-  gap: var(--ui-section-gap);
-  padding: var(--ui-page-gutter);
-  background: transparent;
-  color: var(--application-text);
-  font-family: var(--application-font-family);
+  gap: var(--ds-space-3);
+  padding: var(--ds-space-3);
+  color: var(--ds-color-fg-4);
+  font-family: var(--ds-font-family);
 }
 
-.ui-page-layout[data-page-layout="board"] [data-region="board"] {
+:where([data-page-mode="BOARD"], [data-page-layout="board"]) [data-region="board"] {
   min-width: 0;
   min-height: 0;
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: minmax(var(--ui-card-min-width), 1fr);
-  gap: var(--ui-card-gap);
+  grid-auto-columns: minmax(220px, 1fr);
+  gap: var(--ds-space-3);
   overflow-x: auto;
 }
 
-.ui-page-layout[data-page-layout="board"] [data-lane] {
+:where([data-page-mode="BOARD"], [data-page-layout="board"]) [data-lane] {
   min-width: 0;
   min-height: 0;
   display: grid;
   align-content: start;
-  gap: var(--application-space-3);
-  padding: var(--application-space-3);
+  gap: var(--ds-space-3);
+  padding: var(--ds-space-3);
   border-radius: var(--ds-radius-16);
-  background: var(--application-elevated);
+  background: var(--ds-color-bg-3);
 }
 
-.ui-page-layout[data-page-layout="board"] [data-card] {
+:where([data-page-mode="BOARD"], [data-page-layout="board"]) [data-card] {
   min-width: 0;
-  border: var(--ui-border-default);
+  padding: var(--ds-space-3);
+  border: 1px solid var(--ds-color-bg-5);
   border-radius: var(--ds-radius-16);
-  background: var(--application-surface);
-  padding: var(--application-space-3);
+  background: var(--ds-color-bg-1);
+  color: var(--ds-color-fg-4);
+}
+
+@media (max-width: 1180px), (max-height: 720px) {
+  :where([data-page-mode="BOARD"], [data-page-layout="board"]) {
+    gap: var(--ds-space-2);
+    padding: var(--ds-space-2);
+  }
+
+  :where([data-page-mode="BOARD"], [data-page-layout="board"]) [data-region="board"] {
+    gap: var(--ds-space-2);
+  }
 }
