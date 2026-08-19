@@ -2,33 +2,67 @@
 component_id: global-sidebar
 system_layer: application-module
 category: workbench-sidebar
-repository_commit: 4578a991d960f226019c3c7fd08be2b8675b3cfa
+spec_version: v2.0.0-draft
 ---
 
-# 工作台侧边栏 / Sidebar
+# 工作台侧边栏 / GlobalSidebar
 
-## 1. 组件定位
+## 1. 定位
 
-`global-sidebar` 是工作台壳层的完整侧边导航模块，统一承载常用工具、管理模块和业务应用快捷方式。
+工作台壳层的完整侧边导航模块，承载常用工具、管理模块和业务应用快捷方式。它不是 SPLIT Page Mode 的 Left Sidebar。
 
-## 2. 项目来源
+## 2. 结构
 
-- Catalog：`apps/web/src/features/ui-component-center/data/productionComponentCatalog.js`
-- 源码：`apps/web/src/widgets/sidebar/ui/Sidebar.jsx`
-- 样式：`apps/web/styles/01-sidebar.css`
-- Owner：`widgets/sidebar`
+```text
+GlobalSidebar
+├─ Common Tools
+├─ Divider
+├─ Management Modules
+├─ Divider
+└─ Business Applications
+```
 
-## 3. 结构合同
+内部复用 `SidebarRailButton` 与 `SidebarAppLinkButton`。
 
-展开态保持完整菜单；收起态明确分为常用工具、管理模块、业务应用三组，并保留两条分隔线。常用工具与管理模块使用线性图标，业务应用使用真实 Logo，三组使用统一 36px 几何。
+## 3. Foundation Token 映射
 
-## 4. 交互合同
+| 语义 | Foundation Token | Value |
+| --- | --- | --- |
+| Font | `font.family.default` | PingFang SC / Microsoft YaHei / Arial / sans-serif |
+| Body | `font.size.14 / line.height.20` | 14 / 20px |
+| Meta | `font.size.12 / line.height.16` | 12 / 16px |
+| Surface | `color.neutral.bg.1` | #FFFFFF |
+| Hover | `color.neutral.bg.3` | #F2F2EF |
+| Text | `color.neutral.fg.4` | #282722 |
+| Secondary | `color.neutral.fg.3` | #53534E |
+| Muted | `color.neutral.fg.2` | #878682 |
+| Divider | `color.neutral.bg.5` | #DAD9D3 |
+| Active / Focus | `color.blue.2` | #0071E3 |
+| Group gap | `space.3` | 12px |
+| Item gap | `space.2` | 8px |
+| Sidebar padding | `space.3` | 12px |
 
-- 折叠后恢复列表模式；
-- 应用入口列表/卡片状态保持局部；
-- route 点击只上报统一导航意图；
-- 内部复用 `SidebarRailButton` 与 `SidebarAppLinkButton`。
+## 4. Local Geometry
 
-## 5. 边界
+```text
+common tool / management icon box = 36px
+business application logo box     = 36px
+```
 
-该组件是完整 Application Module；业务页面不得复制侧栏结构，也不得把它当作 Page Layout 的 SPLIT Sidebar。
+展开宽度、折叠宽度和业务应用列表/卡片切换属于 GlobalSidebar 局部合同，不进入 Foundation Token。
+
+## 5. 交互
+
+- 展开态显示完整菜单；
+- 收起态仍保留三组语义与两条 Divider；
+- 折叠后业务应用入口恢复已登记列表模式；
+- 列表/卡片展示状态只影响 Sidebar 内部；
+- Route 点击只上报统一导航意图；
+- 折叠态 Icon-only 必须提供 Tooltip / accessible name。
+
+## 6. 禁止事项
+
+- 禁止消费 `--application-* / --ui-*`；
+- 禁止把 GlobalSidebar 当作 SPLIT Left Sidebar；
+- 禁止页面复制 Sidebar 内部结构；
+- 禁止引用外部生产 CSS 作为生成依赖。
