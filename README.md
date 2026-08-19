@@ -1,13 +1,101 @@
-# SupervisionPlatform UI 规范文件包
+# design-md v2.0 UI 生成规范包
 
-当前规范基线：**应用 UI 框架总纲 v1.4.2**  
-对齐依据：**UI 全局设计规范 v1.6（2026-08-13）**
+当前目标版本：**v2.0.0-draft**  
+生成期最高合同：`GENERATIVE-SPEC.md`
 
-本仓库用于维护 PC 端业务应用的 UI 架构、Design Token、Shell、页面模式、Page Type、基础通用规范与可复用组件合同。
+本仓库用于维护可独立读取、可独立生成的 PC 端业务应用 UI 规范。正式生成只依赖仓库中的 Normative Markdown，不需要读取外部源码、外部仓库或第三方 UI Framework 默认实现。
 
 ---
 
-## 1. 核心认知模型
+## 1. v2.0 核心原则
+
+```text
+design-md Normative Markdown
+        ↓
+Any Generator / Any Person
+        ↓
+HTML / CSS / React / Vue / Prototype
+```
+
+规则：
+
+- Markdown 是规范事实源；
+- CSS / HTML / framework code 都是派生产物；
+- 规范缺失时登记 Spec Gap，不由生成器猜测；
+- 基础 Token 只保存跨组件稳定复用的最小视觉尺度；
+- Shell、Component、Layout 的专用几何由各自 Owner 文档维护。
+
+---
+
+## 2. 仓库目录
+
+```text
+GENERATIVE-SPEC.md          # 生成执行合同
+00-应用UI框架总纲.md        # 架构与五层模型
+01-设计Token.md             # Foundation Token 唯一事实源
+01-设计Token.css            # Foundation Token 派生 CSS 镜像，非规范源
+02-应用外层框架/
+03-页面布局/
+  01-列表布局/
+  02-卡片布局/
+  03-分栏布局/
+  04-看板布局/
+  05-日历布局/
+  06-独立详情布局/          # 特殊结构资产，非 Page Mode
+  07-复合布局/              # 特殊结构资产，非 Page Mode
+04-集成模式/
+05-页面类型/
+  01-工作台/
+  02-台账/
+  03-管理页面/
+  04-分析页面/
+  05-报表页面/
+  06-详情页面/
+06-基础通用规范/
+  01-视口适配/
+  02-页面生成前置询问/
+  03-系统状态页面/
+  04-验收与治理/
+components/
+  01-foundation/
+  02-application-atomic/
+  03-application-module/
+```
+
+---
+
+## 3. Foundation Token
+
+`01-设计Token.md` 只维护：
+
+```text
+Typography
+Spacing
+Radius
+Color Primitive
+```
+
+不在 Token 文件中维护：
+
+- Shell / Navigation 尺寸；
+- Drawer / Dialog / Toolbar / Table / Metrics 等组件几何；
+- Page Mode / Layout 几何；
+- Theme / Responsive / State 规则；
+- Legacy / Compatibility alias。
+
+规范引用基础值时使用：
+
+```text
+space.3 (12px)
+radius.12 (12px)
+font.size.14 (14px)
+```
+
+不要求使用者解析 CSS `var(...)` 链才能获得最终值。
+
+---
+
+## 4. 核心认知模型
 
 应用分为三层：
 
@@ -40,11 +128,9 @@ L5 Data Presentation
 
 `LIST / CARD / SPLIT / BOARD / CALENDAR`
 
-> `DETAIL` 与 `COMPOSITE` 不再是 Page Mode。仓库仍保留其现有物理布局目录作为特殊结构资产，避免破坏性迁移。
+`DETAIL` 与 `COMPOSITE` 不是 Page Mode；现有对应目录作为特殊物理结构资产保留。
 
-### 页面结构字段
-
-新页面统一使用：
+### 页面状态字段
 
 ```text
 pageType
@@ -52,51 +138,14 @@ pageMode
 businessView
 dataControl
 dataPresentation
-integrationMode   # 需要外部集成时
+integrationMode   # 仅在需要集成承载时
 ```
 
-不得再把 `pageLayout` 当作五层模型 L2 字段；历史文档中的 Page Layout 只作为“物理布局实现资产”的目录术语。
+不得把 `pageLayout` 作为五层模型 L2 字段。
 
 ---
 
-## 2. 仓库目录
-
-```text
-00-应用UI框架总纲.md
-01-设计Token.css
-02-应用外层框架/
-03-页面布局/
-  01-列表布局/
-  02-卡片布局/
-  03-分栏布局/
-  04-看板布局/
-  05-日历布局/
-  06-独立详情布局/     # 特殊结构资产，非 Page Mode
-  07-复合布局/         # 特殊结构资产，非 Page Mode
-04-集成模式/
-05-页面类型/
-  01-工作台/
-  02-台账/
-  03-管理页面/
-  04-分析页面/
-  05-报表页面/
-  06-详情页面/
-06-基础通用规范/
-  01-视口适配/
-  02-页面生成前置询问/
-  03-系统状态页面/
-  04-验收与治理/
-components/
-  01-foundation/
-  02-application-atomic/
-  03-application-module/
-```
-
-目录编号用于仓库组织，不表示 Page Type 枚举顺序。
-
----
-
-## 3. 页面模式与物理布局映射
+## 5. 页面模式与物理结构映射
 
 | Page Mode | 物理目录 |
 | --- | --- |
@@ -111,7 +160,7 @@ components/
 
 ---
 
-## 4. Canvas 标准区域
+## 6. Canvas 标准区域
 
 ```text
 Canvas
@@ -131,15 +180,13 @@ Canvas
 
 ---
 
-## 5. Page Mode、Data Control 与展示设置
+## 7. Page Mode、Data Control 与展示设置
 
 ### Page Mode
 
 Page Mode Switch 是页面级全局控制，统一放在 `ApplicationPageHeader / Context Area` 右侧、页面动作组之后。
 
-规则：
-
-- 只在页面真实开放两个及以上 Page Mode 时出现；
+- 只在页面开放两个及以上 Page Mode 时出现；
 - LIST / CARD / SPLIT / BOARD / CALENDAR 下保持同一物理位置；
 - 当前模式必须有明确 Selected / Current 状态；
 - 页面只开放一种模式时不渲染且不留空位；
@@ -157,8 +204,6 @@ Page Mode Switch 是页面级全局控制，统一放在 `ApplicationPageHeader 
 
 ### Presentation-specific Settings
 
-用户可见设置按钮必须随当前 Data Presentation 变化：
-
 - `DataTable / list` → **列设置**；
 - `CardList` → **卡片设置**；
 - `KanbanBoard` → **看板设置**；
@@ -166,15 +211,13 @@ Page Mode Switch 是页面级全局控制，统一放在 `ApplicationPageHeader 
 - `Chart` → **图表设置**；
 - `Timeline` → **时间轴设置**。
 
-当前 Presentation 没有真实可配置项时，设置按钮不渲染且不留空位。各 Presentation 的设置状态独立保存，不互相污染。
+当前 Presentation 没有真实可配置项时，设置按钮不渲染且不留空位。各 Presentation 的设置状态独立保存。
 
 ---
 
-## 6. SPLIT
+## 8. SPLIT
 
-`03-页面布局/03-分栏布局/分栏布局.md` 是当前唯一 SPLIT Markdown 规范入口。
-
-标准结构：
+`03-页面布局/03-分栏布局/分栏布局.md` 是 SPLIT 唯一 Markdown 规范入口。
 
 ```text
 Context Area
@@ -199,30 +242,20 @@ Split Surface
 
 核心边界：
 
-- Page Mode Switch 固定在 Context Area，不进入左右分栏；
+- Page Mode Switch 固定在 Context Area；
 - Left Sidebar 只负责目录与定位；
-- Right Content 的 View Mode 只修改 `dataPresentation`，不会退出 SPLIT；
-- Content Tabs 只有真实 Tab 项时才渲染；没有 Tabs 时不保留空 Tab 行、Divider、固定高度或额外 gap；
-- 右侧展示为列表时显示“列设置”，卡片显示“卡片设置”，看板显示“看板设置”，其它展示同理；
-- 当右侧没有 Tabs、View Mode 或 Presentation Settings 时，Data Display 直接成为 Right Content 的首个内容区域。
-
-详细规则见：
-
-`03-页面布局/03-分栏布局/分栏布局.md`
+- Right Content 的 View Mode 只修改 `dataPresentation`；
+- Content Tabs 没有真实 Tab 时不保留空行、Divider、固定高度或额外 gap；
+- Presentation Settings 随当前 Data Presentation 切换；
+- 当右侧没有 Tabs、View Mode 或 Presentation Settings 时，Data Display 直接成为首个内容区域。
 
 ---
 
-## 7. Context Area 与 Metrics
+## 9. Context Area、Metrics 与详情
 
 Context Area 负责页面标题、数据状态/刷新、页面级动作，以及页面开放多个 Page Mode 时的全局 Page Mode Switch。
 
-搜索、筛选、排序、SPLIT View Mode 和 Presentation Settings 不放在 Header。
-
-Metrics 默认只读、整卡不可点击、`cursor: default`。统一 numeric / icon / primary-secondary / status / progress 五类语义；同一区域建议 4–6 张且等高。
-
----
-
-## 8. 详情
+Metrics 默认只读、整卡不可点击、`cursor: default`；同一区域建议 4–6 张且等高。
 
 Drawer 与独立详情页共享同一业务详情内容：
 
@@ -232,55 +265,37 @@ Drawer 与独立详情页共享同一业务详情内容：
 - 深链接只指向独立详情页；
 - 返回来源页恢复筛选、分页、Page Mode、当前对象和滚动位置。
 
-详见 `application-detail-drawer.md` 与 `05-页面类型/06-详情页面/详情页面.md`。
+---
+
+## 10. 系统状态与验收
+
+最低支持宽度：**1024px**。评审必须覆盖浏览器 **200% 缩放**。
+
+完整规则见：
+
+- `06-基础通用规范/03-系统状态页面/系统状态页面.md`
+- `06-基础通用规范/04-验收与治理/验收与治理.md`
 
 ---
 
-## 9. 系统状态与验收
+## 11. 页面生成前置询问
 
-系统状态统一见：
+生成页面前读取：
 
-`06-基础通用规范/03-系统状态页面/系统状态页面.md`
+`06-基础通用规范/02-页面生成前置询问/页面生成前置询问.md`
 
-最低支持宽度：**1024px**。评审必须额外覆盖浏览器 **200% 缩放**，并检查控制折叠、表格列优先级、Drawer/Dialog 有效视口、权限/错误/空状态以及 Page Mode 状态保持。
-
-完整门禁与治理见：
-
-`06-基础通用规范/04-验收与治理/验收与治理.md`
+先确认跨页面共性信息，再读取具体 Page Type 的专属规则。
 
 ---
 
-## 10. 页面生成前置询问
+## 12. v2.0 Ready 标准
 
-生成页面前继续遵循 `06-基础通用规范/02-页面生成前置询问/页面生成前置询问.md`：先确认跨页面共性信息，再读取具体 Page Type 的专属规则。
+一份文件只有满足以下要求，才可标记为 v2.0 Ready：
 
-未指定输出格式时，继续采用仓库既有默认输出约定。
-
----
-
-## 11. 本轮暂不纳入
-
-以下能力此次不调整，保留现有仓库状态：
-
-- AttachmentManager；
-- ImportComponent / DataImporter；
-- Reference / Mapping / Copy 业务对象操作规范；
-- 设计叙事准则。
-
----
-
-## 12. 变更摘要 · 2026-08-18
-
-- 恢复 `pageMode` 为五层模型 L2；
-- 固定五种 Page Mode；
-- DETAIL / COMPOSITE 降为特殊物理结构资产；
-- 补齐 MANAGEMENT / ANALYSIS / REPORT / DETAIL Page Type 文档；
-- Page Mode Switch 收口到 Context Area 页面动作组右侧；
-- Data Control 收口为 Business View / Search / Filters / Sort / Presentation-specific Settings；
-- SPLIT 左侧只负责 Locator，右侧只负责 Content / View Mode / Presentation Settings / Data Display；
-- `03-页面布局/03-分栏布局/` 的 Markdown 合并为单一 `分栏布局.md` 规范入口；
-- Content Tabs 改为按需渲染，无真实 Tabs 时不留空位；
-- 展示设置按钮按 Data Presentation 显示“列设置 / 卡片设置 / 看板设置 / 日历设置 / 图表设置 / 时间轴设置”；
-- Context Area、Metrics、详情复用规则收口；
-- 新增系统状态页面与验收治理规范；
-- 去除 README 中已失效的 SPLIT 补充文档链接和旧 Page Mode 位置描述。
+- 文档自身足以理解并生成；
+- 不包含外部 repository / commit / Catalog / source path 等生成提示；
+- 基础值引用 `01-设计Token.md`；
+- 组件、Shell、Layout 的专用几何由自身 Owner 持有；
+- 不依赖 CSS 变量链才能知道最终设计值；
+- 状态、响应式、A11y 和验收要求明确；
+- 同一事实只有一个 Owner。
