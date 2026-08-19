@@ -2,55 +2,42 @@
 component_id: foundation-hover-card
 system_layer: foundation
 category: feedback-overlay
-repository_commit: e67d2387539a07c08766c493885d0ac52bd489c3
+spec_version: v2.0.0-draft
 ---
 
 # HoverCard / 悬停卡片
 
-## 1. 组件定位
+## 1. 定位
 
-- **类型**：基础组件（Foundation）
-- **仓库登记状态**：可用未接入
-- **目录分类**：反馈与浮层
-- **用途**：悬停卡片的 shadcn/ui 基础实现，作为原子组件与业务模块的可复用底座。
+基础非模态预览 Overlay Primitive，用于在 hover / focus 时补充目标对象的简要上下文。它负责 Trigger、Content、延迟开关与基本焦点可达；真实对象信息、动作和数据加载由上层 Owner 持有。
 
-## 2. 仓库来源
+## 2. Foundation Token 映射
 
-- 组件目录来源：`apps/web/src/features/ui-component-center/data/foundationComponentCatalog.js`
-- 组件源码：`apps/web/src/components/ui/hover-card.tsx`
-- 生产样式来源：`apps/web/index.css`、`apps/web/styles/13-shadcn-adapter.css`
-- 同步提交：`e67d238`
+| 语义 | Foundation Token | Value |
+| --- | --- | --- |
+| Surface | `color.neutral.bg.1` | #FFFFFF |
+| Text | `color.neutral.fg.4` | #282722 |
+| Secondary | `color.neutral.fg.2` | #878682 |
+| Border | `color.neutral.bg.5` | #DAD9D3 |
+| Focus | `color.blue.2` | #0071E3 |
+| Padding | `space.3` | 12px |
+| Content gap | `space.2` | 8px |
+| Radius | `radius.16` | 16px |
 
-> 本地 `foundation-hover-card.css` 是规范 CSS，不复制仓库 Tailwind/shadcn 实现；它只声明本组件允许消费的 Design Token。
+## 3. Local Geometry / Interaction
 
-## 3. Design Token
+```text
+default max width = 320px
+```
 
-- `--ds-color-surface`
-- `--ds-color-text`
-- `--ds-color-border`
-- `--ds-color-overlay`
-- `--ds-color-danger`
-- `--ds-radius-20`
+- hover 与 keyboard focus 都必须可以触发同等信息；
+- HoverCard 不获取焦点陷阱，不阻断页面；
+- 关闭后原页面焦点保持稳定；
+- 不应放置必须完成的关键业务动作。
 
-规则：基础组件优先读取 `--ds-*` Foundation Token；业务页面不得在组件外重新定义其颜色、字体、间距或圆角。
+## 4. Boundary
 
-## 4. 组成与状态
-
-- 主导出：`HoverCard`
-- 源模块：`hover-card.tsx`
-- 常见状态：默认、hover/focus、active/open、disabled；具体状态以生产源码可用能力为准。
-
-## 5. 使用边界
-
-- 基础组件只提供通用 UI 能力，不持有业务权限、业务路由和业务数据口径。
-- 业务侧需要更稳定的产品语义时，应优先使用已登记的 `application-atomic` 组件，而不是在页面内重复封装。
-
-## 6. 交互规范
-
-- 关闭、Escape 与焦点回归遵循浮层原生行为。
-- 危险动作的确认文案由业务层提供。
-
-## 7. 使用场景建议
-
-- 用于状态反馈、确认、提示及上下文浮层。
-- 只有在上层没有对应 `application-atomic` 语义组件时，才直接组合 Foundation 组件。
+- HoverCard 不持有业务对象加载、权限或路由；
+- 宽度与开关延迟属于组件 Owner，不提升为 Foundation Token；
+- 需要明确点击交互或复杂表单时使用 Popover / Dialog 等更适合的组件；
+- 禁止使用已删除的 `--ds-color-surface / text / border / overlay / danger` 等旧 alias。
