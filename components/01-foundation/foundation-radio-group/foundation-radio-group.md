@@ -2,56 +2,47 @@
 component_id: foundation-radio-group
 system_layer: foundation
 category: input-selection
-repository_commit: e67d2387539a07c08766c493885d0ac52bd489c3
+spec_version: v2.0.0-draft
 ---
 
 # RadioGroup / 单选组
 
-## 1. 组件定位
+## 1. 定位
 
-- **类型**：基础组件（Foundation）
-- **仓库登记状态**：可用未接入
-- **目录分类**：输入与选择
-- **用途**：单选组的 shadcn/ui 基础实现，作为原子组件与业务模块的可复用底座。
+基础单选集合 Primitive，负责单项互斥选择、键盘方向导航、focus 与 disabled 状态。业务选项来源、默认值和提交逻辑由上层 Owner 持有。
 
-## 2. 仓库来源
+## 2. Foundation Token 映射
 
-- 组件目录来源：`apps/web/src/features/ui-component-center/data/foundationComponentCatalog.js`
-- 组件源码：`apps/web/src/components/ui/radio-group.tsx`
-- 生产样式来源：`apps/web/index.css`、`apps/web/styles/13-shadcn-adapter.css`
-- 同步提交：`e67d238`
+| 语义 | Foundation Token | Value |
+| --- | --- | --- |
+| Text | `color.neutral.fg.4` | #282722 |
+| Disabled / secondary | `color.neutral.fg.2` | #878682 |
+| Surface | `color.neutral.bg.1` | #FFFFFF |
+| Border | `color.neutral.bg.5` | #DAD9D3 |
+| Checked / focus | `color.blue.2` | #0071E3 |
+| Invalid | `color.red.1` | #F23030 |
+| Item gap | `space.2` | 8px |
+| Group gap | `space.3` | 12px |
 
-> 本地 `foundation-radio-group.css` 是规范 CSS，不复制仓库 Tailwind/shadcn 实现；它只声明本组件允许消费的 Design Token。
+## 3. Local Geometry
 
-## 3. Design Token
+```text
+radio control size = 16 × 16px
+```
 
-- `--ds-color-surface`
-- `--ds-color-text`
-- `--ds-color-text-placeholder`
-- `--ds-color-border`
-- `--ds-color-application-accent`
-- `--ds-color-danger`
-- `--ds-radius-12`
+圆形外观由等宽高几何自然形成，不新增角色型 Radius Token。
 
-规则：基础组件优先读取 `--ds-*` Foundation Token；业务页面不得在组件外重新定义其颜色、字体、间距或圆角。
+## 4. States / A11y
 
-## 4. 组成与状态
+`unchecked / checked / focus-visible / disabled / invalid`
 
-- 主导出：`RadioGroup`
-- 源模块：`radio-group.tsx`
-- 常见状态：默认、hover/focus、active/open、disabled；具体状态以生产源码可用能力为准。
+- Checked 与 Focus 使用 blue.2；
+- 互斥关系必须通过 RadioGroup 原生/ARIA 语义表达；
+- Invalid 使用 red.1，并配合错误说明；
+- 键盘方向键在组内移动选择，不把焦点行为交给业务页面重写。
 
-## 5. 使用边界
+## 5. Boundary
 
-- 基础组件只提供通用 UI 能力，不持有业务权限、业务路由和业务数据口径。
-- 业务侧需要更稳定的产品语义时，应优先使用已登记的 `application-atomic` 组件，而不是在页面内重复封装。
-
-## 6. 交互规范
-
-- 输入、选择与焦点状态遵循控件原生语义。
-- 校验和提交由业务表单或页面容器负责。
-
-## 7. 使用场景建议
-
-- 用于采集、编辑、筛选和选择业务数据。
-- 只有在上层没有对应 `application-atomic` 语义组件时，才直接组合 Foundation 组件。
+- RadioGroup 不持有业务数据加载、权限、提交或校验规则；
+- 业务页面只提供选项、值与变化回调；
+- 禁止使用已删除的 `--ds-color-surface / text / text-placeholder / border / application-accent / danger` 等旧 alias。
