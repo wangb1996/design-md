@@ -1,58 +1,40 @@
-@import "../../01-设计Token.css";
+@import "../../../01-设计Token.css";
 
-.ui-page-layout[data-page-layout="list"] {
+/* Derived / Non-normative. Normative owner: 列表布局.md */
+
+:where([data-page-mode="LIST"], [data-page-layout="list"]) {
   min-width: 0;
-  min-height: 100%;
   display: grid;
-  align-content: start;
-  gap: var(--ui-section-gap);
-  padding: var(--ui-page-gutter);
-  background: transparent;
-  color: var(--application-text);
-  font-family: var(--application-font-family);
+  gap: var(--ds-space-3);
+  font-family: var(--ds-font-family);
+  color: var(--ds-color-fg-4);
 }
 
-.ui-page-layout[data-page-layout="list"] > [data-region] { min-width: 0; }
-.ui-page-layout[data-page-layout="list"] [data-region="context"] { grid-area: context; }
-.ui-page-layout[data-page-layout="list"] [data-region="metrics"] { grid-area: metrics; }
-.ui-page-layout[data-page-layout="list"] [data-region="business-view"] { grid-area: business-view; }
-.ui-page-layout[data-page-layout="list"] [data-region="control"] { grid-area: control; }
-.ui-page-layout[data-page-layout="list"] [data-region="batch"] { grid-area: batch; }
-.ui-page-layout[data-page-layout="list"] [data-region="content"] { grid-area: content; }
-.ui-page-layout[data-page-layout="list"] [data-region="pagination"] { grid-area: pagination; }
-
-.ui-page-layout[data-page-layout="list"] [data-region="content"] {
+:where([data-page-mode="LIST"], [data-page-layout="list"]) [data-layout-part="data-display"] {
+  min-width: 0;
+  background: var(--ds-color-bg-1);
+  border: 1px solid var(--ds-color-bg-5);
+  border-radius: var(--ds-radius-12);
   overflow: hidden;
-  border: var(--ui-border-default);
-  border-radius: var(--ds-radius-16);
-  background: var(--application-surface);
 }
 
-.ui-page-layout[data-page-layout="list"][data-layout-variant="default"] {
-  grid-template-areas: "context" "control" "content" "pagination";
+:where([data-page-mode="LIST"], [data-page-layout="list"]) [data-presentation="DataTable"] {
+  min-width: 0;
+  overflow-x: auto;
 }
 
-.ui-page-layout[data-page-layout="list"][data-layout-variant="with-metrics"] {
-  grid-template-areas: "context" "metrics" "control" "content" "pagination";
+:where([data-page-mode="LIST"], [data-page-layout="list"]) [data-presentation="DataTable"] thead {
+  background: var(--ds-color-bg-3);
 }
 
-.ui-page-layout[data-page-layout="list"][data-layout-variant="with-metrics"] [data-region="metrics"] {
-  min-height: var(--application-metric-strip-height);
+:where([data-page-mode="LIST"], [data-page-layout="list"]) [data-presentation="DataTable"] th,
+:where([data-page-mode="LIST"], [data-page-layout="list"]) [data-presentation="DataTable"] td {
+  border-bottom: 1px solid var(--ds-color-bg-5);
+  color: var(--ds-color-fg-4);
 }
 
-.ui-page-layout[data-page-layout="list"][data-layout-variant="with-business-view"] {
-  grid-template-areas: "context" "business-view" "control" "content" "pagination";
-}
-
-.ui-page-layout[data-page-layout="list"][data-layout-variant="with-selection"] {
-  grid-template-areas: "context" "control" "batch" "content" "pagination";
-}
-
-.ui-page-layout[data-page-layout="list"] [data-region="control"],
-.ui-page-layout[data-page-layout="list"] [data-region="batch"] {
-  min-height: var(--application-toolbar-height);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--ui-control-gap);
+@media (max-width: 1180px), (max-height: 720px) {
+  :where([data-page-mode="LIST"], [data-page-layout="list"]) {
+    gap: var(--ds-space-2);
+  }
 }
