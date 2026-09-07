@@ -2,7 +2,7 @@
 
 > 版本：v2.0.0-draft  
 > 状态：Normative / 生成期最高优先级合同  
-> 目标：**任何人或生成器只使用本仓库的 Normative Markdown，即可生成结构、视觉、交互和响应式行为确定的业务页面。**
+> 目标：**任何人或生成器只使用本仓库的 Normative Markdown，即可生成结构、视觉、交互、图标资产和响应式行为确定的业务页面。**
 
 ---
 
@@ -14,7 +14,7 @@
 
 - 本仓库中的 Normative Markdown 是唯一生成事实源；
 - 不要求读取外部源码、外部仓库、设计稿、Registry、Catalog 或测试文件；
-- 不允许通过 Ant Design、Material、Bootstrap、Tailwind、shadcn 或“常见后台经验”补齐规范缺口；
+- 不允许通过 Ant Design、Material、Bootstrap、Tailwind、shadcn、外部 Icon Library 或“常见后台经验”补齐规范缺口；
 - CSS、HTML、React、Vue 等实现文件都是派生产物，不能反向覆盖 Normative Markdown；
 - 外部项目可以被**规范维护者**用于校准设计事实，但不能成为**页面生成器**运行时依赖；
 - 规范无法回答生成所必需的问题时，登记 **Spec Gap**，不由生成器猜测。
@@ -32,6 +32,7 @@
 | 集成承载 | `04-集成模式/` | Embedded 等宿主/子应用关系 |
 | 页面业务语义 | `05-页面类型/` | WORKBENCH / MANAGEMENT / LEDGER / ANALYSIS / REPORT / DETAIL |
 | 跨页面规则 | `06-基础通用规范/` | Viewport、生成前询问、系统状态、验收治理 |
+| 图标与视觉资产 | `06-基础通用规范/05-图标与视觉资产/图标与视觉资产.md` | Global Icon Geometry / Semantic Registry / Brand & Avatar fallback / Asset accessibility |
 | 组件自身 | `components/` | Anatomy、状态、交互、局部几何、响应式、A11y |
 
 ### 2.1 单一 Owner
@@ -76,6 +77,7 @@ Theme semantic mapping
 Responsive behavior
 Component state composition
 Chart Palette
+Icon Geometry
 ```
 
 这些值由自己的 Owner 直接登记，并可引用 Foundation Token。
@@ -87,6 +89,7 @@ Chart Palette
 ```text
 Foundation visual value       → 01-设计Token.md
 Shell structure / geometry    → 02-应用外层框架 + shell component
+Icon / visual asset geometry  → 06-基础通用规范/05-图标与视觉资产 or owner-local geometry
 Component anatomy / state     → component owner
 Page Mode structure           → 03-页面布局
 Page Type business semantics  → 05-页面类型
@@ -108,6 +111,11 @@ GENERATIVE-SPEC.md
 01-设计Token.md
         ↓
 06-基础通用规范/
+  ├─ 01-视口适配
+  ├─ 02-页面生成前置询问
+  ├─ 03-系统状态页面
+  ├─ 04-验收与治理
+  └─ 05-图标与视觉资产
         ↓
 02-应用外层框架/
         ↓
@@ -126,7 +134,8 @@ GENERATIVE-SPEC.md
 
 - Page Type 先确定业务目标与允许的 Page Mode；
 - Page Mode 再确定当前工作区结构与 Page Mode Switch 的物理 Owner；
-- Component 最后提供具体可复用 Anatomy / State / Geometry；
+- Component 提供具体可复用 Anatomy / State / Geometry；
+- 所有 Icon 必须能解析为 Global `iconId` 或 Owner-local deterministic SVG Geometry；
 - 如果业务上下文已经明确所需 Component，可以提前预读，但最终必须执行 Owner 冲突检查。
 
 `01-设计Token.css` 若存在，仅是 Markdown 基础值的非规范镜像，不属于正式读取链路。
@@ -306,6 +315,8 @@ Secondary Business Tabs：
 16px Icon + Visible Label
 ```
 
+每个 Business Tab 必须登记 `iconId`，该 ID 可由全局 Icon Registry 解析为确定 SVG Geometry。
+
 允许受控 Navigation Settings 调整 Tab 显示/顺序，但至少保留 1 个可见 Tab。
 
 Basic Shell 可以把 Account / Display 等 Utility 放在 Secondary trailing cluster；Standard / Basic 不重复两套相同 Utility。
@@ -325,6 +336,7 @@ states
 interaction
 geometry
 typography / token mapping
+icon / asset mapping (when used)
 responsive behavior
 accessibility
 allowed composition
@@ -391,21 +403,36 @@ CSS 是 **Derived / Non-normative Implementation Artifact**。
 
 ## 11. Asset / Icon 合同
 
+全局 Owner：
+
+`06-基础通用规范/05-图标与视觉资产/图标与视觉资产.md`
+
 生成所需非字体视觉资产必须至少满足一种：
 
 1. 资产文件包含在 design-md；
-2. Normative 文档登记确定性 SVG geometry；
-3. Foundation Token + CSS 可以完整生成。
+2. Global Icon Registry 或 Owner-local Normative 文档登记确定性 SVG Geometry；
+3. Foundation Token + CSS 可以完整生成确定性几何。
+
+全局线性 Icon 基础语言：
+
+```text
+viewBox       = 0 0 24 24
+fill          = none
+stroke        = currentColor
+strokeWidth   = 2
+strokeLinecap = round
+strokeLinejoin= round
+```
 
 禁止：
 
 - 依赖不可访问的外部 asset path；
+- 仅写“使用 lucide / material / antd 对应图标”而没有本地 `iconId / geometry`；
 - 用 Emoji 替代正式 Icon；
 - 用系统字体字符临时代替 Icon；
-- 因资产缺失默默删除规范要求的视觉元素；
-- 仅写“使用某图标库对应图标”而没有可替代的确定性生成合同。
+- 因资产缺失默默删除规范要求的视觉元素。
 
-真实品牌资产无法打包时提供规范化 Mock / Fallback。
+真实品牌资产无法打包时提供规范化 Brand Fallback；真实头像不可用时提供确定性 Avatar Fallback。
 
 ---
 
@@ -417,9 +444,10 @@ CSS 是 **Derived / Non-normative Implementation Artifact**。
 - 文档只描述语义，没有足以生成视觉的值/Token；
 - 两份 Normative 文档对同一 Owner 事实给出冲突答案；
 - 同一组件目录存在两份相互独立且优先级不清的 Normative 合同；
-- 需要的 Icon / Logo / Asset 没有本地来源或 deterministic fallback；
+- 使用了 Icon 但没有 `iconId` / Owner-local Geometry；
+- 需要的 Logo / Asset 没有本地来源或 deterministic fallback；
 - 状态、响应式、A11y 没有定义；
-- 必须依赖外部 UI Framework 默认样式才能“看起来正确”；
+- 必须依赖外部 UI Framework / Icon Library 默认样式才能“看起来正确”；
 - 必须访问外部项目源码才能确认生成结果；
 - Page Mode / View Mode / Settings 的作用域或物理 Owner 不明确。
 
@@ -442,7 +470,7 @@ v2.0 发布前只提供 design-md Normative 文档，至少生成：
 通过标准：
 
 - 无外部源码/仓库读取；
-- 无 UI Framework 默认样式猜测；
+- 无 UI Framework / Icon Library 默认样式猜测；
 - LIST Page Mode 位于 List Toolbar；
 - SPLIT Page Mode 位于 Left Navigation Header；
 - CARD/BOARD/CALENDAR Page Mode 位于各自 Surface Toolbar；
@@ -450,9 +478,10 @@ v2.0 发布前只提供 design-md Normative 文档，至少生成：
 - Presentation Settings 名称具体且无设置时无占位；
 - Standard / Basic Shell 结构和 Utility 不重复；
 - Primary Identity = 32px Logo + Title；
-- Secondary Business Tabs = Icon + Label；
+- Secondary Business Tabs = Icon + Label + resolvable iconId；
+- 所有必要功能 Icon 可以由 design-md 内 Geometry 生成；
+- Brand / Avatar 缺失时 deterministic fallback 可生成；
 - Component 可仅凭 Markdown 合同还原；
-- 必要 Icon / Asset 有本地或 deterministic fallback；
 - 1024×576 与 200% zoom 行为确定；
 - 不出现“以其它实现为准 / 去源码确认”；
 - 同一事实只有一个明确 Owner。
@@ -469,8 +498,8 @@ v2.0 发布前只提供 design-md Normative 文档，至少生成：
 - [ ] 没有 runtime `pageLayout`；
 - [ ] 基础值引用 `01-设计Token.md`；
 - [ ] Shell / Component / Layout 专用几何由自身 Owner 持有；
+- [ ] Icon / Asset 有本地 `iconId / geometry / deterministic fallback`；
 - [ ] Page Mode / View Mode / Presentation Settings 作用域明确；
 - [ ] State / Responsive / A11y / Acceptance 已登记；
 - [ ] CSS 仅作为派生产物；
-- [ ] Asset / Icon 可以自包含生成；
 - [ ] 可通过 Isolation Test。
