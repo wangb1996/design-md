@@ -7,6 +7,8 @@ spec_version: v2.0.0-draft
 
 # 应用二级导航 / ApplicationSecondaryNavigation
 
+> 图标事实源：`../../../06-基础通用规范/05-图标与视觉资产/图标与视觉资产.md`
+
 ## 1. 定位
 
 Application Secondary Navigation 是 Shell 的模块与模块内业务导航行。
@@ -82,17 +84,32 @@ Utility icon action           = 32 × 32px
 [Icon][Visible Label]
 ```
 
+每个 Tab 数据至少登记：
+
+```text
+id
+label
+iconId
+route / navigation target
+```
+
+`iconId` 必须来自全局 Icon Registry，或由当前业务 Owner 在本仓库明确登记 SVG Geometry。
+
 规则：
 
 - Icon 固定在 Label 左侧；
 - 禁止纯文字 Tab；
 - Icon 不替代可见 Label；
 - Icon 语义在 Default / Hover / Active 中保持稳定；
-- 优先使用已登记的业务语义 Icon；缺失时只能使用规范登记的通用 fallback，不使用 Emoji / 字体字符；
+- 优先使用已登记的业务语义 Icon；
+- 缺失专属语义时可以使用全局 Registry 已登记的稳定 fallback；
+- Registry 也没有合适语义时视为 Spec Gap，应新增 `iconId`，不得随机挑选；
 - Icon + Label 作为完整交互单元响应 Hover / Active / Focus / Disabled；
 - Active 使用 `color.blue.2 (#0071E3)` + 2px bottom indicator，不使用胶囊 Active 背景；
 - Hover 使用中性背景；
 - 当前 Tab 来自真实路由/模块状态，不创建视觉-only selected 状态。
+
+Icon Geometry 使用全局 24×24 / stroke 2 线性合同，再缩放到本组件 16×16px。
 
 Icon 要求只适用于本组件 Business Tabs，不自动扩展到 Business View Tabs、状态 Tabs 或局部内容 Tabs。
 
@@ -145,7 +162,8 @@ Account Trigger
 - 不得作为 Business Tab；
 - 不得改变 Module / Business Tab 的选中逻辑；
 - 与 Navigation Settings 使用明确间距/Divider；
-- Standard Shell 已在 Top User Bar 提供同类动作时，不重复渲染。
+- Standard Shell 已在 Top User Bar 提供同类动作时，不重复渲染；
+- Icon-only Utility 必须引用 Registry / Owner-local deterministic SVG，并有 accessible name。
 
 Basic Shell 可使用这一能力把显示模式与账号入口放到应用导航尾部，同时不渲染最顶层 Top User Bar。
 
@@ -179,7 +197,7 @@ Basic Shell 可使用这一能力把显示模式与账号入口放到应用导�
 
 - Business Tab 使用标准 tab / navigation link 语义之一，不混用；
 - Active 使用 `aria-current` / `aria-selected` 等正确状态；
-- Icon decorative 时 `aria-hidden`；
+- Icon + Visible Label 时 Icon 通常 `aria-hidden="true"`；
 - Navigation Settings Trigger 有明确名称“自定义二级导航”；
 - Visibility Switch 的名称表达“显示/隐藏 + Tab Label”；
 - 不只靠拖拽完成必要配置；
@@ -190,20 +208,24 @@ Basic Shell 可使用这一能力把显示模式与账号入口放到应用导�
 ## 11. 禁止事项
 
 - 禁止纯文字业务 Tab；
+- 禁止用外部 Icon Library 名称代替 `iconId / geometry`；
+- 禁止 Emoji / Unicode 字符充当正式 Tab Icon；
 - 禁止用 Settings Trigger 冒充业务 Tab；
 - 禁止隐藏所有 Business Tabs；
 - 禁止自定义设置改变真实 Route / ID；
 - 禁止 Standard 与 Basic 同时重复两套账号/显示模式入口；
 - 禁止使用 `--application-* / --ui-*`；
 - 禁止把 Page Mode / Business View / Search 放进 Secondary Navigation；
-- 禁止依赖外部项目源码决定 Tab 几何或状态。
+- 禁止依赖外部项目源码决定 Tab 几何、Icon 或状态。
 
 ---
 
 ## 12. 验收
 
 - [ ] 所有 Business Tabs = Icon + Label；
+- [ ] 每个 Tab 有可解析 `iconId`；
 - [ ] Tab Icon = 16×16px；
+- [ ] Icon Geometry 可由本仓库确定；
 - [ ] Active = 2px bottom line；
 - [ ] Navigation Settings 仅在支持自定义时出现；
 - [ ] 至少保留 1 个可见 Tab；
