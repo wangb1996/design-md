@@ -8,9 +8,11 @@
 }
 
 :where([data-component-id="application-filter-menu"] [data-component-part="trigger"]) {
+  height: 32px;
   display: inline-flex;
   align-items: center;
   gap: var(--ds-space-2);
+  padding-inline: var(--ds-space-3);
   border: 1px solid var(--ds-color-bg-5);
   border-radius: var(--ds-radius-12);
   background: var(--ds-color-bg-1);
@@ -24,14 +26,21 @@
 }
 
 :where([data-component-id="application-filter-menu"][data-state="active"] [data-component-part="trigger"]),
-:where([data-component-id="application-filter-menu"][data-state="open"] [data-component-part="trigger"]) {
+:where([data-component-id="application-filter-menu"][data-state="open"] [data-component-part="trigger"]),
+:where([data-component-id="application-filter-menu"] [data-component-part="trigger"]:focus-visible) {
   border-color: var(--ds-color-blue-2);
+}
+
+:where([data-component-id="application-filter-menu"][data-state="active"] [data-component-part="trigger"]),
+:where([data-component-id="application-filter-menu"][data-state="open"] [data-component-part="trigger"]) {
   color: var(--ds-color-blue-2);
 }
 
-:where([data-component-id="application-filter-menu"] [data-component-part="trigger"]:focus-visible) {
-  outline: 2px solid var(--ds-color-blue-2);
-  outline-offset: 2px;
+:where([data-component-id="application-filter-menu"] [data-component-part="chevron"]) {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  color: var(--ds-color-fg-2);
 }
 
 :where([data-component-id="application-filter-menu"] [data-component-part="menu"]) {
@@ -48,6 +57,15 @@
   gap: var(--ds-space-2);
 }
 
-:where([data-component-id="application-filter-menu"] [data-component-part="option"]:hover) {
+:where([data-component-id="application-filter-menu"] [data-component-part="option"]:hover),
+:where([data-component-id="application-filter-menu"] [data-component-part="option"][data-highlighted="true"]) {
   background: var(--ds-color-bg-3);
+}
+
+:where([data-component-id="application-filter-menu"] [data-component-part="option"][data-selected="true"]) {
+  background: transparent;
+}
+
+:where([data-component-id="application-filter-menu"] [data-component-part="option"][data-selected="true"] [data-component-part="check"]) {
+  color: var(--ds-color-blue-2);
 }
