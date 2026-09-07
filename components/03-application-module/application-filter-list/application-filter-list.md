@@ -7,26 +7,116 @@ spec_version: v2.0.0-draft
 
 # 筛选列表 / ApplicationFilterList
 
+> QueryToolbar + RecordList 的标准组合模块，用于构建统一的业务列表工作区。
+
 ## 1. 定位
 
-在同一列表容器中组合 `ApplicationQueryToolbar`、`ApplicationRecordList`、Selection、Batch Action 与 Pagination 的标准模块。
-
-## 2. 结构
+ApplicationFilterList 在同一 List Surface 中组合：
 
 ```text
-ApplicationFilterList
-├─ ApplicationQueryToolbar
-├─ ApplicationRecordList
-│  ├─ Selection (optional)
-│  └─ Batch Action Bar (conditional)
-└─ ListTablePagination (optional)
+ApplicationQueryToolbar
+ApplicationRecordList
+Selection / Batch Action
+Pagination
 ```
 
-Page Mode Switch 不属于本组件；如页面开放多个 Page Mode，由 Context Area 持有。
+它是业务列表页优先复用的标准组合能力，避免每个页面重新拼一套搜索、筛选和表格结构。
 
-## 3. Foundation Token 映射
+本组件可以**物理承载**宿主传入的 Page Mode / Presentation Settings 控件，但不拥有这些状态。
 
-本模块只持有组合 Surface，不重定义子组件内部 Token。
+---
+
+## 2. 标准结构
+
+```text
+ApplicationFilterList / List Surface
+├─ ApplicationQueryToolbar
+│  ├─ Row 1 / Header (conditional)
+│  ├─ Row 2 / Body
+│  │  ├─ Left   Summary → Search → Sort / Filters / More
+│  │  └─ Right  Host Body Actions (optional)
+│  └─ Row 3 / Feedback (conditional)
+├─ Toolbar Footer / Supplemental Control (optional, exceptional)
+├─ ApplicationRecordList
+│  ├─ Batch Action Bar (selection > 0, optional)
+│  ├─ DataTable / Structured List
+│  └─ Row Actions
+└─ Pagination (optional)
+```
+
+默认优先 `queryToolbarProps` + RecordList。`toolbar / toolbarFooter` 属于受控扩展，不应绕过标准 QueryToolbar 创建第二套主查询栏。
+
+---
+
+## 3. Host Body Actions
+
+QueryToolbar 的 Body Actions 允许宿主装配：
+
+```text
+Page Mode Switch
+Presentation-specific Settings
+Local display actions
+```
+
+### LIST
+
+当 Page Type 开放多个 Page Mode 时：
+
+```text
+Right Actions
+├─ Page Mode Switch (optional)
+└─ 列设置 (optional)
+```
+
+因此 ApplicationFilterList 可以成为 LIST 页面 Page Mode Switch 的**物理承载容器**。
+
+状态仍由宿主持有：
+
+```text
+Page Mode Switch
+→ PageState.pageMode
+
+列设置
+→ DataTable presentation settings
+```
+
+禁止组件内部复制第二份 `pageMode`。
+
+### SPLIT
+
+如果 ApplicationFilterList 被复用于 SPLIT Right Content：
+
+- 不允许在右侧装载 Page Mode Switch；
+- 可以按 SPLIT Right Owner 装载 View Mode / Presentation Settings；
+- Page Mode Switch 仍位于 Left Navigation Header。
+
+---
+
+## 4. Data Contract
+
+最小输入能力：
+
+```text
+pageId / list identity
+columns
+rows
+rowKey
+row detail behavior (optional)
+queryToolbarProps (optional)
+selection model (optional)
+batch actions (optional)
+pagination (optional)
+empty state
+row actions (optional)
+```
+
+`pageId` 只标识当前列表实例，不创建新的 Page Type / Page Mode。
+
+---
+
+## 5. Foundation Token 映射
+
+本模块只持有组合 Surface，不重定义子组件内部视觉。
 
 | 语义 | Foundation Token | Value |
 | --- | --- | --- |
@@ -38,26 +128,97 @@ Page Mode Switch 不属于本组件；如页面开放多个 Page Mode，由 Cont
 | Container radius | `radius.16` | 16px |
 | Body | `font.size.14 / line.height.20` | 14 / 20px |
 
-QueryToolbar、RecordList、Pagination、Checkbox 与 Batch Action 的内部几何由各自 Owner 持有。
+QueryToolbar、RecordList、Pagination、Checkbox、Batch Action 的内部几何由各自 Owner 持有。
 
-## 4. 交互
+---
 
-- Search / Filters / Sort / Pagination 只更新模块受控状态；
-- Page Mode 不在模块内部复制；
-- 模块不直接写业务路由或全局数据；
-- `toolbar / toolbarFooter` 只用于兼容或补充，不替代标准 QueryToolbar 合同；
-- 应用页面优先复用本 Module，不复制一套查询 + 列表结构。
+## 6. Query / Result State
 
-## 5. 响应式
+同一列表上下文应保持：
+
+```text
+businessView
+search
+filters
+sort
+pagination
+selection
+activeRecordId
+```
+
+规则：
+
+- Search / Filters / Sort 修改真实 Result Set；
+- Query 改变后分页通常回到第一页；
+- Page Mode 切换由宿主决定哪些状态可以保留；
+- Selection 因 Query / Pagination 失效时显式更新；
+- Toolbar、Table、Pagination 不维护彼此冲突的第二份状态。
+
+---
+
+## 7. Row Detail / Inline Action
+
+- Row 可以在宿主明确提供 Detail 行为时打开详情；
+- Button / Checkbox / Inline Action / More 不得冒泡触发行详情；
+- Row Action 有独立可访问名称；
+- 无 Detail 语义时整行不可伪装为可点击；
+- Detail 返回尽量恢复 Query / Pagination / Scroll。
+
+---
+
+## 8. Empty / Loading / Error
+
+- Loading 保持 Toolbar 与表格框架稳定；
+- Empty 说明当前 Query 无结果；
+- Empty 不等于 No Permission；
+- Error 提供明确 Retry；
+- Query 有条件但无结果时应允许清除/调整条件；
+- 不生成假记录填满列表。
+
+---
+
+## 9. 响应式
 
 - Standard 使用 `space.3 (12px)` section gap；
 - Compact 使用 `space.2 (8px)`；
-- 表格横向滚动由 RecordList/DataTable 持有；
-- 1024px 与 200% zoom 下查询、列表与分页仍可访问。
+- QueryToolbar Left 可以换行；
+- Body Actions 保持可访问；
+- 表格横向滚动由 RecordList / DataTable 持有；
+- optional 列只能按显式 `columnPriority` 收起；
+- 1024×576 与 200% zoom 下 Query、Page Mode（如由本组件承载）、Settings、Row Action、Pagination 可访问。
 
-## 6. 禁止事项
+---
 
+## 10. Accessibility
+
+- QueryToolbar 有明确 search/filter 语义；
+- Table / Structured List 使用正确行列语义；
+- Row Detail 与 Inline Action 的 Tab 顺序可理解；
+- Selection 可键盘操作；
+- Empty / Error 反馈可被辅助技术读取；
+- Page Mode / Presentation Settings 的可访问名称不得混淆。
+
+---
+
+## 11. 禁止事项
+
+- 禁止再声明“Page Mode 一律由 Context Area 持有”；
+- 禁止 ApplicationFilterList 内部维护第二份 Page Mode 状态；
+- 禁止在 SPLIT Right Content 复制 Page Mode Switch；
+- 禁止 `toolbar / toolbarFooter` 创建第二套主 QueryToolbar；
+- 禁止行内操作冒泡触发行详情；
 - 禁止消费 `--application-* / --ui-*`；
-- 禁止在本模块重定义 SearchField / Pagination / Checkbox 视觉；
-- 禁止把 Page Mode Switch 塞进列表工具栏；
+- 禁止在本模块重定义 SearchField / Pagination / Checkbox 的内部视觉；
 - 禁止依赖外部源码决定组合结构。
+
+---
+
+## 12. 验收
+
+- [ ] QueryToolbar 与 RecordList 在同一 List Surface；
+- [ ] LIST 可在 Body Actions 承载唯一 Page Mode + 列设置；
+- [ ] SPLIT Right 不承载 Page Mode；
+- [ ] Query / Table / Pagination 共享状态上下文；
+- [ ] Row Detail 与 Inline Actions 不冲突；
+- [ ] Empty / Loading / Error 明确；
+- [ ] 1024×576 / 200% zoom 可访问。
