@@ -2,7 +2,7 @@
 
 > 版本：v2.0.0-draft  
 > 状态：Normative / 生成期最高优先级合同  
-> 目标：**任何人或生成器只使用本仓库的规范文档，即可生成结构、视觉、交互和响应式行为确定的业务页面。**
+> 目标：**任何人或生成器只使用本仓库的 Normative Markdown，即可生成结构、视觉、交互和响应式行为确定的业务页面。**
 
 ---
 
@@ -14,9 +14,10 @@
 
 - 本仓库中的 Normative Markdown 是唯一生成事实源；
 - 不要求读取外部源码、外部仓库、设计稿、Registry、Catalog 或测试文件；
-- 不允许通过 Ant Design、Material、Bootstrap 或“常见后台经验”补齐规范缺口；
-- CSS、HTML、React、Vue 等实现文件都可以从规范派生，但不能反向覆盖 Normative Markdown；
-- 如果规范无法回答一个生成所必需的问题，应将其视为 **Spec Gap**，而不是由生成器猜测。
+- 不允许通过 Ant Design、Material、Bootstrap、Tailwind、shadcn 或“常见后台经验”补齐规范缺口；
+- CSS、HTML、React、Vue 等实现文件都是派生产物，不能反向覆盖 Normative Markdown；
+- 外部项目可以被**规范维护者**用于校准设计事实，但不能成为**页面生成器**运行时依赖；
+- 规范无法回答生成所必需的问题时，登记 **Spec Gap**，不由生成器猜测。
 
 ---
 
@@ -26,46 +27,74 @@
 | --- | --- | --- |
 | 架构与五层模型 | `00-应用UI框架总纲.md` | Shell / Canvas / Overlay、Page Type / Page Mode / Business View / Data Control / Data Presentation |
 | 基础视觉尺度 | `01-设计Token.md` | Typography / Spacing / Radius / Color Primitive |
-| 外层应用 | `02-应用外层框架/` | Shell 三层导航、Content Canvas、Shell 自身几何 |
-| 页面模式/结构 | `03-页面布局/` | LIST / CARD / SPLIT / BOARD / CALENDAR 及特殊物理结构资产 |
+| 外层应用 | `02-应用外层框架/` | Shell Variant、Navigation、Content Canvas、Shell 局部几何 |
+| 页面模式/结构 | `03-页面布局/` | LIST / CARD / SPLIT / BOARD / CALENDAR 及特殊结构资产 |
 | 集成承载 | `04-集成模式/` | Embedded 等宿主/子应用关系 |
 | 页面业务语义 | `05-页面类型/` | WORKBENCH / MANAGEMENT / LEDGER / ANALYSIS / REPORT / DETAIL |
-| 跨页面规则 | `06-基础通用规范/` | Viewport、生成前询问、系统状态、验收与治理 |
+| 跨页面规则 | `06-基础通用规范/` | Viewport、生成前询问、系统状态、验收治理 |
 | 组件自身 | `components/` | Anatomy、状态、交互、局部几何、响应式、A11y |
 
-### 2.1 Token Owner 边界
+### 2.1 单一 Owner
 
-`01-设计Token.md` **只维护基础 Token**。
+同一个事实只能存在一个 Normative Owner。
 
-以下值不允许回填到基础 Token：
+允许其它文档：
+
+- 引用 Owner；
+- 给出当前作用域的组合示例；
+- 给出更具体的业务约束。
+
+禁止：
+
+- 在同一组件目录维护两份相互独立的 Normative 合同；
+- Page Type 复制一份 Component 内部几何后继续独立维护；
+- CSS、README、示例代码拥有 Markdown 未登记的关键事实；
+- 用“补充合同”长期制造不清晰优先级。
+
+如果确实需要补充文档，必须明确标记为 `Informative / Example / Migration`，不能与主 Normative Owner 并列。
+
+### 2.2 Token Owner 边界
+
+`01-设计Token.md` 只维护：
 
 ```text
-Shell height / Navigation geometry
+Typography
+Spacing
+Radius
+Color Primitive
+```
+
+以下值不回填 Foundation Token：
+
+```text
+Shell / Navigation geometry
 Drawer / Dialog geometry
 Toolbar / Search / Button geometry
 Table / Card / Metrics geometry
 Page Mode / Layout geometry
 Theme semantic mapping
-Responsive layout behavior
+Responsive behavior
 Component state composition
+Chart Palette
 ```
 
-它们必须由自己的 Normative Owner 直接登记，并可引用基础 Token。
+这些值由自己的 Owner 直接登记，并可引用 Foundation Token。
 
-### 2.2 冲突处理
+### 2.3 冲突处理
 
-发生冲突时，先按规范域确定 Owner：
+发生冲突时先按事实域确定 Owner：
 
-- 基础字体、色值、间距、圆角 → `01-设计Token.md`；
-- 组件内部结构、状态、局部几何 → Component Owner；
-- 页面区域顺序和 Page Mode 结构 → Page Mode / Layout Owner；
-- 页面业务内容、权限与动作语义 → Page Type Owner；
-- Shell 导航与 Shell 几何 → Outer Shell Owner；
-- 响应式、系统状态、可访问性最低要求 → Global Common Contract。
+```text
+Foundation visual value       → 01-设计Token.md
+Shell structure / geometry    → 02-应用外层框架 + shell component
+Component anatomy / state     → component owner
+Page Mode structure           → 03-页面布局
+Page Type business semantics  → 05-页面类型
+Viewport / system state       → 06-基础通用规范
+Generation intake             → 06-基础通用规范/02-页面生成前置询问
+```
 
-局部规范可以引用基础 Token，但不得把组件专用值重新包装成所谓“全局 Token”。
-
-仍无法裁决时，停止该部分的确定性生成并登记 Spec Gap。
+仍无法裁决时停止确定性生成并登记 Spec Gap。
 
 ---
 
@@ -82,37 +111,220 @@ GENERATIVE-SPEC.md
         ↓
 02-应用外层框架/
         ↓
-所需 components/
+05-页面类型/<pageType>/
         ↓
 03-页面布局/<pageMode 或特殊结构资产>/
         ↓
-05-页面类型/<pageType>/
+所需 components/
         ↓
-04-集成模式/（仅在需要时）
+04-集成模式/（仅需要时）
         ↓
 生成 + 验收
 ```
 
-`01-设计Token.css` 若存在，仅是由 Markdown 基础值派生的非规范镜像，不属于正式读取链路。
+说明：
 
-页面生成前需求采集由 `06-基础通用规范/02-页面生成前置询问/` 负责，其输出必须落入当前五层模型，不得创建新的 `pageLayout` 运行时层级。
+- Page Type 先确定业务目标与允许的 Page Mode；
+- Page Mode 再确定当前工作区结构与 Page Mode Switch 的物理 Owner；
+- Component 最后提供具体可复用 Anatomy / State / Geometry；
+- 如果业务上下文已经明确所需 Component，可以提前预读，但最终必须执行 Owner 冲突检查。
+
+`01-设计Token.css` 若存在，仅是 Markdown 基础值的非规范镜像，不属于正式读取链路。
 
 ---
 
-## 4. Markdown 可生成合同
+## 4. Generation Intake
 
-每个可生成 Component / Shell / Layout 文档必须直接回答：
+生成前读取：
+
+`06-基础通用规范/02-页面生成前置询问/页面生成前置询问.md`
+
+至少解析：
+
+```text
+pageType
+role / permission
+availablePageModes
+defaultPageMode
+specialStructureAsset (optional)
+Business View
+Data Control
+Data Presentation
+Page / Batch / Record Actions
+output format
+```
+
+Generation Intake 可以包含 `structureVariant / layoutVariant` 作为 Owner-local 物理结构元数据，但不能重新创建 runtime `pageLayout` 层级。
+
+正式运行时五层字段：
+
+```text
+pageType
+pageMode
+businessView
+dataControl
+dataPresentation
+```
+
+`integrationMode` 仅在集成承载时额外存在。
+
+---
+
+## 5. Page Mode Switch 物理 Owner
+
+Page Mode Switch 修改：
+
+```text
+PageState.pageMode
+```
+
+它是页面级状态控制，但**不固定属于 PageHeader**。
+
+当前正式物理位置：
+
+```text
+LIST
+→ List Toolbar / List Header 右侧
+
+CARD
+→ Card Surface Toolbar 右侧
+
+SPLIT
+→ Left Sidebar / Navigation Header 右侧
+
+BOARD
+→ Board Surface Toolbar 右侧
+
+CALENDAR
+→ Calendar Surface Toolbar 右侧
+```
+
+规则：
+
+- 同一页面同一时刻最多一组 Page Mode Switch；
+- 只开放一种 Page Mode 时不渲染、不占位；
+- PageHeader 不固定拥有 Page Mode；
+- SPLIT Right Content 不出现 Page Mode Switch；
+- Responsive 不把 Page Mode 搬到其它作用域；
+- 未登记新模式位置时为 Spec Gap，不自动回退 Header。
+
+### 5.1 SPLIT View Mode
+
+```text
+Right View Mode
+→ splitState.dataPresentation
+→ pageMode remains SPLIT
+```
+
+不得与 Page Mode 混用。
+
+---
+
+## 6. Data Control / List Surface
+
+企业版 QueryToolbar 标准：
+
+```text
+Row 1 / Header (conditional)
+├─ Business View Tabs
+└─ Header / Trailing Actions
+
+Row 2 / Body
+├─ Left   Result Summary → Search → Sort / Filters / More
+└─ Right  Body Actions
+
+Row 3 / Feedback (conditional)
+└─ Applied Filter Tags
+```
+
+`Body Actions` 可以物理承载：
+
+```text
+Page Mode Switch (when assigned by current Page Mode)
+Presentation-specific Settings
+Local display actions
+```
+
+LIST 标准采用 QueryToolbar 作为 List Surface 的唯一主工具栏；不要再在 QueryToolbar 下方叠一条独立“List Header”制造双工具条。
+
+---
+
+## 7. Presentation-specific Settings
+
+用户界面必须使用具体名称：
+
+```text
+DataTable      → 列设置
+CardList       → 卡片设置
+KanbanBoard    → 看板设置
+Calendar       → 日历设置
+Chart          → 图表设置
+Timeline       → 时间轴设置
+```
+
+规则：
+
+- 没有真实配置项时不渲染、不留占位；
+- Data Presentation 改变时按钮名与设置 schema 同步改变；
+- 不同 Presentation 的设置状态独立；
+- Settings 不修改 Page Mode / Business View / Search / Filters；
+- 禁止统一使用“视图设置”。
+
+---
+
+## 8. Shell Variant
+
+当前正式 Shell：
+
+### Standard
+
+```text
+Top User Bar                  52px
+Application Primary Nav       56px
+Application Secondary Nav     48px
+```
+
+### Basic
+
+```text
+Application Primary Nav       56px
+Application Secondary Nav     48px
+Top User Bar                 not rendered
+```
+
+Primary Identity：
+
+```text
+32×32px Application Logo + Visible Title
+```
+
+不生成 Title 下 Description。
+
+Secondary Business Tabs：
+
+```text
+16px Icon + Visible Label
+```
+
+允许受控 Navigation Settings 调整 Tab 显示/顺序，但至少保留 1 个可见 Tab。
+
+Basic Shell 可以把 Account / Display 等 Utility 放在 Secondary trailing cluster；Standard / Basic 不重复两套相同 Utility。
+
+---
+
+## 9. Markdown 可生成合同
+
+每个可生成 Component / Shell / Layout / Page Type 文档必须直接回答其适用范围内的：
 
 ```text
 role / responsibility
-anatomy
-content contract
+anatomy / structure
+content / data contract
 variants
 states
 interaction
 geometry
-typography
-color mapping
+typography / token mapping
 responsive behavior
 accessibility
 allowed composition
@@ -120,9 +332,11 @@ forbidden behavior
 acceptance checklist
 ```
 
-### 4.1 数值表达
+Page Type 还应提供生成前专属 Questions；如果业务生成所需信息缺失，应明确 Spec Gap。
 
-基础值统一引用：
+### 9.1 数值表达
+
+基础值：
 
 ```text
 <Token ID> (<resolved value>)
@@ -136,18 +350,19 @@ radius = radius.12 (12px)
 body = font.size.14 (14px) / line.height.20 (20px)
 ```
 
-组件或 Shell 的专用几何直接由 Owner 文档登记最终值，例如：
+Owner-local 几何直接登记最终值，例如：
 
 ```text
-Secondary Navigation height = 48px
+Application Primary Navigation height = 56px
 Detail Drawer width = 680px
+SPLIT Sidebar width = 360px
 ```
 
-不要求为了这些局部值创建新的全局 Token。
+不为这些局部值创建全局 Token。
 
-### 4.2 Reference DOM
+### 9.2 Reference DOM
 
-需要确定性结构时，可以在 Markdown 内登记框架无关的 Reference DOM：
+需要确定性结构时可以登记框架无关 Reference DOM：
 
 ```html
 <div data-component-id="..." data-state="..." data-variant="...">
@@ -155,92 +370,107 @@ Detail Drawer width = 680px
 </div>
 ```
 
-该结构用于说明生成结果，不要求绑定某个实现框架或私有 className。
+不绑定私有 className 或特定框架 API。
 
 ---
 
-## 5. CSS 的角色
+## 10. CSS 的角色
 
-v2.0 中 CSS 是 **Derived Implementation Artifact**，不是规范事实源。
+CSS 是 **Derived / Non-normative Implementation Artifact**。
 
 规则：
 
-- Token CSS 只能由 `01-设计Token.md` 的基础值派生；
-- Component CSS 可以作为实现示例或验证产物，但不能拥有 Markdown 未登记的关键事实；
-- 如果 CSS 与对应 Normative Markdown 冲突，以 Markdown 为准；
-- 生成器可以直接从 Markdown 生成 CSS，不需要仓库预先维护所有实现 CSS；
-- 不允许用 CSS 变量链隐藏最终数值，导致只有解析实现文件才能理解规范。
+- Token CSS 只能由 `01-设计Token.md` 基础值派生；
+- Component / Layout CSS 可以作为 Reference Implementation；
+- CSS 不能拥有 Markdown 未登记的关键尺寸、状态或结构；
+- CSS 与 MD 冲突时以 MD 为准，并更新 CSS；
+- 不允许通过 CSS 变量链隐藏最终设计值；
+- Derived CSS 的陈旧不改变 Normative 事实，但应作为仓库一致性缺陷修复。
 
 ---
 
-## 6. Asset 合同
+## 11. Asset / Icon 合同
 
-生成所需的非字体视觉资产必须满足以下至少一种：
+生成所需非字体视觉资产必须至少满足一种：
 
-1. 资产文件包含在本仓库；
-2. 使用规范中明确登记的确定性 SVG geometry；
-3. 使用基础 Token + CSS 可完整生成的几何图形。
+1. 资产文件包含在 design-md；
+2. Normative 文档登记确定性 SVG geometry；
+3. Foundation Token + CSS 可以完整生成。
 
 禁止：
 
 - 依赖不可访问的外部 asset path；
 - 用 Emoji 替代正式 Icon；
 - 用系统字体字符临时代替 Icon；
-- 因资产缺失而默默删除规范要求的视觉元素。
+- 因资产缺失默默删除规范要求的视觉元素；
+- 仅写“使用某图标库对应图标”而没有可替代的确定性生成合同。
 
-真实品牌资产无法打包时，应提供规范化 Mock / Fallback 合同。
-
----
-
-## 7. Spec Gap
-
-以下情况属于 Spec Gap：
-
-- 关键尺寸没有写在对应 Normative Owner；
-- 文档只描述语义，没有足以生成视觉的数值或基础 Token 映射；
-- 两份规范对同一 Owner 事实给出不同答案；
-- 需要的 Icon / Logo / Asset 不在本仓库且没有 fallback；
-- 状态、响应式或可访问行为没有定义；
-- 必须依赖外部 UI Framework 默认样式才能“看起来正确”。
-
-Spec Gap 不允许通过生成器猜测永久解决。应更新对应 Owner 文档。
+真实品牌资产无法打包时提供规范化 Mock / Fallback。
 
 ---
 
-## 8. Isolation Test / 独立生成验收
+## 12. Spec Gap
 
-v2.0 发布前必须只提供 design-md 的 Normative 文档，至少生成并验收：
+以下属于 Spec Gap：
+
+- 关键尺寸没有写在对应 Owner；
+- 文档只描述语义，没有足以生成视觉的值/Token；
+- 两份 Normative 文档对同一 Owner 事实给出冲突答案；
+- 同一组件目录存在两份相互独立且优先级不清的 Normative 合同；
+- 需要的 Icon / Logo / Asset 没有本地来源或 deterministic fallback；
+- 状态、响应式、A11y 没有定义；
+- 必须依赖外部 UI Framework 默认样式才能“看起来正确”；
+- 必须访问外部项目源码才能确认生成结果；
+- Page Mode / View Mode / Settings 的作用域或物理 Owner 不明确。
+
+---
+
+## 13. Isolation Test / 独立生成验收
+
+v2.0 发布前只提供 design-md Normative 文档，至少生成：
 
 1. `LEDGER / LIST`
 2. `LEDGER / SPLIT`
 3. `MANAGEMENT / BOARD`
 4. `REPORT / LIST`
-5. `WORKBENCH`
-6. `DETAIL Drawer + Independent Detail`
+5. `ANALYSIS / COMPOSITE dashboard`
+6. `WORKBENCH / COMPOSITE hybrid`
+7. `DETAIL Drawer + Independent Detail`
+8. `Standard Shell`
+9. `Basic Shell`
 
 通过标准：
 
-- 无外部源码或仓库读取；
-- 无 UI 框架默认样式猜测；
-- Shell、Page Mode、View Mode、Presentation Settings 位置确定；
+- 无外部源码/仓库读取；
+- 无 UI Framework 默认样式猜测；
+- LIST Page Mode 位于 List Toolbar；
+- SPLIT Page Mode 位于 Left Navigation Header；
+- CARD/BOARD/CALENDAR Page Mode 位于各自 Surface Toolbar；
+- SPLIT Right View Mode 只改变 Data Presentation；
+- Presentation Settings 名称具体且无设置时无占位；
+- Standard / Basic Shell 结构和 Utility 不重复；
+- Primary Identity = 32px Logo + Title；
+- Secondary Business Tabs = Icon + Label；
 - Component 可仅凭 Markdown 合同还原；
-- 所有必要 Icon / Asset 有本地来源或确定性 fallback；
-- 1024px 与浏览器 200% 缩放行为可由规范直接判断；
-- 不出现“以其它实现为准”或“去源码确认”的生成阻断语句；
+- 必要 Icon / Asset 有本地或 deterministic fallback；
+- 1024×576 与 200% zoom 行为确定；
+- 不出现“以其它实现为准 / 去源码确认”；
 - 同一事实只有一个明确 Owner。
 
 ---
 
-## 9. v2.0 迁移门禁
-
-文件迁移为 v2.0 Ready 至少满足：
+## 14. v2.0 Ready 门禁
 
 - [ ] 正文自身足以理解和生成；
 - [ ] 不包含外部 repository / commit / Catalog / source path 等生成提示；
-- [ ] Owner 与职责范围明确；
-- [ ] 使用当前 `pageType / pageMode / businessView / dataControl / dataPresentation` 模型；
+- [ ] 每个事实只有一个 Normative Owner；
+- [ ] 同一组件目录没有冲突的双 Normative 合同；
+- [ ] 使用 `pageType / pageMode / businessView / dataControl / dataPresentation` 模型；
+- [ ] 没有 runtime `pageLayout`；
 - [ ] 基础值引用 `01-设计Token.md`；
 - [ ] Shell / Component / Layout 专用几何由自身 Owner 持有；
-- [ ] 关键状态、响应式、A11y 和验收已登记；
-- [ ] CSS 仅作为派生产物，不反向成为事实源；
+- [ ] Page Mode / View Mode / Presentation Settings 作用域明确；
+- [ ] State / Responsive / A11y / Acceptance 已登记；
+- [ ] CSS 仅作为派生产物；
+- [ ] Asset / Icon 可以自包含生成；
 - [ ] 可通过 Isolation Test。
