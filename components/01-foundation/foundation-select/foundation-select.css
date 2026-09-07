@@ -11,13 +11,14 @@
 
 :where([data-component-id="foundation-select"] [data-component-part="trigger"]) {
   background: var(--ds-color-bg-1);
-  border-color: var(--ds-color-bg-5);
+  border: 1px solid var(--ds-color-bg-5);
   border-radius: var(--ds-radius-12);
+  outline: 0;
 }
 
 :where([data-component-id="foundation-select"] [data-component-part="content"]) {
   background: var(--ds-color-bg-1);
-  border-color: var(--ds-color-bg-5);
+  border: 1px solid var(--ds-color-bg-5);
   border-radius: var(--ds-radius-16);
 }
 
@@ -26,8 +27,16 @@
   background: var(--ds-color-bg-3);
 }
 
+:where([data-component-id="foundation-select"] [data-component-part="item"][data-selected="true"]) {
+  background: transparent;
+}
+
+:where([data-component-id="foundation-select"] [data-component-part="item"][data-selected="true"] [data-component-part="check"]) {
+  color: var(--ds-color-blue-2);
+}
+
 :where([data-component-id="foundation-select"] [data-component-part="trigger"]):focus-visible {
-  outline-color: var(--ds-color-blue-2);
+  border-color: var(--ds-color-blue-2);
 }
 
 :where([data-component-id="foundation-select"])[aria-invalid="true"] [data-component-part="trigger"] {
