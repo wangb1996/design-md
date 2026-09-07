@@ -7,21 +7,21 @@ spec_version: v2.0.0-draft
 
 # 页面上下文区 / ApplicationPageHeader
 
-> Canvas 的 `Context Area` Owner。
+> Canvas 的 `Context Area` Normative Owner。
 
 ## 1. 职责
 
 负责：
 
-- 页面标题 / 当前对象或业务域身份；
+- 页面标题 / 当前业务域或对象身份；
 - 数据更新时间、刷新与刷新状态；
 - 页面级主动作、次动作和 More；
+- **页面开放多个 Page Mode 时唯一的 Page Mode Switch 物理插槽**；
 - 必要的路径 / 上级信息。
 
 不负责：
 
 ```text
-Page Mode Switch
 SPLIT View Mode Switch
 Presentation-specific Settings
 Search / Filters / Sort
@@ -30,7 +30,7 @@ Batch Actions
 Row Actions
 ```
 
-**Page Mode 是页面级状态，但 Page Mode Switch 的物理位置不由 Header 固定持有。** 其位置由 Page Type + Page Mode 组合规范确定。
+Page Mode 是页面根状态，Page Mode Switch 是页面级全局入口。它固定由 Context Area 持有，不随 LIST / CARD / SPLIT / BOARD / CALENDAR 改变物理位置。
 
 ---
 
@@ -43,13 +43,16 @@ Context Area
 │  ├─ Title
 │  └─ Data Status + Refresh
 └─ Right
-   └─ Page Actions
-      ├─ Primary Action (optional, 0–1)
-      ├─ Secondary Action (optional)
-      └─ More (optional)
+   ├─ Page Actions
+   │  ├─ Primary Action (optional, 0–1)
+   │  ├─ Secondary Action (optional)
+   │  └─ More (optional)
+   └─ Page Mode Switch (optional, page-global)
 ```
 
-新 v2 页面不得为了模式切换而在 Context Area 再增加第二套 View / Page Mode 控件。
+Page Actions 与 Page Mode Switch 是两个不同作用域的组，使用明确间距或 Divider 分隔。
+
+Page Mode Switch 仅在当前 Page Type 真实开放两个及以上 Page Mode 时渲染；只有一个模式时整个入口不渲染且不留占位。
 
 ---
 
@@ -82,7 +85,7 @@ Refresh glyph            = 14px
 Bottom divider           = 1px
 ```
 
-这些值属于 Context Area，不进入 Foundation Token。
+Page Mode Switch 内部 Button / Toggle 几何由其复用的 Component Owner 持有。
 
 ---
 
@@ -94,7 +97,7 @@ Bottom divider           = 1px
 - 单行优先；
 - 超长使用 ellipsis，并提供访问完整标题的方法；
 - 不拼接 Search / Filter 条件；
-- 页面没有独立标题价值时，允许由 Page Type 明确使用对象/栏目身份替代，不生成重复标题。
+- 页面没有独立标题价值时，可由 Page Type 明确使用对象/栏目身份替代。
 
 ### Data Status
 
@@ -112,38 +115,49 @@ failed
 
 ## 6. Page Actions
 
-- 页面级主动作建议最多 1 个；
-- 其它页面动作进入 Secondary Action / More；
-- 新建、导出、提交等页面级动作可以位于此处；
-- 批量动作只有 Selection 有效时出现，并放在数据工作区附近，不迁入 Header；
-- Button 视觉复用对应 Button / SystemButton Owner，Header 不复制 Button 内部 Token。
+- 页面级主动作最多 1 个 Primary；
+- 其它页面动作进入 Secondary / More；
+- 新建、导出、提交等页面级动作可按权限出现；
+- 批量动作贴近 Selection / Data Display，不迁入 Header；
+- Button 视觉复用 Button / SystemButton Owner。
 
 ---
 
-## 7. 与 Page Mode 的边界
+## 7. Page Mode Switch 合同
 
-Page Mode 状态：
+状态：
 
 ```text
 PageState.pageMode
 ```
 
-但 Page Mode Switch 的物理 Owner 由页面组合决定。例如：
+可选值：
 
 ```text
-LEDGER / LIST
-→ List Header / List Toolbar 右侧
-
-LEDGER / SPLIT
-→ Left Sidebar / Navigation Header 右侧
-
-SPLIT Right Content
-→ 只放 View Mode / Presentation Settings
+LIST / CARD / SPLIT / BOARD / CALENDAR
 ```
 
-其它 Page Type / Page Mode 未登记物理位置时属于 Spec Gap，不得自动把 Page Mode Switch 塞回 Header。
+规则：
 
-任一页面在同一时刻最多出现一组 Page Mode Switch；只开放一种模式时不渲染也不占位。
+- 只显示当前 Page Type 实际开放的模式；
+- 当前模式有明确 Selected / Current；
+- LIST / CARD / SPLIT / BOARD / CALENDAR 下物理位置不变；
+- 切换默认保留可兼容的 Business View、Search、Filters、Sort、Permission Scope、来源和滚动状态；
+- 任一页面同一时刻最多一组 Page Mode Switch；
+- 不在 QueryToolbar、List/Card/Board/Calendar Surface 或 SPLIT Left/Right 再复制。
+
+明确区分：
+
+```text
+Page Mode Switch
+→ changes PageState.pageMode
+
+SPLIT View Mode Switch
+→ changes splitState.dataPresentation
+
+Presentation Settings
+→ changes current Presentation display settings
+```
 
 ---
 
@@ -157,19 +171,21 @@ SPLIT Right Content
 Title / Identity
 Data Status / Refresh
 Primary Action
+Page Mode Switch（当存在多个模式时）
 ```
 
-低频页面动作可以进入 More。Header 不通过吸收 Data Control 或模式切换解决空间问题。
+低频页面动作可进入 More。Page Mode 不得因为窄屏被移到 Data Control 或 SPLIT Sidebar；必要时允许本组自身紧凑化，但功能和当前状态必须可访问。
 
 ---
 
 ## 9. Accessibility
 
 - Title 使用正确 heading 层级；
-- Refresh 必须有可访问名称与 refreshing / disabled 状态；
-- More 菜单支持键盘进入、Escape 关闭和焦点回归；
-- 更新时间不能只用图标表达；
-- 页面动作的 Disabled 原因在业务需要时可被理解。
+- Refresh 有可访问名称与 refreshing / disabled 状态；
+- More 支持键盘进入、Escape 关闭和焦点回归；
+- Page Mode Switch 有明确 group label，各项可读出当前状态；
+- Page Mode、View Mode、Presentation Settings 的可访问名称必须不同；
+- 更新时间不能只靠图标表达。
 
 ---
 
@@ -177,17 +193,21 @@ Primary Action
 
 - 禁止 Search / Filter / Sort 进入 Context Area；
 - 禁止 SPLIT View Mode 或列设置/卡片设置等 Presentation Settings 进入 Context Area；
-- 禁止把 Page Mode Switch 作为 v2 Header 固定插槽；
-- 禁止 Header 和数据工作区同时渲染两套模式切换；
+- 禁止把 Page Mode Switch 移入 QueryToolbar / List Header / Card Toolbar / Board Toolbar / Calendar Toolbar；
+- 禁止把 Page Mode Switch 移入 SPLIT Left Sidebar 或 Right Content；
+- 禁止重复渲染两组 Page Mode；
 - 禁止消费 `--application-* / --ui-*`；
-- 禁止依赖任何外部项目源码才能判断 Header 结构。
+- 禁止依赖外部源码才能判断 Header 结构。
 
 ---
 
 ## 11. 验收
 
-- [ ] Header 只表达页面上下文、数据状态和页面动作；
-- [ ] Page Mode / View Mode / Presentation Settings 均未混入 Header；
+- [ ] Context Area 包含 Page Context + Page Actions；
+- [ ] 开放两个及以上 Page Mode 时，唯一 Page Mode Switch 位于 Page Actions 右侧；
+- [ ] 只有一个模式时没有按钮、容器或占位；
+- [ ] 切换到 SPLIT 后 Page Mode 仍留在相同 Context Area 位置；
+- [ ] View Mode / Presentation Settings 未混入 Header；
 - [ ] 主动作不超过 1 个；
 - [ ] Refresh 不重置页面查询上下文；
 - [ ] 1024px 与 200% zoom 可访问；
