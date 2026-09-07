@@ -22,6 +22,7 @@ HTML / CSS / React / Vue / Prototype
 - 规范缺失时登记 Spec Gap，不由生成器猜测；
 - Foundation Token 只保存跨组件稳定复用的最小视觉尺度；
 - Shell、Component、Page Mode 的专用几何由各自 Owner 文档维护；
+- Icon / Asset 必须在本仓库拥有 deterministic geometry / fallback；
 - Page Mode 是页面级状态，但 Page Mode Switch 的物理位置由 Page Type + Page Mode 组合决定。
 
 ---
@@ -55,6 +56,7 @@ GENERATIVE-SPEC.md          # 生成执行合同
   02-页面生成前置询问/
   03-系统状态页面/
   04-验收与治理/
+  05-图标与视觉资产/
 components/
   01-foundation/
   02-application-atomic/
@@ -81,6 +83,7 @@ Shell / Navigation geometry
 Drawer / Dialog / Toolbar / Table / Metrics geometry
 Page Mode / Layout geometry
 Theme / Responsive / State composition
+Icon geometry
 Legacy / Compatibility alias
 ```
 
@@ -95,7 +98,36 @@ color.neutral.bg.1 (#FFFFFF)
 
 ---
 
-## 4. 核心模型
+## 4. Icon / Asset
+
+全局 Icon 与资产 fallback 读取：
+
+`06-基础通用规范/05-图标与视觉资产/图标与视觉资产.md`
+
+基础线性 Icon 合同：
+
+```text
+viewBox       = 0 0 24 24
+fill          = none
+stroke        = currentColor
+strokeWidth   = 2
+strokeLinecap = round
+strokeLinejoin= round
+```
+
+本仓库已登记 Search / Close / Add / More / Chevron / Check / Refresh / Settings / Filter / Sort / User / Users / Calendar / List / Grid / Board / Chart / Report / Folder / Building / Clock / View / Edit / Download 等核心 SVG Geometry。
+
+规则：
+
+- 不以外部 Icon Library 作为生成依赖；
+- 不用 Emoji / Unicode 字符替代正式 Icon；
+- Secondary Business Tab 必须提供可解析 `iconId`；
+- Brand / Avatar 缺失时使用 deterministic fallback；
+- 新 Icon 没有 geometry 时属于 Spec Gap。
+
+---
+
+## 5. 核心模型
 
 ```text
 Application
@@ -143,7 +175,7 @@ integrationMode   # only when required
 
 ---
 
-## 5. Shell
+## 6. Shell
 
 ### Standard Shell
 
@@ -178,11 +210,11 @@ Secondary Business Tabs 全部使用：
 16px Icon + Visible Label
 ```
 
-可选 Navigation Settings 支持调整 Business Tab 显示与顺序，并至少保留 1 个可见 Tab。
+每个 Business Tab 还必须登记可由本仓库解析的 `iconId`。可选 Navigation Settings 支持调整 Business Tab 显示与顺序，并至少保留 1 个可见 Tab。
 
 ---
 
-## 6. Page Mode 与物理入口
+## 7. Page Mode 与物理入口
 
 Page Mode Switch 修改：
 
@@ -198,25 +230,30 @@ PageState.pageMode
 LIST
 → List Toolbar / List Header 右侧
 
+CARD
+→ Card Surface Toolbar 右侧
+
 SPLIT
 → Left Sidebar / Navigation Header 右侧
 
-CARD / BOARD / CALENDAR
-→ 由对应 Page Type / Page Mode Owner 明确登记
-```
+BOARD
+→ Board Surface Toolbar 右侧
 
-未登记的位置属于 Spec Gap，不自动回退到 PageHeader。
+CALENDAR
+→ Calendar Surface Toolbar 右侧
+```
 
 规则：
 
 - 页面只开放一种模式时不渲染、不占位；
 - 同一时刻最多一组 Page Mode Switch；
 - PageHeader 不固定拥有 Page Mode；
-- SPLIT Right Content 不出现 Page Mode Switch。
+- SPLIT Right Content 不出现 Page Mode Switch；
+- 未登记的新模式位置属于 Spec Gap，不自动回退到 Header。
 
 ---
 
-## 7. Query Toolbar / Data Control
+## 8. Query Toolbar / Data Control
 
 Enterprise `ApplicationQueryToolbar`：
 
@@ -247,7 +284,7 @@ LIST 中这一区域构成列表表头 / List Toolbar 右侧动作区。
 
 ---
 
-## 8. Presentation-specific Settings
+## 9. Presentation-specific Settings
 
 | Data Presentation | Setting |
 | --- | --- |
@@ -262,7 +299,7 @@ LIST 中这一区域构成列表表头 / List Toolbar 右侧动作区。
 
 ---
 
-## 9. SPLIT
+## 10. SPLIT
 
 `03-页面布局/03-分栏布局/分栏布局.md` 是 SPLIT 唯一布局规范入口。
 
@@ -291,7 +328,7 @@ Split Surface
 
 ---
 
-## 10. Context Area / Metrics / Detail
+## 11. Context Area / Metrics / Detail
 
 Context Area 负责：
 
@@ -303,7 +340,7 @@ Page Actions
 
 它不固定承载 Page Mode。
 
-Metrics 默认只读；没有明确钻取语义时整卡不可点击。同一区域建议 4–6 张且等高。
+Metrics 默认只读；需要钻取时使用明确局部 Action，不默认整卡点击。同一区域建议 4–6 张且等高。
 
 Drawer 与独立详情默认共享同一业务详情内容：
 
@@ -315,7 +352,7 @@ Drawer 与独立详情默认共享同一业务详情内容：
 
 ---
 
-## 11. 页面生成前置询问
+## 12. 页面生成前置询问
 
 生成页面前读取：
 
@@ -337,7 +374,7 @@ Generation Intake 不是运行时页面层级。
 
 ---
 
-## 12. Viewport / 验收
+## 13. Viewport / 验收
 
 参考：1920×1080。最低支持：1024×576。必须验收浏览器 200% zoom。
 
@@ -352,13 +389,14 @@ Generation Intake 不是运行时页面层级。
 
 ---
 
-## 13. v2.0 Ready 标准
+## 14. v2.0 Ready 标准
 
 文件只有满足以下要求才可视为 v2 Ready：
 
 - 自身足以理解并生成；
 - 不包含外部 repository / commit / Catalog / source path 等生成提示；
 - Foundation 基础值引用 `01-设计Token.md`；
+- Icon / Asset 可通过全局 Registry、Owner-local Geometry 或 deterministic fallback 得到；
 - Component / Shell / Layout 专用几何由自身 Owner 持有；
 - 不依赖 CSS 变量链才能得到最终设计值；
 - 使用当前 `pageType / pageMode / businessView / dataControl / dataPresentation` 模型；
