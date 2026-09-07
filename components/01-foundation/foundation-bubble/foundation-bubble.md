@@ -22,11 +22,24 @@ spec_version: v2.0.0-draft
 | Border | `color.neutral.bg.5` | #DAD9D3 |
 | Accent Surface reference | `color.blue.2` | #0071E3 |
 | Padding | `space.2 / space.3` | 8 / 12px |
-| Radius | `radius.16` | 16px |
+| Radius | `radius.20` | 20px |
 
-## 3. Boundary
+Bubble 使用 20px 圆角。发送方/接收方不同的颜色、尾角或特殊形态必须由消息模块 Owner 显式登记，不修改 Foundation Bubble 的基础 Radius。
+
+## 3. Local Geometry
+
+最大宽度、尾角、头像间距、消息组间距等属于消息模块或具体 Bubble Variant，不提升为 Foundation Token。
+
+## 4. Boundary
 
 - Bubble 不持有消息发送、重试、已读、附件或会话路由；
-- 发送方/接收方颜色语义由消息模块明确映射，Foundation Token 只提供基础颜色值；
+- 发送方/接收方颜色语义由消息模块明确映射；
 - 不把聊天专用尾角、最大宽度等提升为 Foundation Token；
-- 禁止使用已删除的 `--ds-color-surface / text / text-secondary / border` 等旧 alias。
+- 禁止使用已删除的语义 alias。
+
+## 5. 验收
+
+- [ ] Foundation Bubble Radius = 20px；
+- [ ] Body 14/20px；
+- [ ] 上层业务状态不反向修改基础 Token；
+- [ ] 200% zoom 下消息正文和 Meta 可读。
