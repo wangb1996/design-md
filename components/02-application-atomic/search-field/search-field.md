@@ -46,7 +46,7 @@ Reference DOM：
 | Surface | `color.neutral.bg.1` | #FFFFFF |
 | Border | `color.neutral.bg.5` | #DAD9D3 |
 | Hover surface | `color.neutral.bg.3` | #F2F2EF |
-| Focus / accent | `color.blue.2` | #0071E3 |
+| Focus border | `color.blue.2` | #0071E3 |
 | Body | `font.size.14 / line.height.20` | 14 / 20px |
 | Horizontal padding | `space.3` | 12px |
 | Internal gap | `space.1` | 4px |
@@ -63,7 +63,6 @@ height = 32px
 search icon = 16px
 clear action hit box = 24px
 border = 1px
-focus ring = 2px
 ```
 
 只保留一个紧凑工作栏形态，不提供 expandable / collapsed / large 等未登记 Variant。
@@ -82,9 +81,9 @@ has-value
 
 - Default：白色 Surface + 1px Border；
 - Hover：使用 `color.neutral.bg.3 (#F2F2EF)` 作为中性反馈，不改变布局；
-- Focus-within：Border 使用 `color.blue.2 (#0071E3)`，并显示 2px 同色 Focus ring；
+- Focus-within：**仅把现有 Border 切换为 `color.blue.2 (#0071E3)`，不增加外层矩形 Focus ring / box-shadow ring；**
 - Disabled：保留结构，不允许提交；文字/图标使用弱化中性色，具体透明度不得通过未登记全局 alias 隐式决定；
-- Input 本身不再绘制第二个外部矩形 Focus ring。
+- Input 本身不绘制第二个 outline；Focus 由 SearchField 外壳的 Border 状态表达。
 
 ---
 
@@ -112,9 +111,10 @@ has-value
 
 - Compact 下仍保持 32px 高度和 14px Body；
 - 宽度由父容器约束，Input 使用 `min-width: 0`；
-- 200% zoom 下输入、清除按钮和 Focus ring 可访问；
+- 200% zoom 下输入、清除按钮和 Focus Border 可识别；
 - 必须有可访问名称，可由可见 Label 或 `aria-label` 提供；
-- Search Icon 为装饰时使用 `aria-hidden="true"`。
+- Search Icon 为装饰时使用 `aria-hidden="true"`；
+- 清除按钮必须保持可见焦点反馈，不能因为 SearchField 外壳不使用外层 ring 而移除按钮自身的键盘焦点可见性。
 
 ---
 
@@ -124,6 +124,8 @@ has-value
 - [ ] 高度 32px、Radius 16px；
 - [ ] Body 14/20px；
 - [ ] Hover 为中性反馈；
-- [ ] Focus-within 使用 blue.2；
+- [ ] Focus-within 只切换 blue.2 Border，不增加外层矩形 Focus ring；
+- [ ] Input 不绘制第二个 outline；
+- [ ] Clear Action 有独立可访问名称与键盘焦点反馈；
 - [ ] 不存在 `--application-* / --ui-*` Normative 依赖；
 - [ ] 不需要外部源码才能确定组件。
