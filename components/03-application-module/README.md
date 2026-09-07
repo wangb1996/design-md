@@ -24,7 +24,6 @@ Page Content
 ├─ application-page-layout-container
 ├─ application-split-list-sidebar
 ├─ application-filter-list
-├─ application-filter-list
 ├─ application-record-list
 ├─ list-batch-action-bar
 ├─ application-detail-drawer
