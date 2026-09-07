@@ -7,11 +7,12 @@
 }
 
 :where([data-component-id="foundation-drawer"] [data-component-part="content"]) {
+  height: 100%;
   padding: var(--ds-space-4);
   background: var(--ds-color-bg-1);
   color: var(--ds-color-fg-4);
   border-color: var(--ds-color-bg-5);
-  border-radius: var(--ds-radius-20);
+  border-radius: var(--ds-radius-0);
   font-family: var(--ds-font-family);
 }
 
