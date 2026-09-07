@@ -3,7 +3,7 @@
 当前目标版本：**v2.0.0-draft**  
 生成期最高合同：`GENERATIVE-SPEC.md`
 
-本仓库用于维护可独立读取、可独立生成的 PC 端业务应用 UI 规范。正式生成只依赖仓库中的 Normative Markdown，不需要读取外部源码、外部仓库或第三方 UI Framework 默认实现。
+本仓库用于维护可独立读取、可独立生成的 PC 端业务应用 UI 规范。正式生成只依赖本仓库 Normative Markdown，不需要读取外部源码、外部仓库或第三方 UI Framework 默认实现。
 
 ---
 
@@ -17,13 +17,12 @@ Any Generator / Any Person
 HTML / CSS / React / Vue / Prototype
 ```
 
-规则：
-
 - Markdown 是规范事实源；
-- CSS / HTML / framework code 都是派生产物；
+- CSS / HTML / framework code 是派生产物；
 - 规范缺失时登记 Spec Gap，不由生成器猜测；
-- 基础 Token 只保存跨组件稳定复用的最小视觉尺度；
-- Shell、Component、Layout 的专用几何由各自 Owner 文档维护。
+- Foundation Token 只保存跨组件稳定复用的最小视觉尺度；
+- Shell、Component、Page Mode 的专用几何由各自 Owner 文档维护；
+- Page Mode 是页面级状态，但 Page Mode Switch 的物理位置由 Page Type + Page Mode 组合决定。
 
 ---
 
@@ -33,7 +32,7 @@ HTML / CSS / React / Vue / Prototype
 GENERATIVE-SPEC.md          # 生成执行合同
 00-应用UI框架总纲.md        # 架构与五层模型
 01-设计Token.md             # Foundation Token 唯一事实源
-01-设计Token.css            # Foundation Token 派生 CSS 镜像，非规范源
+01-设计Token.css            # 派生 CSS 镜像，非规范源
 02-应用外层框架/
 03-页面布局/
   01-列表布局/
@@ -75,29 +74,28 @@ Radius
 Color Primitive
 ```
 
-不在 Token 文件中维护：
+不维护：
 
-- Shell / Navigation 尺寸；
-- Drawer / Dialog / Toolbar / Table / Metrics 等组件几何；
-- Page Mode / Layout 几何；
-- Theme / Responsive / State 规则；
-- Legacy / Compatibility alias。
+```text
+Shell / Navigation geometry
+Drawer / Dialog / Toolbar / Table / Metrics geometry
+Page Mode / Layout geometry
+Theme / Responsive / State composition
+Legacy / Compatibility alias
+```
 
-规范引用基础值时使用：
+规范引用基础值：
 
 ```text
 space.3 (12px)
 radius.12 (12px)
 font.size.14 (14px)
+color.neutral.bg.1 (#FFFFFF)
 ```
-
-不要求使用者解析 CSS `var(...)` 链才能获得最终值。
 
 ---
 
-## 4. 核心认知模型
-
-应用分为三层：
+## 4. 核心模型
 
 ```text
 Application
@@ -106,7 +104,7 @@ Application
 └─ Overlay
 ```
 
-Canvas 内采用五层模型：
+Canvas 五层：
 
 ```text
 L1 Page Type
@@ -118,19 +116,19 @@ L5 Data Presentation
 
 ### Page Type
 
-固定六类：
-
-`WORKBENCH / MANAGEMENT / LEDGER / ANALYSIS / REPORT / DETAIL`
+```text
+WORKBENCH / MANAGEMENT / LEDGER / ANALYSIS / REPORT / DETAIL
+```
 
 ### Page Mode
 
-固定五种：
+```text
+LIST / CARD / SPLIT / BOARD / CALENDAR
+```
 
-`LIST / CARD / SPLIT / BOARD / CALENDAR`
+`DETAIL` 与 `COMPOSITE` 不是 Page Mode。
 
-`DETAIL` 与 `COMPOSITE` 不是 Page Mode；现有对应目录作为特殊物理结构资产保留。
-
-### 页面状态字段
+### Runtime Fields
 
 ```text
 pageType
@@ -138,143 +136,182 @@ pageMode
 businessView
 dataControl
 dataPresentation
-integrationMode   # 仅在需要集成承载时
+integrationMode   # only when required
 ```
 
-不得把 `pageLayout` 作为五层模型 L2 字段。
+禁止把 `pageLayout` 恢复为 L2 字段。`layoutVariant / structureVariant` 只能作为 Owner-local 物理结构描述。
 
 ---
 
-## 5. 页面模式与物理结构映射
+## 5. Shell
 
-| Page Mode | 物理目录 |
+### Standard Shell
+
+```text
+Top User Bar                  52px
+Application Primary Nav       56px
+Application Secondary Nav     48px
+Total                        156px
+```
+
+### Basic Shell
+
+```text
+Application Primary Nav       56px
+Application Secondary Nav     48px
+Total                        104px
+```
+
+Basic 不渲染 Top User Bar，其账号 / 显示模式等 Shell Utility 可以放到 Secondary Navigation trailing utility cluster。
+
+Application Primary Navigation 当前身份合同：
+
+```text
+32×32px Application Logo + Application Title
+```
+
+不生成 Title 下辅助 Description。
+
+Secondary Business Tabs 全部使用：
+
+```text
+16px Icon + Visible Label
+```
+
+可选 Navigation Settings 支持调整 Business Tab 显示与顺序，并至少保留 1 个可见 Tab。
+
+---
+
+## 6. Page Mode 与物理入口
+
+Page Mode Switch 修改：
+
+```text
+PageState.pageMode
+```
+
+但不固定属于 Context Area。
+
+当前标准：
+
+```text
+LIST
+→ List Toolbar / List Header 右侧
+
+SPLIT
+→ Left Sidebar / Navigation Header 右侧
+
+CARD / BOARD / CALENDAR
+→ 由对应 Page Type / Page Mode Owner 明确登记
+```
+
+未登记的位置属于 Spec Gap，不自动回退到 PageHeader。
+
+规则：
+
+- 页面只开放一种模式时不渲染、不占位；
+- 同一时刻最多一组 Page Mode Switch；
+- PageHeader 不固定拥有 Page Mode；
+- SPLIT Right Content 不出现 Page Mode Switch。
+
+---
+
+## 7. Query Toolbar / Data Control
+
+Enterprise `ApplicationQueryToolbar`：
+
+```text
+Row 1 / Header
+├─ Business View Tabs
+└─ Header / Trailing Actions
+
+Row 2 / Body
+├─ Left   Result Summary → Search → Sort / Filters / More
+└─ Right  Body Actions
+
+Row 3 / Feedback
+└─ Applied Filter Tags
+```
+
+`Body Actions` 可以按宿主合同装配：
+
+```text
+Page Mode Switch
+Presentation-specific Settings
+Local Display Actions
+```
+
+LIST 中这一区域构成列表表头 / List Toolbar 右侧动作区。
+
+搜索默认 Enter 或明确 Search 提交，不采用逐字请求。
+
+---
+
+## 8. Presentation-specific Settings
+
+| Data Presentation | Setting |
 | --- | --- |
-| LIST | `03-页面布局/01-列表布局/` |
-| CARD | `03-页面布局/02-卡片布局/` |
-| SPLIT | `03-页面布局/03-分栏布局/` |
-| BOARD | `03-页面布局/04-看板布局/` |
-| CALENDAR | `03-页面布局/05-日历布局/` |
+| DataTable / list | 列设置 |
+| CardList | 卡片设置 |
+| KanbanBoard | 看板设置 |
+| Calendar | 日历设置 |
+| Chart | 图表设置 |
+| Timeline | 时间轴设置 |
 
-`03-页面布局/06-独立详情布局/` 由 `DETAIL` Page Type 的独立路由使用。  
-`03-页面布局/07-复合布局/` 可供工作台、分析、报表等复杂组合页面复用。
+没有真实配置项时不渲染按钮、不留占位。不同 Presentation 的设置状态独立保存。
 
 ---
 
-## 6. Canvas 标准区域
+## 9. SPLIT
+
+`03-页面布局/03-分栏布局/分栏布局.md` 是 SPLIT 唯一布局规范入口。
 
 ```text
-Canvas
-├─ Context Area
-├─ Metrics（optional）
-├─ Data Control
-└─ Data Display / Page Mode Surface
-```
-
-对应核心组件：
-
-- Context Area：`components/03-application-module/application-page-header/`
-- Data Control：`components/03-application-module/application-query-toolbar/`
-- PageLayoutContainer：`components/03-application-module/application-page-layout-container/`
-- DataDisplay：`components/03-application-module/application-data-display/`
-- Detail Drawer：`components/03-application-module/application-detail-drawer/`
-
----
-
-## 7. Page Mode、Data Control 与展示设置
-
-### Page Mode
-
-Page Mode Switch 是页面级全局控制，统一放在 `ApplicationPageHeader / Context Area` 右侧、页面动作组之后。
-
-- 只在页面开放两个及以上 Page Mode 时出现；
-- LIST / CARD / SPLIT / BOARD / CALENDAR 下保持同一物理位置；
-- 当前模式必须有明确 Selected / Current 状态；
-- 页面只开放一种模式时不渲染且不留空位；
-- 不在 Data Control、SPLIT Left Sidebar 或 Right Content 重复渲染第二组 Page Mode Switch。
-
-### Data Control
-
-`ApplicationQueryToolbar` 采用三行结构：
-
-1. Business View Tabs；
-2. Result Summary ｜ Search + Common Filters + More ｜ Sort + 当前 Presentation 的专属设置；
-3. Applied Filter Tags（有已应用筛选时出现）。
-
-搜索默认通过 Enter 或明确搜索动作提交，不采用逐字实时请求。
-
-### Presentation-specific Settings
-
-- `DataTable / list` → **列设置**；
-- `CardList` → **卡片设置**；
-- `KanbanBoard` → **看板设置**；
-- `Calendar` → **日历设置**；
-- `Chart` → **图表设置**；
-- `Timeline` → **时间轴设置**。
-
-当前 Presentation 没有真实可配置项时，设置按钮不渲染且不留空位。各 Presentation 的设置状态独立保存。
-
----
-
-## 8. SPLIT
-
-`03-页面布局/03-分栏布局/分栏布局.md` 是 SPLIT 唯一 Markdown 规范入口。
-
-```text
-Context Area
-└─ Right
-   ├─ Page Actions
-   └─ Page Mode Switch (optional, page-global)
-
-Data Control
-└─ Business View / Search / Filters / Sort
-
 Split Surface
 ├─ Left Sidebar
+│  ├─ Navigation Header
+│  │  ├─ Locator / Directory Title
+│  │  └─ Page Mode Switch (optional)
 │  ├─ Directory Search (optional)
 │  ├─ Locator / Directory
 │  └─ Directory Settings (optional)
 └─ Right Content
    ├─ Content Tabs (optional)
    ├─ View Mode Switch (optional)
-   ├─ Presentation Settings Button (optional)
+   ├─ Presentation Settings (optional)
    └─ Data Display / Work Surface
 ```
 
 核心边界：
 
-- Page Mode Switch 固定在 Context Area；
-- Left Sidebar 只负责目录与定位；
-- Right Content 的 View Mode 只修改 `dataPresentation`；
-- Content Tabs 没有真实 Tab 时不保留空行、Divider、固定高度或额外 gap；
-- Presentation Settings 随当前 Data Presentation 切换；
-- 当右侧没有 Tabs、View Mode 或 Presentation Settings 时，Data Display 直接成为首个内容区域。
+- Left Page Mode 修改页面根 `pageMode`；
+- Right View Mode 只修改 `dataPresentation`；
+- 没有 Tabs 时不保留空行、Divider、固定高度或 gap；
+- Tabs / View Mode / Settings 都没有时，Data Display 直接成为右侧第一块内容。
 
 ---
 
-## 9. Context Area、Metrics 与详情
+## 10. Context Area / Metrics / Detail
 
-Context Area 负责页面标题、数据状态/刷新、页面级动作，以及页面开放多个 Page Mode 时的全局 Page Mode Switch。
+Context Area 负责：
 
-Metrics 默认只读、整卡不可点击、`cursor: default`；同一区域建议 4–6 张且等高。
+```text
+Page Identity / Title
+Data Status + Refresh
+Page Actions
+```
 
-Drawer 与独立详情页共享同一业务详情内容：
+它不固定承载 Page Mode。
 
-- Drawer 建议宽度 680px；
-- Bottom Actions 固定；
-- Drawer 使用“关闭”，独立页面使用“返回”；
-- 深链接只指向独立详情页；
-- 返回来源页恢复筛选、分页、Page Mode、当前对象和滚动位置。
+Metrics 默认只读；没有明确钻取语义时整卡不可点击。同一区域建议 4–6 张且等高。
 
----
+Drawer 与独立详情默认共享同一业务详情内容：
 
-## 10. 系统状态与验收
-
-最低支持宽度：**1024px**。评审必须覆盖浏览器 **200% 缩放**。
-
-完整规则见：
-
-- `06-基础通用规范/03-系统状态页面/系统状态页面.md`
-- `06-基础通用规范/04-验收与治理/验收与治理.md`
+- Drawer 标准宽度由 Drawer Owner 登记；
+- Drawer 使用“关闭”；
+- 独立详情使用“返回”；
+- 深链接指向独立详情；
+- 返回来源恢复查询、分页、Page Mode、当前对象和滚动上下文。
 
 ---
 
@@ -284,18 +321,48 @@ Drawer 与独立详情页共享同一业务详情内容：
 
 `06-基础通用规范/02-页面生成前置询问/页面生成前置询问.md`
 
-先确认跨页面共性信息，再读取具体 Page Type 的专属规则。
+解析顺序：
+
+```text
+pageType
+→ Role / Permission
+→ availablePageModes + defaultPageMode 或 specialStructureAsset
+→ Business View / Data Control / Data Presentation
+→ Page Type Questions
+→ Spec Gap Check
+→ Generate
+```
+
+Generation Intake 不是运行时页面层级。
 
 ---
 
-## 12. v2.0 Ready 标准
+## 12. Viewport / 验收
 
-一份文件只有满足以下要求，才可标记为 v2.0 Ready：
+参考：1920×1080。最低支持：1024×576。必须验收浏览器 200% zoom。
 
-- 文档自身足以理解并生成；
+正式 PC 范围中：
+
+- Standard Shell 维持 52 / 56 / 48；
+- Basic Shell 维持 56 / 48；
+- LIST Page Mode 仍在 List Toolbar；
+- SPLIT Page Mode 仍在 Left Navigation Header；
+- Secondary Tabs 仍为 Icon + Label；
+- 不通过整页 scale / CSS zoom 适配。
+
+---
+
+## 13. v2.0 Ready 标准
+
+文件只有满足以下要求才可视为 v2 Ready：
+
+- 自身足以理解并生成；
 - 不包含外部 repository / commit / Catalog / source path 等生成提示；
-- 基础值引用 `01-设计Token.md`；
-- 组件、Shell、Layout 的专用几何由自身 Owner 持有；
-- 不依赖 CSS 变量链才能知道最终设计值；
-- 状态、响应式、A11y 和验收要求明确；
-- 同一事实只有一个 Owner。
+- Foundation 基础值引用 `01-设计Token.md`；
+- Component / Shell / Layout 专用几何由自身 Owner 持有；
+- 不依赖 CSS 变量链才能得到最终设计值；
+- 使用当前 `pageType / pageMode / businessView / dataControl / dataPresentation` 模型；
+- Page Mode / View Mode / Presentation Settings 作用域清晰；
+- State / Responsive / A11y / Acceptance 明确；
+- 同一事实只有一个 Owner；
+- 可以通过 `GENERATIVE-SPEC.md` 定义的 Isolation Test。
