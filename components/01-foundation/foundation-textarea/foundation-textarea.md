@@ -29,12 +29,21 @@ spec_version: v2.0.0-draft
 
 `default / hover / focus-visible / disabled / invalid`
 
-- Focus 使用 blue.2；
+- Focus-visible 只将现有 Border 切换为 blue.2，不增加外层矩形 outline / box-shadow ring；
 - Invalid 使用 red.1，并提供文本或可访问错误描述；
-- 多行内容区域允许纵向扩展或局部滚动，具体高度由调用场景或组件 Owner 明确登记。
+- 多行区域允许纵向扩展或局部滚动，最小高度 / 最大高度由调用场景或组件 Owner 明确；
+- Resize 能力必须明确允许，不由浏览器默认值决定产品行为。
 
 ## 4. Boundary
 
 - Textarea 不持有字符业务规则、保存策略或提交行为；
-- 不把页面私有高度提升为 Foundation Token；
-- 禁止使用已删除的 `--ds-color-surface / text / text-placeholder / border / application-accent / danger` 等旧 alias。
+- 不把页面私有高度升级成 Foundation Token；
+- 页面不得覆盖出第二套 Focus 视觉；
+- 禁止使用已删除的语义 alias。
+
+## 5. Accessibility / 验收
+
+- [ ] Focus-visible 仅切换 Border；
+- [ ] Invalid 不只靠颜色表达；
+- [ ] Label / description / error 可关联；
+- [ ] 200% zoom 下长文本与错误反馈可访问。
