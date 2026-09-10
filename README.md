@@ -1,6 +1,6 @@
 # 平台建设规范文件
 
-> SupervisionPlatform UI 框架规范文件包 v1.3.2
+> SupervisionPlatform UI 框架规范文件包 v1.3.3
 
 > 本包为正式规范交付物。只保留可维护、可引用、可直接参与页面生成的规范文件。  
 > 仓库事实源：`songluo-ctyl/SupervisionPlatform`  
@@ -8,6 +8,17 @@
 > 架构梳理日期：2026-08-11
 
 ## 1. 本版结构调整
+
+### v1.3.3
+
+依据 SupervisionPlatform `main@02395bdf18b3b14e39c51c2b6c33f4d04f94cbe1` 的“规范展示应用”同步工作台与台账规范（2026-09-10）：
+
+- WORKBENCH 更新为 v1.4：`COMPOSITE / hybrid` 下登记默认、缺省和单条 3 种展示状态，补充标题/更新时间位置、共享 Tabs、指标内容变体、快捷操作管理和 4 类分析图表。
+- LEDGER 更新为 v1.3：完整登记 LIST / CARD / SPLIT / BOARD / CALENDAR 的 16 个布局变体，页面结构菜单归入内容工具栏，分栏菜单位于左栏搜索行右侧；右侧业务视图、内容视图与设置分别管理。
+- 补充分类分栏右侧统计与 5 类内容视图、列/密度设置、查询 Dialog、只读看板概览、年/月/日日历、共享详情与 URL 合同。
+- 7 个台账业务 Tab 当前仅“暂无信息”，保留的布局配置与真实挂载状态分别说明，不计作已完成业务页面。
+- 直接关联的总纲、布局与组件说明同步到已有文件；不新增文件、目录、Page Type CSS 或独立变体文档。
+- 以下 v1.3.1/v1.3.2 段落是历史记录；WORKBENCH 控件和 LEDGER 页面结构以本次更新后的 Page Type 合同为准。权限、Intake 与全局视口合同继续保留。
 
 ### v1.3.2
 
@@ -51,7 +62,7 @@ v1.1.0 已建立的基础规则继续保持：取消独立 `pageMode` 分类层�
 ## 2. 正式目录
 
 ```text
-SupervisionPlatform_UI_Framework_v1.3.2_clean/
+SupervisionPlatform_UI_Framework_v1.3.3_clean/
 ├─ README.md
 ├─ 00-应用UI框架总纲.md
 ├─ 01-设计Token.css
@@ -85,8 +96,10 @@ SupervisionPlatform_UI_Framework_v1.3.2_clean/
 │  └─ Embedded.css
 │
 ├─ 05-页面类型/
-│  └─ 01-工作台/
-│     └─ 工作台.md
+│  ├─ 01-工作台/
+│  │  └─ 工作台.md
+│  └─ 02-台账/
+│     └─ 台账.md
 │
 └─ 06-基础通用规范/
    ├─ 01-视口适配/
@@ -124,7 +137,14 @@ Page Layout = 空间结构
 
 它们不要求一一对应。例如 `MANAGEMENT` 可以使用 `LIST`、`CARD`、`SPLIT`、`BOARD` 或 `CALENDAR`；`WORKBENCH` 常用 `COMPOSITE`，但若业务本身就是日程工作台，也可以使用 `CALENDAR`。
 
-当前 `WORKBENCH` 已建立正式 Page Type 规范文件：`05-页面类型/01-工作台/工作台.md`。其中第一种正式结构为 `COMPOSITE / hybrid`，并已登记 WORKBENCH 专属生成前 Questions。
+当前 `WORKBENCH` 与 `LEDGER` 均有正式 Page Type 规范及专属 Questions：`05-页面类型/01-工作台/工作台.md`、`05-页面类型/02-台账/台账.md`。
+
+| Page Type | 已登记结构 | 状态/变体边界 |
+| --- | --- | --- |
+| WORKBENCH | `COMPOSITE / hybrid` | `default / empty / single-record` 是展示状态，不是新 Layout Variant |
+| LEDGER | 5 类 Layout / 16 个布局变体 | 页面结构、SPLIT 内容视图、业务 Tab 与显示设置各自独立；DETAIL 仅用于对象穿透 |
+
+具体规则与当前演示限制直接维护在上述已有页面文件中。
 
 ## 5. 推荐读取与生成顺序
 

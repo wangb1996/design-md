@@ -3,7 +3,7 @@ component_id: application-page-header
 system_layer: application-module
 category: application-content-components
 spec_id: PAGE.UPDATE_ACTION
-repository_commit: 32c20377d947425c223b1da2c7c9c7efb9f935bc
+repository_commit: 02395bdf18b3b14e39c51c2b6c33f4d04f94cbe1
 ---
 
 # 数据更新与操作 / ApplicationPageHeader
@@ -18,7 +18,8 @@ repository_commit: 32c20377d947425c223b1da2c7c9c7efb9f935bc
 - 刷新；
 - 页面主要动作；
 - 更多页面级动作；
-- `compact` 缩略呈现。
+- `compact` 缩略呈现与 `ledger` 标题/更新时间堆叠呈现；
+- 可选业务标题和受控更新时间位置。
 
 搜索、筛选与正式列表查询控制不属于本组件，统一由 `ApplicationQueryToolbar` 持有。
 
@@ -30,7 +31,7 @@ repository_commit: 32c20377d947425c223b1da2c7c9c7efb9f935bc
 - 应用 Token：`apps/web/index.css`
 - 合同测试：`apps/web/src/shared/ui/application/applicationPagePrimitivesContract.test.mjs`
 - Owner：`shared/ui/application`
-- 同步提交：`32c20377d947425c223b1da2c7c9c7efb9f935bc`
+- 本次相关能力校准：`02395bdf18b3b14e39c51c2b6c33f4d04f94cbe1`，补充规范展示应用的 WORKBENCH / LEDGER 组合
 
 > 本文件记录用于文档生成与组件重建的稳定合同，不复制生产 CSS Module 类名或 React 实现细节。
 
@@ -79,7 +80,7 @@ Advanced Filter
 ### 4.1 Catalog 核心 Props
 
 - `updatedAt: string` — 数据更新时间；
-- `variant?: 'default' | 'compact'`；
+- `variant?: 'default' | 'compact' | 'ledger'`；
 - `updatedAtMeta?: string` — 可选业务日期或时间说明；
 - `primaryAction?: string` — 右侧主要业务动作；
 - `moreActions?: Action[]` — 更多页面级动作。
@@ -88,7 +89,9 @@ Advanced Filter
 
 生产实现还接收：
 
+- `title?: string` — 业务页面标题，有值时优先于 `headerLead`
 - `headerLead?: ReactNode`
+- `updatePlacement?: 'leading' | 'actions'` — 默认 leading；actions 时更新时间组位于右侧动作首位
 - `onRefresh?: () => void`
 - `onPrimaryAction?: () => void`
 - `viewModes?: ViewMode[]`
@@ -235,6 +238,19 @@ Updated Time + Updated Meta(optional) + Refresh(optional)
 - 目的：在共享窄内容区中让底部分割线拉通到当前导航内容宽度；
 - Header 的 Page Type / 业务职责不改变。
 
+### `ledger`
+
+- 左侧按“业务标题 → 更新时间/刷新”堆叠，不显示大号 Update Icon。
+- 右侧顺序为 Primary Action → Header Supplement（例如导出）→ More；台账不向 Header 的兼容 `viewModes` 插槽传入页面结构菜单。
+- 标题随当前真实业务上下文变化；取消“台账 Header 必须隐藏标题”的旧 Page Type 限制。
+- 普通台账 Header 跨越内容宽度；固定分类分栏可由 Page Type 将 Header 装配到右栏，组件本身不定义列布局。
+
+### WORKBENCH / compact 的更新时间右置
+
+- 使用 `compact + updatePlacement = actions`：左侧业务工作台名称，右侧先更新时间/刷新，再放 Global Quick Filter。
+- Global Quick Filter 仅为工作台已登记的范围入口，复用共享 `ApplicationFilterMenu`；不把完整记录搜索/筛选工具栏搬入 Header。
+- 标题、时间和动作的位置是本组件的组合参数，不新增 Page Layout。
+
 ## 10. More Actions Overlay
 
 当前生产 `ApplicationPageHeader` 的 More Actions 复用共享 Application DropdownMenu：
@@ -302,6 +318,7 @@ ApplicationQueryToolbar
 - [ ] 更新时间标签与值的层级正确；
 - [ ] `compact` 隐藏 Icon 与 Meta，并拉通 Divider；
 - [ ] Header 不被错误卡片化；
-- [ ] Search / Filter 不进入本组件；
+- [ ] 完整记录 Search / Filter 不进入本组件；WORKBENCH 的 Global Quick Filter 仅按已登记组合放入 Supplement；
+- [ ] WORKBENCH/compact 的标题与右置更新时间正确；LEDGER 的标题、时间与动作层级正确；
 - [ ] View Mode 被明确识别为当前生产兼容能力，而非新页面首选归属；
 - [ ] 所有业务动作仅通过回调上报。
