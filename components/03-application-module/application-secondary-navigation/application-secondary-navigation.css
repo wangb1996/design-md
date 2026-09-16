@@ -3,8 +3,10 @@
 /* Derived / Non-normative. Normative owner: application-secondary-navigation.md */
 
 :where([data-component-id="application-secondary-navigation"]) {
+  box-sizing: border-box;
   min-width: 0;
   height: 48px;
+  min-height: 48px;
   display: flex;
   align-items: center;
   gap: var(--ds-space-3);
@@ -18,7 +20,7 @@
   min-width: 0;
   display: flex;
   align-items: center;
-  gap: var(--ds-space-2);
+  gap: var(--ds-space-4);
   overflow-x: auto;
   white-space: nowrap;
 }
@@ -29,8 +31,10 @@
   display: inline-flex;
   align-items: center;
   gap: var(--ds-space-1);
-  padding-inline: var(--ds-space-3);
-  color: var(--ds-color-fg-4);
+  padding: 0;
+  border-radius: var(--ds-radius-0);
+  background: transparent;
+  color: var(--ds-color-fg-2);
   font-size: var(--ds-font-size-14);
   line-height: var(--ds-line-height-20);
 }
@@ -41,23 +45,81 @@
   flex: 0 0 16px;
 }
 
-:where([data-component-id="application-secondary-navigation"] [data-component-part="tab"]:hover) {
-  background: var(--ds-color-bg-3);
+:where([data-component-id="application-secondary-navigation"] [data-component-part="tab"][aria-selected="true"]) {
+  color: var(--ds-color-fg-4);
+  font-weight: var(--ds-font-weight-medium);
 }
 
-:where([data-component-id="application-secondary-navigation"] [data-component-part="tab"][aria-selected="true"]) {
-  color: var(--ds-color-blue-2);
-  box-shadow: inset 0 -2px 0 var(--ds-color-blue-2);
+:where([data-component-id="application-secondary-navigation"] [data-component-part="tab"][aria-selected="true"])::after {
+  position: absolute;
+  right: 0;
+  bottom: -5px;
+  left: 0;
+  height: 2px;
+  background: var(--ds-color-fg-4);
+  content: "";
 }
 
 :where([data-component-id="application-secondary-navigation"] [data-component-part="tab"]:focus-visible) {
-  outline: 2px solid var(--ds-color-blue-2);
+  outline: 2px solid var(--ds-color-primary);
   outline-offset: 2px;
 }
 
-@media (max-width: 1180px), (max-height: 720px) {
-  :where([data-component-id="application-secondary-navigation"]) {
-    height: 40px;
-    gap: var(--ds-space-2);
-  }
+:where([data-component-id="application-secondary-navigation"] [data-component-part="settings-trigger"]) {
+  flex: 0 0 auto;
+  color: var(--ds-color-fg-2);
+}
+
+:where([data-component-id="application-secondary-navigation"] [data-component-part="settings-drawer"]) {
+  box-sizing: border-box;
+  position: fixed;
+  top: var(--secondary-navigation-settings-top);
+  right: 0;
+  bottom: 0;
+  width: 260px;
+  max-width: 100vw;
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  padding: var(--ds-space-1);
+  border: 0;
+  border-left: 1px solid var(--ds-color-bg-5);
+  border-radius: var(--ds-radius-0);
+  background: var(--ds-color-bg-2);
+  color: var(--ds-color-fg-4);
+  box-shadow: none;
+  overflow-y: auto;
+}
+
+:where([data-component-id="application-secondary-navigation"] [data-component-part="settings-item"]) {
+  position: relative;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-1);
+  padding: 0 var(--ds-space-2);
+  border-radius: var(--ds-radius-12);
+}
+
+:where([data-component-id="application-secondary-navigation"] [data-component-part="settings-item"]:hover) {
+  background: color-mix(in srgb, var(--ds-color-fg-4) 6%, transparent);
+}
+
+:where([data-component-id="application-secondary-navigation"] [data-component-part="settings-item"][data-drop-position="before"])::before,
+:where([data-component-id="application-secondary-navigation"] [data-component-part="settings-item"][data-drop-position="after"])::after {
+  position: absolute;
+  right: var(--ds-space-2);
+  left: var(--ds-space-2);
+  height: 2px;
+  border-radius: var(--ds-radius-4);
+  background: var(--ds-color-primary);
+  content: "";
+}
+
+:where([data-component-id="application-secondary-navigation"] [data-component-part="settings-item"][data-drop-position="before"])::before {
+  top: -3px;
+}
+
+:where([data-component-id="application-secondary-navigation"] [data-component-part="settings-item"][data-drop-position="after"])::after {
+  bottom: -3px;
 }
