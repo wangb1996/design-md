@@ -4,9 +4,12 @@
 /* Derived / Non-normative. Normative owner: application-primary-navigation.md */
 
 :where([data-component-id="application-primary-navigation"]) {
+  container-type: inline-size;
+  box-sizing: border-box;
   min-width: 0;
   width: 100%;
-  height: 64px;
+  height: 56px;
+  min-height: 56px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -20,39 +23,28 @@
 
 :where([data-component-id="application-primary-navigation"] [data-component-part="application-identity"]) {
   min-width: 0;
-  height: 48px;
+  height: 32px;
   display: inline-flex;
   align-items: center;
   gap: var(--ds-space-2);
 }
 
 :where([data-component-id="application-primary-navigation"] [data-component-part="application-logo-wrap"]) {
-  width: 48px;
-  height: 48px;
-  flex: 0 0 48px;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
   display: grid;
   place-items: center;
   overflow: hidden;
   border-radius: var(--ds-radius-12);
   background: var(--ds-color-bg-3);
-  color: var(--ds-color-blue-2);
+  color: var(--ds-color-primary);
 }
 
 :where([data-component-id="application-primary-navigation"] [data-component-part="application-logo"]),
 :where([data-component-id="application-primary-navigation"] [data-component-part="application-logo-mock"]) {
-  width: 48px;
-  height: 48px;
-}
-
-:where([data-component-id="application-primary-navigation"] [data-component-part="application-logo-mock"] svg) {
-  width: 24px;
-  height: 24px;
-  color: currentColor;
-}
-
-:where([data-component-id="application-primary-navigation"] [data-component-part="application-copy"]) {
-  min-width: 0;
-  display: grid;
+  width: 32px;
+  height: 32px;
 }
 
 :where([data-component-id="application-primary-navigation"] [data-component-part="application-title"]) {
@@ -67,27 +59,28 @@
 }
 
 :where([data-component-id="application-primary-navigation"] [data-component-part="application-summary"]) {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  color: var(--ds-color-fg-2);
-  font-size: var(--ds-font-size-12);
-  line-height: var(--ds-line-height-16);
+  display: none;
 }
 
-:where([data-component-id="application-primary-navigation"] [data-component-part="application-actions"]) {
+:where([data-component-id="application-primary-navigation"] [data-component-part="application-actions"]),
+:where([data-component-id="application-primary-navigation"] [data-component-part="application-bar-actions"]),
+:where([data-component-id="application-primary-navigation"] [data-component-part="trailing-application-actions"]) {
   flex: 0 0 auto;
   display: flex;
   align-items: center;
   gap: var(--ds-space-2);
 }
 
+:where([data-component-id="application-primary-navigation"] [data-component-part="global-action-label"]) {
+  display: none;
+}
+
 :where([data-component-id="application-primary-navigation"] [data-component-part="utility-action"]) {
-  width: 32px;
+  min-width: 32px;
   height: 32px;
-  display: inline-grid;
-  place-items: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   padding: 0;
   border: 0;
   border-radius: var(--ds-radius-16);
@@ -100,42 +93,17 @@
 }
 
 :where([data-component-id="application-primary-navigation"] [data-component-part="utility-action"]:focus-visible) {
-  outline: 2px solid var(--ds-color-blue-2);
+  outline: 2px solid var(--ds-color-primary);
   outline-offset: 2px;
 }
 
-:where([data-component-id="application-primary-navigation"] [data-component-part="utility-action"] svg) {
-  width: 20px;
-  height: 20px;
-}
-
-@media (max-width: 1180px), (max-height: 720px) {
-  :where([data-component-id="application-primary-navigation"]) {
-    height: 52px;
-    gap: var(--ds-space-2);
-    padding: var(--ds-space-2);
+@container (min-width: 1200px) {
+  :where([data-component-id="application-primary-navigation"] [data-component-part="global-action-label"]) {
+    display: inline;
   }
 
-  :where([data-component-id="application-primary-navigation"] [data-component-part="application-identity"]) {
-    height: 40px;
-  }
-
-  :where([data-component-id="application-primary-navigation"] [data-component-part="application-logo-wrap"]),
-  :where([data-component-id="application-primary-navigation"] [data-component-part="application-logo"]),
-  :where([data-component-id="application-primary-navigation"] [data-component-part="application-logo-mock"]) {
-    width: 40px;
-    height: 40px;
-  }
-
-  :where([data-component-id="application-primary-navigation"] [data-component-part="application-logo-wrap"]) {
-    flex-basis: 40px;
-  }
-
-  :where([data-component-id="application-primary-navigation"] [data-component-part="application-summary"]) {
-    display: none;
-  }
-
-  :where([data-component-id="application-primary-navigation"] [data-component-part="application-title"]) {
-    max-width: 220px;
+  :where([data-component-id="application-primary-navigation"] [data-component-part="global-action"]) {
+    width: auto;
+    max-width: none;
   }
 }
