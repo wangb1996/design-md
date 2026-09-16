@@ -15,11 +15,11 @@ spec_version: v2.0.0-draft
 
 | 语义 | Foundation Token | Value |
 | --- | --- | --- |
-| Off track | `color.neutral.bg.4` | #E7E6E2 |
-| On track / focus | `color.blue.2` | #0071E3 |
+| Off track | `color.neutral.bg.4` | #EAE9E5 |
+| On track / focus | `color.primary` | #0071E3 |
 | Thumb | `color.neutral.bg.1` | #FFFFFF |
-| Disabled | `color.neutral.fg.2` | #878682 |
-| Label text | `color.neutral.fg.4` | #282722 |
+| Disabled | `color.neutral.fg.2` | #6E6C64 |
+| Label text | `color.neutral.fg.4` | #1F1E1A |
 | Label gap | `space.2` | 8px |
 
 ## 3. Local Geometry
@@ -35,8 +35,8 @@ thumb size = 14 × 14px
 
 `off / on / focus-visible / disabled`
 
-- On 使用 blue.2；Off 使用 bg.4；
-- Focus-visible 使用 blue.2；
+- On 使用 `color.primary (#0071E3)`；Off 使用 `color.neutral.bg.4 (#EAE9E5)`；
+- Focus-visible 使用 `color.primary`；
 - checked 状态必须通过原生/ARIA switch 语义表达，不能只依赖颜色；
 - disabled 不触发状态变化。
 
@@ -44,4 +44,5 @@ thumb size = 14 × 14px
 
 - Switch 不持有自动保存、失败回滚、权限或业务副作用；
 - 若切换会触发高风险动作，应由上层业务增加确认，而不是改变基础 Switch 语义；
-- 禁止使用已删除的 `--ds-color-surface / text / border / application-accent / danger` 等旧 alias。
+- 不依赖 `color.blue.2` 等历史 Token ID；
+- 禁止使用已删除的语义 alias。
