@@ -18,11 +18,11 @@ spec_version: v2.0.0-draft
 | Font | `font.family.default` | PingFang SC / Microsoft YaHei / Arial / sans-serif |
 | Body | `font.size.14 / line.height.20` | 14 / 20px |
 | Surface | `color.neutral.bg.1` | #FFFFFF |
-| Text | `color.neutral.fg.4` | #282722 |
-| Placeholder / disabled | `color.neutral.fg.2` | #878682 |
-| Border | `color.neutral.bg.5` | #DAD9D3 |
-| Focus | `color.blue.2` | #0071E3 |
-| Invalid | `color.red.1` | #F23030 |
+| Text | `color.neutral.fg.4` | #1F1E1A |
+| Placeholder / disabled | `color.neutral.fg.2` | #6E6C64 |
+| Border | `color.neutral.bg.5` | #DDDBD5 |
+| Focus | `color.primary` | #0071E3 |
+| Invalid | `color.danger` | #D93025 |
 | Radius | `radius.12` | 12px |
 
 ## 3. States
@@ -30,11 +30,12 @@ spec_version: v2.0.0-draft
 `default / focus-visible / disabled / invalid`
 
 - 浏览器原生 option 展开层不由本组件伪造第二套菜单皮肤；
-- Focus 使用 blue.2；
-- Invalid 使用 red.1，并提供可访问错误说明。
+- Focus 使用 `color.primary (#0071E3)`；
+- Invalid 使用 `color.danger (#D93025)`，并提供可访问错误说明。
 
 ## 4. Boundary
 
 - NativeSelect 不持有业务选项加载、权限、筛选或提交逻辑；
 - 需要完全受控的自定义展开层时使用 Foundation Select，而不是覆盖原生菜单；
-- 禁止使用已删除的 `--ds-color-surface / text / text-placeholder / border / application-accent / danger` 等旧 alias。
+- 不依赖 `color.blue.2 / color.red.1` 等历史 Token ID；
+- 禁止使用已删除的语义 alias。
