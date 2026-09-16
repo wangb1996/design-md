@@ -3,22 +3,37 @@
 /* Derived / Non-normative. Normative owner: list-table-pagination.md */
 
 :where([data-component-id="list-table-pagination"]) {
+  width: 100%;
   display: flex;
   align-items: center;
-  gap: var(--ds-space-2);
+  justify-content: space-between;
+  gap: var(--ds-space-3);
   font-family: var(--ds-font-family);
   font-size: var(--ds-font-size-14);
   line-height: var(--ds-line-height-20);
-  color: var(--ds-color-fg-4);
+  color: var(--ds-color-fg-3);
+}
+
+:where([data-component-id="list-table-pagination"] [data-component-part="controls"]) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-1);
 }
 
 :where([data-component-id="list-table-pagination"] [data-component-part="page-control"]) {
+  box-sizing: border-box;
+  width: 32px;
   min-width: 32px;
+  height: 32px;
   min-height: 32px;
+  display: inline-grid;
+  place-items: center;
   border: 1px solid var(--ds-color-bg-5);
-  border-radius: var(--ds-radius-8);
+  border-radius: var(--ds-radius-12);
   background: var(--ds-color-bg-1);
   color: var(--ds-color-fg-4);
+  font-size: var(--ds-font-size-14);
+  line-height: var(--ds-line-height-20);
 }
 
 :where([data-component-id="list-table-pagination"] [data-component-part="page-control"]:hover) {
@@ -26,11 +41,35 @@
 }
 
 :where([data-component-id="list-table-pagination"] [data-component-part="page-control"][aria-current="page"]) {
-  border-color: var(--ds-color-blue-2);
-  color: var(--ds-color-blue-2);
+  border-color: var(--ds-color-primary);
+  color: var(--ds-color-primary);
+  font-weight: var(--ds-font-weight-bold);
 }
 
 :where([data-component-id="list-table-pagination"] [data-component-part="page-control"]:focus-visible) {
-  outline: 2px solid var(--ds-color-blue-2);
+  outline: 2px solid var(--ds-color-primary);
   outline-offset: 2px;
+}
+
+:where([data-component-id="list-table-pagination"] [data-component-part="page-size-control"]) {
+  width: auto;
+  min-width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-1);
+  padding-inline: var(--ds-space-2);
+  border: 1px solid var(--ds-color-bg-5);
+  border-radius: var(--ds-radius-12);
+  background: var(--ds-color-bg-1);
+  color: var(--ds-color-fg-4);
+  font-size: var(--ds-font-size-14);
+  line-height: var(--ds-line-height-20);
+}
+
+:where([data-component-id="list-table-pagination"] [data-component-part="page-size-option"]) {
+  min-height: 32px;
+  padding: 6px 10px;
+  font-size: var(--ds-font-size-14);
+  line-height: var(--ds-line-height-20);
 }
