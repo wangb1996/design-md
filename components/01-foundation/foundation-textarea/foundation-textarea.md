@@ -18,19 +18,19 @@ spec_version: v2.0.0-draft
 | Font | `font.family.default` | PingFang SC / Microsoft YaHei / Arial / sans-serif |
 | Body | `font.size.14 / line.height.20` | 14 / 20px |
 | Surface | `color.neutral.bg.1` | #FFFFFF |
-| Text | `color.neutral.fg.4` | #282722 |
-| Placeholder / disabled | `color.neutral.fg.2` | #878682 |
-| Border | `color.neutral.bg.5` | #DAD9D3 |
-| Focus | `color.blue.2` | #0071E3 |
-| Invalid | `color.red.1` | #F23030 |
+| Text | `color.neutral.fg.4` | #1F1E1A |
+| Placeholder / disabled | `color.neutral.fg.2` | #6E6C64 |
+| Border | `color.neutral.bg.5` | #DDDBD5 |
+| Focus | `color.primary` | #0071E3 |
+| Invalid | `color.danger` | #D93025 |
 | Radius | `radius.12` | 12px |
 
 ## 3. States
 
 `default / hover / focus-visible / disabled / invalid`
 
-- Focus-visible 只将现有 Border 切换为 blue.2，不增加外层矩形 outline / box-shadow ring；
-- Invalid 使用 red.1，并提供文本或可访问错误描述；
+- Focus-visible 只将现有 Border 切换为 `color.primary (#0071E3)`，不增加常规外层矩形 outline / box-shadow ring；
+- Invalid 使用 `color.danger (#D93025)`，并提供文本或可访问错误描述；
 - 多行区域允许纵向扩展或局部滚动，最小高度 / 最大高度由调用场景或组件 Owner 明确；
 - Resize 能力必须明确允许，不由浏览器默认值决定产品行为。
 
@@ -39,6 +39,7 @@ spec_version: v2.0.0-draft
 - Textarea 不持有字符业务规则、保存策略或提交行为；
 - 不把页面私有高度升级成 Foundation Token；
 - 页面不得覆盖出第二套 Focus 视觉；
+- 不依赖 `color.blue.2 / color.red.1` 等历史 Token ID；
 - 禁止使用已删除的语义 alias。
 
 ## 5. Accessibility / 验收
