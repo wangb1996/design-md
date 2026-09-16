@@ -16,11 +16,11 @@ spec_version: v2.0.0-draft
 | 语义 | Foundation Token | Value |
 | --- | --- | --- |
 | Surface | `color.neutral.bg.1` | #FFFFFF |
-| Border | `color.neutral.bg.5` | #DAD9D3 |
-| Checked / focus | `color.blue.2` | #0071E3 |
+| Border | `color.neutral.bg.5` | #DDDBD5 |
+| Checked / focus | `color.primary` | #0071E3 |
 | On checked | `color.neutral.bg.1` | #FFFFFF |
-| Disabled | `color.neutral.fg.2` | #878682 |
-| Invalid | `color.red.1` | #F23030 |
+| Disabled | `color.neutral.fg.2` | #6E6C64 |
+| Invalid | `color.danger` | #D93025 |
 | Checkbox radius | `radius.4` | 4px |
 | Label gap | `space.2` | 8px |
 
@@ -36,13 +36,14 @@ control size = 16 × 16px
 
 `unchecked / checked / indeterminate / focus-visible / disabled / invalid`
 
-- checked 与 indeterminate 使用 blue.2 控制面；
-- focus-visible 使用 blue.2；
+- checked 与 indeterminate 使用 `color.primary (#0071E3)` 控制面；
+- focus-visible 使用 `color.primary`；
 - 状态必须通过原生/ARIA checked 语义表达，不能只依赖颜色；
-- Invalid 使用 red.1，并配合错误说明。
+- Invalid 使用 `color.danger (#D93025)`，并配合错误说明。
 
 ## 5. Boundary
 
 - Checkbox 不持有列表 selection、批量动作或业务权限；
 - `ListSelectionCheckbox` 负责业务列表选择语义，但继续复用本基础状态模型；
-- 禁止使用已删除的 `--ds-color-surface / text / border / application-accent / danger` 等旧 alias。
+- 不依赖 `color.blue.2 / color.red.1` 等历史 Token ID；
+- 禁止使用已删除的语义 alias。
