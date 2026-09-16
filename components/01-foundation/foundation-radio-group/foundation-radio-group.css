@@ -19,10 +19,14 @@
 }
 
 :where([data-component-id="foundation-radio-group"] [data-component-part="item"])[data-state="checked"] {
-  border-color: var(--ds-color-blue-2);
-  color: var(--ds-color-blue-2);
+  border-color: var(--ds-color-primary);
+  color: var(--ds-color-primary);
 }
 
 :where([data-component-id="foundation-radio-group"] [data-component-part="item"]):focus-visible {
-  outline-color: var(--ds-color-blue-2);
+  outline-color: var(--ds-color-primary);
+}
+
+:where([data-component-id="foundation-radio-group"] [data-component-part="item"])[aria-invalid="true"] {
+  border-color: var(--ds-color-danger);
 }
