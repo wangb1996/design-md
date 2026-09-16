@@ -10,7 +10,7 @@
 }
 
 :where([data-component-id="foundation-switch"])[data-state="checked"] {
-  background: var(--ds-color-blue-2);
+  background: var(--ds-color-primary);
 }
 
 :where([data-component-id="foundation-switch"] [data-component-part="thumb"]) {
@@ -20,5 +20,5 @@
 }
 
 :where([data-component-id="foundation-switch"]):focus-visible {
-  outline-color: var(--ds-color-blue-2);
+  outline-color: var(--ds-color-primary);
 }
