@@ -3,48 +3,27 @@
 /* Derived / Non-normative. Normative owner: system-button-application.md */
 
 :where([data-component-id="system-button-application"]) {
-  min-height: 32px;
+  --button-height: 32px;
+  box-sizing: border-box;
+  height: var(--button-height);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--ds-space-1);
   padding-inline: var(--ds-space-3);
-  border: 1px solid var(--ds-color-bg-5);
-  border-radius: var(--ds-radius-16);
-  background: var(--ds-color-bg-1);
-  color: var(--ds-color-fg-4);
+  border: 1px solid transparent;
+  border-radius: var(--ds-radius-12);
+  background: var(--ds-color-primary);
+  color: var(--ds-color-bg-1);
   font-family: var(--ds-font-family);
   font-size: var(--ds-font-size-14);
   line-height: var(--ds-line-height-20);
   font-weight: var(--ds-font-weight-regular);
 }
 
-:where([data-component-id="system-button-application"][data-intent="primary"]) {
-  border-color: var(--ds-color-blue-2);
-  background: var(--ds-color-blue-2);
-  color: var(--ds-color-bg-1);
-}
-
-:where([data-component-id="system-button-application"][data-intent="secondary"]:hover),
-:where([data-component-id="system-button-application"][data-intent="quiet"]:hover),
-:where([data-component-id="system-button-application"][data-intent="icon"]:hover) {
-  background: var(--ds-color-bg-3);
-}
-
-:where([data-component-id="system-button-application"][data-intent="quiet"]),
-:where([data-component-id="system-button-application"][data-intent="icon"]),
-:where([data-component-id="system-button-application"][data-intent="link"]) {
-  border-color: transparent;
-  background: transparent;
-}
-
-:where([data-component-id="system-button-application"][data-intent="link"]) {
-  color: var(--ds-color-blue-2);
-}
-
-:where([data-component-id="system-button-application"][data-intent="destructive"]) {
-  border-color: var(--ds-color-red-1);
-  color: var(--ds-color-red-1);
+:where([data-component-id="system-button-application"][data-size="compact"]) {
+  --button-height: 28px;
+  padding-inline: 10px;
 }
 
 :where([data-component-id="system-button-application"][data-size="icon"]) {
@@ -52,14 +31,43 @@
   padding-inline: 0;
 }
 
+:where([data-component-id="system-button-application"][data-intent="secondary"]) {
+  border-color: var(--ds-color-bg-5);
+  background: var(--ds-color-bg-1);
+  color: var(--ds-color-fg-4);
+}
+
+:where([data-component-id="system-button-application"][data-intent="quiet"]),
+:where([data-component-id="system-button-application"][data-intent="icon"]),
+:where([data-component-id="system-button-application"][data-intent="link"]) {
+  border-color: transparent;
+  background: transparent;
+  color: var(--ds-color-fg-4);
+}
+
+:where([data-component-id="system-button-application"][data-intent="secondary"]:hover),
+:where([data-component-id="system-button-application"][data-intent="quiet"]:hover),
+:where([data-component-id="system-button-application"][data-intent="icon"]:hover) {
+  background: color-mix(in srgb, var(--ds-color-fg-4) 6%, transparent);
+}
+
+:where([data-component-id="system-button-application"][data-intent="link"]) {
+  color: var(--ds-color-primary);
+}
+
+:where([data-component-id="system-button-application"][data-intent="destructive"]) {
+  background: color-mix(in srgb, var(--ds-color-danger) 10%, transparent);
+  color: var(--ds-color-danger);
+}
+
 :where([data-component-id="system-button-application"]:focus-visible) {
-  outline: 2px solid var(--ds-color-blue-2);
-  outline-offset: 2px;
+  border-color: var(--ds-color-primary);
+  outline: 3px solid color-mix(in srgb, var(--ds-color-primary) 50%, transparent);
+  outline-offset: 0;
 }
 
 :where([data-component-id="system-button-application"]:disabled),
 :where([data-component-id="system-button-application"][aria-disabled="true"]) {
-  color: var(--ds-color-fg-2);
-  border-color: var(--ds-color-bg-5);
-  background: var(--ds-color-bg-3);
+  pointer-events: none;
+  opacity: 0.5;
 }
