@@ -10,21 +10,46 @@
 }
 
 :where([data-component-id="foundation-select"] [data-component-part="trigger"]) {
-  background: var(--ds-color-bg-1);
+  box-sizing: border-box;
+  width: fit-content;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 0 8px 0 10px;
+  background: transparent;
   border: 1px solid var(--ds-color-bg-5);
   border-radius: var(--ds-radius-12);
   outline: 0;
 }
 
+:where([data-component-id="foundation-select"] [data-component-part="trigger"][data-size="sm"]) {
+  height: 28px;
+}
+
 :where([data-component-id="foundation-select"] [data-component-part="content"]) {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 2px;
   background: var(--ds-color-bg-1);
   border: 1px solid var(--ds-color-bg-5);
   border-radius: var(--ds-radius-16);
 }
 
-:where([data-component-id="foundation-select"] [data-component-part="item"]):hover,
+:where([data-component-id="foundation-select"] [data-component-part="item"]) {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 32px 4px 6px;
+  border-radius: var(--ds-radius-12);
+}
+
 :where([data-component-id="foundation-select"] [data-component-part="item"][data-highlighted="true"]) {
-  background: var(--ds-color-bg-3);
+  color: var(--ds-color-fg-4);
+  font-weight: var(--ds-font-weight-medium);
 }
 
 :where([data-component-id="foundation-select"] [data-component-part="item"][data-selected="true"]) {
@@ -32,13 +57,13 @@
 }
 
 :where([data-component-id="foundation-select"] [data-component-part="item"][data-selected="true"] [data-component-part="check"]) {
-  color: var(--ds-color-blue-2);
+  color: var(--ds-color-primary);
 }
 
 :where([data-component-id="foundation-select"] [data-component-part="trigger"]):focus-visible {
-  border-color: var(--ds-color-blue-2);
+  border-color: var(--ds-color-primary);
 }
 
 :where([data-component-id="foundation-select"])[aria-invalid="true"] [data-component-part="trigger"] {
-  border-color: var(--ds-color-red-1);
+  border-color: var(--ds-color-danger);
 }
