@@ -13,14 +13,14 @@
 
 :where([data-component-id="foundation-checkbox"])[data-state="checked"],
 :where([data-component-id="foundation-checkbox"])[data-state="indeterminate"] {
-  border-color: var(--ds-color-blue-2);
-  background: var(--ds-color-blue-2);
+  border-color: var(--ds-color-primary);
+  background: var(--ds-color-primary);
 }
 
 :where([data-component-id="foundation-checkbox"]):focus-visible {
-  outline-color: var(--ds-color-blue-2);
+  outline-color: var(--ds-color-primary);
 }
 
 :where([data-component-id="foundation-checkbox"])[aria-invalid="true"] {
-  border-color: var(--ds-color-red-1);
+  border-color: var(--ds-color-danger);
 }
