@@ -3,44 +3,57 @@
 /* Derived / Non-normative. Normative owner: search-field.md */
 
 :where([data-component-id="search-field"]) {
+  --search-field-accent: var(--ds-color-primary);
+  --search-field-surface: var(--ds-color-bg-1);
+  --search-field-text: var(--ds-color-fg-4);
+  --search-field-muted: var(--ds-color-fg-3);
+  --search-field-neutral-hover: color-mix(in srgb, var(--ds-color-fg-4) 6%, transparent);
+  --search-field-accent-ring: color-mix(in srgb, var(--ds-color-primary) 12%, transparent);
   min-width: 0;
-  height: 32px;
+  min-height: 32px;
   display: inline-flex;
   align-items: center;
   gap: var(--ds-space-1);
   padding-inline: var(--ds-space-3);
-  border: 1px solid var(--ds-color-bg-5);
-  border-radius: var(--ds-radius-16);
-  background: var(--ds-color-bg-1);
-  color: var(--ds-color-fg-4);
+  border: 1px solid transparent;
+  border-radius: var(--ds-radius-12);
+  background: var(--search-field-neutral-hover);
+  color: var(--search-field-text);
   font-family: var(--ds-font-family);
   font-size: var(--ds-font-size-14);
   line-height: var(--ds-line-height-20);
+  transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
 }
 
 :where([data-component-id="search-field"]):hover {
-  background: var(--ds-color-bg-3);
+  border-color: var(--search-field-neutral-hover);
+  background: var(--search-field-neutral-hover);
 }
 
 :where([data-component-id="search-field"]):focus-within {
-  border-color: var(--ds-color-blue-2);
+  border-color: var(--search-field-accent);
+  background: var(--search-field-surface);
+  box-shadow: 0 0 0 3px var(--search-field-accent-ring);
 }
 
 :where([data-component-id="search-field"] [data-component-part="search-icon"]) {
   flex: 0 0 16px;
   width: 16px;
   height: 16px;
-  color: var(--ds-color-fg-2);
+  color: var(--search-field-muted);
 }
 
 :where([data-component-id="search-field"] [data-component-part="input"]) {
   min-width: 0;
+  height: 32px;
+  min-height: 32px;
   flex: 1 1 auto;
   border: 0;
   outline: 0;
   background: transparent;
-  color: var(--ds-color-fg-4);
+  color: var(--search-field-text);
   font: inherit;
+  box-shadow: none;
 }
 
 :where([data-component-id="search-field"] [data-component-part="input"]::placeholder) {
@@ -53,10 +66,16 @@
   height: 24px;
   border: 0;
   background: transparent;
-  color: var(--ds-color-fg-3);
+  color: var(--search-field-muted);
 }
 
 :where([data-component-id="search-field"] [data-component-part="clear"]:focus-visible) {
-  outline: 2px solid var(--ds-color-blue-2);
+  outline: 2px solid var(--ds-color-primary);
   outline-offset: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where([data-component-id="search-field"]) {
+    transition: none;
+  }
 }
