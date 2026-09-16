@@ -51,12 +51,12 @@ disabled
 | --- | --- | --- |
 | Font | `font.family.default` | PingFang SC / Microsoft YaHei / Arial / sans-serif |
 | Body | `font.size.14 / line.height.20` | 14 / 20px |
-| Text | `color.neutral.fg.4` | #282722 |
-| Muted / Chevron | `color.neutral.fg.2` | #878682 |
+| Text | `color.neutral.fg.4` | #1F1E1A |
+| Muted / Chevron | `color.neutral.fg.2` | #6E6C64 |
 | Surface | `color.neutral.bg.1` | #FFFFFF |
-| Hover | `color.neutral.bg.3` | #F2F2EF |
-| Border | `color.neutral.bg.5` | #DAD9D3 |
-| Active / Focus | `color.blue.2` | #0071E3 |
+| Neutral interaction | `color.neutral.fg.4` 6% mix | shared neutral interaction |
+| Border | `color.neutral.bg.5` | #DDDBD5 |
+| Active / Focus | `color.primary` | #0071E3 |
 | Trigger radius | `radius.12` | 12px |
 | Menu radius | `radius.16` | 16px |
 | Option gap | `space.2` | 8px |
@@ -77,9 +77,9 @@ Trigger / Menu 最终宽度由所在 Data Control 或调用方约束。
 ## 6. Focus / Active
 
 - Default：中性 Border；
-- Hover：中性 Surface；
-- Focus-visible：**只将现有 Trigger Border 切换为 `color.blue.2 (#0071E3)`，不增加外层矩形 ring；**
-- Open / Active：允许使用 blue.2 Border，并可使 Label / Chevron 使用 Accent；
+- Hover：使用统一中性交互面；
+- Focus-visible：现有 Trigger Border 切换为 `color.primary (#0071E3)`；
+- Open / Active：允许使用 Primary Border，并可使 Label / Chevron 使用 Primary；
 - Disabled：保留可识别结构但不可操作；
 - Focus、Active、Open 不得引发布局跳动。
 
@@ -87,8 +87,8 @@ Trigger / Menu 最终宽度由所在 Data Control 或调用方约束。
 
 - 默认值时 Trigger 不高亮；非默认值或显式 `active` 才表达已生效状态；
 - 单选和多选都使用 Check Indicator 表达选择；
-- Hover / keyboard-highlight 使用中性行背景；
-- **Selected Item 默认保持透明/中性背景，主要通过 Check Indicator + Accent 表达，不使用高饱和整行选中底色；**
+- Hover / keyboard-highlight 使用中性交互面；
+- Selected Item 默认保持透明/中性背景，主要通过 Check Indicator + Primary 表达，不使用高饱和整行选中底色；
 - 多选切换后菜单保持打开；
 - Escape 关闭并把焦点返回 Trigger；
 - Trigger 必须显示当前字段名称，已选数量/摘要可作为辅助信息，但不得让字段身份消失。
@@ -104,6 +104,7 @@ Trigger / Menu 最终宽度由所在 Data Control 或调用方约束。
 - 本组件只表达一个筛选字段的选择，不拥有页面级 Query 事实；
 - Apply / Reset、跨字段组合和请求提交由上层 Module 持有；
 - 不承担 Business View、Page Mode 或 Sort 语义；
+- 不依赖 `color.blue.2` 等历史 Token ID；
 - 不允许使用历史 alias 作为 Normative Token。
 
 ## 10. Accessibility
@@ -120,9 +121,9 @@ Trigger / Menu 最终宽度由所在 Data Control 或调用方约束。
 - [ ] Trigger 高度 32px；
 - [ ] Trigger Radius 12px；
 - [ ] Trigger 始终有 Chevron；
-- [ ] Focus-visible 只改变 Border，不增加外层矩形 ring；
-- [ ] Hover 使用中性背景；
-- [ ] Selected Item 主要通过 Check + Accent 表达；
+- [ ] Focus-visible 使用 Primary Border；
+- [ ] Hover 使用中性交互面；
+- [ ] Selected Item 主要通过 Check + Primary 表达；
 - [ ] 多选不会每次点击都关闭 Menu；
 - [ ] Escape 返回 Trigger；
-- [ ] 不依赖外部源码或历史 Token alias。
+- [ ] 不存在历史 Token 引用。
