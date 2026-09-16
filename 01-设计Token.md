@@ -63,6 +63,7 @@ Foundation Token
 
 | Token | Value |
 | --- | ---: |
+| `font.size.10` | `10px` |
 | `font.size.12` | `12px` |
 | `font.size.14` | `14px` |
 | `font.size.16` | `16px` |
@@ -73,6 +74,7 @@ Foundation Token
 
 | Token | Value |
 | --- | ---: |
+| `line.height.12` | `12px` |
 | `line.height.16` | `16px` |
 | `line.height.20` | `20px` |
 | `line.height.24` | `24px` |
@@ -87,6 +89,12 @@ Foundation Token
 | `font.weight.medium` | `500` |
 | `font.weight.semibold` | `600` |
 | `font.weight.bold` | `700` |
+| `font.weight.extrabold` | `800` |
+
+规则：
+
+- `font.size.10 / line.height.12` 仅用于确有超小字号需求的辅助信息，不替代 12px 以上的常规正文体系；
+- `font.weight.extrabold` 用于需要明确高强调的标题或数值，不作为正文默认字重。
 
 ---
 
@@ -130,31 +138,33 @@ Foundation Token
 | --- | --- |
 | `color.neutral.bg.1` | `#FFFFFF` |
 | `color.neutral.bg.2` | `#FAFAF9` |
-| `color.neutral.bg.3` | `#F2F2EF` |
-| `color.neutral.bg.4` | `#E7E6E2` |
-| `color.neutral.bg.5` | `#DAD9D3` |
+| `color.neutral.bg.3` | `#F5F4F1` |
+| `color.neutral.bg.4` | `#EAE9E5` |
+| `color.neutral.bg.5` | `#DDDBD5` |
 | `color.neutral.bg.6` | `#B5A86D` |
 
 ### 6.2 Neutral Foreground Scale
 
 | Token | Value |
 | --- | --- |
-| `color.neutral.fg.1` | `#B2B1AE` |
-| `color.neutral.fg.2` | `#878682` |
-| `color.neutral.fg.3` | `#53534E` |
-| `color.neutral.fg.4` | `#282722` |
+| `color.neutral.fg.1` | `#757169` |
+| `color.neutral.fg.2` | `#6E6C64` |
+| `color.neutral.fg.3` | `#4D4B45` |
+| `color.neutral.fg.4` | `#1F1E1A` |
 
 ### 6.3 Base Chromatic Colors
 
 | Token | Value |
 | --- | --- |
-| `color.blue.1` | `#0080FF` |
-| `color.blue.2` | `#0071E3` |
-| `color.green.1` | `#1FC16B` |
-| `color.orange.1` | `#FF9E00` |
-| `color.red.1` | `#F23030` |
+| `color.primary` | `#0071E3` |
+| `color.info` | `#0071E3` |
+| `color.success` | `#0D8F50` |
+| `color.warning` | `#E68A00` |
+| `color.danger` | `#D93025` |
 
-这些颜色只是基础色值，不在本文件定义“Accent / Success / Warning / Danger / Surface”等语义关系。语义由使用它们的正式 Owner 文档定义。
+这些条目只登记直接 resolved value。即使名称表达了用途，也不在本文件建立 `Accent / Status / Surface / Canvas / Hover` 等派生关系；具体语义映射仍由正式 Theme / Component / Page Owner 持有。
+
+旧颜色族名称或运行时兼容 alias 不属于 Foundation 事实源，新规范不得依赖兼容 alias 作为唯一 Token 引用。
 
 ---
 
@@ -172,6 +182,7 @@ Foundation Token
 SearchField horizontal padding = space.3 (12px)
 Card radius = radius.12 (12px)
 Body text = font.size.14 (14px) / line.height.20 (20px)
+Primary focus color = color.primary (#0071E3)
 ```
 
 这样任何人只阅读 Markdown 就能获得最终数值，不需要解析 CSS 变量链。
