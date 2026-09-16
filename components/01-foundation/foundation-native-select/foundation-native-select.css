@@ -13,9 +13,9 @@
 }
 
 :where([data-component-id="foundation-native-select"]):focus-visible {
-  outline-color: var(--ds-color-blue-2);
+  outline-color: var(--ds-color-primary);
 }
 
 :where([data-component-id="foundation-native-select"])[aria-invalid="true"] {
-  border-color: var(--ds-color-red-1);
+  border-color: var(--ds-color-danger);
 }
