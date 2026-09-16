@@ -18,9 +18,9 @@
 }
 
 :where([data-component-id="foundation-textarea"]):focus-visible {
-  border-color: var(--ds-color-blue-2);
+  border-color: var(--ds-color-primary);
 }
 
 :where([data-component-id="foundation-textarea"])[aria-invalid="true"] {
-  border-color: var(--ds-color-red-1);
+  border-color: var(--ds-color-danger);
 }
