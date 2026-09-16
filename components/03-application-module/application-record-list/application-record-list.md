@@ -57,7 +57,7 @@ columnPriority (when responsive hiding is supported)
 推荐通用 kind：
 
 - `primary`：主值 + 可选 Meta；
-- `status`：Status Badge；
+- `status`：Status Badge / Dot Status；
 - `text`：普通文本。
 
 ### Rows
@@ -69,9 +69,7 @@ rowKey(row)
 
 `rowKey` 必须稳定，不使用可变化的数组 index 作为持久业务标识。
 
-### Missing value
-
-空字符串 / null / undefined 的普通显示值统一使用可识别占位：
+普通缺失值统一显示：
 
 ```text
 —
@@ -87,22 +85,16 @@ rowKey(row)
 ApplicationRecordList
 ├─ Toolbar Slot (optional)
 ├─ Batch Action Bar (selection > 0, optional)
-├─ Table Scroll Container
-│  └─ Table
-│     ├─ Header
-│     │  ├─ Selection Header (optional)
-│     │  ├─ Data Columns
-│     │  └─ Action Header (optional)
-│     └─ Body
-│        └─ Row*
-│           ├─ Selection Cell (optional)
-│           ├─ Data Cells
-│           └─ Row Actions (optional)
-├─ Empty State (when rows = 0)
-└─ Pagination (optional)
+├─ Table Container
+│  ├─ Scroll Container
+│  │  └─ Table
+│  │     ├─ Header
+│  │     └─ Body / Row*
+│  └─ Pagination (optional)
+└─ Empty State (when rows = 0)
 ```
 
-Toolbar、Table、Batch、Pagination 在视觉上属于同一个 List Surface，不拆成彼此独立的卡片堆叠。
+Toolbar、Table、Batch、Pagination 在视觉上属于同一个 List 工作区，不拆成彼此独立的装饰性卡片堆叠。
 
 ---
 
@@ -114,53 +106,86 @@ Toolbar、Table、Batch、Pagination 在视觉上属于同一个 List Surface，
 | Body | `font.size.14 / line.height.20` | 14 / 20px |
 | Meta | `font.size.12 / line.height.16` | 12 / 16px |
 | Surface | `color.neutral.bg.1` | #FFFFFF |
-| Table header / hover | `color.neutral.bg.3` | #F2F2EF |
-| Text | `color.neutral.fg.4` | #282722 |
-| Secondary | `color.neutral.fg.3` | #53534E |
-| Muted | `color.neutral.fg.2` | #878682 |
-| Border / divider | `color.neutral.bg.5` | #DAD9D3 |
-| Active / Focus | `color.blue.2` | #0071E3 |
-| Cell horizontal spacing | `space.3` | 12px |
+| Table header | `color.neutral.bg.3` | #F5F4F1 |
+| Text | `color.neutral.fg.4` | #1F1E1A |
+| Secondary | `color.neutral.fg.3` | #4D4B45 |
+| Label / tertiary | `color.neutral.fg.2` | #6E6C64 |
+| Border / divider | `color.neutral.bg.5` | #DDDBD5 |
+| Focus / action accent | `color.primary` | #0071E3 |
 | Cell compact spacing | `space.2` | 8px |
+| Header inline spacing | `space.3` | 12px |
+| Table container spacing | `space.3` | 12px |
 | Container radius | `radius.16` | 16px |
+| Table top radius | `radius.12` | 12px |
 | Selection radius | `radius.4` | 4px |
 
 ---
 
-## 5. Local Geometry
+## 5. 当前标准密度 / Local Geometry
 
-以下属于 RecordList / Table Owner：
+当前共享列表密度已经收敛为：
+
+```text
+Table Container
+padding = 12px
+gap     = 12px
+radius  = 16px
+
+Table Header
+height             = 36px
+horizontal padding = 12px
+font               = 14 / 20px regular
+
+Body Cell
+height  = auto
+padding = 8px
+font    = 14 / 20px
+
+Selection Column
+width = 42px
+```
+
+**Body Cell 不再固定 68px 行高。** 行高由真实内容决定，默认通过 8px Cell Padding 控制密度；业务不得为了保持旧视觉重新写死 68px。
+
+其它局部几何仍由 RecordList Owner 持有：
 
 ```text
 tableMinWidth
 column width / min-width
-row density / row height
 sticky action column
-selection column width
 fill-height behavior
 ```
 
-业务页面可以提供 `tableMinWidth`，但必须基于真实字段密度，不为“更像桌面表格”随意设超宽。
-
-如果最后一列是 Row Actions，可以使用 sticky-right，以保证横向滚动时关键记录动作仍可访问。
+业务页面可以提供 `tableMinWidth`，但必须基于真实字段密度。
 
 ---
 
-## 6. Cell Rendering
+## 6. Table Surface / Scroll
+
+- 外层 RecordList Card 自身不额外叠加装饰 Border / Shadow；
+- Table Container 提供 16px 圆角内容面；
+- Table 自己承担横向滚动；
+- Table `min-width = max(100%, configured min-width)`；
+- 最后一列需要持续可访问时允许 sticky-right；
+- Sticky Action Column 使用明确分隔/阴影提示，但不新增独立卡片面。
+
+---
+
+## 7. Cell Rendering
 
 ### Primary Cell
 
-推荐：
-
 ```text
 Primary Cell
-├─ Strong primary value
-└─ Small secondary meta (optional)
+├─ Primary value — 14 / 20px regular
+└─ Secondary meta — 12 / 16px (optional)
 ```
+
+主值与 Meta 间距使用 `space.1 (4px)`。
 
 ### Status Cell
 
-使用明确状态 Badge / Dot Status，不只靠颜色表达状态。
+使用明确 Status Badge / Dot Status，不只靠颜色表达。Dot Status 的可见圆点可以使用 8px Geometry；状态语义仍必须有文字/可访问名称。
 
 ### Custom Cell
 
@@ -174,11 +199,11 @@ Progress
 Related Object Summary
 ```
 
-Custom Cell 只替换该业务单元格内容，不得重定义整个 Table 的共享 Header、Border、Pagination 或 Selection 视觉。
+Custom Cell 只替换该业务单元格内容，不得重定义整个 Table 的 Header、Border、Pagination 或 Selection 视觉。
 
 ---
 
-## 7. Row Detail
+## 8. Row Detail / Row Actions
 
 如果提供明确 Detail 行为，Row 可以作为记录详情入口。
 
@@ -186,42 +211,17 @@ Custom Cell 只替换该业务单元格内容，不得重定义整个 Table 的�
 
 - 没有 Detail 行为时 Row 不使用 pointer / button-like 视觉；
 - Row Detail 必须基于稳定 `rowKey / rowDetailKey`；
-- Detail 打开后记录来源列表上下文；
 - 返回时恢复 Query / Pagination / Scroll；
-- Row 点击范围不能吞掉内部 Interactive Controls。
-
----
-
-## 8. Row Actions
-
-Row Actions 是记录级动作，固定靠近当前记录。
-
-典型：
-
-```text
-查看
-编辑
-处理
-发起会话
-创建日程
-More
-```
-
-规则：
-
-- 使用明确 Button / Inline Action；
-- 点击必须 `stopPropagation` 或等价阻断 Row Detail；
-- Action 列存在时可以 sticky-right；
-- 无权限动作的隐藏/disabled 策略由业务合同决定；
-- 不生成没有实现能力的假动作。
+- Row 点击范围不能吞掉内部 Interactive Controls；
+- Row Actions 点击必须阻断 Row Detail；
+- Inline Row Action 使用透明背景和文本强调，不创建独立实底按钮皮肤；
+- 无权限动作的隐藏/disabled 策略由业务合同决定。
 
 ---
 
 ## 9. Selection / Batch
 
 Selection 只有业务真实支持时出现。
-
-需要提供等价状态：
 
 ```text
 isSelected(rowKey)
@@ -230,10 +230,9 @@ selectAll / indeterminate when supported
 selectionLabel
 ```
 
-规则：
-
 - Checkbox 不触发行详情；
-- Select All 的作用域必须明确；
+- Selection Column 当前标准宽度 = 42px；
+- Select All 作用域必须明确；
 - Batch Bar 只在 selection > 0 时显示；
 - Query / Pagination 导致选择对象失效时显式更新；
 - Selection 不是视觉-only 状态。
@@ -242,7 +241,7 @@ selectionLabel
 
 ## 10. Pagination
 
-Pagination 可选，由 ListTablePagination 或等价正式组件承载。
+Pagination 可选，由 `ListTablePagination` 或等价正式组件承载。
 
 ```text
 page size
@@ -253,11 +252,11 @@ page navigation
 
 规则：
 
+- 当前 Pagination 文字规格 = 14 / 20px；
 - 默认 page size 必须是明确业务/产品配置；
 - Page Size options 只有真实支持时出现；
 - 分页只作用于当前 Result Set；
-- Query 改变通常回到第一页；
-- Pagination 不能与列表 Row 数据脱节。
+- Query 改变通常回到第一页。
 
 ---
 
@@ -287,8 +286,6 @@ page navigation
 
 `toolbar` 可以承载 `ApplicationQueryToolbar`。
 
-在 `ApplicationFilterList` 中，`queryToolbarProps` 默认被组合为该 Toolbar。
-
 LIST 页面可以通过 QueryToolbar Body Actions 挂载：
 
 ```text
@@ -306,7 +303,8 @@ RecordList 本身不拥有 Page Mode 状态。
 - 只有显式 `columnPriority` 时可以隐藏 optional 列；
 - Primary Identifier / Status / Key Actions 优先保留；
 - sticky Action Column 不应占用过多内容宽度；
-- 1024×576 / 200% zoom 下主标识、关键列、Selection、Row Action、Pagination 可访问。
+- 1024×576 / 200% zoom 下主标识、关键列、Selection、Row Action、Pagination 可访问；
+- 不通过恢复 68px 固定 Row Height 获得视觉整齐。
 
 ---
 
@@ -324,20 +322,24 @@ RecordList 本身不拥有 Page Mode 状态。
 ## 15. 禁止事项
 
 - 禁止页面复制第二套共享 Table 视觉；
+- 禁止把 Body Row 固定回 68px 作为当前标准；
 - 禁止用可变化的 index 作为稳定业务 row identity；
 - 禁止未登记 columnPriority 就响应式隐藏关键列；
 - 禁止 Row Action 冒泡触发行详情；
 - 禁止无 Selection 能力显示 Checkbox；
 - 禁止无真实分页能力显示 Pagination；
-- 禁止消费 `--application-* / --ui-*`；
+- 禁止依赖历史颜色 Token alias；
 - 禁止外部源码成为生成依赖。
 
 ---
 
 ## 16. 验收
 
-- [ ] Column / Row contract 可独立生成；
-- [ ] Missing value 与 0/否区分；
+- [ ] Header = 36px，horizontal padding = 12px；
+- [ ] Body Cell = auto height + 8px padding；
+- [ ] 不存在固定 68px Body Row 标准；
+- [ ] Container = 16px radius + 12px padding/gap；
+- [ ] Selection Column = 42px；
 - [ ] Row Detail 与 Row Actions 不冲突；
 - [ ] Selection / Batch 作用域明确；
 - [ ] Pagination 与 Result Set 一致；
