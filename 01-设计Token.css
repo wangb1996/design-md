@@ -18,12 +18,14 @@
     Arial,
     sans-serif;
 
+  --ds-font-size-10: 10px;
   --ds-font-size-12: 12px;
   --ds-font-size-14: 14px;
   --ds-font-size-16: 16px;
   --ds-font-size-20: 20px;
   --ds-font-size-24: 24px;
 
+  --ds-line-height-12: 12px;
   --ds-line-height-16: 16px;
   --ds-line-height-20: 20px;
   --ds-line-height-24: 24px;
@@ -34,6 +36,7 @@
   --ds-font-weight-medium: 500;
   --ds-font-weight-semibold: 600;
   --ds-font-weight-bold: 700;
+  --ds-font-weight-extrabold: 800;
 
   /* Spacing */
   --ds-space-0: 0px;
@@ -54,21 +57,21 @@
   /* Neutral background primitives */
   --ds-color-bg-1: #ffffff;
   --ds-color-bg-2: #fafaf9;
-  --ds-color-bg-3: #f2f2ef;
-  --ds-color-bg-4: #e7e6e2;
-  --ds-color-bg-5: #dad9d3;
+  --ds-color-bg-3: #f5f4f1;
+  --ds-color-bg-4: #eae9e5;
+  --ds-color-bg-5: #dddbd5;
   --ds-color-bg-6: #b5a86d;
 
   /* Neutral foreground primitives */
-  --ds-color-fg-1: #b2b1ae;
-  --ds-color-fg-2: #878682;
-  --ds-color-fg-3: #53534e;
-  --ds-color-fg-4: #282722;
+  --ds-color-fg-1: #757169;
+  --ds-color-fg-2: #6e6c64;
+  --ds-color-fg-3: #4d4b45;
+  --ds-color-fg-4: #1f1e1a;
 
   /* Base chromatic primitives */
-  --ds-color-blue-1: #0080ff;
-  --ds-color-blue-2: #0071e3;
-  --ds-color-green-1: #1fc16b;
-  --ds-color-orange-1: #ff9e00;
-  --ds-color-red-1: #f23030;
+  --ds-color-primary: #0071e3;
+  --ds-color-info: #0071e3;
+  --ds-color-success: #0d8f50;
+  --ds-color-warning: #e68a00;
+  --ds-color-danger: #d93025;
 }
