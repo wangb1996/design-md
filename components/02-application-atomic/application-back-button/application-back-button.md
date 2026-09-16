@@ -11,7 +11,7 @@ spec_version: v2.0.0-draft
 
 ## 1. 定位
 
-ApplicationBackButton 是应用内容层统一的“返回上一业务上下文”动作。
+ApplicationBackButton 是应用内容层统一的“返回上一业务上下文”动作，也可以在子页面 Header 中同时承担当前上下文标题入口。
 
 适用：
 
@@ -32,24 +32,24 @@ Platform entry sub-view
 ```text
 ApplicationBackButton
 ├─ Icon: chevron-left
-└─ Visible Label: 返回 / 返回到具体对象
+└─ Visible Label
 ```
 
-默认 Label：
+默认无上下文时：
 
 ```text
 返回
 ```
 
-上下文更具体时可以：
+有稳定页面语义时，Visible Label 可以直接显示当前子页或返回上下文名称，例如：
 
 ```text
-返回列表
-返回总览
-返回指标仓库
+任务列表
+用户设置
+指标仓库
 ```
 
-但不建议写冗长句子。
+Accessible Name 应明确动作目标；当 Visible Label 不是完整动作句时，可通过 `aria-label / title` 补充“返回到……”语义。
 
 ---
 
@@ -59,11 +59,11 @@ ApplicationBackButton
 | --- | --- | --- |
 | Font | `font.family.default` | PingFang SC / Microsoft YaHei / Arial / sans-serif |
 | Body | `font.size.14 / line.height.20` | 14 / 20px |
-| Text | `color.neutral.fg.4` | #282722 |
-| Hover background | `color.neutral.bg.3` | #F2F2EF |
-| Focus | `color.blue.2` | #0071E3 |
-| Horizontal gap | `space.1` | 4px |
-| Inline padding | `space.3` | 12px |
+| Weight | `font.weight.extrabold` | 800 |
+| Text | `color.neutral.fg.4` | #1F1E1A |
+| Hover derivation | `color.neutral.fg.4` at 6% | local interaction color |
+| Focus | `color.primary` | #0071E3 |
+| Gap | `space.0` | 0px |
 | Radius | `radius.12` | 12px |
 
 ---
@@ -71,13 +71,17 @@ ApplicationBackButton
 ## 4. Local Geometry
 
 ```text
-height        = 32px
-padding       = 0 12px
-icon          = 16 × 16px
-icon-label gap= 4px
-border        = 0
-background    = transparent
+height         = 32px
+padding        = 0 12px 0 4px
+icon           = 20 × 20px
+icon-label gap = 0px
+border         = 0
+background     = transparent
+font           = 14 / 20px, 800
+radius         = 12px
 ```
+
+左侧较小 padding 与 20px Chevron 共同形成返回方向的视觉起点；不得改回对称 12px padding 或 16px Chevron 作为当前标准。
 
 这些值属于 ApplicationBackButton，不进入 Foundation Token。
 
@@ -87,12 +91,10 @@ background    = transparent
 
 ```text
 iconId = chevron-left
-size   = 16px
+size   = 20px
 ```
 
-Geometry 直接读取全局 Icon Registry。
-
-Icon 与可见 Label 同时存在时，Icon 对辅助技术通常隐藏，Button 的 accessible name 来自 Label。
+Icon Geometry 读取全局 Icon Registry。Icon 与可见 Label 同时存在时，Icon 对辅助技术隐藏，Button 的 accessible name 来自 Label 或显式 `aria-label`。
 
 ---
 
@@ -102,19 +104,22 @@ Icon 与可见 Label 同时存在时，Icon 对辅助技术通常隐藏，Button
 
 ```text
 transparent background
-primary text/icon
+primary application text/icon
 ```
 
 ### Hover
 
+使用正文色 6% 的局部混合面：
+
 ```text
-neutral subtle background
-text/icon identity unchanged
+color-mix(text 6%, transparent)
 ```
+
+Hover 不改变文字、图标、Padding 或 Border Geometry。
 
 ### Focus-visible
 
-使用明确 Focus Ring；颜色映射优先 `color.blue.2 (#0071E3)`。
+使用明确 Focus Ring / Border，颜色映射 `color.primary (#0071E3)`。
 
 ### Disabled
 
@@ -164,7 +169,7 @@ size   = compact
 + visible label
 ```
 
-生成实现可以复用 `SystemButton`，也可以输出等价 HTML/CSS，但必须保持本合同 Geometry / State / A11y。
+生成实现可以复用 SystemButton，也可以输出等价 HTML/CSS，但必须保持本合同 Geometry / State / A11y。
 
 ---
 
@@ -195,7 +200,7 @@ Drawer 默认使用 Close，不把 Back Button 当关闭按钮。
 
 - 32px 高度保持；
 - Label 默认不隐藏成 icon-only；
-- 空间不足时可以缩短为“返回”，但保留可见文字；
+- 空间不足时可缩短 Visible Label，但保留可见文字；
 - 200% zoom 下允许周边 Header 重排，Back Button 本身仍可访问；
 - 不通过只保留 Chevron 获得空间。
 
@@ -204,10 +209,10 @@ Drawer 默认使用 Close，不把 Back Button 当关闭按钮。
 ## 11. Accessibility
 
 - 使用真实 `<button>` 或等价可操作语义；
-- 可见 Label 提供 accessible name；
+- Visible Label 或显式 `aria-label` 提供 accessible name；
 - Chevron 为 decorative；
+- Visible Label 不是完整动作语句时，accessible name 应明确返回目标；
 - Focus-visible 清晰；
-- 不只靠 Icon 表达“返回”；
 - 点击后焦点由目标页面的恢复合同处理。
 
 ---
@@ -219,18 +224,19 @@ Drawer 默认使用 Close，不把 Back Button 当关闭按钮。
 - 禁止把 Close `X` 当 Back；
 - 禁止默认执行不可预测的 `history.back()`；
 - 禁止返回后丢失已登记 sourceContext；
-- 禁止消费 `--application-* / --ui-*`；
-- 禁止页面复制第二套返回按钮皮肤。
+- 禁止页面复制第二套返回按钮皮肤；
+- 禁止把当前 Geometry 改回 `gap=4 / padding=0 12px / icon=16px`。
 
 ---
 
 ## 13. 验收
 
 - [ ] height = 32px；
-- [ ] iconId = `chevron-left`，16×16px；
-- [ ] Visible Label 默认“返回”；
-- [ ] Hover 使用中性背景；
+- [ ] iconId = `chevron-left`，20×20px；
+- [ ] padding = `0 12px 0 4px`；
+- [ ] gap = 0；
+- [ ] font = 14/20px，800；
+- [ ] Hover 使用正文色 6% 混合面；
 - [ ] 返回目标由调用方明确；
-- [ ] Independent Detail / Sub-page 可统一复用；
 - [ ] 200% zoom 下仍有可见 Label；
 - [ ] 只凭 design-md 可生成。
