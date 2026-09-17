@@ -1,0 +1,48 @@
+---
+component_id: foundation-field
+system_layer: foundation
+category: input-selection
+spec_version: v2.0.0-draft
+---
+
+# Field / 表单字段
+
+## 1. 定位
+
+基础表单字段组合 Primitive，用于组织 Label、Control、Description 与 Error Message 的稳定关系。Field 负责字段层级与状态呈现，不持有业务校验规则或提交逻辑。
+
+## 2. Foundation Token 映射
+
+| 语义 | Foundation Token | Value |
+| --- | --- | --- |
+| Font | `font.family.default` | PingFang SC / Microsoft YaHei / Arial / sans-serif |
+| Label / body | `font.size.14 / line.height.20` | 14 / 20px |
+| Helper / error | `font.size.12 / line.height.16` | 12 / 16px |
+| Text | `color.neutral.fg.4` | #282722 |
+| Helper / muted | `color.neutral.fg.2` | #878682 |
+| Border reference | `color.neutral.bg.5` | #DAD9D3 |
+| Focus reference | `color.blue.2` | #0071E3 |
+| Error | `color.red.1` | #F23030 |
+| Internal gap | `space.1 / space.2` | 4 / 8px |
+
+## 3. Structure / States
+
+```text
+Field
+├─ Label
+├─ Control
+├─ Description (optional)
+└─ Error Message (optional)
+```
+
+状态：`default / disabled / required / invalid`。
+
+- Description 使用 fg.2；
+- Error Message 使用 red.1；
+- Field 不覆盖子控件自己的 radius、focus 或尺寸 Owner。
+
+## 4. Boundary
+
+- 不持有业务校验规则、提交、权限或数据保存；
+- Label / Input / Select 等基础视觉继续由对应 Foundation Owner 持有；
+- 禁止使用已删除的 `--ds-color-surface / text / text-placeholder / border / application-accent / danger` 等旧 alias。

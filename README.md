@@ -1,335 +1,35 @@
-# design-md v2.0 UI 生成规范包
+# design-md UI 规范插件
 
-当前目标版本：**v2.0.0-draft**  
-生成期最高合同：`GENERATIVE-SPEC.md`
+将 `design-md` v2.0 的 115 份权威 Markdown 打包成可公开安装的 Codex 插件。插件内的 `ui-design-guardrails` skill 用于设计、实现和验收 PC 端业务应用 UI；安装后不依赖仓库外的设计系统、代码或图标库补齐规范。
 
-本仓库是一套可独立读取、可独立生成的 PC 端业务应用 UI 规范。正式页面生成只读取本仓库 Normative Markdown；外部项目仅可由规范维护者用于校准，不是生成器运行时依赖。
+## 安装到 Codex
 
----
+在安装了 Codex CLI 的终端运行：
 
-## 1. 核心原则
-
-```text
-design-md Normative Markdown
-        ↓
-Any Generator / Any Person
-        ↓
-HTML / CSS / React / Vue / Prototype
+```powershell
+codex plugin marketplace add wangb1996/design-md@codex/publish-ui-design-skill
+codex plugin add design-md-ui-spec@personal
 ```
 
-- Markdown 是规范事实源，也是仓库内唯一需要维护的生成输入；
-- CSS / HTML / framework code 是生成输出，不作为本规范包的并行镜像维护；
-- 规范缺失登记 Spec Gap，不由生成器猜测；
-- Foundation Token 只保存 Typography / Spacing / Radius / Color Primitive；
-- Shell、Component、Page Mode 的专用几何由各自 Owner 持有；
-- Icon / Asset 必须有仓库内 deterministic geometry / fallback；
-- 同一事实只有一个 Normative Owner。
+然后新建一个 Codex task，并输入 `$ui-design-guardrails`，或直接描述 PC 业务应用的设计、实现或评审需求。
 
----
+更新已安装版本：
 
-## 2. 目录与 Owner
-
-```text
-GENERATIVE-SPEC.md          # 生成执行合同
-00-应用UI框架总纲.md        # 应用架构与五层模型
-01-设计Token.md             # Foundation Token 唯一事实源
-02-应用外层框架/            # Shell
-03-页面布局/                # LIST / CARD / SPLIT / BOARD / CALENDAR + 特殊结构资产
-04-集成模式/                # Embedded 等
-05-页面类型/                # WORKBENCH / MANAGEMENT / LEDGER / ANALYSIS / REPORT / DETAIL
-06-基础通用规范/            # Viewport / Intake / System State / Governance / Icon & Asset
-components/                 # Foundation / Application Atomic / Application Module
+```powershell
+codex plugin marketplace upgrade personal
 ```
 
-`03-页面布局/06-独立详情布局` 与 `07-复合布局` 是特殊结构资产，不是 Page Mode。
+## 本地安装（不使用插件市场）
 
-仓库不维护与 Markdown 一一对应的 Derived CSS 镜像；实现代码应在真实产品或生成结果中消费规范，而不是反向成为本仓库事实源。
+将目录 `plugins/design-md-ui-spec/skills/ui-design-guardrails` 复制到 `~/.agents/skills/ui-design-guardrails`。Codex 会自动发现变更；若未出现，请重启 Codex。
 
----
+## 内容与边界
 
-## 3. Foundation Token
+- 使用 `GENERATIVE-SPEC.md` 作为最高优先级生成合同；
+- 保持 `pageType → pageMode → businessView → dataControl → dataPresentation` 五层模型；
+- 所有设计事实只从各自的 Normative Owner 读取；
+- 规范不具备确定性答案时登记 Spec Gap，不以 UI 框架默认值猜测。
 
-唯一 Normative Source：`01-设计Token.md`。
+原始规范来源：[`wangb1996/design-md`](https://github.com/wangb1996/design-md/tree/agent/design-md-v2-self-contained)，固定基线提交为 `d5d9bfaee91a2e4a4affbffba908b3a09915b687`。
 
-只维护：
-
-```text
-Typography
-Spacing
-Radius
-Color Primitive
-```
-
-统一引用方式：
-
-```text
-space.3 (12px)
-radius.12 (12px)
-font.size.14 (14px)
-color.neutral.bg.1 (#FFFFFF)
-color.primary (#0071E3)
-```
-
-以下值由自身 Owner 持有，不回填 Foundation Token：Shell 高度、Drawer / Dialog 尺寸、Control Size、Table / Card / Metrics 几何、Page Mode 几何、Responsive 行为、状态组合、Icon Geometry。
-
-当前已校准的基础组件事实包括：
-
-```text
-Button default height       = 32px
-Button radius               = 12px
-Button horizontal padding   = 12px
-Button icon-label gap       = 4px
-SearchField radius          = 12px
-Input / Select radius       = 12px
-Checkbox radius             = 4px
-Card radius                 = 16px
-Dialog / Popover / Bubble   = 20px
-Full-height side Drawer     = 0px radius
-Filter trigger height       = 32px
-```
-
-Focus 合同由组件 Owner 持有：
-
-- Input / Select / Textarea 等标准输入选择控件主要通过现有 Border 切换为 `color.primary (#0071E3)` 表达 Focus；
-- SearchField 当前是明确例外：Focus 使用 Primary Border + 白色 Surface + 3px 低强度 Primary Ring；
-- Icon-only Action 必须保留自身可见键盘焦点。
-
----
-
-## 4. 核心模型
-
-```text
-Application
-├─ Shell
-├─ Canvas
-└─ Overlay
-```
-
-Canvas：
-
-```text
-L1 Page Type          → pageType
-L2 Page Mode          → pageMode
-L3 Business View      → businessView
-L4 Data Control       → dataControl
-L5 Data Presentation  → dataPresentation
-```
-
-Page Type：
-
-```text
-WORKBENCH / MANAGEMENT / LEDGER / ANALYSIS / REPORT / DETAIL
-```
-
-Page Mode：
-
-```text
-LIST / CARD / SPLIT / BOARD / CALENDAR
-```
-
-正式 Runtime Fields：
-
-```text
-pageType
-pageMode
-businessView
-dataControl
-dataPresentation
-integrationMode   # only when required
-```
-
-禁止恢复 `pageLayout` 作为 L2。`layoutVariant / structureVariant` 只能作为 Owner-local 的物理结构描述。
-
----
-
-## 5. Shell
-
-当前 Shell：
-
-```text
-Standard
-Top User Bar                  52px
-Application Primary Nav       56px
-Application Secondary Nav     48px
-
-Basic
-Application Primary Nav       56px
-Application Secondary Nav     48px
-```
-
-Primary Identity：`32×32px Application Logo + Visible Title`。
-
-Secondary Business Tabs：
-
-```text
-16px Icon + Visible Label
-Tabs variant = line
-```
-
-每个业务 Tab 必须有可解析 `iconId`；禁止纯文字业务 Tab、Emoji 或依赖外部 Icon Library 的未解析名称。
-
----
-
-## 6. Page Mode Switch
-
-Page Mode Switch 修改：
-
-```text
-PageState.pageMode
-```
-
-当前标准位置按页面结构分流：
-
-```text
-LIST / CARD / BOARD / CALENDAR
-→ Data Control / Query Toolbar / Right Actions
-
-SPLIT
-→ Left Sidebar / Locator Search-Control Row / Right Side
-```
-
-规则：
-
-- 当前 Page Type 开放两个及以上 Page Mode 时才出现；
-- 单一模式不渲染、不留占位；
-- 同一页面最多一组 Page Mode Switch；
-- Page Header 不承载 Page Mode Switch；
-- 普通模式下与查询、Presentation Settings 同处 Data Control，但状态彼此独立；
-- SPLIT 下进入左侧 Locator 的搜索/控制行右侧；
-- SPLIT 右侧 View Mode / Presentation Switch 保持独立，只改变右侧内容呈现；
-- Responsive 不得把 Page Mode Switch 搬到错误作用域。
-
----
-
-## 7. QueryToolbar / Data Control
-
-```text
-Row 1 / Header (conditional)
-├─ Business View Tabs
-└─ Local Header Actions
-
-Row 2 / Body
-├─ Left   Result Summary → Search → Sort / Common Filters / More
-└─ Right  Page Mode Switch (ordinary modes, optional) → Presentation-specific Settings / Local Display Actions
-
-Row 3 / Feedback (conditional)
-└─ Applied Filter Tags
-```
-
-关键校准：
-
-```text
-Business View Tabs gap = 4px
-SearchField radius      = 12px
-Filter / Select radius  = 12px
-Filter Trigger height   = 32px
-```
-
-Search 默认 Enter 或明确 Search 提交，不采用逐字请求。
-
----
-
-## 8. Presentation-specific Settings
-
-| Data Presentation | Setting |
-| --- | --- |
-| DataTable / list | 列设置 |
-| CardList | 卡片设置 |
-| KanbanBoard | 看板设置 |
-| Calendar | 日历设置 |
-| Chart | 图表设置 |
-| Timeline | 时间轴设置 |
-
-没有真实配置项时不渲染、不留占位；不同 Presentation 的设置状态独立保存。
-
----
-
-## 9. SPLIT
-
-```text
-Context Area
-└─ Page Actions
-
-Split Surface
-├─ Left Sidebar
-│  ├─ Locator Title / Header (optional)
-│  ├─ Search-Control Row
-│  │  ├─ Directory Search (optional)
-│  │  └─ Page Mode Switch (optional)
-│  ├─ Locator / Directory
-│  └─ Directory Settings (optional)
-└─ Right Content
-   ├─ Query / Business View (optional)
-   ├─ View Mode Switch (optional)
-   ├─ Presentation Settings (optional)
-   └─ Data Display / Work Surface
-```
-
-- Left Locator Search 只筛选 Locator / Directory；
-- Page Mode Switch 位于左侧 Search-Control Row 右侧；
-- Right View Mode 只修改 `splitState.dataPresentation`；
-- `pageMode` 在 Right View Mode 切换时始终保持 `SPLIT`；
-- 无 Tabs 时不保留空行 / Divider / 固定高度 / gap；
-- Standard Sidebar 360px，Compact 300px；
-- Right Content 使用 `minmax(0, 1fr)`。
-
----
-
-## 10. Overlay
-
-- Dialog / Popover / Bubble：20px Radius；
-- full-height side Drawer：0px Radius；
-- ApplicationDetailDrawer 的业务宽度由自己的 Owner 登记；
-- Drawer / Independent Detail 默认复用同一业务详情内容；
-- Close / Return 后恢复来源查询、Page Mode、当前对象和滚动上下文。
-
----
-
-## 11. 页面生成前置询问
-
-读取：`06-基础通用规范/02-页面生成前置询问/页面生成前置询问.md`。
-
-至少确定：
-
-```text
-Page Mission
-pageType
-Role / Permission
-availablePageModes + defaultPageMode 或 specialStructureAsset
-Business View
-Data Control
-Data Presentation
-Page / Batch / Record Actions
-State Matrix
-outputFormat
-```
-
-页面交付信息至少覆盖：页面任务卡、页面结构图、默认态、状态矩阵、交互说明、字段与文案、验收清单。
-
----
-
-## 12. Viewport / A11y
-
-参考视口：1920×1080。最低支持：1024×576。必须验收浏览器 200% zoom。
-
-- 不通过整页 `scale()` / CSS `zoom` 适配；
-- 控件按任务顺序键盘可达；
-- Icon-only Action 必须有可访问名称；
-- Selected / Error / Permission 不只靠颜色表达；
-- Reduced Motion 不能破坏最终结果、导航、关闭和焦点恢复。
-
----
-
-## 13. v2.0 Ready
-
-- [ ] 文档自身足以理解并生成；
-- [ ] 不包含外部 repository / commit / Catalog / source path 等生成提示；
-- [ ] Foundation 值只来自 `01-设计Token.md`；
-- [ ] Owner-local Geometry 明确；
-- [ ] Icon / Asset 有 deterministic geometry / fallback；
-- [ ] 使用当前五层模型；
-- [ ] Page Mode / View Mode / Presentation Settings 作用域正确；
-- [ ] States / Interaction / Responsive / A11y / Acceptance 完整；
-- [ ] 仓库不依赖 Derived CSS / HTML / framework mirror 才能完成生成；
-- [ ] 同一事实只有一个 Owner；
-- [ ] 可通过 `GENERATIVE-SPEC.md` 的 Isolation Test。
+Codex skills 与插件市场的官方说明见 [Build skills](https://developers.openai.com/plugins/build/skills) 和 [Plugin marketplace](https://learn.chatgpt.com/docs/developer-commands?surface=cli#cli-codex-plugin-marketplace)。

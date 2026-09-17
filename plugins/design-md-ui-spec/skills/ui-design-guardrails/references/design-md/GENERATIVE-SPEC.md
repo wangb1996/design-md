@@ -1,0 +1,411 @@
+# design-md v2.0 生成执行合同 / GENERATIVE SPEC PACKAGE
+
+> 版本：v2.0.0-draft  
+> 状态：Normative / 生成期最高优先级合同  
+> 目标：**任何人或生成器只使用本仓库 Normative Markdown，即可生成结构、视觉、交互、图标资产与响应式行为确定的业务页面。**
+
+---
+
+## 1. 核心原则
+
+`design-md` v2.0 是独立的 Self-contained Generative UI Specification Package。
+
+正式生成时：
+
+- 本仓库 Normative Markdown 是唯一生成事实源；
+- 不要求访问外部源码、外部仓库、设计稿、Catalog、Registry 或测试文件；
+- 不允许通过 Ant Design / Material / Bootstrap / Tailwind / shadcn / 外部 Icon Library 或“常见后台经验”补齐缺口；
+- CSS / HTML / React / Vue 是生成输出，不作为本规范包的并行事实源维护；
+- 外部项目只允许由规范维护者用于校准设计事实，不能成为页面生成器运行时依赖；
+- 规范无法回答生成必需问题时登记 Spec Gap，不猜测。
+
+---
+
+## 2. Normative Owner
+
+| 规范域 | Owner |
+| --- | --- |
+| 应用架构 / 五层模型 | `00-应用UI框架总纲.md` |
+| Foundation Token | `01-设计Token.md` |
+| Shell | `02-应用外层框架/` |
+| Page Mode / 特殊结构 | `03-页面布局/` |
+| Integration | `04-集成模式/` |
+| Page Type | `05-页面类型/` |
+| Viewport / Intake / State / Governance / Asset | `06-基础通用规范/` |
+| Component | `components/` |
+
+同一事实只能有一个 Normative Owner。其它文档只能引用或增加自身作用域的更具体约束。
+
+### Token Owner Boundary
+
+Foundation Token 只维护：
+
+```text
+Typography
+Spacing
+Radius
+Color Primitive
+```
+
+Shell 高度、Drawer/Dialog 几何、Control Size、Card/Table/Metrics、Page Mode Geometry、Responsive Behavior、Chart Palette、Icon Geometry 等由各自 Owner 持有。
+
+---
+
+## 3. 标准读取顺序
+
+```text
+GENERATIVE-SPEC.md
+        ↓
+00-应用UI框架总纲.md
+        ↓
+01-设计Token.md
+        ↓
+06-基础通用规范/
+        ↓
+02-应用外层框架/
+        ↓
+05-页面类型/<pageType>/
+        ↓
+03-页面布局/<pageMode 或 special structure>/
+        ↓
+所需 components/
+        ↓
+04-集成模式/（仅需要时）
+        ↓
+生成 + 验收
+```
+
+Page Type 先确定任务、允许的 Page Mode 和业务内容；Page Mode 决定 Surface 结构；Component 提供确定性 Anatomy / State / Geometry。
+
+仓库内不维护 CSS Mirror；Token、组件和布局的生成事实必须全部可以从上述 Markdown 读取链确定。
+
+---
+
+## 4. 五层运行时模型
+
+```text
+L1 pageType
+L2 pageMode
+L3 businessView
+L4 dataControl
+L5 dataPresentation
+```
+
+Page Type：
+
+```text
+WORKBENCH / MANAGEMENT / LEDGER / ANALYSIS / REPORT / DETAIL
+```
+
+Page Mode：
+
+```text
+LIST / CARD / SPLIT / BOARD / CALENDAR
+```
+
+禁止：
+
+```text
+pageLayout 作为 L2
+DETAIL / COMPOSITE 进入 pageMode
+contentPresentation 替代 dataPresentation
+splitState.pageMode
+```
+
+`structureVariant / layoutVariant` 只允许作为 Owner-local 物理结构元数据。
+
+---
+
+## 5. Page Mode Switch
+
+Page Mode Switch 修改：
+
+```text
+PageState.pageMode
+```
+
+当前标准位置：
+
+```text
+LIST / CARD / BOARD / CALENDAR
+→ Data Control / Query Toolbar / Right Actions
+
+SPLIT
+→ Left Sidebar / Locator Search-Control Row / Right Side
+```
+
+规则：
+
+- 当前 Page Type 开放两个及以上 Page Mode 时才渲染；
+- 单一模式不渲染、不留占位；
+- 同一页面最多一组；
+- Page Header 不承载 Page Mode Switch；
+- 普通模式下 Page Mode Switch 与 Query / Presentation Settings 同处 Data Control，但状态彼此独立；
+- SPLIT 下 Page Mode Switch 位于左侧 Locator Search-Control Row 右侧；
+- Responsive 不得把 Page Mode Switch 搬到错误作用域。
+
+### SPLIT View Mode
+
+```text
+Right View Mode
+→ splitState.dataPresentation
+→ PageState.pageMode remains SPLIT
+```
+
+Right View Mode 保持在右侧 Content Control / QueryToolbar 范围内，只改变右侧内容呈现；它与左侧 Page Mode Switch 不得合并。
+
+---
+
+## 6. Data Control
+
+`ApplicationQueryToolbar` 标准：
+
+```text
+Row 1 / Header (conditional)
+├─ Business View Tabs
+└─ Local Header Actions
+
+Row 2 / Body
+├─ Left   Result Summary → Search → Sort / Common Filters / More
+└─ Right  Page Mode Switch (ordinary modes, optional) → Presentation-specific Settings / Local Display Actions
+
+Row 3 / Feedback (conditional)
+└─ Applied Filter Tags
+```
+
+已校准关键值：
+
+```text
+Business View Tabs gap  = 4px
+SearchField radius       = 12px
+Filter / Select radius   = 12px
+Filter trigger height    = 32px
+```
+
+Search 默认 Enter 或明确 Search 提交。
+
+---
+
+## 7. Presentation Settings
+
+```text
+DataTable      → 列设置
+CardList       → 卡片设置
+KanbanBoard    → 看板设置
+Calendar       → 日历设置
+Chart          → 图表设置
+Timeline       → 时间轴设置
+```
+
+没有真实配置项时不渲染、不占位；每种 Presentation 的设置状态独立保存。
+
+---
+
+## 8. SPLIT Contract
+
+```text
+Context Area
+└─ Page Actions
+
+Split Surface
+├─ Left Sidebar
+│  ├─ Locator Title / Header (optional)
+│  ├─ Search-Control Row
+│  │  ├─ Directory Search (optional)
+│  │  └─ Page Mode Switch (optional)
+│  ├─ Locator / Directory
+│  └─ Directory Settings (optional)
+└─ Right Content
+   ├─ Query / Business View (optional)
+   ├─ View Mode Switch (optional)
+   ├─ Presentation Settings (optional)
+   └─ Data Display / Work Surface
+```
+
+- Locator Search 只筛选左侧 Locator / Directory；
+- Page Mode Switch 位于左侧 Search-Control Row 右侧；
+- Right View Mode 只改变 `splitState.dataPresentation`；
+- Right View Mode 不修改 `PageState.pageMode`；
+- 无 Tabs 时不创建空行 / Divider / gap / placeholder；
+- Standard Sidebar = 360px，Compact = 300px；
+- Right Content 使用 `minmax(0, 1fr)`。
+
+---
+
+## 9. Component Calibration Baseline
+
+当前自包含基础组件合同至少包括：
+
+```text
+Button default height        = 32px
+Button sizes                 = 24 / 28 / 32 / 36px
+Button radius                = 12px
+Button horizontal padding    = 12px
+Button icon-label gap        = 4px
+SearchField radius           = 12px
+Input / Select / Textarea    = 12px radius
+Checkbox                     = 4px radius
+Card                         = 16px radius
+Dialog / Popover / Bubble    = 20px radius
+Full-height side Drawer      = 0px radius
+Filter Trigger               = 32px height / 12px radius / Chevron
+Tabs line                    = 0 padding / 16px gap / 2px active indicator
+```
+
+Input / Selection 类控件：
+
+- 标准 Input / Select / Textarea Focus 主要通过现有 Border 切换为 `color.primary (#0071E3)`；
+- SearchField 是登记的例外：Focus 使用 Primary Border + 白色 Surface + 3px 低强度 Primary Ring；
+- Selected Menu Item 主要使用 Check / selected state 表达，不能只依赖高饱和背景色；
+- Icon-only Action 必须有自身可见 focus-visible 反馈。
+
+---
+
+## 10. Markdown 可生成合同
+
+每个可生成 Component / Shell / Layout / Page Type 文档，在自身作用域内至少回答：
+
+```text
+role / responsibility
+anatomy / structure
+content / data contract
+variants
+states
+interaction
+geometry
+Foundation Token mapping
+icon / asset mapping (when used)
+responsive behavior
+accessibility
+allowed composition
+forbidden behavior
+acceptance checklist
+```
+
+Page Type 还必须具备生成前专属 Questions 或明确 Spec Gap。
+
+基础数值表达：
+
+```text
+<Token ID> (<resolved value>)
+```
+
+Owner-local Geometry 直接登记最终值，不创建伪全局 Token。
+
+---
+
+## 11. 页面生成前 Intake
+
+读取：
+
+`06-基础通用规范/02-页面生成前置询问/页面生成前置询问.md`
+
+至少解析：
+
+```text
+Page Mission
+pageType
+role / permission
+availablePageModes + defaultPageMode
+specialStructureAsset (optional)
+Business View
+Data Control
+Data Presentation
+Page / Batch / Record Actions
+State Matrix
+outputFormat
+```
+
+页面交付信息至少覆盖：页面任务卡、页面结构图、默认态、状态矩阵、交互说明、字段与文案、验收清单。
+
+---
+
+## 12. Implementation Output Policy
+
+实现代码是生成结果，不是本规范包的事实源。
+
+- 仓库不维护与 Normative Markdown 一一对应的 CSS / HTML / React / Vue Mirror；
+- 生成器应直接把 Markdown 中的 Token、Geometry、State 与 Interaction 转译到目标技术栈；
+- 目标项目可以建立自己的实现变量、组件代码和样式文件，但不得反向覆盖本规范；
+- 如果某个实现事实无法从 Markdown 唯一确定，应回到对应 Owner 补规范，而不是在本仓库增加第二份实现镜像。
+
+---
+
+## 13. Icon / Asset
+
+所有生成必需 Icon / Asset 必须满足至少一项：
+
+1. 仓库内资产文件；
+2. 全局 Registry / Owner-local 文档提供 deterministic SVG Geometry；
+3. Foundation Token + Owner-local Geometry 足以确定性生成。
+
+禁止 Emoji、字体字符临时代替正式 Icon，禁止只写外部 Icon Library 名称。
+
+---
+
+## 14. Accessibility / Responsive
+
+参考 1920×1080；最低支持 1024×576；必须验收 200% zoom。
+
+- 键盘顺序跟随任务顺序；
+- Icon-only 必须有可访问名称；
+- Selected / Error / Permission 不只靠颜色；
+- Reduced Motion 不能破坏结果、导航、关闭或焦点恢复；
+- 不通过整页 `scale()` / CSS `zoom` 适配；
+- Responsive 下 Page Mode Switch 仍必须留在当前模式对应的正确 Data Control / Locator Control 作用域。
+
+---
+
+## 15. Spec Gap
+
+以下属于 Spec Gap：
+
+- 关键尺寸、状态或交互没有 Owner；
+- 文档只有概念，没有足以生成的确定值；
+- 两个 Normative Owner 对同一事实冲突；
+- Icon / Asset 无本地 geometry / fallback；
+- 必须依赖外部 UI Framework 默认值才能看起来正确；
+- Page Type 缺少完成业务生成所需的字段、权限、动作或状态定义。
+
+Spec Gap 不允许由生成器永久猜测解决。
+
+---
+
+## 16. Isolation Test
+
+v2 发布前，仅提供 design-md Normative Markdown，至少生成并验收：
+
+1. LEDGER / LIST
+2. LEDGER / SPLIT
+3. MANAGEMENT / BOARD
+4. REPORT / LIST
+5. WORKBENCH / COMPOSITE special structure
+6. DETAIL Drawer + Independent Detail
+
+通过条件：
+
+- 无外部仓库读取；
+- 无外部 UI Framework 默认样式猜测；
+- 无仓库内 Derived CSS / framework mirror 依赖；
+- Shell / Page Mode / View Mode / Settings 位置确定；
+- Component 可仅凭 Markdown 还原；
+- Icon / Asset 有 deterministic fallback；
+- 1024×576 / 200% zoom 行为可判断；
+- 不出现“去源码确认 / 以生产实现为准”；
+- 同一事实只有一个 Owner。
+
+---
+
+## 17. v2 Ready Gate
+
+- [ ] 自身足以理解和生成；
+- [ ] 无外部 repository / commit / Catalog / source path 生成提示；
+- [ ] Foundation 值只来自 `01-设计Token.md`；
+- [ ] Owner-local Geometry 明确；
+- [ ] 使用当前五层模型；
+- [ ] Page Mode Switch 在普通模式的 Data Control 与 SPLIT 的左侧 Locator Control 中位置正确；
+- [ ] Right View Mode / Presentation Settings 作用域正确；
+- [ ] State / Responsive / A11y / Acceptance 完整；
+- [ ] 不依赖 Derived CSS / HTML / framework mirror；
+- [ ] Icon / Asset 可确定性解析；
+- [ ] 可通过 Isolation Test。

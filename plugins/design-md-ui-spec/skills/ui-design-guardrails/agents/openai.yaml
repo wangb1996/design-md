@@ -1,0 +1,4 @@
+interface:
+  display_name: "design-md UI 规范"
+  short_description: "按 design-md v2.0 规范设计、实现或验收 PC 业务应用 UI"
+  default_prompt: "Use $ui-design-guardrails to design or review a PC business application UI."

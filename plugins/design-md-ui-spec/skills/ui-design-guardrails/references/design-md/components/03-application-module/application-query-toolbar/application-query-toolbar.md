@@ -1,0 +1,273 @@
+---
+component_id: application-query-toolbar
+system_layer: application-module
+category: application-content-components
+spec_version: v2.0.0-draft
+---
+
+# 应用查询工具栏 / ApplicationQueryToolbar
+
+> Canvas 内 L3 Business View + L4 Data Control 的统一控制组件。Page Mode 不属于本组件。
+
+## 1. 标准结构
+
+```text
+ApplicationQueryToolbar
+├─ Row 1 / Header (conditional)
+│  ├─ Left   Business View Tabs (optional)
+│  └─ Right  Header Actions / Trailing Action (optional)
+├─ Row 2 / Body
+│  ├─ Left
+│  │  ├─ Result Summary (optional)
+│  │  ├─ Search
+│  │  ├─ Sort (optional)
+│  │  ├─ Common Filters / Custom Filters
+│  │  └─ More Filters (optional)
+│  └─ Right  Presentation / Local Display Actions (optional)
+└─ Row 3 / Feedback (conditional)
+   └─ Applied Filter Tags
+```
+
+推荐物理顺序：
+
+```text
+Result Summary → Search → Sort / Filters → More
+```
+
+Page Mode Switch 固定由 `ApplicationPageHeader / Context Area` 持有，不进入本组件任一 Row 或 Action Slot。
+
+---
+
+## 2. 语义边界
+
+QueryToolbar 自己拥有：
+
+```text
+Business View
+Result Summary
+Search
+Sort
+Common / Custom / More Filters
+Applied Filter Feedback
+```
+
+可以承载当前 Data Presentation 的专属设置入口：
+
+```text
+列设置 / 卡片设置 / 看板设置 / 日历设置 / 图表设置 / 时间轴设置
+```
+
+但设置状态仍由当前 Data Presentation Owner 持有。
+
+QueryToolbar 不拥有、也不提供以下物理插槽：
+
+```text
+Page Mode Switch
+SPLIT Left Locator
+SPLIT Right View Mode（除非某个具体 Right Content Owner 明确组合本 Toolbar）
+Page Actions
+Batch Actions
+```
+
+---
+
+## 3. Foundation Token 映射
+
+| 语义 | Foundation Token | Value |
+| --- | --- | --- |
+| Font | `font.family.default` | PingFang SC / Microsoft YaHei / Arial / sans-serif |
+| Body | `font.size.14 / line.height.20` | 14 / 20px |
+| Meta | `font.size.12 / line.height.16` | 12 / 16px |
+| Text | `color.neutral.fg.4` | #282722 |
+| Secondary | `color.neutral.fg.3` | #53534E |
+| Muted | `color.neutral.fg.2` | #878682 |
+| Surface | `color.neutral.bg.1` | #FFFFFF |
+| Subtle / Hover | `color.neutral.bg.3` | #F2F2EF |
+| Border / Divider | `color.neutral.bg.5` | #DAD9D3 |
+| Active / Focus | `color.blue.2` | #0071E3 |
+| Business View tab gap | `space.1` | 4px |
+| Control gap | `space.2` | 8px |
+| Major group gap | `space.3` | 12px |
+| Filter / Select trigger radius | `radius.12` | 12px |
+| Action / search radius when owner requires | `radius.16` | 16px |
+
+## 4. Local Geometry
+
+```text
+standard control height = 32px
+```
+
+SearchField、FilterMenu、SystemButton、Select 等内部几何由各自 Owner 持有。QueryToolbar 不用一个统一 radius 覆盖所有子组件。
+
+---
+
+## 5. Row 1 / Header
+
+Row 1 只有存在 Business View Tabs 或真实 Header Actions 时渲染；没有内容时整个 Row 不占位。
+
+### Business View
+
+- 建议 2–4 个稳定业务口径；
+- 单字段状态不是 Business View；
+- Tabs 之间使用 `space.1 (4px)`；
+- 切换默认保留 Search / Filters / Sort；
+- 当前项必须有明确 Selected 状态。
+
+### Header Actions / Trailing Action
+
+仅用于与查询主体不同作用域、但需要紧邻查询区的已登记局部动作。不得把 Page Mode 或页面主动作塞入此处。
+
+---
+
+## 6. Row 2 / Body Left
+
+### Result Summary
+
+表达当前结果数量 / 范围，不在 Context Area 重复展示同一 Count。
+
+### Search
+
+- 默认 Enter 或明确 Search 动作提交；
+- 不默认逐字实时请求；
+- Clear 有明确重置行为；
+- Search 位于 Result Summary 之后、主要 Filter 之前；
+- SearchField 的尺寸、16px 圆角与 Focus Border 由 SearchField Owner 持有。
+
+### Sort / Filters / More
+
+- Common Filters 常驻 2–3 个最高频维度；
+- More Filters 包含低频维度并显式 Apply；
+- Sort 只控制结果顺序；
+- 已生效条件必须通过 Trigger 或 Row 3 Feedback 可感知；
+- Filter / Select Trigger 的 32px 高度、12px 圆角等由对应组件 Owner 持有。
+
+---
+
+## 7. Row 2 / Right Actions
+
+仅允许与当前数据展示直接相关的局部动作，例如：
+
+```text
+Presentation-specific Settings
+其它已登记 local display action
+```
+
+### LIST / CARD / BOARD / CALENDAR
+
+QueryToolbar 右侧最多显示当前 Presentation Settings，例如：
+
+```text
+LIST      → 列设置
+CARD      → 卡片设置
+BOARD     → 看板设置
+CALENDAR  → 日历设置
+```
+
+Page Mode Switch 仍在 Context Area，不和这些设置并排放在 QueryToolbar。
+
+### SPLIT
+
+SPLIT 的 View Mode / Presentation Settings 由 Right Content Owner 组合；QueryToolbar 不复制 Page Mode。
+
+---
+
+## 8. Presentation-specific Settings
+
+| Data Presentation | 用户可见按钮 |
+| --- | --- |
+| DataTable / Structured List | 列设置 |
+| CardList | 卡片设置 |
+| KanbanBoard | 看板设置 |
+| Calendar | 日历设置 |
+| Chart | 图表设置 |
+| Timeline | 时间轴设置 |
+
+- 切换 Data Presentation 后按钮文案与 panel schema 同步更新；
+- 不同 Presentation 的设置状态独立保存；
+- 没有真实配置项时按钮、divider、container、gap 均不渲染；
+- 禁止统一显示“视图设置”或泛化“设置”。
+
+---
+
+## 9. Row 3 / Feedback
+
+- 仅存在 Applied Filters 时显示；
+- Tag 显示可理解的筛选值；
+- 支持逐项移除和 Reset / Clear；
+- 超出可视数量时允许汇总，但全部条件必须可访问；
+- 清除后同步 Filter Trigger 与结果集。
+
+---
+
+## 10. 状态
+
+查询状态：
+
+```text
+businessView
+search
+filters
+sort
+pagination semantics
+```
+
+展示设置状态：
+
+```text
+presentationSettingsByType
+```
+
+页面模式状态：
+
+```text
+PageState.pageMode
+```
+
+最后一项只由 PageHeader 中的 Page Mode Switch 更新，本组件不得维护第二份。
+
+---
+
+## 11. 响应式
+
+- 最低支持 1024px，验收 200% zoom；
+- Row 2 空间不足时允许查询组换行；
+- Presentation Settings 保持可访问；
+- 低频 Common Filters 可以进入 More；
+- 能力不得因换行或折叠丢失；
+- Row 1 / Row 3 没有内容时必须完全收起。
+
+---
+
+## 12. Accessibility
+
+- Search 使用 `role=search` 或等价语义；
+- Filter Trigger 有可访问名称和 active/open 状态；
+- Business View Tabs 支持键盘切换；
+- Applied Filter Tag 的移除动作可命名；
+- Settings 使用与当前 Presentation 对应的明确名称；
+- 不通过颜色单独表达 active / selected。
+
+---
+
+## 13. 禁止事项
+
+- 禁止承载 Page Mode Switch；
+- 禁止把 Page Mode / View Mode / Presentation Settings 合并成泛化“视图”菜单；
+- 禁止所有 Presentation 固定显示“视图设置”；
+- 禁止 Search 默认逐字请求；
+- 禁止 Search / Filters 进入 Shell；
+- 禁止空 Row / 空 Action Slot 保留透明占位；
+- 禁止消费 `--application-* / --ui-*`。
+
+---
+
+## 14. 验收
+
+- [ ] QueryToolbar 不包含 Page Mode；
+- [ ] Business View Tab gap = 4px；
+- [ ] Enterprise 顺序为 Summary → Search → Sort/Filters；
+- [ ] Presentation Settings 名称与当前 Presentation 一致；
+- [ ] 无设置能力时无按钮和占位；
+- [ ] Feedback 只在有筛选时出现；
+- [ ] 1024px / 200% zoom 可访问；
+- [ ] 不依赖外部实现即可确定结构与作用域。
