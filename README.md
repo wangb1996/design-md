@@ -17,8 +17,8 @@ Any Generator / Any Person
 HTML / CSS / React / Vue / Prototype
 ```
 
-- Markdown 是规范事实源；
-- CSS / HTML / framework code 是派生产物；
+- Markdown 是规范事实源，也是仓库内唯一需要维护的生成输入；
+- CSS / HTML / framework code 是生成输出，不作为本规范包的并行镜像维护；
 - 规范缺失登记 Spec Gap，不由生成器猜测；
 - Foundation Token 只保存 Typography / Spacing / Radius / Color Primitive；
 - Shell、Component、Page Mode 的专用几何由各自 Owner 持有；
@@ -33,7 +33,6 @@ HTML / CSS / React / Vue / Prototype
 GENERATIVE-SPEC.md          # 生成执行合同
 00-应用UI框架总纲.md        # 应用架构与五层模型
 01-设计Token.md             # Foundation Token 唯一事实源
-01-设计Token.css            # 派生镜像，非规范源
 02-应用外层框架/            # Shell
 03-页面布局/                # LIST / CARD / SPLIT / BOARD / CALENDAR + 特殊结构资产
 04-集成模式/                # Embedded 等
@@ -43,6 +42,8 @@ components/                 # Foundation / Application Atomic / Application Modu
 ```
 
 `03-页面布局/06-独立详情布局` 与 `07-复合布局` 是特殊结构资产，不是 Page Mode。
+
+仓库不维护与 Markdown 一一对应的 Derived CSS 镜像；实现代码应在真实产品或生成结果中消费规范，而不是反向成为本仓库事实源。
 
 ---
 
@@ -66,6 +67,7 @@ space.3 (12px)
 radius.12 (12px)
 font.size.14 (14px)
 color.neutral.bg.1 (#FFFFFF)
+color.primary (#0071E3)
 ```
 
 以下值由自身 Owner 持有，不回填 Foundation Token：Shell 高度、Drawer / Dialog 尺寸、Control Size、Table / Card / Metrics 几何、Page Mode 几何、Responsive 行为、状态组合、Icon Geometry。
@@ -73,9 +75,11 @@ color.neutral.bg.1 (#FFFFFF)
 当前已校准的基础组件事实包括：
 
 ```text
-Button horizontal padding  = 12px
+Button default height       = 32px
+Button radius               = 12px
+Button horizontal padding   = 12px
 Button icon-label gap       = 4px
-SearchField radius          = 16px
+SearchField radius          = 12px
 Input / Select radius       = 12px
 Checkbox radius             = 4px
 Card radius                 = 16px
@@ -84,7 +88,11 @@ Full-height side Drawer     = 0px radius
 Filter trigger height       = 32px
 ```
 
-Input / Select / Textarea / Search / Filter 等输入选择控件的 Focus 默认通过**现有 Border 切换为 Focus Color**表达，不额外绘制外围矩形 Focus ring；Icon-only Action 仍必须保留自身可见键盘焦点。
+Focus 合同由组件 Owner 持有：
+
+- Input / Select / Textarea 等标准输入选择控件主要通过现有 Border 切换为 `color.primary (#0071E3)` 表达 Focus；
+- SearchField 当前是明确例外：Focus 使用 Primary Border + 白色 Surface + 3px 低强度 Primary Ring；
+- Icon-only Action 必须保留自身可见键盘焦点。
 
 ---
 
@@ -155,13 +163,14 @@ Secondary Business Tabs：
 
 ```text
 16px Icon + Visible Label
+Tabs variant = line
 ```
 
 每个业务 Tab 必须有可解析 `iconId`；禁止纯文字业务 Tab、Emoji 或依赖外部 Icon Library 的未解析名称。
 
 ---
 
-## 6. Page Mode Switch 唯一入口
+## 6. Page Mode Switch
 
 Page Mode Switch 修改：
 
@@ -169,21 +178,26 @@ Page Mode Switch 修改：
 PageState.pageMode
 ```
 
-唯一物理位置：
+当前标准位置按页面结构分流：
 
 ```text
-ApplicationPageHeader / Context Area / Right
-Page Actions → Page Mode Switch
+LIST / CARD / BOARD / CALENDAR
+→ Data Control / Query Toolbar / Right Actions
+
+SPLIT
+→ Left Sidebar / Locator Search-Control Row / Right Side
 ```
 
 规则：
 
 - 当前 Page Type 开放两个及以上 Page Mode 时才出现；
-- LIST / CARD / SPLIT / BOARD / CALENDAR 下保持同一位置；
 - 单一模式不渲染、不留占位；
 - 同一页面最多一组 Page Mode Switch；
-- 不进入 QueryToolbar、List/Card/Board/Calendar Toolbar；
-- 不进入 SPLIT Left Sidebar 或 Right Content。
+- Page Header 不承载 Page Mode Switch；
+- 普通模式下与查询、Presentation Settings 同处 Data Control，但状态彼此独立；
+- SPLIT 下进入左侧 Locator 的搜索/控制行右侧；
+- SPLIT 右侧 View Mode / Presentation Switch 保持独立，只改变右侧内容呈现；
+- Responsive 不得把 Page Mode Switch 搬到错误作用域。
 
 ---
 
@@ -196,19 +210,17 @@ Row 1 / Header (conditional)
 
 Row 2 / Body
 ├─ Left   Result Summary → Search → Sort / Common Filters / More
-└─ Right  Presentation-specific Settings / Local Display Actions
+└─ Right  Page Mode Switch (ordinary modes, optional) → Presentation-specific Settings / Local Display Actions
 
 Row 3 / Feedback (conditional)
 └─ Applied Filter Tags
 ```
 
-QueryToolbar **不承载 Page Mode**。
-
 关键校准：
 
 ```text
 Business View Tabs gap = 4px
-SearchField radius      = 16px
+SearchField radius      = 12px
 Filter / Select radius  = 12px
 Filter Trigger height   = 32px
 ```
@@ -236,24 +248,27 @@ Search 默认 Enter 或明确 Search 提交，不采用逐字请求。
 
 ```text
 Context Area
-└─ Page Actions + Page Mode Switch (optional)
+└─ Page Actions
 
 Split Surface
 ├─ Left Sidebar
 │  ├─ Locator Title / Header (optional)
-│  ├─ Directory Search (optional)
+│  ├─ Search-Control Row
+│  │  ├─ Directory Search (optional)
+│  │  └─ Page Mode Switch (optional)
 │  ├─ Locator / Directory
 │  └─ Directory Settings (optional)
 └─ Right Content
-   ├─ Content Tabs (optional)
+   ├─ Query / Business View (optional)
    ├─ View Mode Switch (optional)
    ├─ Presentation Settings (optional)
    └─ Data Display / Work Surface
 ```
 
-- Left 不承载 Page Mode；
+- Left Locator Search 只筛选 Locator / Directory；
+- Page Mode Switch 位于左侧 Search-Control Row 右侧；
 - Right View Mode 只修改 `splitState.dataPresentation`；
-- `pageMode` 始终保持 `SPLIT`；
+- `pageMode` 在 Right View Mode 切换时始终保持 `SPLIT`；
 - 无 Tabs 时不保留空行 / Divider / 固定高度 / gap；
 - Standard Sidebar 360px，Compact 300px；
 - Right Content 使用 `minmax(0, 1fr)`。
@@ -315,6 +330,6 @@ outputFormat
 - [ ] 使用当前五层模型；
 - [ ] Page Mode / View Mode / Presentation Settings 作用域正确；
 - [ ] States / Interaction / Responsive / A11y / Acceptance 完整；
-- [ ] CSS 只是派生产物；
+- [ ] 仓库不依赖 Derived CSS / HTML / framework mirror 才能完成生成；
 - [ ] 同一事实只有一个 Owner；
 - [ ] 可通过 `GENERATIVE-SPEC.md` 的 Isolation Test。

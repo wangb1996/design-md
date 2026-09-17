@@ -15,7 +15,7 @@
 - 本仓库 Normative Markdown 是唯一生成事实源；
 - 不要求访问外部源码、外部仓库、设计稿、Catalog、Registry 或测试文件；
 - 不允许通过 Ant Design / Material / Bootstrap / Tailwind / shadcn / 外部 Icon Library 或“常见后台经验”补齐缺口；
-- CSS / HTML / React / Vue 是派生产物，不能反向覆盖 Markdown；
+- CSS / HTML / React / Vue 是生成输出，不作为本规范包的并行事实源维护；
 - 外部项目只允许由规范维护者用于校准设计事实，不能成为页面生成器运行时依赖；
 - 规范无法回答生成必需问题时登记 Spec Gap，不猜测。
 
@@ -77,7 +77,7 @@ GENERATIVE-SPEC.md
 
 Page Type 先确定任务、允许的 Page Mode 和业务内容；Page Mode 决定 Surface 结构；Component 提供确定性 Anatomy / State / Geometry。
 
-`01-设计Token.css` 只是 Foundation Token 的 Derived Mirror，不属于正式读取链。
+仓库内不维护 CSS Mirror；Token、组件和布局的生成事实必须全部可以从上述 Markdown 读取链确定。
 
 ---
 
@@ -116,7 +116,7 @@ splitState.pageMode
 
 ---
 
-## 5. Page Mode Switch 唯一物理 Owner
+## 5. Page Mode Switch
 
 Page Mode Switch 修改：
 
@@ -124,17 +124,14 @@ Page Mode Switch 修改：
 PageState.pageMode
 ```
 
-唯一位置：
+当前标准位置：
 
 ```text
-ApplicationPageHeader / Context Area / Right
-Page Actions → Page Mode Switch
-```
+LIST / CARD / BOARD / CALENDAR
+→ Data Control / Query Toolbar / Right Actions
 
-所有 Page Mode 共享这一位置：
-
-```text
-LIST / CARD / SPLIT / BOARD / CALENDAR
+SPLIT
+→ Left Sidebar / Locator Search-Control Row / Right Side
 ```
 
 规则：
@@ -142,10 +139,10 @@ LIST / CARD / SPLIT / BOARD / CALENDAR
 - 当前 Page Type 开放两个及以上 Page Mode 时才渲染；
 - 单一模式不渲染、不留占位；
 - 同一页面最多一组；
-- 不进入 QueryToolbar；
-- 不进入 List / Card / Board / Calendar Toolbar；
-- 不进入 SPLIT Left Sidebar 或 Right Content；
-- Responsive 不跨作用域搬家。
+- Page Header 不承载 Page Mode Switch；
+- 普通模式下 Page Mode Switch 与 Query / Presentation Settings 同处 Data Control，但状态彼此独立；
+- SPLIT 下 Page Mode Switch 位于左侧 Locator Search-Control Row 右侧；
+- Responsive 不得把 Page Mode Switch 搬到错误作用域。
 
 ### SPLIT View Mode
 
@@ -155,7 +152,7 @@ Right View Mode
 → PageState.pageMode remains SPLIT
 ```
 
-View Mode 与 Page Mode 不得合并。
+Right View Mode 保持在右侧 Content Control / QueryToolbar 范围内，只改变右侧内容呈现；它与左侧 Page Mode Switch 不得合并。
 
 ---
 
@@ -170,19 +167,17 @@ Row 1 / Header (conditional)
 
 Row 2 / Body
 ├─ Left   Result Summary → Search → Sort / Common Filters / More
-└─ Right  Presentation-specific Settings / Local Display Actions
+└─ Right  Page Mode Switch (ordinary modes, optional) → Presentation-specific Settings / Local Display Actions
 
 Row 3 / Feedback (conditional)
 └─ Applied Filter Tags
 ```
 
-Page Mode 不属于 QueryToolbar。
-
 已校准关键值：
 
 ```text
 Business View Tabs gap  = 4px
-SearchField radius       = 16px
+SearchField radius       = 12px
 Filter / Select radius   = 12px
 Filter trigger height    = 32px
 ```
@@ -210,23 +205,27 @@ Timeline       → 时间轴设置
 
 ```text
 Context Area
-└─ Page Actions + Page Mode Switch (optional)
+└─ Page Actions
 
 Split Surface
 ├─ Left Sidebar
 │  ├─ Locator Title / Header (optional)
-│  ├─ Directory Search (optional)
+│  ├─ Search-Control Row
+│  │  ├─ Directory Search (optional)
+│  │  └─ Page Mode Switch (optional)
 │  ├─ Locator / Directory
 │  └─ Directory Settings (optional)
 └─ Right Content
-   ├─ Content Tabs (optional)
+   ├─ Query / Business View (optional)
    ├─ View Mode Switch (optional)
    ├─ Presentation Settings (optional)
    └─ Data Display / Work Surface
 ```
 
-- Left 不持有 Page Mode；
+- Locator Search 只筛选左侧 Locator / Directory；
+- Page Mode Switch 位于左侧 Search-Control Row 右侧；
 - Right View Mode 只改变 `splitState.dataPresentation`；
+- Right View Mode 不修改 `PageState.pageMode`；
 - 无 Tabs 时不创建空行 / Divider / gap / placeholder；
 - Standard Sidebar = 360px，Compact = 300px；
 - Right Content 使用 `minmax(0, 1fr)`。
@@ -238,21 +237,25 @@ Split Surface
 当前自包含基础组件合同至少包括：
 
 ```text
-Button horizontal padding   = 12px
+Button default height        = 32px
+Button sizes                 = 24 / 28 / 32 / 36px
+Button radius                = 12px
+Button horizontal padding    = 12px
 Button icon-label gap        = 4px
-SearchField radius           = 16px
+SearchField radius           = 12px
 Input / Select / Textarea    = 12px radius
 Checkbox                     = 4px radius
 Card                         = 16px radius
 Dialog / Popover / Bubble    = 20px radius
 Full-height side Drawer      = 0px radius
 Filter Trigger               = 32px height / 12px radius / Chevron
+Tabs line                    = 0 padding / 16px gap / 2px active indicator
 ```
 
 Input / Selection 类控件：
 
-- Focus 默认用现有 Border 切换为 `color.blue.2 (#0071E3)`；
-- 不额外绘制外围矩形 outline / box-shadow ring；
+- 标准 Input / Select / Textarea Focus 主要通过现有 Border 切换为 `color.primary (#0071E3)`；
+- SearchField 是登记的例外：Focus 使用 Primary Border + 白色 Surface + 3px 低强度 Primary Ring；
 - Selected Menu Item 主要使用 Check / selected state 表达，不能只依赖高饱和背景色；
 - Icon-only Action 必须有自身可见 focus-visible 反馈。
 
@@ -317,14 +320,14 @@ outputFormat
 
 ---
 
-## 12. CSS Role
+## 12. Implementation Output Policy
 
-CSS 是 Derived / Non-normative Implementation Artifact。
+实现代码是生成结果，不是本规范包的事实源。
 
-- CSS 不得拥有 Markdown 未登记的关键事实；
-- CSS 与 MD 冲突时以 MD 为准并修正 CSS；
-- Derived CSS 只使用当前有效 Foundation mirror + Owner 已登记 local geometry；
-- 禁止恢复 `--application-* / --ui-* / --component-token-*` 或已删除 semantic alias。
+- 仓库不维护与 Normative Markdown 一一对应的 CSS / HTML / React / Vue Mirror；
+- 生成器应直接把 Markdown 中的 Token、Geometry、State 与 Interaction 转译到目标技术栈；
+- 目标项目可以建立自己的实现变量、组件代码和样式文件，但不得反向覆盖本规范；
+- 如果某个实现事实无法从 Markdown 唯一确定，应回到对应 Owner 补规范，而不是在本仓库增加第二份实现镜像。
 
 ---
 
@@ -334,7 +337,7 @@ CSS 是 Derived / Non-normative Implementation Artifact。
 
 1. 仓库内资产文件；
 2. 全局 Registry / Owner-local 文档提供 deterministic SVG Geometry；
-3. Foundation Token + CSS 可以确定性生成。
+3. Foundation Token + Owner-local Geometry 足以确定性生成。
 
 禁止 Emoji、字体字符临时代替正式 Icon，禁止只写外部 Icon Library 名称。
 
@@ -349,7 +352,7 @@ CSS 是 Derived / Non-normative Implementation Artifact。
 - Selected / Error / Permission 不只靠颜色；
 - Reduced Motion 不能破坏结果、导航、关闭或焦点恢复；
 - 不通过整页 `scale()` / CSS `zoom` 适配；
-- Page Mode 在所有响应式状态下仍留在 Context Area 作用域。
+- Responsive 下 Page Mode Switch 仍必须留在当前模式对应的正确 Data Control / Locator Control 作用域。
 
 ---
 
@@ -383,6 +386,7 @@ v2 发布前，仅提供 design-md Normative Markdown，至少生成并验收：
 
 - 无外部仓库读取；
 - 无外部 UI Framework 默认样式猜测；
+- 无仓库内 Derived CSS / framework mirror 依赖；
 - Shell / Page Mode / View Mode / Settings 位置确定；
 - Component 可仅凭 Markdown 还原；
 - Icon / Asset 有 deterministic fallback；
@@ -399,9 +403,9 @@ v2 发布前，仅提供 design-md Normative Markdown，至少生成并验收：
 - [ ] Foundation 值只来自 `01-设计Token.md`；
 - [ ] Owner-local Geometry 明确；
 - [ ] 使用当前五层模型；
-- [ ] Page Mode Switch 只在 Context Area；
-- [ ] View Mode / Presentation Settings 作用域正确；
+- [ ] Page Mode Switch 在普通模式的 Data Control 与 SPLIT 的左侧 Locator Control 中位置正确；
+- [ ] Right View Mode / Presentation Settings 作用域正确；
 - [ ] State / Responsive / A11y / Acceptance 完整；
-- [ ] CSS 只是派生产物；
+- [ ] 不依赖 Derived CSS / HTML / framework mirror；
 - [ ] Icon / Asset 可确定性解析；
 - [ ] 可通过 Isolation Test。

@@ -1,8 +1,0 @@
-@import "../../../01-设计Token.css";
-
-/* Derived / Non-normative. Normative owner: foundation-aspect-ratio.md */
-
-:where([data-component-id="foundation-aspect-ratio"]) {
-  min-width: 0;
-  min-height: 0;
-}

@@ -1,7 +1,0 @@
-@import "../../../01-设计Token.css";
-
-/* Derived / Non-normative. Normative owner: foundation-direction.md */
-
-:where([data-component-id="foundation-direction"]) {
-  min-width: 0;
-}
