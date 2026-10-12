@@ -82,14 +82,14 @@ Batch Actions
 | Secondary | `color.neutral.fg.3` | #53534E |
 | Muted | `color.neutral.fg.2` | #878682 |
 | Surface | `color.neutral.bg.1` | #FFFFFF |
-| Subtle / Hover | `color.neutral.bg.3` | #F2F2EF |
-| Border / Divider | `color.neutral.bg.5` | #DAD9D3 |
-| Active / Focus | `color.blue.2` | #0071E3 |
+| Subtle / Hover | `color.neutral.bg.3` | #F5F4F1 |
+| Border / Divider | `color.neutral.bg.5` | #DDDBD5 |
+| Active / Focus | `color.primary` | #0071E3 |
 | Business View tab gap | `space.1` | 4px |
 | Control gap | `space.2` | 8px |
 | Major group gap | `space.3` | 12px |
 | Filter / Select trigger radius | `radius.12` | 12px |
-| Action / search radius when owner requires | `radius.16` | 16px |
+| SearchField radius (by SearchField Owner) | `radius.12` | 12px |
 
 ## 4. Local Geometry
 
@@ -131,7 +131,7 @@ Row 1 只有存在 Business View Tabs 或真实 Header Actions 时渲染；没�
 - 不默认逐字实时请求；
 - Clear 有明确重置行为；
 - Search 位于 Result Summary 之后、主要 Filter 之前；
-- SearchField 的尺寸、16px 圆角与 Focus Border 由 SearchField Owner 持有。
+- SearchField 的尺寸、12px 圆角及 Primary Border + 低强度 Focus Ring 由 SearchField Owner 持有。
 
 ### Sort / Filters / More
 
@@ -154,7 +154,7 @@ Presentation-specific Settings
 
 ### LIST / CARD / BOARD / CALENDAR
 
-QueryToolbar 右侧最多显示当前 Presentation Settings，例如：
+QueryToolbar 右侧按顺序容纳 Page Mode Switch（开放两个及以上模式时）与当前 Presentation Settings，例如：
 
 ```text
 LIST      → 列设置
@@ -163,11 +163,11 @@ BOARD     → 看板设置
 CALENDAR  → 日历设置
 ```
 
-Page Mode Switch 仍在 Context Area，不和这些设置并排放在 QueryToolbar。
+Page Mode Switch 修改 PageState.pageMode；它与 Presentation Settings 状态隔离，Page Header 不承载该切换。
 
 ### SPLIT
 
-SPLIT 的 View Mode / Presentation Settings 由 Right Content Owner 组合；QueryToolbar 不复制 Page Mode。
+SPLIT 的根 Page Mode Switch 位于左侧 Locator Search-Control Row 右侧；右侧 QueryToolbar 仅组合独立的 Data Presentation View Mode 和 Presentation Settings，不能复制根 Page Mode Switch。
 
 ---
 
@@ -223,7 +223,7 @@ presentationSettingsByType
 PageState.pageMode
 ```
 
-最后一项只由 PageHeader 中的 Page Mode Switch 更新，本组件不得维护第二份。
+最后一项由普通模式 QueryToolbar 右侧的 Page Mode Switch 更新；在 SPLIT 中则由左侧 Locator Search-Control Row 的同类控件更新。本组件只接收并上报该根状态，不维护第二份。
 
 ---
 
@@ -251,7 +251,7 @@ PageState.pageMode
 
 ## 13. 禁止事项
 
-- 禁止承载 Page Mode Switch；
+- 禁止在 Header Row 承载 Page Mode Switch；普通模式必须在 Body Right Actions 承载，SPLIT 必须在左侧 Locator Search-Control Row 承载；
 - 禁止把 Page Mode / View Mode / Presentation Settings 合并成泛化“视图”菜单；
 - 禁止所有 Presentation 固定显示“视图设置”；
 - 禁止 Search 默认逐字请求；
@@ -263,7 +263,7 @@ PageState.pageMode
 
 ## 14. 验收
 
-- [ ] QueryToolbar 不包含 Page Mode；
+- [ ] 普通模式下 Page Mode Switch 位于 Body Right Actions，且与 Presentation Settings 独立；
 - [ ] Business View Tab gap = 4px；
 - [ ] Enterprise 顺序为 Summary → Search → Sort/Filters；
 - [ ] Presentation Settings 名称与当前 Presentation 一致；
@@ -271,3 +271,9 @@ PageState.pageMode
 - [ ] Feedback 只在有筛选时出现；
 - [ ] 1024px / 200% zoom 可访问；
 - [ ] 不依赖外部实现即可确定结构与作用域。
+
+---
+
+## 15. 当前应用组件组合补充（规范展示应用校准）
+
+Enterprise Toolbar 按 Row 1 Business View line Tabs / local actions、约 12px block gap、Row 2 Summary → Search → Filters / Sort 与右侧 View Mode Dropdown → 独立 Settings Dropdown 组合。Business View 使用无盒状背景的 line Tabs；Mode Switch 使用 Dropdown 单选项而非横排 segmented buttons。Row 3 仅在存在 Applied Filters 时出现。不同控制分别映射 `businessView`、`pageMode`、`dataPresentation`、`presentationSettingsByType`，不得共用状态。以上为组件装配合同，不将业务数据或外部实现路径写为生成依赖。
