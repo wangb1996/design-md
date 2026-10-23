@@ -144,27 +144,17 @@ integrationMode   # only when required
 
 ## 5. Shell
 
-当前 Shell：
+当前外层固定为三种互斥形态：
 
-```text
-Standard
-Top User Bar                  52px
-Application Primary Nav       56px
-Application Secondary Nav     48px
+| 形态 | 结构 | 尺寸 |
+| --- | --- | --- |
+| 基础版 | 应用一级导航 → 应用二级导航 → 内容区域 | 48px + 48px = 96px |
+| 集团版 | 集团信息栏 → 应用一级导航 → 应用二级导航 → 内容区域 | 48px + 48px + 48px = 144px |
+| 平台版 | 左侧 `GlobalSidebar` + 右侧应用一级导航 → 应用二级导航 → 内容区域 | >1180px 侧栏 260px，<=1180px 侧栏 56px；右侧导航 96px |
 
-Basic
-Application Primary Nav       56px
-Application Secondary Nav     48px
-```
+基础版和集团版不显示左侧导航或占位；平台版显示 `GlobalSidebar`，但不显示集团信息栏。应用一级导航在三种形态中均为 48px，Primary Identity 为 `120×32px`（32×32px Application Logo + 14/20px Visible Title）。基础版用户菜单在应用一级导航末尾；集团版应用切换和用户菜单在集团信息栏右侧；平台版用户上下文在 `GlobalSidebar`。
 
-Primary Identity：`32×32px Application Logo + Visible Title`。
-
-Secondary Business Tabs：
-
-```text
-16px Icon + Visible Label
-Tabs variant = line
-```
+应用二级导航为 48px，左侧固定 168px 模块导航槽，中间显示按应用配置排序的 `16px Icon + Visible Label` 业务 Tab，并使用 `Tabs variant = line`，右侧固定 32×32px“自定义二级导航”入口。账号、应用切换、搜索等动作不得由生成器自动补入本行。
 
 每个业务 Tab 必须有可解析 `iconId`；禁止纯文字业务 Tab、Emoji 或依赖外部 Icon Library 的未解析名称。
 

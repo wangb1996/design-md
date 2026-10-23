@@ -52,7 +52,7 @@ spec_version: v2.0.0-draft
 | Panel width | 320px | 320px（受 viewport 限制） |
 | Menu item min-height | 40px | 40px |
 
-Panel 实际宽度不得超过 viewport 可用宽度。
+Module Switcher 所在导航槽在基础版、集团版和平台版均固定为 168px。Compact 下控件本身可使用 148px 最小宽度，但不得收缩、移除或重排导航槽；Panel 实际宽度不得超过 viewport 可用宽度。
 
 ## 5. 交互
 

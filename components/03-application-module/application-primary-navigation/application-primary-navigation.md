@@ -9,9 +9,9 @@ spec_version: v2.0.0-draft
 
 ## 1. 定位
 
-应用一级导航负责**应用身份 + 应用级全局动作 + 受控 Application Bar Action Slot**。
+应用一级导航负责**应用身份 + 画板固定的应用级全局动作**。
 
-它不拥有页面数据状态。Page Mode、Business View、Filters、Sort、Batch 等仍属于页面/数据控制 Owner；如某个页面确有搜索、联系等上下文动作，可以通过受控 `applicationBarActions` Slot 注入，但不得复制应用栏结构或把动作状态转移给导航组件。
+它不拥有页面数据状态。Page Mode、Business View、Search、Filters、Sort、Batch、页面联系动作等仍属于页面或数据控制 Owner，不得注入本行、复制应用栏结构或把动作状态转移给导航组件。
 
 ---
 
@@ -23,10 +23,7 @@ Application Primary Navigation
 │  ├─ Application Logo
 │  └─ Application Title
 └─ Application Actions
-   ├─ Application Bar Actions (optional, injected)
-   ├─ Global Actions
-   ├─ Back / Settings (when contract requires)
-   └─ Trailing Application Actions (optional)
+   └─ Fixed Global Actions (by selected application frame)
 ```
 
 应用身份区域只保留 **Logo + 主标题**，不在标题下生成辅助 Description / Summary。
@@ -38,16 +35,16 @@ Application Primary Navigation
 | 语义 | Foundation Token | Value |
 | --- | --- | --- |
 | Font | `font.family.default` | PingFang SC / Microsoft YaHei / Arial / sans-serif |
-| Title | `font.size.16 / line.height.24` | 16 / 24px |
+| Title | `font.size.14 / line.height.20` | 14 / 20px |
 | Text | `color.neutral.fg.4` | #1F1E1A |
 | Muted | `color.neutral.fg.2` | #6E6C64 |
 | Navigation background | `color.neutral.bg.2` | #FAFAF9 |
 | Logo surface / neutral hover | `color.neutral.bg.3` | #F5F4F1 |
 | Divider | `color.neutral.bg.5` | #DDDBD5 |
 | Accent / Focus | `color.primary` | #0071E3 |
-| Identity gap | `space.2` | 8px |
-| Action group gap | `space.2` | 8px |
-| Row padding | `space.3` | 12px |
+| Identity gap | `space.1` | 4px |
+| Action group gap | `space.1` | 4px |
+| Row vertical padding | `space.2` | 8px |
 | Logo radius | `radius.12` | 12px |
 | Utility radius | `radius.16` | 16px |
 
@@ -56,25 +53,28 @@ Application Primary Navigation
 ## 4. Local Geometry
 
 ```text
-Row height / min-height = 56px
-Vertical padding        = 12px
+Row height / min-height = 48px
+Vertical padding        = 8px
 Identity content height = 32px
 Application Logo        = 32 × 32px
-Application Title line  = 24px
-Utility action          = 32px nominal control height
-Utility icon            = 16–20px by action owner
+Application Identity    = 120 × 32px
+Application Title line  = 20px
+Utility action          = 32px height / 10px inline padding
+Utility icon            = 18 × 18px
+Icon / label gap        = 6px
+Basic account trigger   = 24 × 24px
 ```
 
-`32px content + 12px top + 12px bottom = 56px`。
+`32px content + 8px top + 8px bottom = 48px`。
 
-Primary Navigation 的 56px 高度是当前 Shell 固定合同；不得因普通 PC 宽度变化自行缩成 52 / 48px。
+本行在基础版、集团版与平台版中都固定为 48px。各形态的外层行数由 `02-应用外层框架/应用外层框架.md` 决定，本组件不得自行添加集团栏、全局侧栏或第二应用栏。
 
 ---
 
 ## 5. Application Identity
 
 - Logo 固定 32×32px；
-- Logo 与 Title 使用 `space.2 (8px)`；
+- Logo 与 Title 使用 `space.1 (4px)`；
 - Title 必须始终可识别；
 - 超长 Title 使用 ellipsis，并提供完整名称访问方式；
 - 不显示第二行 Description；
@@ -92,10 +92,13 @@ Primary Navigation 的 56px 高度是当前 Shell 固定合同；不得因普通
 总览 / 风险预警
 设置
 更新管理 / 版本能力
-其它明确登记的应用级 Utility
 ```
 
 Global Action 内容由对应 Overlay / Action Owner 持有，Primary Navigation 只承载 Trigger 与排布。
+
+沿用外层画板的固定顺序与归属：基础版为消息、待办、总览、风险预警、设置、用户菜单；集团版应用栏为消息、待办、总览、风险预警、设置、更新管理，应用切换与用户菜单位于集团信息栏；平台版应用栏同集团版，用户上下文位于 `GlobalSidebar`。不得添加画板之外的账号、搜索、帮助等动作、改变顺序或跨行迁移；业务明确关闭某项能力时才允许省略且不留空位。
+
+基础版用户菜单使用 24×24px Trigger，与前一动作保持 8px 间隔；集团版和平台版不得在本行复制用户菜单。
 
 ### 6.1 Label 自适应
 
@@ -117,52 +120,30 @@ container >= 1200px -> icon + visible label
 
 ---
 
-## 7. Application Bar Action Slot
+## 7. 外层形态边界
 
-`applicationBarActions` 是受控插槽，可承载页面/业务明确要求出现在应用栏右侧的上下文动作，例如全局搜索入口或联系动作。
+本组件用于三种已登记外层的应用身份行：基础版业务应用、集团版业务应用和平台版。集团信息栏不属于本组件，平台版 `GlobalSidebar` 也不属于本组件。
 
-规则：
-
-- Slot 只负责排布，不接管业务状态；
-- 注入动作仍由自己的 Component / Page Owner 定义；
-- 不得通过 Slot 注入 Page Mode、Column Settings、Batch、Row Action 等数据控制；
-- 同一动作如果已经由 Global Actions 提供，不重复注入；
-- 页面不得因此复制 Primary Navigation 外壳。
+应用级动作按目标画板固定显示、排序和归属。组件本身不判断应用版本或生成外层选择，也不自动增添帮助、搜索、显示模式或其它通用动作。
 
 ---
 
-## 8. Shell Variant 边界
+## 8. 响应式
 
-### Standard / Pro-like Shell
-
-Top User Bar 独立存在，Primary Navigation 负责应用身份、全局动作和受控 Application Bar Action Slot。
-
-### Basic Shell
-
-当 Shell 使用 Basic 变体时，最顶层品牌栏可以不渲染；账号、显示模式等 Shell Utility 可以通过 Secondary Navigation 的 Trailing Utility Slot 承载。
-
-Primary Navigation 本身仍保持 56px、32px Logo + Title，不因为 Basic 变体恢复辅助 Description。
-
-Shell Variant 由 Outer Shell Owner 决定，本组件不自行判断订阅/产品版本。
-
----
-
-## 9. 响应式
-
-在正式支持的 PC 视口中优先保持 56px 行高与 32px Logo，不通过缩小应用身份换空间。
+在正式支持的 PC 视口中保持 48px 行高与 32px Logo，不通过缩小应用身份换空间。
 
 空间不足时：
 
 - Title ellipsis；
 - Global Action Label 收回为紧凑呈现；
-- 低频 Global Action 可进入 More；
+- 固定动作顺序不变，不生成 More 容器；
 - Title 不隐藏；
 - 不重新出现 Description；
-- 200% zoom 下允许动作组重排，但应用身份仍可访问。
+- 200% zoom 下动作标签按 1200px 容器规则收起为 Icon Action，动作仍保持单行和固定顺序。
 
 ---
 
-## 10. Accessibility
+## 9. Accessibility
 
 - Logo 为纯装饰时 `aria-hidden`；承载品牌信息时提供可访问名称；
 - Title 不只依赖 Logo 表达；
@@ -173,28 +154,30 @@ Shell Variant 由 Outer Shell Owner 决定，本组件不自行判断订阅/产�
 
 ---
 
-## 11. 禁止事项
+## 10. 禁止事项
 
 - 禁止生成 Title 下辅助描述文案；
 - 禁止恢复 48px / 40px Logo 作为当前标准；
-- 禁止把 Primary Navigation 普通 PC 高度改成 52 / 48px；
+- 禁止把 Primary Navigation 改成其它高度；
+- 禁止在应用一级导航自动增加未登记动作或重排动作；
 - 禁止业务页面复制 Primary Navigation；
-- 禁止把 Page Mode / Column Settings / Batch / Row Action 放入 Application Bar Action Slot；
+- 禁止通过任何插槽注入 Search、联系动作、Page Mode、Column Settings、Batch 或 Row Action；
 - 禁止把 1200px Label 展开条件误写为固定 viewport breakpoint；
 - 禁止依赖外部源码才能确定几何或色值；
 - 禁止依赖历史颜色 Token alias。
 
 ---
 
-## 12. 验收
+## 11. 验收
 
 - [ ] Identity 只有 Logo + Title；
-- [ ] Row = 56px；
-- [ ] Logo = 32×32px；
-- [ ] vertical padding = 12px；
+- [ ] Row = 48px；
+- [ ] Identity = 120×32px，Logo = 32×32px，Title = 14/20px Regular；
+- [ ] vertical padding = 8px；
 - [ ] 无辅助 Description；
-- [ ] `applicationBarActions` 只作为受控插槽；
 - [ ] Global Action Label 在容器 >=1200px 时允许展开；
 - [ ] Compact Action 始终有 accessible name；
+- [ ] 基础版 24×24px 用户菜单位于动作组末尾，集团版/平台版本行无重复用户菜单；
 - [ ] Page Mode / Batch 等数据控制未进入本层；
-- [ ] 200% zoom 下可访问。
+- [ ] 200% zoom 下可访问；
+- [ ] 未自动增加外框行、侧栏或未登记应用动作。

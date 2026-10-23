@@ -15,12 +15,12 @@ Application Secondary Navigation 是 Shell 的模块与模块内业务导航行�
 
 ```text
 Application Secondary Navigation
-├─ Left    Module Switcher / Static Module Anchor
+├─ Left    固定 168px Module Switcher / Static Module Anchor 导航槽
 ├─ Center  Business Tabs
-└─ Right   Navigation Settings / Trailing Utility (optional)
+└─ Right   Navigation Settings（固定 32×32px）
 ```
 
-Business Tabs、Navigation Settings 与 Trailing Utility 必须保持语义分离。
+Business Tabs 与 Navigation Settings 保持语义分离。本行不承载 Shell Trailing Utility。
 
 ---
 
@@ -28,19 +28,18 @@ Business Tabs、Navigation Settings 与 Trailing Utility 必须保持语义分�
 
 ```text
 Application Secondary Navigation
-├─ Module Heading (optional)
-│  └─ ApplicationModuleSwitcher / Static Anchor
+├─ Module Slot (168px)
+│  └─ ApplicationModuleSwitcher / configured static module name
 ├─ Business Tab Navigation
 │  └─ Tabs variant="line"
 │     └─ Tab*
 │        ├─ Icon
 │        └─ Visible Label
-└─ Trailing Utility Cluster (optional)
-   ├─ Navigation Settings Trigger
-   └─ Shell Trailing Actions
+└─ Navigation Settings Trigger (32×32px)
 ```
 
 业务 Tab 每项保持 `Icon + Label`。二级导航使用 Foundation Tabs 的 `line` 变体，不自行复制另一套 underline tabs。
+左侧导航槽始终保留当前模块标识；有多个可切换模块时显示选择器，只有一个模块时按应用配置显示静态模块名。不得因模块数、视口变化或生成器判断而移除此区域或添加第二个模块入口。
 
 ---
 
@@ -58,7 +57,7 @@ Application Secondary Navigation
 | Focus / drop indicator | `color.primary` | #0071E3 |
 | Tab item gap (`line`) | `space.4` | 16px |
 | Icon / Label gap | `space.1` | 4px |
-| Utility gap | `space.2` | 8px |
+| Settings gap | `space.2` | 8px |
 | Settings drawer padding | `space.1` | 4px |
 | Settings item radius | `radius.12` | 12px |
 | Drawer edge radius | `radius.0` | 0px |
@@ -69,11 +68,12 @@ Application Secondary Navigation
 
 ```text
 Secondary Navigation height = 48px
+Module navigation slot      = 168px
 Business Tab height          = 32px nominal interaction row
 Tab Icon                      = 16 × 16px
 Line Tab item gap             = 16px
 Active indicator              = 2px bottom line
-Utility icon action           = 32 × 32px nominal
+Navigation Settings action    = 32 × 32px
 
 Settings Drawer width         = 260px
 Settings Drawer top           = current secondary row bottom
@@ -117,11 +117,13 @@ route / navigation target
 
 Icon Geometry 使用全局线性图标合同，再缩放到本组件 16×16px。
 
+Business Tab 的名称、数量、顺序与目标由应用需求或应用配置唯一确定。不得把画板中的重复示例标签复制成真实菜单、自动增加占位 Tab 或重排业务 Tab；生成完整应用而模块或 Tab 清单未提供时，先询问并确认清单。
+
 ---
 
 ## 6. Navigation Settings / 二级导航设置
 
-当业务允许用户自定义二级业务 Tab 的可见性和顺序时，右侧显示独立设置入口。
+三种外层的二级导航右侧固定显示独立设置入口，用于管理业务 Tab 的可见性和顺序。
 
 当前标准结构：
 
@@ -186,24 +188,9 @@ Visibility：
 
 ---
 
-## 7. Trailing Shell Actions
+## 7. 右侧导航设置
 
-某些 Shell Variant 可以在 Secondary Navigation 最右侧注入 Shell Utility，例如：
-
-```text
-Display Mode
-App Switch
-Account Trigger
-```
-
-这些动作：
-
-- 必须由 Outer Shell Variant 明确启用；
-- 不得作为 Business Tab；
-- 不得改变 Module / Business Tab 的选中逻辑；
-- 与 Navigation Settings 保持独立作用域；
-- Standard Shell 已在 Top User Bar 提供同类动作时，不重复渲染；
-- Icon-only Utility 必须有 accessible name。
+Navigation Settings 固定在二级导航最右侧，不得省略、复制或进入 Business Tab selection。账号、显示模式、应用切换、帮助及其它全局应用动作不属于本行；应用级动作由对应外层固定位置承载。
 
 ---
 
@@ -227,9 +214,9 @@ Account Trigger
 - 空间不足时 Tabs 区横向滚动；
 - Active Tab 可以滚入可见区；
 - 保持 `Icon + Label`，不通过隐藏全部 Icon 获得空间；
-- Trailing Utility Cluster 固定可访问，不被 Tab overflow 覆盖；
+- Navigation Settings 固定可访问，不被 Tab overflow 覆盖；
 - Settings Drawer max-width = 100vw；
-- 200% zoom 下 Module Switcher、Active Tab、Settings 与 Utility Actions 均可键盘到达。
+- 200% zoom 下 Module Switcher、Active Tab 与 Navigation Settings 均可键盘到达。
 
 ---
 
@@ -242,7 +229,7 @@ Account Trigger
 - Drawer 有可访问 Title；
 - Visibility Switch 名称表达“显示/隐藏 + Tab Label”；
 - Drag Handle 不作为唯一重排信息来源；
-- Trailing account/display actions 保持自己的可访问名称。
+- 当前模块静态名称或 Module Switcher 保持可访问名称。
 
 ---
 
@@ -263,6 +250,8 @@ Account Trigger
 ## 12. 验收
 
 - [ ] Secondary Row = 48px；
+- [ ] 左侧模块导航槽固定 168px，始终显示当前模块；
+- [ ] 右侧 Navigation Settings 固定 32×32px；
 - [ ] 所有 Business Tabs = Icon + Label；
 - [ ] Tab Icon = 16×16px；
 - [ ] Tabs 使用 `line`：0 padding + 16px gap；
@@ -271,5 +260,5 @@ Account Trigger
 - [ ] Drawer 从当前二级导航行底部开始，modal=false，overlay 透明；
 - [ ] Drag Drop 有 before / after 2px 插入提示；
 - [ ] 至少保留 1 个可见 Tab；
-- [ ] Settings 与 Shell Trailing Actions 不进入 Tab selection；
+- [ ] Navigation Settings 不进入 Tab selection；
 - [ ] 200% zoom 下导航与设置可访问。

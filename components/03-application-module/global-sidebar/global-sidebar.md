@@ -1,28 +1,36 @@
 ---
 component_id: global-sidebar
 system_layer: application-module
-category: workbench-sidebar
-spec_version: v2.0.0-draft
+category: platform-global-navigation
+spec_version: v2.1.0-draft
 ---
 
-# 工作台侧边栏 / GlobalSidebar
+# 平台全局导航 / GlobalSidebar
 
 ## 1. 定位
 
-工作台壳层的完整侧边导航模块，承载常用工具、管理模块和业务应用快捷方式。它不是 SPLIT Page Mode 的 Left Sidebar。
+仅属于 `PLATFORM_APP` 平台版外层，承载平台身份、平台级目的地、共享工具、业务应用入口及当前用户区。基础版和集团版不得显示本组件或为其保留空白。它不是 SPLIT Page Mode 的 Left Sidebar。
 
 ## 2. 结构
 
 ```text
 GlobalSidebar
+├─ Platform Header (48px)
+│  ├─ Return to Basic Version / Platform Mark
+│  ├─ Platform Name
+│  └─ Collapse Trigger
 ├─ Common Tools
 ├─ Divider
-├─ Management Modules
+├─ Management Destinations
 ├─ Divider
-└─ Business Applications
+├─ Business Application List
+└─ Current User Bar (56px)
+   ├─ Account Trigger
+   ├─ Display Mode
+   └─ User Settings
 ```
 
-内部复用 `SidebarRailButton` 与 `SidebarAppLinkButton`。
+各导航分组的具体名称与入口只按平台配置呈现；内部复用 `SidebarRailButton` 与 `SidebarAppLinkButton`。不得生成配置之外的分组或入口。
 
 ## 3. Foundation Token 映射
 
@@ -45,17 +53,27 @@ GlobalSidebar
 ## 4. Local Geometry
 
 ```text
+expanded width                      = 260px
+collapsed width                     = 56px
+horizontal inset                    = 12px
+expanded content width              = 235px
+platform header height              = 48px
+current user bar height             = 56px
+navigation item height              = 40px
+navigation item gap                 = 2px
 common tool / management icon box = 36px
 business application logo box     = 36px
 ```
 
-全局导航栏贯穿应用视口高度并固定在最左侧。默认展开宽度为 180px，可在 180–260px 范围内调整；折叠宽度为 56px。右侧应用主区必须按当前实际宽度完整偏移，不能覆盖、挤压或重复绘制全局导航。
+全局导航栏贯穿应用视口高度并固定在最左侧。有效视口宽度大于 1180px 时展开宽度固定为 260px；宽度不超过 1180px 时折叠为 56px。视口高度不触发折叠；不得在两种宽度之间自行挑选中间值。右侧应用主区必须按当前展开/折叠宽度完整偏移，不能覆盖、挤压或重复绘制全局导航。
 
 业务应用列表/卡片切换属于 GlobalSidebar 内部状态，不进入 Foundation Token；导航栏宽度也不是 Page Mode 或页面内容的可选布局。
 
 ## 5. 交互
 
-- 展开态显示完整菜单；
+- 展开态显示平台身份、已登记菜单和当前用户区；
+- Platform Header 固定为返回基础版入口 / 平台标识、平台名称和收起侧栏动作；
+- Current User Bar 固定为用户菜单、显示模式和用户设置，顺序不变；
 - 收起态仍保留三组语义与两条 Divider；
 - 折叠后业务应用入口恢复已登记列表模式；
 - 列表/卡片展示状态只影响 Sidebar 内部；
@@ -65,6 +83,17 @@ business application logo box     = 36px
 ## 6. 禁止事项
 
 - 禁止消费 `--application-* / --ui-*`；
+- 禁止在基础版或集团版装配 GlobalSidebar；
+- 禁止在平台版省略 GlobalSidebar、改变为任意中间宽度或在右侧重复绘制；
+- 禁止把 Current User Bar 复制到应用一级或二级导航；
 - 禁止把 GlobalSidebar 当作 SPLIT Left Sidebar；
 - 禁止页面复制 Sidebar 内部结构；
 - 禁止引用外部生产 CSS 作为生成依赖。
+
+## 7. 验收
+
+- [ ] 只在平台版显示，基础版与集团版无侧栏或占位；
+- [ ] 视口宽度 >1180px 时为 260px，<=1180px 时为 56px；
+- [ ] 展开态依次包含 48px Platform Header、三组已登记导航内容和 56px Current User Bar；
+- [ ] Platform Header 与 Current User Bar 内部动作未省略、复制或重排；
+- [ ] 右侧应用区按侧栏实际宽度偏移且没有重叠。

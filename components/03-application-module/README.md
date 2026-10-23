@@ -12,7 +12,7 @@ Application Module 由 Foundation / Application Atomic 组合形成稳定应用�
 
 ```text
 Navigation
-├─ top-navigation-primary-bar
+├─ group-context-bar（集团信息栏，仅集团版）
 ├─ application-primary-navigation
 ├─ application-secondary-navigation
 └─ application-module-switcher
@@ -225,19 +225,9 @@ SPLIT
 
 ## 7. Navigation Module
 
-当前 Shell 关键合同：
+应用外层采用三种互斥形态：基础版两行 48px、集团版三行 48px（第一行为集团信息栏）、平台版左侧 `GlobalSidebar` 加右侧两行 48px。平台侧栏在视口宽度大于 1180px 时为 260px，不超过 1180px 时为 56px；基础版和集团版没有左侧导航，平台版没有集团信息栏。
 
-```text
-Top User Bar                  = 52px (Standard only)
-Application Primary Nav       = 56px
-Application Secondary Nav     = 48px
-Primary Logo                  = 32×32px
-Secondary Business Tab Icon   = 16×16px
-```
-
-Primary Identity = Logo + Title，无 Title Description。
-
-Secondary Business Tabs = Icon + Label；可选 Navigation Settings / trailing utilities 不属于 Business Tab。
+Application Primary Navigation 在三种形态中均为 48px，身份区为 120×32px（32×32px Logo + 14/20px Title），不含 Title Description。Application Secondary Navigation 为 48px，左侧模块槽固定 168px，业务 Tab 使用 16×16px Icon + Visible Label，右侧固定 32×32px Navigation Settings；账号及其它 Shell Utility 不进入本行。
 
 ---
 
