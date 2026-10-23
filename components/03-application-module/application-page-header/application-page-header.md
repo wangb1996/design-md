@@ -7,208 +7,85 @@ spec_version: v2.0.0-draft
 
 # 页面上下文区 / ApplicationPageHeader
 
-> Canvas 的 `Context Area` Normative Owner。
+> Canvas Context Area 的唯一组件 Owner。台账状态严格对齐项目组件中心「数据更新与操作 → ApplicationPageHeader → 台账」预设。基础布局由本 MD 规定，项目代码仅为本次规范校准证据。
 
-## 1. 职责
+## 1. 职责与作用域
 
-负责：
+承担页面标题、数据更新时间、刷新及状态、页面级主操作和 More 操作。对于台账（`variant='ledger'`）必须呈现**页面标题 + 时间胶囊/刷新入口 + 页面动作**，是页面级上下文，不是查询工具栏。
 
-- 页面标题 / 当前业务域或对象身份；
-- 数据更新时间、刷新与刷新状态；
-- 页面级主动作、次动作和 More；
-- **页面开放多个 Page Mode 时唯一的 Page Mode Switch 物理插槽**；
-- 必要的路径 / 上级信息。
+明确不承担 Business View Tabs、Search、Filters、Sort、Batch Actions、Record Actions、Presentation Settings 及 Page Mode Switch。根 Page Mode Switch 在普通 LIST/CARD/BOARD/CALENDAR 的 Data Control 右侧，在 SPLIT 左侧 Locator Search-Control Row 右侧；SPLIT 右侧 Data Presentation Switch 独立留在右侧。任何旧文档把 Page Mode Switch 固定在 Context Area 的描述都视作已废弃。
 
-不负责：
+## 2. Variants 与组件中心预设
 
-```text
-SPLIT View Mode Switch
-Presentation-specific Settings
-Search / Filters / Sort
-Business View Tabs
-Batch Actions
-Row Actions
-```
-
-Page Mode 是页面根状态，Page Mode Switch 是页面级全局入口。它固定由 Context Area 持有，不随 LIST / CARD / SPLIT / BOARD / CALENDAR 改变物理位置。
-
----
-
-## 2. 标准结构
-
-```text
-Context Area
-├─ Left
-│  ├─ Brand Accent / Identity (when defined)
-│  ├─ Title
-│  └─ Data Status + Refresh
-└─ Right
-   ├─ Page Actions
-   │  ├─ Primary Action (optional, 0–1)
-   │  ├─ Secondary Action (optional)
-   │  └─ More (optional)
-   └─ Page Mode Switch (optional, page-global)
-```
-
-Page Actions 与 Page Mode Switch 是两个不同作用域的组，使用明确间距或 Divider 分隔。
-
-Page Mode Switch 仅在当前 Page Type 真实开放两个及以上 Page Mode 时渲染；只有一个模式时整个入口不渲染且不留占位。
-
----
-
-## 3. Foundation Token 映射
-
-| 语义 | Foundation Token | Value |
+| variant | 内容 | 动作 |
 | --- | --- | --- |
-| Font | `font.family.default` | PingFang SC / Microsoft YaHei / Arial / sans-serif |
-| Title | `font.size.16 / line.height.24` | 16 / 24px |
-| Body | `font.size.14 / line.height.20` | 14 / 20px |
-| Meta | `font.size.12 / line.height.16` | 12 / 16px |
-| Primary text | `color.neutral.fg.4` | #282722 |
-| Secondary text | `color.neutral.fg.3` | #53534E |
-| Muted | `color.neutral.fg.2` | #878682 |
-| Surface | `color.neutral.bg.1` | #FFFFFF |
-| Divider | `color.neutral.bg.5` | #DAD9D3 |
-| Focus | `color.blue.2` | #0071E3 |
-| Warning / refresh issue | `color.orange.1` | #FF9E00 |
-| Standard group gap | `space.3` | 12px |
-| Action gap | `space.2` | 8px |
+| `default` | 更新时间辅助文案、时钟图标/时间、刷新 | 有权限时支持主操作和 More |
+| `compact` / 缩略 | 页面标题、时间胶囊及刷新；默认省略「更新时间」文案 | 可选页面动作；不为缺失动作留空位 |
+| `ledger` / 台账 | **页面标题 + 标题/更新时间分隔线 + 时间胶囊及刷新**；默认省略「更新时间」文案与 default 版时钟图标 | 右侧主按钮与 More，必要时还有登记的 Header Supplement |
 
-## 4. Local Geometry
+台账预设的示例为：标题「台账结构」、更新时间「09:32:13」、主操作「新建事项」、更多操作「导出当前页 / 查看操作日志」。这些是演示数据，不是固定业务词条。
+
+### 台账 anatomy
 
 ```text
-Context Area min-height = 48px
-Update icon box          = 32 × 32px
-Update icon glyph        = 18px
-Refresh hit box          = 20 × 20px
-Refresh glyph            = 14px
-Bottom divider           = 1px
+ApplicationPageHeader [variant=ledger]
+├─ Leading (stacked context)
+│  ├─ Page Title
+│  ├─ Title / Update Divider (when title and update shown)
+│  └─ Update Group
+│     ├─ Time value (and optional updatedAtMeta)
+│     └─ Refresh Trigger / idle-loading-success indicator
+└─ Actions
+   ├─ Primary Action (conditional, at most one)
+   ├─ Header Supplement (conditional)
+   └─ More Actions Dropdown (conditional)
+Bottom Divider
 ```
 
-Page Mode Switch 内部 Button / Toggle 几何由其复用的 Component Owner 持有。
+台账的 Header 左侧 `data-layout='stacked'`，不能照搬 default 预设的 inline 组合；标题、更新时间及刷新构成同一个 leading context。刷新时间与刷新图标保持同一时间胶囊/交互行；不额外生成独立刷新按钮或不相关图标。右侧只渲染存在并获授权的页面动作。
 
----
+## 3. API / 业务数据合同
 
-## 5. Title / Data Status
+`title?`, `headerLead?`, `updatedAt`, `updatedAtMeta?`, `showUpdate?`, `showUpdateLabel?`, `updatePlacement?: 'leading'|'actions'`, `variant?: 'default'|'compact'|'ledger'`, `onRefresh?`, `primaryAction?`, `onPrimaryAction?`, `headerSupplement?`, `moreActions?`, `onMoreAction?`。
 
-### Title
+`viewModes/activeViewMode/onViewModeChange` 可作为历史组件兼容属性，但**台账页面不能依赖这些属性把 Page Mode Switch 放回 Header**。应用级展示设置和查询状态由对应 Toolbar Owner 管理。无 title 时可使用明确定义的 `headerLead`，不能凭空虚构业务标题。
 
-- 16 / 24px；
-- 单行优先；
-- 超长使用 ellipsis，并提供访问完整标题的方法；
-- 不拼接 Search / Filter 条件；
-- 页面没有独立标题价值时，可由 Page Type 明确使用对象/栏目身份替代。
+## 4. Geometry / Foundation Mapping
 
-### Data Status
+- Context Area 工作最小高度 48px；标题 16px/24px，正文 14px/20px，辅助信息 12px/16px。
+- 主内容间距 `space.3 = 12px`，动作间距 `space.2 = 8px`；更新组采用紧凑时间胶囊，使用圆角 `radius.12`、单行垂直对齐；底部分割线 1px。
+- 默认版更新图标框 32×32px，图标 18px；刷新命中区 20×20px，刷新图标 14px；台账与缩略预设不渲染 default 版额外时钟 Icon。
+- 应用色值来自 `01-设计Token.md`（背景 #FFFFFF、主字 #1F1E1A、次字 #4D4B45、弱字 #6E6C64、分隔 #DDDBD5、强调 #0071E3）。交互 Button 复用系统 Button Owner，不创建私有按钮视觉。
+- 图标必须采用 Lucide 官方 SVG：`refresh-cw`、`loader-circle`、`check`、`more-horizontal` 等按状态使用，遵循全局 Icon Owner。
 
-至少覆盖：
+## 5. Refresh / Action 交互
 
-```text
-normal
-refreshing
-failed
-```
+- 时间胶囊中的刷新入口有明确 `aria-label='刷新数据'`；仅在提供 `onRefresh` 时可触发刷新，没有回调时展示只读时间信息。
+- 刷新经过 `idle → loading → success → idle` 可感知状态；加载期间避免重复点击。异常由业务页提供反馈，不将错误吞掉后误报成功。
+- 刷新不清空 Business View、Search、Filters、Sort、Page Mode、当前 Locator、滚动与来源状态。
+- Primary Action 有且最多一个；「新建」按钮的后续操作载体使用全局规定的**居中 Dialog，680–1280px 宽、480px–80vh 高**，不可使用详情 Drawer 冒充新建窗。
+- More 通过 Dropdown 展开，由调用方传入页面级动作。无动作时 More 入口整个隐藏；操作菜单具备聚焦、Escape 关闭及焦点恢复。
+- 内容分栏等场景可按任务隐藏 Primary，但**仍保留标题、更新时间、刷新和底部 Divider**；不因隐藏动作而压缩出错误的空行。
 
-刷新只更新当前数据，不默认重置 Business View、Search、Filters、Sort、Page Mode 或来源上下文。
+## 6. 响应式与状态
 
----
+- 1024×576 / 200% zoom 下 Leading 与 Actions 可安全换行，保留标题与时间、刷新及有权限的主操作；次要操作可折入 More，禁止整页 scale。
+- 无时间显示 `--:--:--` 或业务明确的未知值；无权限不渲染相应动作，Disabled / Loading / Success / Error 不只用颜色表达。
+- Refresh、Primary、More 均有键盘可访问名称和 visible focus，Popovers 关闭恢复触发器焦点。
 
-## 6. Page Actions
+## 7. 强制生成与验收
 
-- 页面级主动作最多 1 个 Primary；
-- 其它页面动作进入 Secondary / More；
-- 新建、导出、提交等页面级动作可按权限出现；
-- 批量动作贴近 Selection / Data Display，不迁入 Header；
-- Button 视觉复用 Button / SystemButton Owner。
+生成前核对项目组件中心「数据更新与操作 → 台账」预设及 `references/visual-assets/standards-showcase/ledger-list.png` / `ledger-split.png` 中对应 Header。参考图作视觉校准，组件合同以本 MD 为正式生成依据。
 
----
+- [ ] 台账上下文为标题 + 时间胶囊/刷新 + 主操作/More，且保留底部分割线。
+- [ ] `ledger` 的 Leading 是 stacked，标题/更新时间按组件预设组织，不把 default 的时钟装饰图标照搬。
+- [ ] 不存在 Query、Filters、Business View、批量操作、Page Mode Switch 或右侧视图切换进入 Header。
+- [ ] 刷新和主操作真实响应；空动作不留占位；时间胶囊加载/完成状态可见。
+- [ ] SPLIT 下 Header 不移动页面模式入口；标题与数据更新时间仍在页面上下文区。
+- [ ] 样式沿用 Token 与已有 Button/Icon 合同；1024×576 和 200% zoom 核心能力可访问。
 
-## 7. Page Mode Switch 合同
+## 8. 校准来源（不作为运行时依赖）
 
-状态：
-
-```text
-PageState.pageMode
-```
-
-可选值：
-
-```text
-LIST / CARD / SPLIT / BOARD / CALENDAR
-```
-
-规则：
-
-- 只显示当前 Page Type 实际开放的模式；
-- 当前模式有明确 Selected / Current；
-- LIST / CARD / SPLIT / BOARD / CALENDAR 下物理位置不变；
-- 切换默认保留可兼容的 Business View、Search、Filters、Sort、Permission Scope、来源和滚动状态；
-- 任一页面同一时刻最多一组 Page Mode Switch；
-- 不在 QueryToolbar、List/Card/Board/Calendar Surface 或 SPLIT Left/Right 再复制。
-
-明确区分：
-
-```text
-Page Mode Switch
-→ changes PageState.pageMode
-
-SPLIT View Mode Switch
-→ changes splitState.dataPresentation
-
-Presentation Settings
-→ changes current Presentation display settings
-```
-
----
-
-## 8. 响应式
-
-最低支持 1024px，并验收浏览器 200% zoom。
-
-空间不足时优先保留：
-
-```text
-Title / Identity
-Data Status / Refresh
-Primary Action
-Page Mode Switch（当存在多个模式时）
-```
-
-低频页面动作可进入 More。Page Mode 不得因为窄屏被移到 Data Control 或 SPLIT Sidebar；必要时允许本组自身紧凑化，但功能和当前状态必须可访问。
-
----
-
-## 9. Accessibility
-
-- Title 使用正确 heading 层级；
-- Refresh 有可访问名称与 refreshing / disabled 状态；
-- More 支持键盘进入、Escape 关闭和焦点回归；
-- Page Mode Switch 有明确 group label，各项可读出当前状态；
-- Page Mode、View Mode、Presentation Settings 的可访问名称必须不同；
-- 更新时间不能只靠图标表达。
-
----
-
-## 10. 禁止事项
-
-- 禁止 Search / Filter / Sort 进入 Context Area；
-- 禁止 SPLIT View Mode 或列设置/卡片设置等 Presentation Settings 进入 Context Area；
-- 禁止把 Page Mode Switch 移入 QueryToolbar / List Header / Card Toolbar / Board Toolbar / Calendar Toolbar；
-- 禁止把 Page Mode Switch 移入 SPLIT Left Sidebar 或 Right Content；
-- 禁止重复渲染两组 Page Mode；
-- 禁止消费 `--application-* / --ui-*`；
-- 禁止依赖外部源码才能判断 Header 结构。
-
----
-
-## 11. 验收
-
-- [ ] Context Area 包含 Page Context + Page Actions；
-- [ ] 开放两个及以上 Page Mode 时，唯一 Page Mode Switch 位于 Page Actions 右侧；
-- [ ] 只有一个模式时没有按钮、容器或占位；
-- [ ] 切换到 SPLIT 后 Page Mode 仍留在相同 Context Area 位置；
-- [ ] View Mode / Presentation Settings 未混入 Header；
-- [ ] 主动作不超过 1 个；
-- [ ] Refresh 不重置页面查询上下文；
-- [ ] 1024px 与 200% zoom 可访问；
-- [ ] 仅凭本 MD + Foundation Token 可以生成。
+- `SupervisionPlatform/apps/web/src/features/ui-component-center/data/productionComponentCatalog.js`：`application-page-header` 的 `ledger` 预设及「数据更新与操作」分组。
+- `SupervisionPlatform/apps/web/src/features/ui-component-center/ui/ProductionComponentPreviewAdapters.jsx`：`ApplicationPageHeaderAdapter` 的台账演示参数。
+- `SupervisionPlatform/apps/web/src/shared/ui/application/ApplicationPagePrimitives.jsx`：`ApplicationPageHeader`、刷新状态与 `variant='ledger'` 结构。
