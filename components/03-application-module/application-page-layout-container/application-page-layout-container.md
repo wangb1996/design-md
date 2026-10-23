@@ -150,6 +150,8 @@ SPLIT Right View Mode
 
 SPLIT Left Sidebar 只承载受控入口，不持有第二份 Page Mode 状态。右侧没有 Tabs / View Mode / Settings 时，对应空容器全部收起，Data Display 直接上移。
 
+SPLIT 不使用通用 Data Control 作为 Split Surface 上方的全宽独立工具栏。右侧结果的查询控制归 Right Content；只有页面合同明确要求且作用于左右两侧的全局控制才可留在 Split Surface 之前。任何全宽控制都不得复制左侧持有的根 Page Mode。
+
 ---
 
 ## 6. 状态保持

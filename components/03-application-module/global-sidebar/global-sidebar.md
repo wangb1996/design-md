@@ -49,7 +49,9 @@ common tool / management icon box = 36px
 business application logo box     = 36px
 ```
 
-展开宽度、折叠宽度和业务应用列表/卡片切换属于 GlobalSidebar 局部合同，不进入 Foundation Token。
+全局导航栏贯穿应用视口高度并固定在最左侧。默认展开宽度为 180px，可在 180–260px 范围内调整；折叠宽度为 56px。右侧应用主区必须按当前实际宽度完整偏移，不能覆盖、挤压或重复绘制全局导航。
+
+业务应用列表/卡片切换属于 GlobalSidebar 内部状态，不进入 Foundation Token；导航栏宽度也不是 Page Mode 或页面内容的可选布局。
 
 ## 5. 交互
 

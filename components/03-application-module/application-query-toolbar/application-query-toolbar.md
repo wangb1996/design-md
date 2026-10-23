@@ -280,7 +280,7 @@ PageState.pageMode
 
 ## 15. 当前应用组件组合补充（规范展示应用校准）
 
-Enterprise Toolbar 按 Row 1 Business View line Tabs / local actions、约 12px block gap、Row 2 Summary → Search → Filters / Sort 与右侧 Page Mode Dropdown → 独立 Settings Dropdown 组合。Business View 使用无盒状背景的 line Tabs；Mode Switch 使用 Dropdown 单选项而非横排 segmented buttons。Row 3 仅在存在 Applied Filters 时出现。不同控制分别映射 `businessView`、`pageMode`、`dataPresentation`、`presentationSettingsByType`，不得共用状态。以上为文字装配合同，不将业务数据或外部实现路径写为生成依赖。
+普通 Page Mode 的 Enterprise Toolbar 按 Row 1 Business View line Tabs / local actions、约 12px block gap、Row 2 Summary → Search → Filters / Sort 与右侧 Page Mode Dropdown → 独立 Settings Dropdown 组合。Business View 使用无盒状背景的 line Tabs；Mode Switch 使用 Dropdown 单选项而非横排 segmented buttons。Row 3 仅在存在 Applied Filters 时出现。SPLIT 不使用这套全宽 Toolbar：根 Page Mode 仅在左侧 Locator Search-Control Row 出现；右侧 Toolbar 仅管理右侧结果和 Data Presentation。不同控制分别映射 `businessView`、`pageMode`、`dataPresentation`、`presentationSettingsByType`，不得共用状态。以上为文字装配合同，不将业务数据或外部实现路径写为生成依赖。
 
 ---
 
