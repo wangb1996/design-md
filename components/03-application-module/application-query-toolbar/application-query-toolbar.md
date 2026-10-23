@@ -277,3 +277,16 @@ PageState.pageMode
 ## 15. 当前应用组件组合补充（规范展示应用校准）
 
 Enterprise Toolbar 按 Row 1 Business View line Tabs / local actions、约 12px block gap、Row 2 Summary → Search → Filters / Sort 与右侧 View Mode Dropdown → 独立 Settings Dropdown 组合。Business View 使用无盒状背景的 line Tabs；Mode Switch 使用 Dropdown 单选项而非横排 segmented buttons。Row 3 仅在存在 Applied Filters 时出现。不同控制分别映射 `businessView`、`pageMode`、`dataPresentation`、`presentationSettingsByType`，不得共用状态。以上为组件装配合同，不将业务数据或外部实现路径写为生成依赖。
+
+---
+
+## 台账项目已验证的 Query Search / Filter 交互合同（2026-10）
+
+- Search 默认采用 **只读搜索触发器 → 综合查询 Dialog → Apply**，而非在工具栏每次输入字符就过滤台账。只读 Trigger 点击、Enter 都打开查询弹窗；显示当前已应用关键词，支持 Clear。
+- 综合查询 Dialog 分离编辑中 `draftKeyword / draftFilters` 与 `appliedKeyword / appliedFilters`；打开时从 applied 初始化 draft，Enter 或 Apply 提交、Cancel 关闭不保存草稿，清空已应用条件需同步刷新当前结果。
+- 第一行保持 Business View line Tabs 和 local actions；与第二行 Query Body 保持约 12px block gap。第二行顺序：Result Summary、Search Trigger、已配置的 Custom Filters / More Filters、Sort / 其它动作、右侧 View Mode Dropdown 和单独的 Presentation Settings；Feedback 仅条件存在时出现。
+- 快捷 `ApplicationFilterMenu` Trigger 固定显示字段名称，不以选项值取代字段名；字段配置 `ApplicationCustomFilterMenu` 支持自定义启用（当前样例最多 4 个）。More / Advanced Filters 不用单字段快捷菜单冒充复杂组合面板。
+- Applied Filter Feedback 使用可移除条件标签，单条移除 / Clear All 必须同步 applied 状态、字段 Trigger、统计、分页以及结果集。搜索触发器、弹窗、筛选菜单各自维护焦点与关闭恢复。
+- SPLIT 左侧 Locator Search 不属于右侧此全局 QueryToolbar，左侧筛选仅作用左侧导航；右侧 Search / Filter 仅作用当前业务结果。
+- 视觉校准参考 `references/visual-assets/standards-showcase/query-toolbar-more-filters.png`；生成时对照搜索入口、Dropdown、筛选反馈及两行间距验收。
+
