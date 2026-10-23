@@ -209,7 +209,7 @@ Row 3 / Feedback (conditional)
 关键校准：
 
 ```text
-Business View Tabs gap = 4px
+Business View Tabs gap = 16px
 SearchField radius      = 12px
 Filter / Select radius  = 12px
 Filter Trigger height   = 32px
@@ -262,6 +262,10 @@ Split Surface
 - 无 Tabs 时不保留空行 / Divider / 固定高度 / gap；
 - Standard Sidebar 360px，Compact 300px；
 - Right Content 使用 `minmax(0, 1fr)`。
+
+LEDGER / SPLIT 使用固定内容层级：全宽页面上下文栏 → 360px Locator + 弹性右栏。右栏先放 64px 无框台账汇总，再放一张连续白色 List Surface；Business View、查询控制、DataTable 与 Pagination 都在同一 Surface 内。内容分栏的 Locator 不是平台 `GlobalSidebar`，不能因此给基础版或集团版额外生成左侧导航。左侧 Page Mode（如“分栏”）与右侧 Data Presentation（如“列表”）互不替代。
+
+Figma `1973:17259` 的 2186px 画板宽度只用于视觉校准，不可写成运行时固定宽度；示例日期、资产名称、统计值和列宽也只能作为结构示例，必须由目标业务数据合同替换。
 
 ---
 

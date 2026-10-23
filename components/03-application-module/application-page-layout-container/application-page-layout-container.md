@@ -102,7 +102,7 @@ pageMode = CARD
 pageMode = SPLIT
 → Split Surface
    ├─ Left Search-Control Row / Page Mode? / Locator / Directory
-   └─ Right Tabs? / View Mode? / Presentation Settings? / Data Display
+   └─ Right Metrics? / Tabs? / Query / View Mode? / Presentation Settings? / Data Display
 
 pageMode = BOARD
 → Board Surface
@@ -131,10 +131,13 @@ Split Surface
 │  ├─ Locator / Directory
 │  └─ Directory Settings (optional)
 └─ Right Content
-   ├─ Content Tabs (optional)
-   ├─ View Mode Switch (optional)
-   ├─ Presentation Settings (optional)
-   └─ Data Display / Work Surface
+   ├─ Ledger Metrics / Context Summary (optional)
+   └─ Right Work Surface
+      ├─ Content Tabs / Business View (optional)
+      ├─ Query / Result Summary (optional)
+      ├─ View Mode Switch (optional)
+      ├─ Presentation Settings (optional)
+      └─ Data Display / Work Surface
 ```
 
 明确：
@@ -151,6 +154,33 @@ SPLIT Right View Mode
 SPLIT Left Sidebar 只承载受控入口，不持有第二份 Page Mode 状态。右侧没有 Tabs / View Mode / Settings 时，对应空容器全部收起，Data Display 直接上移。
 
 SPLIT 不使用通用 Data Control 作为 Split Surface 上方的全宽独立工具栏。右侧结果的查询控制归 Right Content；只有页面合同明确要求且作用于左右两侧的全局控制才可留在 Split Surface 之前。任何全宽控制都不得复制左侧持有的根 Page Mode。
+
+### LEDGER / SPLIT 标准装配
+
+Figma `1973:17259` 固定以下层级：
+
+```text
+Content Canvas
+├─ Context Area / full width / 52px desktop reference
+└─ Split Surface / min-height fills remaining canvas
+   ├─ ApplicationSplitListSidebar / 360px
+   └─ Right Content / minmax(0, 1fr) / 12px padding
+      ├─ Ledger Summary / 64px
+      ├─ 24px vertical separation from Right Content top to List Surface
+      └─ List Surface / white / 16px radius / 12px inner padding
+         ├─ Business View + Query Toolbar
+         ├─ DataTable
+         └─ Result Footer + Pagination
+```
+
+解释：Right Content 顶部 12px Padding 后先放 64px Ledger Summary；其后再保留 24px 到 List Surface 顶部的视觉间隔。List Surface 内部从 12px Padding 开始组织 Toolbar、Table 与 Footer。不得把 Metrics 塞进白色 List Surface，也不得把 Toolbar、Table、Pagination拆成多张卡片。
+
+- Context Area 横跨完整内容宽度，不能缩进到右栏，也不能被左侧 Locator 截断；
+- 360px Sidebar 是页面内部 Locator，不是应用外层左侧导航或平台 `GlobalSidebar`；
+- Sidebar 与 Right Content 共用浅色页面背景，Sidebar 仅以右侧 1px Divider 分隔；
+- 画板 2186px 只用于比例校准，运行时使用 `360px minmax(0, 1fr)`，禁止固定页面宽度或整体缩放；
+- 切换 Locator 后，Right Metrics、Result Summary、Table 与 Pagination 共享同一 Result Scope；
+- 如果业务没有可信 Ledger Metrics，整段 Summary 收起，List Surface 上移，不保留 64px 空槽。
 
 ---
 
@@ -248,6 +278,9 @@ Loading / Empty / Error / No Permission / Partial Failure 应替换或覆盖受�
 - [ ] SPLIT Page Mode Switch（如有）仅在左侧 Locator Search-Control Row；
 - [ ] PageHeader 与 Data Display 不复制 Page Mode；
 - [ ] SPLIT Right View Mode 只改变 Data Presentation；
+- [ ] LEDGER / SPLIT 的 Context Area 横跨全宽，随后才进入 360px + `minmax(0,1fr)` 分栏；
+- [ ] 右栏按 Ledger Summary → 单一 List Surface 排列，Toolbar / Table / Pagination 不拆卡；
+- [ ] 页面内部 Locator 不被误生成成平台 `GlobalSidebar` 或第二套应用导航；
 - [ ] 没有 `pageMode` 状态副本；
 - [ ] 主纵向 Scroll Owner 唯一；
 - [ ] 系统状态有稳定承载区；

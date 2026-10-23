@@ -207,7 +207,7 @@ Row 3 / Feedback (conditional)
 已校准关键值：
 
 ```text
-Business View Tabs gap  = 4px
+Business View Tabs gap  = 16px
 SearchField radius       = 12px
 Filter / Select radius   = 12px
 Filter trigger height    = 32px
@@ -260,6 +260,10 @@ Split Surface
 - 无 Tabs 时不创建空行 / Divider / gap / placeholder；
 - Standard Sidebar = 360px，Compact = 300px；
 - Right Content 使用 `minmax(0, 1fr)`。
+
+LEDGER / SPLIT 的规范装配以本仓库文字合同为准：全宽 Context Area 之后才进入 `360px + minmax(0,1fr)` 内容分栏；左侧是页面内部 Locator，不是 `GlobalSidebar` 或应用外层导航。右栏按“64px 无框 Ledger Summary → 单一白色 List Surface”排列；List Surface 内固定为 Business View / Query → DataTable → Footer / Pagination，不得拆成卡片堆，也不得把台账统计混入 WORKBENCH 指标卡。左侧 Page Mode 与右侧 Data Presentation 必须是两个独立控件和状态。
+
+Figma `1973:17259` 的 2186px 宽度仅用于设计校准，不是运行时固定宽度。生成器必须使用弹性右栏、表格局部横向滚动和已登记响应式规则，禁止固定页面宽度、整体缩放或为了填满画板虚构指标、列和记录。
 
 ---
 

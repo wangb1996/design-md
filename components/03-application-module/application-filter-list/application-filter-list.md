@@ -45,6 +45,8 @@ ApplicationFilterList / List Surface
 
 默认优先 `queryToolbarProps` + RecordList。`toolbar / toolbarFooter` 属于受控扩展，不应绕过标准 QueryToolbar 创建第二套主查询栏。
 
+Figma `1973:17406` 的 LEDGER / SPLIT 右侧 List Surface 使用白色背景、16px 圆角与 12px 内边距。Business View、Query Body、Table 和 Pagination Footer 均在这一张连续 Surface 内；List Surface 本身不再叠加第二层 Card、Shadow 或分离 Border。Ledger Summary 位于 List Surface 之前的 Right Content 浅色背景上，不属于本组件内部。
+
 ---
 
 ## 3. Host Body Actions
@@ -88,6 +90,8 @@ Page Mode Switch
 - 不允许在右侧装载 Page Mode Switch；
 - 可以按 SPLIT Right Owner 装载 View Mode / Presentation Settings；
 - Page Mode Switch 仍位于 Left Locator Search-Control Row 右侧。
+- Ledger Metrics 保持在本 List Surface 之外；本组件从 Business View / QueryToolbar 开始承载右侧列表任务；
+- Toolbar、DataTable 与 Pagination Footer 之间使用 12px 纵向节奏，不拆分为多个独立白色 Surface。
 
 ---
 
@@ -217,6 +221,7 @@ activeRecordId
 - [ ] QueryToolbar 与 RecordList 在同一 List Surface；
 - [ ] LIST 可在 Body Actions 承载唯一 Page Mode + 列设置；
 - [ ] SPLIT Right 不承载 Page Mode；
+- [ ] LEDGER / SPLIT 的 Ledger Metrics 位于 List Surface 外，Business View / Query / Table / Footer 位于同一 List Surface 内；
 - [ ] Query / Table / Pagination 共享状态上下文；
 - [ ] Row Detail 与 Inline Actions 不冲突；
 - [ ] Empty / Loading / Error 明确；

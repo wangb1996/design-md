@@ -141,11 +141,18 @@ height  = auto
 padding = 8px
 font    = 14 / 20px
 
+Two-line primary row reference
+height  = 57px including divider
+content = 20px primary + 4px gap + 16px meta + 8px vertical padding
+
 Selection Column
 width = 42px
+
+Compact Row Action Column reference
+width = 52px
 ```
 
-**Body Cell 不再固定 68px 行高。** 行高由真实内容决定，默认通过 8px Cell Padding 控制密度；业务不得为了保持旧视觉重新写死 68px。
+**Body Cell 不再固定 68px 行高。** 行高由真实内容决定，默认通过 8px Cell Padding 控制密度；当主标识采用“主值 + 编码”两行结构时，Figma `1973:17454` 的桌面参考行为 57px。业务不得为了保持旧视觉重新写死 68px，也不得把所有单行记录强制拉高到 57px。
 
 其它局部几何仍由 RecordList Owner 持有：
 
@@ -258,6 +265,16 @@ page navigation
 - 分页只作用于当前 Result Set；
 - Query 改变通常回到第一页。
 
+标准 Footer 与 Table 保持在同一 List Surface 内，Table 与 Footer 间距 12px，Footer 桌面参考高度 32px：
+
+```text
+Footer
+├─ Left   显示范围 + 总记录数 / 14px text with 16px line-height
+└─ Right  Page Size → Previous → Current Page → Next / 4px gap
+```
+
+Page Size、Previous、Page Item、Next 均使用 32px 高度；页码与方向按钮最小 32×32px，当前页用 Primary Border 与 Primary Text 表达。没有真实分页时不显示虚假的上一页、下一页或页码。
+
 ---
 
 ## 11. Empty / Loading / Error
@@ -337,12 +354,14 @@ RecordList 本身不拥有 Page Mode 状态。
 
 - [ ] Header = 36px，horizontal padding = 12px；
 - [ ] Body Cell = auto height + 8px padding；
+- [ ] 两行 Primary Row 的桌面参考高度为 57px，但单行或多行内容仍按真实内容自适应；
 - [ ] 不存在固定 68px Body Row 标准；
 - [ ] Container = 16px radius + 12px padding/gap；
 - [ ] Selection Column = 42px；
 - [ ] Row Detail 与 Row Actions 不冲突；
 - [ ] Selection / Batch 作用域明确；
 - [ ] Pagination 与 Result Set 一致；
+- [ ] Footer 与 Table 同处一个 List Surface，间距 12px，分页控件高 32px；
 - [ ] Table 自己承担横向滚动；
 - [ ] 1024×576 / 200% zoom 可访问；
 - [ ] 只凭本仓库即可还原列表行为。

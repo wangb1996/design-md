@@ -7,7 +7,7 @@ spec_version: v2.0.0-draft
 
 # 页面上下文区 / ApplicationPageHeader
 
-> Canvas Context Area 的唯一组件 Owner。台账状态严格对齐项目组件中心「数据更新与操作 → ApplicationPageHeader → 台账」预设。基础布局由本 MD 规定，项目代码仅为本次规范校准证据。
+> Canvas Context Area 的唯一组件 Owner。台账形态以 Figma `1973:17259` 的内容区 Header 为视觉校准来源；本 MD 是生成时唯一文字合同，不依赖项目代码或 Figma 在线可用性。
 
 ## 1. 职责与作用域
 
@@ -21,28 +21,26 @@ spec_version: v2.0.0-draft
 | --- | --- | --- |
 | `default` | 更新时间辅助文案、时钟图标/时间、刷新 | 有权限时支持主操作和 More |
 | `compact` / 缩略 | 页面标题、时间胶囊及刷新；默认省略「更新时间」文案 | 可选页面动作；不为缺失动作留空位 |
-| `ledger` / 台账 | **页面标题 + 标题/更新时间分隔线 + 时间胶囊及刷新**；默认省略「更新时间」文案与 default 版时钟图标 | 右侧主按钮与 More，必要时还有登记的 Header Supplement |
+| `ledger` / 台账 | **页面标题 + 标题/更新时间分隔线 + 时间胶囊及刷新**横向同行；默认省略「更新时间」文案与 default 版时钟图标 | 右侧主按钮与已登记的次操作；溢出时才收纳到 More |
 
-台账预设的示例为：标题「台账结构」、更新时间「09:32:13」、主操作「新建事项」、更多操作「导出当前页 / 查看操作日志」。这些是演示数据，不是固定业务词条。
+画板示例为：标题「页面名称」、更新时间「2026-07-28 10:00」、主操作「新增资产」、次操作「导出」。这些是演示数据，不是固定业务词条；生成器必须替换成当前业务对象和真实动作。
 
 ### 台账 anatomy
 
 ```text
 ApplicationPageHeader [variant=ledger]
-├─ Leading (stacked context)
+├─ Leading (inline context)
 │  ├─ Page Title
 │  ├─ Title / Update Divider (when title and update shown)
-│  └─ Update Group
-│     ├─ Time value (and optional updatedAtMeta)
-│     └─ Refresh Trigger / idle-loading-success indicator
+│  └─ Update Group = Time value + Refresh Trigger / state
 └─ Actions
    ├─ Primary Action (conditional, at most one)
-   ├─ Header Supplement (conditional)
+   ├─ Secondary / Header Supplement (conditional)
    └─ More Actions Dropdown (conditional)
 Bottom Divider
 ```
 
-台账的 Header 左侧 `data-layout='stacked'`，不能照搬 default 预设的 inline 组合；标题、更新时间及刷新构成同一个 leading context。刷新时间与刷新图标保持同一时间胶囊/交互行；不额外生成独立刷新按钮或不相关图标。右侧只渲染存在并获授权的页面动作。
+台账 Header 的 Leading 必须横向排列为“标题 → 12×12px 分隔符 → 时间与刷新”，不能拆成标题行和更新时间行，也不能把刷新图标移成独立按钮。右侧只渲染存在并获授权的页面动作；Primary、Secondary 与 More 均属于同一 32px 动作行。
 
 ## 3. API / 业务数据合同
 
@@ -52,9 +50,11 @@ Bottom Divider
 
 ## 4. Geometry / Foundation Mapping
 
-- Context Area 工作最小高度 48px；标题 16px/24px，正文 14px/20px，辅助信息 12px/16px。
-- 主内容间距 `space.3 = 12px`，动作间距 `space.2 = 8px`；更新组采用紧凑时间胶囊，使用圆角 `radius.12`、单行垂直对齐；底部分割线 1px。
-- 默认版更新图标框 32×32px，图标 18px；刷新命中区 20×20px，刷新图标 14px；台账与缩略预设不渲染 default 版额外时钟 Icon。
+- 台账 Context Area 桌面参考高度 52px，横向内边距 12px；内容垂直居中，底部分割线 1px。内容换行时允许自然增高，不能固定 52px 后裁切。
+- 台账标题为 16/28px；更新时间为 16/20px；标题与更新时间之间使用 12×12px 的竖向分隔符，不用文字斜杠或额外标签代替。
+- 更新组高度 32px、水平内边距 12px、内容间距 4px、圆角 12px；刷新图标 16×16px。台账预设不渲染 default 版额外时钟 Icon。
+- Header Actions 高度 32px、圆角 12px、水平内边距 12px，按钮间距 4px；Primary 使用强调色，Secondary 使用白色 Surface 与 1px Border。
+- Header 背景为 `color.neutral.bg.3 (#F5F4F1)`，不是白色悬浮卡片；下方直接衔接页面模式 Surface。
 - 应用色值来自 `01-设计Token.md`（背景 #FFFFFF、主字 #1F1E1A、次字 #4D4B45、弱字 #6E6C64、分隔 #DDDBD5、强调 #0071E3）。交互 Button 复用系统 Button Owner，不创建私有按钮视觉。
 - 图标必须采用 Lucide 官方 SVG：`refresh-cw`、`loader-circle`、`check`、`more-horizontal` 等按状态使用，遵循全局 Icon Owner。
 
@@ -75,10 +75,10 @@ Bottom Divider
 
 ## 7. 强制生成与验收
 
-生成前核对项目组件中心「数据更新与操作 → 台账」预设及 `references/visual-assets/standards-showcase/ledger-list.png` / `ledger-split.png` 中对应 Header。参考图作视觉校准，组件合同以本 MD 为正式生成依据。
+生成前按本文件核对台账 Header，并可用 Figma `1973:17259` 或仓库内已登记台账参考图做视觉复核。参考图仅用于校准，本 MD 是正式生成依据。
 
 - [ ] 台账上下文为标题 + 时间胶囊/刷新 + 主操作/More，且保留底部分割线。
-- [ ] `ledger` 的 Leading 是 stacked，标题/更新时间按组件预设组织，不把 default 的时钟装饰图标照搬。
+- [ ] `ledger` 的 Leading 是 inline：标题、12×12px 分隔符、时间与刷新横向同行，不把 default 的时钟装饰图标照搬。
 - [ ] 不存在 Query、Filters、Business View、批量操作、Page Mode Switch 或右侧视图切换进入 Header。
 - [ ] 刷新和主操作真实响应；空动作不留占位；时间胶囊加载/完成状态可见。
 - [ ] SPLIT 下 Header 不移动页面模式入口；标题与数据更新时间仍在页面上下文区。
@@ -86,6 +86,5 @@ Bottom Divider
 
 ## 8. 校准来源（不作为运行时依赖）
 
-- `SupervisionPlatform/apps/web/src/features/ui-component-center/data/productionComponentCatalog.js`：`application-page-header` 的 `ledger` 预设及「数据更新与操作」分组。
-- `SupervisionPlatform/apps/web/src/features/ui-component-center/ui/ProductionComponentPreviewAdapters.jsx`：`ApplicationPageHeaderAdapter` 的台账演示参数。
-- `SupervisionPlatform/apps/web/src/shared/ui/application/ApplicationPagePrimitives.jsx`：`ApplicationPageHeader`、刷新状态与 `variant='ledger'` 结构。
+- Figma `GAP平台 / 1973:17259 / 内容区域-分栏`，其中 Header 节点为 `1973:17267`。
+- 画板宽度 2186px 仅是设计校准尺寸，不是运行时固定宽度；实现必须在可用内容宽度内保持同一层级和动作归属。

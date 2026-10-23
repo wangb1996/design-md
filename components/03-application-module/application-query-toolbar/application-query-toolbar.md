@@ -85,7 +85,7 @@ Batch Actions
 | Subtle / Hover | `color.neutral.bg.3` | #F5F4F1 |
 | Border / Divider | `color.neutral.bg.5` | #DDDBD5 |
 | Active / Focus | `color.primary` | #0071E3 |
-| Business View tab gap | `space.1` | 4px |
+| Business View tab gap | `space.4` | 16px |
 | Control gap | `space.2` | 8px |
 | Major group gap | `space.3` | 12px |
 | Filter / Select trigger radius | `radius.12` | 12px |
@@ -109,7 +109,7 @@ Row 1 只有存在 Business View Tabs 或真实 Header Actions 时渲染；没�
 
 - 建议 2–4 个稳定业务口径；
 - 单字段状态不是 Business View；
-- Tabs 之间使用 `space.1 (4px)`；
+- Line Tabs 之间使用 `space.4 (16px)`；Tab 本身无盒状背景，Current 使用 Primary 文字与底部 2px Indicator；
 - 切换默认保留 Search / Filters / Sort；
 - 当前项必须有明确 Selected 状态。
 
@@ -172,6 +172,23 @@ Page Mode Switch 修改 PageState.pageMode；它与 Presentation Settings 状态
 ### SPLIT
 
 SPLIT 的根 Page Mode Switch 位于左侧 Locator Search-Control Row 右侧；右侧 QueryToolbar 仅组合独立的 Data Presentation View Mode 和 Presentation Settings，不能复制根 Page Mode Switch。
+
+Figma `1973:17408` 的 LEDGER / SPLIT 右侧工具栏采用以下稳定装配：
+
+```text
+List Surface / 12px inner padding
+├─ Row 1 / 32px  Business View line Tabs
+├─ 12px vertical gap
+└─ Row 2 / 32px
+   ├─ Left   Result Summary → Search → Add Filter
+   └─ Right  Data Presentation Dropdown → Presentation Settings
+```
+
+- Row 1、Row 2 与后续 DataTable 均属于同一白色 List Surface，不能拆成独立卡片；
+- Result Summary、Search、Add Filter、Data Presentation 与 Settings 的控制高度统一为 32px；
+- 画板中的 Search 参考宽度为 240px，但运行时可以在可用宽度内弹性增长或换行，不固定整页宽度；
+- 右侧“列表”下拉只改变 `splitState.dataPresentation`，旁边 32×32px Settings 只调整当前 Presentation；
+- 有 Applied Filters 时，Feedback 作为条件行插入 Toolbar 与 Table 之间；无条件时不留空行。
 
 ---
 
@@ -268,8 +285,9 @@ PageState.pageMode
 ## 14. 验收
 
 - [ ] 普通模式下 Page Mode Switch 位于 Body Right Actions，且与 Presentation Settings 独立；
-- [ ] Business View Tab gap = 4px；
+- [ ] Business View line Tab gap = 16px，Current 使用 2px 底部 Indicator；
 - [ ] Enterprise 顺序为 Summary → Search → Sort/Filters；
+- [ ] LEDGER / SPLIT 的 Row 1 与 Row 2 保持 12px 间距，并与 Table 同处一个 List Surface；
 - [ ] Presentation Settings 名称与当前 Presentation 一致；
 - [ ] 无设置能力时无按钮和占位；
 - [ ] Feedback 只在有筛选时出现；
@@ -278,9 +296,9 @@ PageState.pageMode
 
 ---
 
-## 15. 当前应用组件组合补充（规范展示应用校准）
+## 15. Figma 台账组合校准
 
-普通 Page Mode 的 Enterprise Toolbar 按 Row 1 Business View line Tabs / local actions、约 12px block gap、Row 2 Summary → Search → Filters / Sort 与右侧 Page Mode Dropdown → 独立 Settings Dropdown 组合。Business View 使用无盒状背景的 line Tabs；Mode Switch 使用 Dropdown 单选项而非横排 segmented buttons。Row 3 仅在存在 Applied Filters 时出现。SPLIT 不使用这套全宽 Toolbar：根 Page Mode 仅在左侧 Locator Search-Control Row 出现；右侧 Toolbar 仅管理右侧结果和 Data Presentation。不同控制分别映射 `businessView`、`pageMode`、`dataPresentation`、`presentationSettingsByType`，不得共用状态。以上为文字装配合同，不将业务数据或外部实现路径写为生成依赖。
+Figma `1973:17259` 确认：普通 Page Mode 的 Toolbar 可在 Row 2 右侧承载 Page Mode Dropdown；SPLIT 不得复制该根入口。SPLIT 的根 Page Mode 仅在左侧 Locator Search-Control Row 出现，右侧 Toolbar 仅管理右侧结果和 Data Presentation。不同控制分别映射 `businessView`、`pageMode`、`dataPresentation`、`presentationSettingsByType`，不得共用状态。以上为自包含文字合同，不将 Figma 或项目代码作为运行时依赖。
 
 ---
 

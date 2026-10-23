@@ -38,6 +38,13 @@ Metrics 不承担 Search / Filter / Pagination，也不默认承担导航。
 
 已登记的 Metric Component 应复用对应语义，不为同一信息重新创建第二套组件。
 
+页面装配至少区分两种容器形态：
+
+| variant | 使用位置 | 外观 |
+| --- | --- | --- |
+| `card-strip` | WORKBENCH 或需要独立卡片分组的页面 | 等高 Card，可有 16px Padding 与 16px Radius |
+| `ledger-summary` | LEDGER 当前结果汇总，尤其 SPLIT Right Content | 64px 紧凑无框条带；不得包成工作台数据卡片 |
+
 ---
 
 ## 3. Data Contract
@@ -85,21 +92,29 @@ MetricItem
 ## 5. Local Geometry
 
 ```text
-standard strip target height = 84px
+card-strip target height      = 84px
+
+ledger-summary target height  = 64px
+ledger-summary item anatomy   = 16px label + 4px gap + 24px value + 4px gap + 16px meta
+ledger-summary item gap       = 12px
 ```
 
-84px 是基础目标高度，不是硬最大高度。内容增长、语言变化或 200% zoom 时允许自然增高，禁止裁切。
+84px / 64px 都是对应 Variant 的桌面目标高度，不是硬最大高度。内容增长、语言变化或 200% zoom 时允许自然增高，禁止裁切。
+
+`ledger-summary` 的 Label 与 Meta 为 12/16px Muted，Value 为 24/24px Semibold；每项直接位于页面浅色背景上，不添加 Card 背景、Border、Shadow、Radius 或内部 Padding。它可以复用 Metric 数据语义，但不能继承 WORKBENCH 卡片皮肤。
 
 ---
 
 ## 6. Layout
 
-- 单个 Metrics 区建议 4–6 项；
-- 同一区域卡片等高；
+- 单个 Metrics 区建议 4–6 项；Figma `1973:17376` 的 LEDGER SPLIT 标准示例为 4 项；
+- `card-strip` 卡片等高；`ledger-summary` 各项按同一 64px 文本节奏顶对齐；
 - 数值精度、单位和更新时间口径一致；
 - 空间不足时换行；
 - 不通过缩小核心指标到不可读来维持单行；
 - Metrics 区完全没有业务价值时不渲染，也不留空区域。
+- 只渲染真实存在的指标，不为“最多 6 项”预留空 Article、空列或透明卡片；剩余横向空间自然留给 Right Content。
+- LEDGER 指标跟随 Permission Scope、当前 Locator、Business View、Search 与 Filters 重算，但不受 Pagination 影响。
 
 ---
 
@@ -162,6 +177,8 @@ Metric Card
 - 禁止通过通用 `onItemSelect` 隐式改变 Metrics 区语义；
 - 禁止 Metric 直接偷偷修改筛选条件；
 - 禁止无业务口径的随机数字/趋势；
+- 禁止把 `ledger-summary` 包成 WORKBENCH 指标卡、加入图标装饰或与待办/快捷操作混排；
+- 禁止为未提供的指标保留空列或占位卡；
 - 禁止状态色包装成未登记全局 alias；
 - 禁止消费 `--application-* / --ui-*`；
 - 禁止依赖外部源码决定 Token 或交互。
@@ -174,6 +191,8 @@ Metric Card
 - [ ] `cursor: default`；
 - [ ] Drilldown 使用明确局部 Action；
 - [ ] 4–6 项建议与等高规则明确；
+- [ ] LEDGER `ledger-summary` 使用 64px 无框条带与 12/16 → 24/24 → 12/16 文本节奏；
+- [ ] Ledger Metrics 不套用 WORKBENCH 卡片皮肤，也不受 Pagination 影响；
 - [ ] Unit / precision / data time 口径可解释；
 - [ ] 200% zoom 不裁切；
 - [ ] 本目录不存在第二份冲突的 Metrics Normative 合同。

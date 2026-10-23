@@ -9,7 +9,7 @@ spec_version: v2.0.0-draft
 
 ## 1. 定位
 
-SPLIT Left Sidebar 中的定位/目录模块，提供 Navigation Header、目录搜索、Locator / Directory、当前选择和可选目录设置。
+SPLIT Left Sidebar 中的定位/目录模块，提供 Navigation Header、目录搜索、Locator / Directory、当前选择和可选目录设置。Figma `1973:17298` 是标准 360px 分类定位器校准：它属于页面内容分栏，不是平台 `GlobalSidebar`，两者不得混用。
 
 本组件**不拥有页面根 `pageMode` 状态**，但在 Locator Search-Control Row 右侧提供受控模式入口位置。Page Type / SPLIT Owner 可以在此呈现唯一 Page Mode Switch。
 
@@ -73,10 +73,11 @@ directorySettings?: optional action
 | 语义 | Foundation Token | Value |
 | --- | --- | --- |
 | Font | `font.family.default` | PingFang SC / Microsoft YaHei / Arial / sans-serif |
-| Title | `font.size.16 / line.height.24` | 16 / 24px |
+| Title | `font.size.20 / line.height.28` | 20 / 28px Semibold |
 | Body | `font.size.14 / line.height.20` | 14 / 20px |
 | Meta | `font.size.12 / line.height.16` | 12 / 16px |
-| Surface | `color.neutral.bg.1` | #FFFFFF |
+| Sidebar background | `color.neutral.bg.3` | #F5F4F1 |
+| Item surface | `color.neutral.bg.1` | #FFFFFF |
 | Hover | `color.neutral.bg.3` | #F5F4F1 |
 | Text | `color.neutral.fg.4` | #1F1E1A |
 | Secondary | `color.neutral.fg.3` | #4D4B45 |
@@ -85,12 +86,27 @@ directorySettings?: optional action
 | Active / Focus | `color.primary` | #0071E3 |
 | Item gap | `space.2` | 8px |
 | Section gap | `space.3` | 12px |
-| Item padding | `space.2` | 8px |
-| Item radius | `radius.16` | 16px |
+| Sidebar padding | `space.3` | 12px |
+| Item padding | `space.3` | 12px |
+| Item radius | `radius.12` | 12px |
 
 Sidebar 360px / 300px 宽度由 SPLIT Layout Owner 持有，本组件不重复定义。
 
-Search-Control Row 使用 8px 间距并占满 Sidebar 宽度。Directory Search 弹性占据剩余空间；Page Mode 入口高 32px、圆角 12px，显示当前模式文字和下拉指示。展开菜单只列出实际开放模式，当前项带勾选与 selected/current 语义；不得退化成只显示图标的无名称按钮。
+Sidebar 根容器右侧使用 1px Divider。Search-Control Row 使用 8px 间距并占满 Sidebar 宽度；Directory Search 弹性占据剩余空间。标准 360px Sidebar 下，画板参考为 Search 约 233px、Page Mode 入口约 94px；运行时以弹性布局为准，不能把 2186px 画板尺寸写成固定页面宽度。Page Mode 入口高 32px、圆角 12px，显示模式图标、当前模式文字和下拉指示。展开菜单只列出实际开放模式，当前项带勾选与 selected/current 语义；不得退化成只显示图标的无名称按钮。
+
+### Locator Item
+
+```text
+Locator Item / 70px desktop reference
+├─ Row 1  Label (14/20 Semibold)                    Count (12/16 Semibold)
+└─ Row 2  Scope description / locating rule (12/16)
+```
+
+- Item 间距 8px，桌面参考高度 70px，内边距 12px，圆角 12px；内容增长时允许自然增高；
+- 默认 Item 为白色 Surface，无装饰性 Border；
+- Current Item 使用 `rgba(0,113,227,0.06)` 低强度背景与 1px Primary Border；
+- Count 位于首行末端，使用 Primary 文字，不用独立实底 Badge；
+- “全部”项的说明可表达“当前查询范围”，其它项说明应解释定位维度，不能复制无意义占位文案。
 
 ---
 
@@ -120,6 +136,8 @@ Directory Search               Page Mode Switch
 - Item 选择通过回调上报；
 - 当前选择必须有可见和可访问的 Current 状态；
 - Count / Summary 属于目录元信息，不伪装为筛选条件。
+- Locator 类型必须由业务合同确定；可以是资产类别、组织、空间、资产组、层级或保存集合，不能固定生成“业务目录”，也不能无依据固定生成“资产类别”；
+- 切换 Locator 只改变右侧 Result Scope，并联动重算右侧 Ledger Metrics、Result Summary 与结果集；不得隐式切换 Page Mode、Business View 或 Data Presentation。
 
 ---
 
@@ -190,5 +208,7 @@ Page Mode 的**状态 Owner 仍是 PageState**，Sidebar 只提供物理挂载�
 - [ ] LEDGER / SPLIT 可在 Search-Control Row 右侧呈现唯一 Page Mode Switch；
 - [ ] Sidebar 不拥有 Page Mode 状态副本；
 - [ ] Search 与 Page Mode 状态分离但物理同行；
+- [ ] 标准 Sidebar 为 360px、12px Padding、右侧 1px Divider；Locator Item 为 12px Padding / 12px Radius / 8px Gap；
+- [ ] Current Item 的背景、Border、Count 与说明文字均可辨识；
 - [ ] Right View Mode / Settings 不进入 Sidebar；
 - [ ] 360px / 300px 下内容可读且 200% zoom 可访问。
