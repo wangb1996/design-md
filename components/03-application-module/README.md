@@ -76,10 +76,11 @@ line.height.*
 space.*
 radius.*
 color.neutral.*
-color.blue.*
-color.green.*
-color.orange.*
-color.red.*
+color.primary
+color.info
+color.success
+color.warning
+color.danger
 ```
 
 统一：

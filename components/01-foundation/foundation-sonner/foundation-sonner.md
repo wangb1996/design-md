@@ -16,13 +16,13 @@ spec_version: v2.0.0-draft
 | 语义 | Foundation Token | Value |
 | --- | --- | --- |
 | Surface | `color.neutral.bg.1` | #FFFFFF |
-| Text | `color.neutral.fg.4` | #282722 |
-| Secondary | `color.neutral.fg.2` | #878682 |
-| Border | `color.neutral.bg.5` | #DAD9D3 |
-| Info | `color.blue.2` | #0071E3 |
-| Success | `color.green.1` | #1FC16B |
-| Warning | `color.orange.1` | #FF9E00 |
-| Danger | `color.red.1` | #F23030 |
+| Text | `color.neutral.fg.4` | #1F1E1A |
+| Secondary | `color.neutral.fg.2` | #6E6C64 |
+| Border | `color.neutral.bg.5` | #DDDBD5 |
+| Info | `color.primary` | #0071E3 |
+| Success | `color.success` | #0D8F50 |
+| Warning | `color.warning` | #E68A00 |
+| Danger | `color.danger` | #D93025 |
 | Padding / gap | `space.3` | 12px |
 | Radius | `radius.16` | 16px |
 

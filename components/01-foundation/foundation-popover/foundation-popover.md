@@ -16,10 +16,10 @@ spec_version: v2.0.0-draft
 | 语义 | Foundation Token | Value |
 | --- | --- | --- |
 | Surface | `color.neutral.bg.1` | #FFFFFF |
-| Text | `color.neutral.fg.4` | #282722 |
-| Secondary | `color.neutral.fg.2` | #878682 |
-| Border | `color.neutral.bg.5` | #DAD9D3 |
-| Focus | `color.blue.2` | #0071E3 |
+| Text | `color.neutral.fg.4` | #1F1E1A |
+| Secondary | `color.neutral.fg.2` | #6E6C64 |
+| Border | `color.neutral.bg.5` | #DDDBD5 |
+| Focus | `color.primary` | #0071E3 |
 | Padding | `space.3` | 12px |
 | Internal gap | `space.2` | 8px |
 | Radius | `radius.20` | 20px |

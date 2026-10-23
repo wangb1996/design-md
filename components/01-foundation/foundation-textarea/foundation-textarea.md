@@ -39,7 +39,7 @@ spec_version: v2.0.0-draft
 - Textarea 不持有字符业务规则、保存策略或提交行为；
 - 不把页面私有高度升级成 Foundation Token；
 - 页面不得覆盖出第二套 Focus 视觉；
-- 不依赖 `color.blue.2 / color.red.1` 等历史 Token ID；
+- 不依赖已删除的历史颜色 Token ID；
 - 禁止使用已删除的语义 alias。
 
 ## 5. Accessibility / 验收

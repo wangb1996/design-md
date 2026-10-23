@@ -19,10 +19,10 @@ spec_version: v2.0.0-draft
 | Day text | `font.size.14 / line.height.20` | 14 / 20px |
 | Meta / weekday | `font.size.12 / line.height.16` | 12 / 16px |
 | Surface | `color.neutral.bg.1` | #FFFFFF |
-| Text | `color.neutral.fg.4` | #282722 |
-| Muted / outside month | `color.neutral.fg.2` | #878682 |
-| Hover | `color.neutral.bg.3` | #F2F2EF |
-| Selected / focus | `color.blue.2` | #0071E3 |
+| Text | `color.neutral.fg.4` | #1F1E1A |
+| Muted / outside month | `color.neutral.fg.2` | #6E6C64 |
+| Hover | `color.neutral.bg.3` | #F5F4F1 |
+| Selected / focus | `color.primary` | #0071E3 |
 | On selected | `color.neutral.bg.1` | #FFFFFF |
 | Cell radius | `radius.12` | 12px |
 | Grid gap | `space.1` | 4px |

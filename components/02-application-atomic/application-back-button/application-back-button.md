@@ -18,7 +18,7 @@ ApplicationBackButton 是应用内容层统一的“返回上一业务上下文�
 ```text
 Independent Detail
 Secondary List / Sub-page
-Create / Edit Full-page Flow
+Edit Full-page Flow（Create 统一使用居中 Dialog）
 Metric / Risk / Supervise sub-view
 Platform entry sub-view
 ```

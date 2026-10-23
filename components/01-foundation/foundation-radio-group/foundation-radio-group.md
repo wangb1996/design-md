@@ -45,5 +45,5 @@ radio control size = 16 × 16px
 
 - RadioGroup 不持有业务数据加载、权限、提交或校验规则；
 - 业务页面只提供选项、值与变化回调；
-- 不依赖 `color.blue.2 / color.red.1` 等历史 Token ID；
+- 不依赖已删除的历史颜色 Token ID；
 - 禁止使用已删除的语义 alias。

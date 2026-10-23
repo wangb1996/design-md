@@ -17,11 +17,11 @@ spec_version: v2.0.0-draft
 | --- | --- | --- |
 | Font / body | `font.family.default / font.size.14 / line.height.20` | default / 14 / 20px |
 | Surface | `color.neutral.bg.1` | #FFFFFF |
-| Text | `color.neutral.fg.4` | #282722 |
-| Secondary | `color.neutral.fg.2` | #878682 |
-| Border | `color.neutral.bg.5` | #DAD9D3 |
-| Highlight | `color.neutral.bg.3` | #F2F2EF |
-| Focus / open cue | `color.blue.2` | #0071E3 |
+| Text | `color.neutral.fg.4` | #1F1E1A |
+| Secondary | `color.neutral.fg.2` | #6E6C64 |
+| Border | `color.neutral.bg.5` | #DDDBD5 |
+| Highlight | `color.neutral.bg.3` | #F5F4F1 |
+| Focus / open cue | `color.primary` | #0071E3 |
 | Radius | `radius.16` | 16px |
 | Item gap | `space.2` | 8px |
 

@@ -15,12 +15,12 @@ spec_version: v2.0.0-draft
 
 | 语义 | Foundation Token | Value |
 | --- | --- | --- |
-| Track | `color.neutral.bg.4` | #E7E6E2 |
-| Indicator | `color.blue.2` | #0071E3 |
-| Success reference | `color.green.1` | #1FC16B |
-| Warning reference | `color.orange.1` | #FF9E00 |
-| Danger reference | `color.red.1` | #F23030 |
-| Meta text | `color.neutral.fg.2` | #878682 |
+| Track | `color.neutral.bg.4` | #EAE9E5 |
+| Indicator | `color.primary` | #0071E3 |
+| Success reference | `color.success` | #0D8F50 |
+| Warning reference | `color.warning` | #E68A00 |
+| Danger reference | `color.danger` | #D93025 |
+| Meta text | `color.neutral.fg.2` | #6E6C64 |
 | Radius | `radius.16` | 16px |
 
 ## 3. Local Geometry / States

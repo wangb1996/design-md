@@ -18,11 +18,11 @@ spec_version: v2.0.0-draft
 | Font | `font.family.default` | PingFang SC / Microsoft YaHei / Arial / sans-serif |
 | Label / body | `font.size.14 / line.height.20` | 14 / 20px |
 | Helper / error | `font.size.12 / line.height.16` | 12 / 16px |
-| Text | `color.neutral.fg.4` | #282722 |
-| Helper / muted | `color.neutral.fg.2` | #878682 |
-| Border reference | `color.neutral.bg.5` | #DAD9D3 |
-| Focus reference | `color.blue.2` | #0071E3 |
-| Error | `color.red.1` | #F23030 |
+| Text | `color.neutral.fg.4` | #1F1E1A |
+| Helper / muted | `color.neutral.fg.2` | #6E6C64 |
+| Border reference | `color.neutral.bg.5` | #DDDBD5 |
+| Focus reference | `color.primary` | #0071E3 |
+| Error | `color.danger` | #D93025 |
 | Internal gap | `space.1 / space.2` | 4 / 8px |
 
 ## 3. Structure / States

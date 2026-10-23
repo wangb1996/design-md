@@ -15,10 +15,10 @@ spec_version: v2.0.0-draft
 
 | 语义 | Foundation Token | Value |
 | --- | --- | --- |
-| Thumb | `color.neutral.bg.5` | #DAD9D3 |
-| Thumb hover | `color.neutral.fg.1` | #B2B1AE |
+| Thumb | `color.neutral.bg.5` | #DDDBD5 |
+| Thumb hover | `color.neutral.fg.1` | #757169 |
 | Track | `color.neutral.bg.2` | #FAFAF9 |
-| Focus | `color.blue.2` | #0071E3 |
+| Focus | `color.primary` | #0071E3 |
 | Thumb radius | `radius.16` | 16px |
 
 ## 3. Local Geometry / Scroll Contract

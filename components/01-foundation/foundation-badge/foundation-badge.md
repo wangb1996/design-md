@@ -18,13 +18,13 @@ spec_version: v2.0.0-draft
 | Font | `font.family.default` | default |
 | Text | `font.size.12 / line.height.16` | 12 / 16px |
 | Weight | `font.weight.medium` | 500 |
-| Neutral Surface | `color.neutral.bg.3` | #F2F2EF |
-| Neutral Text | `color.neutral.fg.3` | #53534E |
-| Border | `color.neutral.bg.5` | #DAD9D3 |
-| Info | `color.blue.2` | #0071E3 |
-| Success | `color.green.1` | #1FC16B |
-| Warning | `color.orange.1` | #FF9E00 |
-| Danger | `color.red.1` | #F23030 |
+| Neutral Surface | `color.neutral.bg.3` | #F5F4F1 |
+| Neutral Text | `color.neutral.fg.3` | #4D4B45 |
+| Border | `color.neutral.bg.5` | #DDDBD5 |
+| Info | `color.primary` | #0071E3 |
+| Success | `color.success` | #0D8F50 |
+| Warning | `color.warning` | #E68A00 |
+| Danger | `color.danger` | #D93025 |
 | Padding | `space.1 / space.2` | 4 / 8px |
 | Radius | `radius.16` | 16px |
 

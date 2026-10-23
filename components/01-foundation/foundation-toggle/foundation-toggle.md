@@ -15,10 +15,10 @@ spec_version: v2.0.0-draft
 
 - Body：`font.size.14 (14px) / line.height.20 (20px)`；
 - Surface：`color.neutral.bg.1 (#FFFFFF)`；
-- Text：`color.neutral.fg.4 (#282722)`；
-- Hover：`color.neutral.bg.3 (#F2F2EF)`；
-- Border：`color.neutral.bg.5 (#DAD9D3)`；
-- Pressed / Focus：`color.blue.2 (#0071E3)`；
+- Text：`color.neutral.fg.4 (#1F1E1A)`；
+- Hover：`color.neutral.bg.3 (#F5F4F1)`；
+- Border：`color.neutral.bg.5 (#DDDBD5)`；
+- Pressed / Focus：`color.primary (#0071E3)`；
 - Padding：`space.3 (12px)`；
 - Content gap：`space.1 (4px)`；
 - Radius：`radius.16 (16px)`。

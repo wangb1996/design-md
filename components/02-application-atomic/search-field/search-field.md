@@ -118,7 +118,7 @@ has-value
 - 上层 Module 可以控制宽度、flex 和摆放位置，但不得重新设计 SearchField 的 Surface、Border、Radius 或 Focus；
 - SearchField 不承载筛选、排序、Page Mode 或 Business View；
 - 上层可以通过正式语义 Token 映射 SearchField 的 accent / surface / text，但不得回写第二套 Geometry；
-- 不依赖 `color.blue.2` 等历史 Token ID。
+- 不依赖已删除的历史颜色 Token ID；
 
 ---
 

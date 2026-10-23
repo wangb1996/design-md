@@ -98,7 +98,7 @@ hover                      = neutral interaction surface
 - 页面决定动作位置、主次和权限，不重建 Button 视觉体系；
 - `Primary` 一般对应当前区域唯一最高优先级动作；
 - SystemButton 只做语义映射，不覆盖 Foundation Button 的 Radius / Size / Focus 基础合同；
-- 不依赖 `color.blue.2 / color.red.1` 等历史 Token ID；
+- 不依赖已删除的历史颜色 Token ID；
 - 不使用未登记的第二套 `--application-* / --ui-*` Button Geometry。
 
 ## 8. 验收

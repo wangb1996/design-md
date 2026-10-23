@@ -17,12 +17,12 @@ spec_version: v2.0.0-draft
 | --- | --- | --- |
 | Font / body | `font.family.default / font.size.14 / line.height.20` | default / 14 / 20px |
 | Surface | `color.neutral.bg.1` | #FFFFFF |
-| Text | `color.neutral.fg.4` | #282722 |
-| Secondary / shortcut | `color.neutral.fg.2` | #878682 |
-| Border / divider | `color.neutral.bg.5` | #DAD9D3 |
-| Highlight | `color.neutral.bg.3` | #F2F2EF |
-| Focus / selected cue | `color.blue.2` | #0071E3 |
-| Danger command | `color.red.1` | #F23030 |
+| Text | `color.neutral.fg.4` | #1F1E1A |
+| Secondary / shortcut | `color.neutral.fg.2` | #6E6C64 |
+| Border / divider | `color.neutral.bg.5` | #DDDBD5 |
+| Highlight | `color.neutral.bg.3` | #F5F4F1 |
+| Focus / selected cue | `color.primary` | #0071E3 |
+| Danger command | `color.danger` | #D93025 |
 | Panel radius | `radius.16` | 16px |
 | Item padding / gap | `space.2 / space.3` | 8 / 12px |
 

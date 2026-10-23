@@ -31,18 +31,18 @@ spec_version: v2.0.0-draft
 | Body | `font.size.14 / line.height.20` | 14 / 20px |
 | Meta | `font.size.12 / line.height.16` | 12 / 16px |
 | Surface | `color.neutral.bg.1` | #FFFFFF |
-| Subtle section | `color.neutral.bg.3` | #F2F2EF |
-| Text | `color.neutral.fg.4` | #282722 |
-| Secondary | `color.neutral.fg.3` | #53534E |
-| Muted | `color.neutral.fg.2` | #878682 |
-| Border | `color.neutral.bg.5` | #DAD9D3 |
-| Accent / Focus | `color.blue.2` | #0071E3 |
+| Subtle section | `color.neutral.bg.3` | #F5F4F1 |
+| Text | `color.neutral.fg.4` | #1F1E1A |
+| Secondary | `color.neutral.fg.3` | #4D4B45 |
+| Muted | `color.neutral.fg.2` | #6E6C64 |
+| Border | `color.neutral.bg.5` | #DDDBD5 |
+| Accent / Focus | `color.primary` | #0071E3 |
 | Section gap | `space.3` | 12px |
 | Card padding | `space.4` | 16px |
 | Compact padding | `space.3` | 12px |
 | Card radius | `radius.16` | 16px |
 
-Status tone 如 Success / Warning / Danger 由具体状态组件 Owner 映射到 `color.green.1 / orange.1 / red.1`，本 Body 不统一重定义业务状态语义。
+Status tone 如 Success / Warning / Danger 由具体状态组件 Owner 映射到 `color.success / orange.1 / red.1`，本 Body 不统一重定义业务状态语义。
 
 ## 4. 结构与交互
 

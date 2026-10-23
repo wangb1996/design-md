@@ -17,10 +17,10 @@ spec_version: v2.0.0-draft
 | --- | --- | --- |
 | Font | `font.family.default` | PingFang SC / Microsoft YaHei / Arial / sans-serif |
 | Body | `font.size.14 / line.height.20` | 14 / 20px |
-| Current text | `color.neutral.fg.4` | #282722 |
-| Ancestor / separator | `color.neutral.fg.2` | #878682 |
-| Hover | `color.neutral.bg.3` | #F2F2EF |
-| Focus | `color.blue.2` | #0071E3 |
+| Current text | `color.neutral.fg.4` | #1F1E1A |
+| Ancestor / separator | `color.neutral.fg.2` | #6E6C64 |
+| Hover | `color.neutral.bg.3` | #F5F4F1 |
+| Focus | `color.primary` | #0071E3 |
 | Item gap | `space.2` | 8px |
 | Interactive radius | `radius.8` | 8px |
 

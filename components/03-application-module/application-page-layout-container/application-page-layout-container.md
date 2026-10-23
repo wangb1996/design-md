@@ -7,7 +7,7 @@ spec_version: v2.0.0-draft
 
 # 页面布局容器 / ApplicationPageLayoutContainer
 
-> Canvas 内页面级编排容器。Page Mode 的状态属于页面根状态，Page Mode Switch 的唯一物理 Owner 是 `ApplicationPageHeader / Context Area`。
+> Canvas 内页面级编排容器。Page Mode 的状态属于页面根状态；普通模式由 Data Control 右侧承载物理入口，SPLIT 由左侧 Locator Search-Control Row 承载。
 
 ## 1. 标准职责
 
@@ -15,14 +15,14 @@ spec_version: v2.0.0-draft
 ApplicationPageLayoutContainer
 ├─ ContextArea
 │  ├─ Page Context
-│  └─ Page Actions + Page Mode Switch (optional)
+│  └─ Page Actions
 ├─ MetricsSlot (optional)
 └─ PageModeSurface / DataRegion
-   ├─ DataControl / Toolbar (when required)
+   ├─ DataControl / Toolbar (when required; ordinary Page Mode Switch optional)
    └─ DataDisplay / WorkSurface
 ```
 
-对于标准数据页，Data Control 可以与 Data Display 组合成同一 Surface，例如 LIST 的 List Toolbar + DataTable；这种组合不改变 Page Mode Switch 的 Owner。
+对于标准数据页，Data Control 可以与 Data Display 组合成同一 Surface，例如 LIST 的 List Toolbar + DataTable。Container 只传递页面根状态，不复制入口；实际物理位置由当前 Page Mode 的文字合同确定。
 
 Container 负责：
 
@@ -42,8 +42,8 @@ Container 负责：
 | --- | --- | --- |
 | Standard section gap | `space.3` | 12px |
 | Compact section gap | `space.2` | 8px |
-| Primary text | `color.neutral.fg.4` | #282722 |
-| Canvas subtle background | `color.neutral.bg.3` | #F2F2EF |
+| Primary text | `color.neutral.fg.4` | #1F1E1A |
+| Canvas subtle background | `color.neutral.bg.3` | #F5F4F1 |
 | Body | `font.size.14 / line.height.20` | 14 / 20px |
 
 Surface、Sidebar、Card Grid、Board Lane、Calendar、Drawer 等专用几何由对应 Owner 持有。
@@ -66,21 +66,22 @@ LIST / CARD / SPLIT / BOARD / CALENDAR
 PageState.pageMode
 ```
 
-唯一入口：
+按页面结构分配唯一入口：
 
 ```text
-ContextArea
-└─ Right
-   ├─ Page Actions
-   └─ Page Mode Switch (optional)
+LIST / CARD / BOARD / CALENDAR
+→ DataControl / Toolbar / Body Right
+
+SPLIT
+→ Left Locator / Search-Control Row / Right
 ```
 
 规则：
 
 - Page Mode Switch 仅在当前 Page Type 开放两个及以上模式时渲染；
-- LIST / CARD / SPLIT / BOARD / CALENDAR 下入口物理位置不变；
-- Container 不在 Surface 内建立 Page Mode Slot；
-- 不在 LIST Toolbar、CARD Toolbar、BOARD Toolbar、CALENDAR Toolbar 或 SPLIT Left/Right 复制；
+- 普通模式由对应 Data Control 承载；SPLIT 由左侧 Locator Control 承载；
+- Container 不建立第二个 Page Mode Slot；
+- 不在 PageHeader、Data Display 或 SPLIT Right Content 复制；
 - 任一页面同一时刻最多一组 Page Mode Switch。
 
 ---
@@ -90,27 +91,27 @@ ContextArea
 ```text
 pageMode = LIST
 → List Surface
-   ├─ QueryToolbar / 列设置
+   ├─ QueryToolbar / Page Mode? / 列设置
    └─ DataTable / Pagination
 
 pageMode = CARD
 → Card Surface
-   ├─ QueryToolbar / 卡片设置
+   ├─ QueryToolbar / Page Mode? / 卡片设置
    └─ Card Grid
 
 pageMode = SPLIT
 → Split Surface
-   ├─ Left Locator / Directory
+   ├─ Left Search-Control Row / Page Mode? / Locator / Directory
    └─ Right Tabs? / View Mode? / Presentation Settings? / Data Display
 
 pageMode = BOARD
 → Board Surface
-   ├─ QueryToolbar / 看板设置
+   ├─ QueryToolbar / Page Mode? / 看板设置
    └─ KanbanBoard
 
 pageMode = CALENDAR
 → Calendar Surface
-   ├─ QueryToolbar / 日历设置
+   ├─ QueryToolbar / Page Mode? / 日历设置
    └─ Calendar Presentation
 ```
 
@@ -124,7 +125,9 @@ Surface 内的 Settings 属于 Data Presentation，不改变 Page Mode。
 Split Surface
 ├─ Left Sidebar
 │  ├─ Locator Title / Header (optional)
-│  ├─ Directory Search (optional)
+│  ├─ Search-Control Row
+│  │  ├─ Directory Search (optional)
+│  │  └─ Page Mode Switch (optional)
 │  ├─ Locator / Directory
 │  └─ Directory Settings (optional)
 └─ Right Content
@@ -137,7 +140,7 @@ Split Surface
 明确：
 
 ```text
-Context Area Page Mode Switch
+Left Locator Search-Control Row Page Mode Switch
 → changes PageState.pageMode
 
 SPLIT Right View Mode
@@ -145,7 +148,7 @@ SPLIT Right View Mode
 → pageMode remains SPLIT
 ```
 
-SPLIT Left Sidebar 不持有 Page Mode。右侧没有 Tabs / View Mode / Settings 时，对应空容器全部收起，Data Display 直接上移。
+SPLIT Left Sidebar 只承载受控入口，不持有第二份 Page Mode 状态。右侧没有 Tabs / View Mode / Settings 时，对应空容器全部收起，Data Display 直接上移。
 
 ---
 
@@ -217,7 +220,7 @@ Loading / Empty / Error / No Permission / Partial Failure 应替换或覆盖受�
 
 - Standard section gap：`space.3 (12px)`；
 - Compact：`space.2 (8px)`；
-- Page Mode Switch 始终留在 Context Area 作用域；
+- Page Mode Switch 始终留在当前结构规定的控制作用域；
 - Surface 可以按各自 Owner 换行、减少列数或建立局部横向滚动；
 - Container 不通过 `scale()` / `zoom` 改变页面结构；
 - 最低支持 1024px，并验收浏览器 200% zoom。
@@ -226,8 +229,8 @@ Loading / Empty / Error / No Permission / Partial Failure 应替换或覆盖受�
 
 ## 11. 禁止事项
 
-- 禁止在 List / Card / Board / Calendar Toolbar 创建 Page Mode Slot；
-- 禁止在 SPLIT Left Sidebar / Right Content 创建 Page Mode Slot；
+- 禁止在 PageHeader 或 Data Display 创建 Page Mode Slot；
+- 禁止在 SPLIT Navigation Header / Right Content 创建 Page Mode Slot；
 - 禁止把 View Mode 提升为 Page Mode；
 - 禁止使用通用 View Settings 代替 Presentation-specific Settings；
 - 禁止消费 `--application-* / --ui-*`；
@@ -239,8 +242,9 @@ Loading / Empty / Error / No Permission / Partial Failure 应替换或覆盖受�
 ## 12. 验收
 
 - [ ] `pageType / pageMode` 使用 v2 正式字段；
-- [ ] Page Mode Switch（如有）仅在 Context Area；
-- [ ] 所有 Page Mode Surface 不复制 Page Mode；
+- [ ] 普通模式 Page Mode Switch（如有）仅在 Data Control 右侧；
+- [ ] SPLIT Page Mode Switch（如有）仅在左侧 Locator Search-Control Row；
+- [ ] PageHeader 与 Data Display 不复制 Page Mode；
 - [ ] SPLIT Right View Mode 只改变 Data Presentation；
 - [ ] 没有 `pageMode` 状态副本；
 - [ ] 主纵向 Scroll Owner 唯一；

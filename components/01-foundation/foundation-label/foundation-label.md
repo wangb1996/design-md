@@ -18,9 +18,9 @@ spec_version: v2.0.0-draft
 | Font | `font.family.default` | PingFang SC / Microsoft YaHei / Arial / sans-serif |
 | Body | `font.size.14 / line.height.20` | 14 / 20px |
 | Weight | `font.weight.medium` | 500 |
-| Text | `color.neutral.fg.4` | #282722 |
-| Disabled / secondary | `color.neutral.fg.2` | #878682 |
-| Required / error cue | `color.red.1` | #F23030 |
+| Text | `color.neutral.fg.4` | #1F1E1A |
+| Disabled / secondary | `color.neutral.fg.2` | #6E6C64 |
+| Required / error cue | `color.danger` | #D93025 |
 | Inline gap | `space.1` | 4px |
 
 ## 3. States / A11y

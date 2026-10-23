@@ -47,11 +47,11 @@ Top User Bar
 | Brand mock text | `font.size.14 / line.height.20` | 14 / 20px |
 | Brand mock weight | `font.weight.bold` | 700 |
 | Navigation background | `color.neutral.bg.2` | #FAFAF9 |
-| Text | `color.neutral.fg.4` | #282722 |
-| Muted | `color.neutral.fg.2` | #878682 |
-| Hover | `color.neutral.bg.3` | #F2F2EF |
-| Divider | `color.neutral.bg.5` | #DAD9D3 |
-| Focus | `color.blue.2` | #0071E3 |
+| Text | `color.neutral.fg.4` | #1F1E1A |
+| Muted | `color.neutral.fg.2` | #6E6C64 |
+| Hover | `color.neutral.bg.3` | #F5F4F1 |
+| Divider | `color.neutral.bg.5` | #DDDBD5 |
+| Focus | `color.primary` | #0071E3 |
 | Inline padding | `space.3` | 12px |
 | Column gap | `space.5` | 24px |
 | Action radius | `radius.16` | 16px |
@@ -92,7 +92,7 @@ Bottom divider             = 1px
 - Cluster 右对齐；
 - Trigger 使用 32×32px hit area；
 - Hover 使用中性色；
-- Focus-visible 使用 `color.blue.2 (#0071E3)`；
+- Focus-visible 使用 `color.primary (#0071E3)`；
 - Account Trigger 为 Avatar-only 时必须有可访问名称；
 - 无头像时保留正式 Avatar Fallback；
 - App Switch、Account Popover、其它冲突 Overlay 应采用互斥打开策略。

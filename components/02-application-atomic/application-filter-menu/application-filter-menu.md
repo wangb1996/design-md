@@ -104,7 +104,7 @@ Trigger / Menu 最终宽度由所在 Data Control 或调用方约束。
 - 本组件只表达一个筛选字段的选择，不拥有页面级 Query 事实；
 - Apply / Reset、跨字段组合和请求提交由上层 Module 持有；
 - 不承担 Business View、Page Mode 或 Sort 语义；
-- 不依赖 `color.blue.2` 等历史 Token ID；
+- 不依赖已删除的历史颜色 Token ID；
 - 不允许使用历史 alias 作为 Normative Token。
 
 ## 10. Accessibility

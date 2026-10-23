@@ -65,8 +65,8 @@ Body = font.size.14 (14px) / line.height.20 (20px)
 Gap = space.2 (8px)
 Radius = radius.12 (12px)
 Surface = color.neutral.bg.1 (#FFFFFF)
-Text = color.neutral.fg.4 (#282722)
-Focus = color.blue.2 (#0071E3)
+Text = color.neutral.fg.4 (#1F1E1A)
+Focus = color.primary (#0071E3)
 ```
 
 ### 3.1 组件局部几何
@@ -111,9 +111,9 @@ var(...) 作为 Normative MD 的唯一设计说明
 
 ```text
 Surface = color.neutral.bg.1 (#FFFFFF)
-Text = color.neutral.fg.4 (#282722)
-Border = color.neutral.bg.5 (#DAD9D3)
-Focus = color.blue.2 (#0071E3)
+Text = color.neutral.fg.4 (#1F1E1A)
+Border = color.neutral.bg.5 (#DDDBD5)
+Focus = color.primary (#0071E3)
 ```
 
 Derived CSS 只允许消费 `01-设计Token.css` 中当前真实存在的 `--ds-*` Foundation mirror，或者使用组件 Owner 已登记的局部字面值。
@@ -168,10 +168,10 @@ Foundation Token 只提供基础色值，不提供全局 `success / warning / da
 组件若需要语义映射，必须在自己的 MD 中明确登记，例如：
 
 ```text
-Primary / Focus = color.blue.2 (#0071E3)
-Success = color.green.1 (#1FC16B)
-Warning = color.orange.1 (#FF9E00)
-Danger = color.red.1 (#F23030)
+Primary / Focus = color.primary (#0071E3)
+Success = color.success (#0D8F50)
+Warning = color.warning (#E68A00)
+Danger = color.danger (#D93025)
 Surface = color.neutral.bg.1 (#FFFFFF)
 ```
 

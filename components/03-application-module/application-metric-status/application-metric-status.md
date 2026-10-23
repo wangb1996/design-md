@@ -26,13 +26,13 @@ spec_version: v2.0.0-draft
 | Body | `font.size.14 / line.height.20` | 14 / 20px |
 | Meta | `font.size.12 / line.height.16` | 12 / 16px |
 | Surface | `color.neutral.bg.1` | #FFFFFF |
-| Border | `color.neutral.bg.5` | #DAD9D3 |
-| Text | `color.neutral.fg.4` | #282722 |
-| Muted | `color.neutral.fg.2` | #878682 |
-| Success | `color.green.1` | #1FC16B |
-| Warning | `color.orange.1` | #FF9E00 |
-| Danger | `color.red.1` | #F23030 |
-| Info | `color.blue.1` | #0080FF |
+| Border | `color.neutral.bg.5` | #DDDBD5 |
+| Text | `color.neutral.fg.4` | #1F1E1A |
+| Muted | `color.neutral.fg.2` | #6E6C64 |
+| Success | `color.success` | #0D8F50 |
+| Warning | `color.warning` | #E68A00 |
+| Danger | `color.danger` | #D93025 |
+| Info | `color.info` | #0071E3 |
 | Padding | `space.4` | 16px |
 | Gap | `space.2` | 8px |
 | Radius | `radius.16` | 16px |

@@ -72,7 +72,7 @@ border-top     = 1px
 - AlertDialog 不持有业务风险判断、权限或实际提交；
 - 宽度属于组件 Owner，不提升为 Foundation Token；
 - Action Geometry 由 Foundation Button 持有；
-- 不依赖 `color.blue.2 / color.red.1` 等历史 Token ID；
+- 不依赖已删除的历史颜色 Token ID；
 - 不使用已删除的 `--ds-color-surface / text / border / overlay / danger` 等旧 alias。
 
 ## 6. 验收

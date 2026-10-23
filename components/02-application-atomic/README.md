@@ -56,8 +56,8 @@ line.height.20 (20px)
 space.3 (12px)
 radius.16 (16px)
 color.neutral.bg.1 (#FFFFFF)
-color.neutral.fg.4 (#282722)
-color.blue.2 (#0071E3)
+color.neutral.fg.4 (#1F1E1A)
+color.primary (#0071E3)
 ```
 
 组件高度、宽度、Icon 尺寸等由各 Atomic Owner 直接登记。

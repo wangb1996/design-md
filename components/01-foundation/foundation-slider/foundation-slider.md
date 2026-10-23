@@ -15,12 +15,12 @@ spec_version: v2.0.0-draft
 
 | 语义 | Foundation Token | Value |
 | --- | --- | --- |
-| Track | `color.neutral.bg.4` | #E7E6E2 |
-| Active range / focus | `color.blue.2` | #0071E3 |
+| Track | `color.neutral.bg.4` | #EAE9E5 |
+| Active range / focus | `color.primary` | #0071E3 |
 | Thumb Surface | `color.neutral.bg.1` | #FFFFFF |
-| Thumb Border | `color.neutral.bg.5` | #DAD9D3 |
-| Disabled | `color.neutral.fg.2` | #878682 |
-| Value text | `color.neutral.fg.4` | #282722 |
+| Thumb Border | `color.neutral.bg.5` | #DDDBD5 |
+| Disabled | `color.neutral.fg.2` | #6E6C64 |
+| Value text | `color.neutral.fg.4` | #1F1E1A |
 | Label / value gap | `space.2` | 8px |
 
 ## 3. Local Geometry

@@ -30,9 +30,9 @@ Body = font.size.14 (14px) / line.height.20 (20px)
 Padding = space.3 (12px)
 Radius = radius.16 (16px)
 Surface = color.neutral.bg.1 (#FFFFFF)
-Text = color.neutral.fg.4 (#282722)
-Primary / Focus = color.blue.2 (#0071E3)
-Danger = color.red.1 (#F23030)
+Text = color.neutral.fg.4 (#1F1E1A)
+Primary / Focus = color.primary (#0071E3)
+Danger = color.danger (#D93025)
 ```
 
 ## 2. 局部几何
@@ -74,12 +74,12 @@ v2 Foundation Token 不提供全局 `surface / text / accent / danger / success`
 
 ```text
 Surface = color.neutral.bg.1 (#FFFFFF)
-Text = color.neutral.fg.4 (#282722)
-Border = color.neutral.bg.5 (#DAD9D3)
-Primary / Focus = color.blue.2 (#0071E3)
-Success = color.green.1 (#1FC16B)
-Warning = color.orange.1 (#FF9E00)
-Danger = color.red.1 (#F23030)
+Text = color.neutral.fg.4 (#1F1E1A)
+Border = color.neutral.bg.5 (#DDDBD5)
+Primary / Focus = color.primary (#0071E3)
+Success = color.success (#0D8F50)
+Warning = color.warning (#E68A00)
+Danger = color.danger (#D93025)
 ```
 
 局部语义映射不创建第二套全局 Token。

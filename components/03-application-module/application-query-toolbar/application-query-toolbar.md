@@ -7,7 +7,7 @@ spec_version: v2.0.0-draft
 
 # 应用查询工具栏 / ApplicationQueryToolbar
 
-> Canvas 内 L3 Business View + L4 Data Control 的统一控制组件。Page Mode 不属于本组件。
+> Canvas 内 L3 Business View + L4 Data Control 的统一控制组件。Page Mode 状态不属于本组件；普通模式可由本组件右侧承载唯一的受控物理入口。
 
 ## 1. 标准结构
 
@@ -34,7 +34,7 @@ ApplicationQueryToolbar
 Result Summary → Search → Sort / Filters → More
 ```
 
-Page Mode Switch 固定由 `ApplicationPageHeader / Context Area` 持有，不进入本组件任一 Row 或 Action Slot。
+LIST / CARD / BOARD / CALENDAR 开放多个模式时，Page Mode Switch 位于 Row 2 Body Right Actions，并排在 Presentation Settings 之前。SPLIT 的根模式入口位于左侧 Locator Search-Control Row，不进入右侧本 Toolbar。
 
 ---
 
@@ -59,10 +59,10 @@ Applied Filter Feedback
 
 但设置状态仍由当前 Data Presentation Owner 持有。
 
-QueryToolbar 不拥有、也不提供以下物理插槽：
+QueryToolbar 不拥有以下状态或作用域：
 
 ```text
-Page Mode Switch
+Page Mode State（普通模式只接收并上报受控值）
 SPLIT Left Locator
 SPLIT Right View Mode（除非某个具体 Right Content Owner 明确组合本 Toolbar）
 Page Actions
@@ -78,9 +78,9 @@ Batch Actions
 | Font | `font.family.default` | PingFang SC / Microsoft YaHei / Arial / sans-serif |
 | Body | `font.size.14 / line.height.20` | 14 / 20px |
 | Meta | `font.size.12 / line.height.16` | 12 / 16px |
-| Text | `color.neutral.fg.4` | #282722 |
-| Secondary | `color.neutral.fg.3` | #53534E |
-| Muted | `color.neutral.fg.2` | #878682 |
+| Text | `color.neutral.fg.4` | #1F1E1A |
+| Secondary | `color.neutral.fg.3` | #4D4B45 |
+| Muted | `color.neutral.fg.2` | #6E6C64 |
 | Surface | `color.neutral.bg.1` | #FFFFFF |
 | Subtle / Hover | `color.neutral.bg.3` | #F5F4F1 |
 | Border / Divider | `color.neutral.bg.5` | #DDDBD5 |
@@ -127,11 +127,13 @@ Row 1 只有存在 Business View Tabs 或真实 Header Actions 时渲染；没�
 
 ### Search
 
-- 默认 Enter 或明确 Search 动作提交；
+- 默认使用 `inline-submit`：可输入搜索框通过 Enter 或明确 Search 动作提交；
 - 不默认逐字实时请求；
 - Clear 有明确重置行为；
 - Search 位于 Result Summary 之后、主要 Filter 之前；
 - SearchField 的尺寸、12px 圆角及 Primary Border + 低强度 Focus Ring 由 SearchField Owner 持有。
+
+需要在一次提交中组合关键词与多项条件时，可选择 `query-dialog`：Toolbar 显示只读搜索入口，入口展示当前已应用关键词或提示文案；点击、Enter 或 Space 打开居中综合查询弹窗。弹窗内编辑草稿关键词与条件，Apply 或弹窗内 Enter 才提交，Cancel 关闭且不改变已应用条件，Clear 同步清空关键词、条件、反馈标签、页码与结果集。两种模式必须由页面合同明确选择，不能在同一搜索入口混用。
 
 ### Sort / Filters / More
 
@@ -164,6 +166,8 @@ CALENDAR  → 日历设置
 ```
 
 Page Mode Switch 修改 PageState.pageMode；它与 Presentation Settings 状态隔离，Page Header 不承载该切换。
+
+模式入口使用单个紧凑下拉触发器：高度 32px、圆角 12px，显示当前模式的可理解名称与下拉指示；展开后只列出当前页面实际开放的模式，当前项同时显示勾选与 selected/current 语义。顺序固定为 LIST、CARD、SPLIT、BOARD、CALENDAR 中的实际子集。不得临时改成横排分段按钮，也不得只用图标隐藏当前模式名称。
 
 ### SPLIT
 
@@ -276,16 +280,16 @@ PageState.pageMode
 
 ## 15. 当前应用组件组合补充（规范展示应用校准）
 
-Enterprise Toolbar 按 Row 1 Business View line Tabs / local actions、约 12px block gap、Row 2 Summary → Search → Filters / Sort 与右侧 View Mode Dropdown → 独立 Settings Dropdown 组合。Business View 使用无盒状背景的 line Tabs；Mode Switch 使用 Dropdown 单选项而非横排 segmented buttons。Row 3 仅在存在 Applied Filters 时出现。不同控制分别映射 `businessView`、`pageMode`、`dataPresentation`、`presentationSettingsByType`，不得共用状态。以上为组件装配合同，不将业务数据或外部实现路径写为生成依赖。
+Enterprise Toolbar 按 Row 1 Business View line Tabs / local actions、约 12px block gap、Row 2 Summary → Search → Filters / Sort 与右侧 Page Mode Dropdown → 独立 Settings Dropdown 组合。Business View 使用无盒状背景的 line Tabs；Mode Switch 使用 Dropdown 单选项而非横排 segmented buttons。Row 3 仅在存在 Applied Filters 时出现。不同控制分别映射 `businessView`、`pageMode`、`dataPresentation`、`presentationSettingsByType`，不得共用状态。以上为文字装配合同，不将业务数据或外部实现路径写为生成依赖。
 
 ---
 
 ## 台账项目已验证的 Query Search / Filter 交互合同（2026-10）
 
-- Search 默认采用 **只读搜索触发器 → 综合查询 Dialog → Apply**，而非在工具栏每次输入字符就过滤台账。只读 Trigger 点击、Enter 都打开查询弹窗；显示当前已应用关键词，支持 Clear。
+- 台账可明确选择 `query-dialog` 搜索模式：**只读搜索入口 → 综合查询 Dialog → Apply**，而非在工具栏每次输入字符就过滤。只读入口点击、Enter 或 Space 打开查询弹窗；显示当前已应用关键词，支持 Clear。未选择该模式时继续使用 `inline-submit`。
 - 综合查询 Dialog 分离编辑中 `draftKeyword / draftFilters` 与 `appliedKeyword / appliedFilters`；打开时从 applied 初始化 draft，Enter 或 Apply 提交、Cancel 关闭不保存草稿，清空已应用条件需同步刷新当前结果。
-- 第一行保持 Business View line Tabs 和 local actions；与第二行 Query Body 保持约 12px block gap。第二行顺序：Result Summary、Search Trigger、已配置的 Custom Filters / More Filters、Sort / 其它动作、右侧 View Mode Dropdown 和单独的 Presentation Settings；Feedback 仅条件存在时出现。
-- 快捷 `ApplicationFilterMenu` Trigger 固定显示字段名称，不以选项值取代字段名；字段配置 `ApplicationCustomFilterMenu` 支持自定义启用（当前样例最多 4 个）。More / Advanced Filters 不用单字段快捷菜单冒充复杂组合面板。
+- 第一行保持 Business View line Tabs 和 local actions；与第二行 Query Body 保持约 12px block gap。第二行顺序：Result Summary、Search Trigger、已配置的 Custom Filters / More Filters、Sort / 其它动作、右侧 Page Mode Dropdown 和单独的 Presentation Settings；Feedback 仅条件存在时出现。SPLIT 例外：根 Page Mode 位于左侧 Locator Search-Control Row，右侧若提供模式切换，只能是独立的 Data Presentation View Mode。
+- 快捷筛选 Trigger 固定显示字段名称，不以选项值取代字段名；自定义筛选配置入口允许启用最多 4 个当前页面已登记字段。More / Advanced Filters 不用单字段快捷菜单冒充复杂组合面板。筛选入口统一采用 32px 高、12px 圆角、字段名 + 下拉指示；已选项在菜单中用勾选和状态文字表达。
 - Applied Filter Feedback 使用可移除条件标签，单条移除 / Clear All 必须同步 applied 状态、字段 Trigger、统计、分页以及结果集。搜索触发器、弹窗、筛选菜单各自维护焦点与关闭恢复。
 - SPLIT 左侧 Locator Search 不属于右侧此全局 QueryToolbar，左侧筛选仅作用左侧导航；右侧 Search / Filter 仅作用当前业务结果。
 - 视觉校准参考 `references/visual-assets/standards-showcase/query-toolbar-more-filters.png`；生成时对照搜索入口、Dropdown、筛选反馈及两行间距验收。

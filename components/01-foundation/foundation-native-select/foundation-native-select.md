@@ -37,5 +37,5 @@ spec_version: v2.0.0-draft
 
 - NativeSelect 不持有业务选项加载、权限、筛选或提交逻辑；
 - 需要完全受控的自定义展开层时使用 Foundation Select，而不是覆盖原生菜单；
-- 不依赖 `color.blue.2 / color.red.1` 等历史 Token ID；
+- 不依赖已删除的历史颜色 Token ID；
 - 禁止使用已删除的语义 alias。

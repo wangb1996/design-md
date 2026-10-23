@@ -60,7 +60,7 @@ Previous / Next 在紧凑宽度下可以隐藏可见文字但保留方向 Icon �
 
 - Pagination 不持有 total、pageSize、数据请求或 URL 同步策略；
 - `ListTablePagination` 可以在此基础上增加结果摘要与 pageSize 语义；
-- 不依赖 `color.blue.2` 等历史 Token ID；
+- 不依赖已删除的历史颜色 Token ID；
 - Pagination 不覆盖 Foundation Button 的 Radius / Focus / Hover。
 
 ## 6. 验收

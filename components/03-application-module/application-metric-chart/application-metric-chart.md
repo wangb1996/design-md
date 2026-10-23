@@ -73,11 +73,11 @@ ChartMetricCard
 | --- | --- | --- |
 | Metric value | `font.size.24 / line.height.32` | 24 / 32px |
 | Label / Detail | `font.size.12 / line.height.16` | 12 / 16px |
-| Primary text | `color.neutral.fg.4` | #282722 |
-| Muted | `color.neutral.fg.2` | #878682 |
+| Primary text | `color.neutral.fg.4` | #1F1E1A |
+| Muted | `color.neutral.fg.2` | #6E6C64 |
 | Card Surface | `color.neutral.bg.1` | #FFFFFF |
-| Border | `color.neutral.bg.5` | #DAD9D3 |
-| Chart / Icon accent | `color.blue.2` | #0071E3 |
+| Border | `color.neutral.bg.5` | #DDDBD5 |
+| Chart / Icon accent | `color.primary` | #0071E3 |
 | Trigger gap | `space.3` | 12px |
 | Chart content gap | `space.4` | 16px |
 | Summary gap | `space.1` | 4px |
@@ -86,7 +86,7 @@ ChartMetricCard
 | Icon radius | `radius.12` | 12px |
 | Card radius | `radius.16` | 16px |
 
-Icon Background = `color.blue.2 (#0071E3)` 的 10% 本地透明混合；Trend Area = 同色 12% 混合。它们属于本组件局部组合，不创建新全局 Token。
+Icon Background = `color.primary (#0071E3)` 的 10% 本地透明混合；Trend Area = 同色 12% 混合。它们属于本组件局部组合，不创建新全局 Token。
 
 ## 6. Local Geometry
 
@@ -110,7 +110,7 @@ Icon Background = `color.blue.2 (#0071E3)` 的 10% 本地透明混合；Trend Ar
 - 默认只读、`cursor: default`；
 - 仅配置真实 `onSelect` 时成为一个选择目标；
 - Trend Chart 本身没有第二套独立点击/筛选；
-- 可交互时 Focus-visible 使用 2px `color.blue.2 (#0071E3)`；
+- 可交互时 Focus-visible 使用 2px `color.primary (#0071E3)`；
 - 不通过 Hover 暗示不存在的业务操作。
 
 ## 8. Responsive

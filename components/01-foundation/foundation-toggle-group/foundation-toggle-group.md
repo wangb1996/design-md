@@ -14,8 +14,8 @@ spec_version: v2.0.0-draft
 ## Foundation Token 映射
 
 - Group gap：`space.1 (4px)`；
-- Divider / Border：`color.neutral.bg.5 (#DAD9D3)`；
-- Selected / Focus：`color.blue.2 (#0071E3)`；
+- Divider / Border：`color.neutral.bg.5 (#DDDBD5)`；
+- Selected / Focus：`color.primary (#0071E3)`；
 - Font：`font.family.default`。
 
 子项字体、Padding、Radius、Hover 等由 `foundation-toggle` 持有。

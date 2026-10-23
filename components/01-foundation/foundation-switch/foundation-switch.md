@@ -44,5 +44,5 @@ thumb size = 14 × 14px
 
 - Switch 不持有自动保存、失败回滚、权限或业务副作用；
 - 若切换会触发高风险动作，应由上层业务增加确认，而不是改变基础 Switch 语义；
-- 不依赖 `color.blue.2` 等历史 Token ID；
+- 不依赖已删除的历史颜色 Token ID；
 - 禁止使用已删除的语义 alias。

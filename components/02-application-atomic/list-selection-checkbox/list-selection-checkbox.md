@@ -26,11 +26,11 @@ spec_version: v2.0.0-draft
 | 语义 | Foundation Token | Value |
 | --- | --- | --- |
 | Surface | `color.neutral.bg.1` | #FFFFFF |
-| Subtle / hover | `color.neutral.bg.3` | #F2F2EF |
-| Border | `color.neutral.bg.5` | #DAD9D3 |
-| Text / glyph | `color.neutral.fg.4` | #282722 |
-| Muted | `color.neutral.fg.2` | #878682 |
-| Checked / Focus | `color.blue.2` | #0071E3 |
+| Subtle / hover | `color.neutral.bg.3` | #F5F4F1 |
+| Border | `color.neutral.bg.5` | #DDDBD5 |
+| Text / glyph | `color.neutral.fg.4` | #1F1E1A |
+| Muted | `color.neutral.fg.2` | #6E6C64 |
+| Checked / Focus | `color.primary` | #0071E3 |
 | Radius | `radius.4` | 4px |
 | Adjacent gap | `space.2` | 8px |
 
@@ -53,7 +53,7 @@ Checkbox 的最终 control size 属于组件局部几何；当前规范未在 Fo
 ## 6. 验收
 
 - [ ] Radius 使用 `radius.4 (4px)`；
-- [ ] Checked / Focus 使用 `color.blue.2 (#0071E3)`；
-- [ ] Border 使用 `color.neutral.bg.5 (#DAD9D3)`；
+- [ ] Checked / Focus 使用 `color.primary (#0071E3)`；
+- [ ] Border 使用 `color.neutral.bg.5 (#DDDBD5)`；
 - [ ] Checkbox 操作不触发行详情；
 - [ ] 不依赖外部源码或历史 Token alias。

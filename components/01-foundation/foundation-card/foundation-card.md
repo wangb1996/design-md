@@ -17,9 +17,9 @@ spec_version: v2.0.0-draft
 | --- | --- | --- |
 | Font | `font.family.default` | default |
 | Surface | `color.neutral.bg.1` | #FFFFFF |
-| Text | `color.neutral.fg.4` | #282722 |
-| Description | `color.neutral.fg.2` | #878682 |
-| Border | `color.neutral.bg.5` | #DAD9D3 |
+| Text | `color.neutral.fg.4` | #1F1E1A |
+| Description | `color.neutral.fg.2` | #6E6C64 |
+| Border | `color.neutral.bg.5` | #DDDBD5 |
 | Default density | `space.4` | 16px |
 | Small density | `space.3` | 12px |
 | Radius | `radius.16` | 16px |

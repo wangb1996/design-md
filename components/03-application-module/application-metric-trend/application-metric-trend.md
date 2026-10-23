@@ -26,12 +26,12 @@ spec_version: v2.0.0-draft
 | Label / body | `font.size.14 / line.height.20` | 14 / 20px |
 | Meta | `font.size.12 / line.height.16` | 12 / 16px |
 | Surface | `color.neutral.bg.1` | #FFFFFF |
-| Border | `color.neutral.bg.5` | #DAD9D3 |
-| Text | `color.neutral.fg.4` | #282722 |
-| Trend neutral text | `color.neutral.fg.3` | #53534E |
-| Muted | `color.neutral.fg.2` | #878682 |
-| Optional positive tone | `color.green.1` | #1FC16B |
-| Optional negative tone | `color.red.1` | #F23030 |
+| Border | `color.neutral.bg.5` | #DDDBD5 |
+| Text | `color.neutral.fg.4` | #1F1E1A |
+| Trend neutral text | `color.neutral.fg.3` | #4D4B45 |
+| Muted | `color.neutral.fg.2` | #6E6C64 |
+| Optional positive tone | `color.success` | #0D8F50 |
+| Optional negative tone | `color.danger` | #D93025 |
 | Gap | `space.2` | 8px |
 | Padding | `space.4` | 16px |
 | Radius | `radius.16` | 16px |

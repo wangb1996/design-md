@@ -180,7 +180,7 @@ Foundation Token
 
 ```text
 SearchField horizontal padding = space.3 (12px)
-Card radius = radius.12 (12px)
+Card radius = radius.16 (16px)
 Body text = font.size.14 (14px) / line.height.20 (20px)
 Primary focus color = color.primary (#0071E3)
 ```

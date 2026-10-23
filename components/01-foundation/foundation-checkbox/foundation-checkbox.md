@@ -45,5 +45,5 @@ control size = 16 × 16px
 
 - Checkbox 不持有列表 selection、批量动作或业务权限；
 - `ListSelectionCheckbox` 负责业务列表选择语义，但继续复用本基础状态模型；
-- 不依赖 `color.blue.2 / color.red.1` 等历史 Token ID；
+- 不依赖已删除的历史颜色 Token ID；
 - 禁止使用已删除的语义 alias。

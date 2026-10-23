@@ -15,7 +15,7 @@ spec_version: v2.0.0-draft
 
 | 语义 | Foundation Token | Value |
 | --- | --- | --- |
-| Divider | `color.neutral.bg.5` | #DAD9D3 |
+| Divider | `color.neutral.bg.5` | #DDDBD5 |
 
 ## 3. Local Geometry / A11y
 

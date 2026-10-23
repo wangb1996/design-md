@@ -15,12 +15,12 @@ spec_version: v2.0.0-draft
 
 | 语义 | Foundation Token | Value |
 | --- | --- | --- |
-| Text | `color.neutral.fg.4` | #282722 |
-| Secondary | `color.neutral.fg.2` | #878682 |
+| Text | `color.neutral.fg.4` | #1F1E1A |
+| Secondary | `color.neutral.fg.2` | #6E6C64 |
 | Control Surface | `color.neutral.bg.1` | #FFFFFF |
-| Border | `color.neutral.bg.5` | #DAD9D3 |
-| Hover | `color.neutral.bg.3` | #F2F2EF |
-| Focus | `color.blue.2` | #0071E3 |
+| Border | `color.neutral.bg.5` | #DDDBD5 |
+| Hover | `color.neutral.bg.3` | #F5F4F1 |
+| Focus | `color.primary` | #0071E3 |
 | Slide gap | `space.3` | 12px |
 | Control radius | `radius.16` | 16px |
 

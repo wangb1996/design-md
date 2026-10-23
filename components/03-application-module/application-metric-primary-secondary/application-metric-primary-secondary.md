@@ -26,11 +26,11 @@ spec_version: v2.0.0-draft
 | Label / body | `font.size.14 / line.height.20` | 14 / 20px |
 | Meta | `font.size.12 / line.height.16` | 12 / 16px |
 | Surface | `color.neutral.bg.1` | #FFFFFF |
-| Border | `color.neutral.bg.5` | #DAD9D3 |
-| Primary text | `color.neutral.fg.4` | #282722 |
-| Secondary text | `color.neutral.fg.3` | #53534E |
-| Muted | `color.neutral.fg.2` | #878682 |
-| Accent / Focus | `color.blue.2` | #0071E3 |
+| Border | `color.neutral.bg.5` | #DDDBD5 |
+| Primary text | `color.neutral.fg.4` | #1F1E1A |
+| Secondary text | `color.neutral.fg.3` | #4D4B45 |
+| Muted | `color.neutral.fg.2` | #6E6C64 |
+| Accent / Focus | `color.primary` | #0071E3 |
 | Section gap | `space.3` | 12px |
 | Internal gap | `space.2` | 8px |
 | Padding | `space.4` | 16px |

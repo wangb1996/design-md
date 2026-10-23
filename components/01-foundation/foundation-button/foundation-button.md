@@ -87,7 +87,7 @@ default / hover / active / focus-visible / disabled / aria-expanded / aria-inval
 - Foundation Button 不持有业务权限、业务路由或数据状态；
 - 页面不得复制第二套 Button Radius / Hover / Focus；
 - `SystemButton` 可以把这些基础 Variant 映射为应用动作意图，但不能回写 Foundation Geometry；
-- 不依赖 `color.blue.2 / color.red.1` 等历史 Token ID；
+- 不依赖已删除的历史颜色 Token ID；
 - 不使用外部框架默认值补齐未登记 Geometry。
 
 ## 7. 验收

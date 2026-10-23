@@ -19,14 +19,14 @@ spec_version: v2.0.0-draft
 | Body | `font.size.14 / line.height.20` | 14 / 20px |
 | Meta | `font.size.12 / line.height.16` | 12 / 16px |
 | Surface | `color.neutral.bg.1` | #FFFFFF |
-| Text | `color.neutral.fg.4` | #282722 |
-| Secondary / axis | `color.neutral.fg.2` | #878682 |
-| Grid / border | `color.neutral.bg.5` | #DAD9D3 |
+| Text | `color.neutral.fg.4` | #1F1E1A |
+| Secondary / axis | `color.neutral.fg.2` | #6E6C64 |
+| Grid / border | `color.neutral.bg.5` | #DDDBD5 |
 | Container radius | `radius.16` | 16px |
 
 ## 3. Chart Color Ownership
 
-`color.blue.1 / blue.2 / green.1 / orange.1 / red.1` 只是可供 Chart Owner 使用的基础色值，**不在 Foundation Token 层定义 Series 1/2/3、Success Series、Category Palette 等映射**。
+`color.primary / color.info / color.success / color.warning / color.danger` 是 Chart Owner 可引用的正式基础色值，**不在 Foundation Token 层定义 Series 1/2/3、Success Series、Category Palette 等映射**。
 
 每个正式图表必须由所属组件 / 页面明确登记：
 

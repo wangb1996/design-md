@@ -16,8 +16,8 @@ spec_version: v2.0.0-draft
 ButtonGroup 本身仅使用组合间距与边界：
 
 - Group gap：`space.1 (4px)`；
-- Divider/Border：`color.neutral.bg.5 (#DAD9D3)`；
-- Focus：`color.blue.2 (#0071E3)`；
+- Divider/Border：`color.neutral.bg.5 (#DDDBD5)`；
+- Focus：`color.primary (#0071E3)`；
 - Font：`font.family.default`。
 
 子按钮的字体、Padding、Radius、Primary/Danger 等全部由 `foundation-button` 持有，不在 ButtonGroup 重复登记。

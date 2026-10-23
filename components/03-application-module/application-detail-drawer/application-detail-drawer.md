@@ -30,12 +30,12 @@ ApplicationDetailDrawer
 | Title | `font.size.16 / line.height.24` | 16 / 24px |
 | Meta | `font.size.12 / line.height.16` | 12 / 16px |
 | Surface | `color.neutral.bg.1` | #FFFFFF |
-| Subtle section | `color.neutral.bg.3` | #F2F2EF |
-| Primary text | `color.neutral.fg.4` | #282722 |
-| Secondary text | `color.neutral.fg.3` | #53534E |
-| Muted | `color.neutral.fg.2` | #878682 |
-| Border / Divider | `color.neutral.bg.5` | #DAD9D3 |
-| Focus / Primary action | `color.blue.2` | #0071E3 |
+| Subtle section | `color.neutral.bg.3` | #F5F4F1 |
+| Primary text | `color.neutral.fg.4` | #1F1E1A |
+| Secondary text | `color.neutral.fg.3` | #4D4B45 |
+| Muted | `color.neutral.fg.2` | #6E6C64 |
+| Border / Divider | `color.neutral.bg.5` | #DDDBD5 |
+| Focus / Primary action | `color.primary` | #0071E3 |
 | Content padding | `space.4` | 16px |
 | Compact padding | `space.3` | 12px |
 | Action gap | `space.2` | 8px |

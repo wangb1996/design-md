@@ -16,8 +16,7 @@ ApplicationFilterList 在同一 List Surface 中组合：
 ```text
 ApplicationQueryToolbar
 ApplicationRecordList
-Selection / Batch Action
-Pagination
+└─ Selection / Batch Action / Pagination
 ```
 
 它是业务列表页优先复用的标准组合能力，避免每个页面重新拼一套搜索、筛选和表格结构。
@@ -37,11 +36,11 @@ ApplicationFilterList / List Surface
 │  │  └─ Right  Host Body Actions (optional)
 │  └─ Row 3 / Feedback (conditional)
 ├─ Toolbar Footer / Supplemental Control (optional, exceptional)
-├─ ApplicationRecordList
-│  ├─ Batch Action Bar (selection > 0, optional)
-│  ├─ DataTable / Structured List
-│  └─ Row Actions
-└─ Pagination (optional)
+└─ ApplicationRecordList
+   ├─ Batch Action Bar (selection > 0, optional)
+   ├─ DataTable / Structured List
+   ├─ Row Actions
+   └─ Pagination (optional)
 ```
 
 默认优先 `queryToolbarProps` + RecordList。`toolbar / toolbarFooter` 属于受控扩展，不应绕过标准 QueryToolbar 创建第二套主查询栏。
@@ -88,7 +87,7 @@ Page Mode Switch
 
 - 不允许在右侧装载 Page Mode Switch；
 - 可以按 SPLIT Right Owner 装载 View Mode / Presentation Settings；
-- Page Mode Switch 仍位于 Left Navigation Header。
+- Page Mode Switch 仍位于 Left Locator Search-Control Row 右侧。
 
 ---
 
@@ -121,14 +120,14 @@ row actions (optional)
 | 语义 | Foundation Token | Value |
 | --- | --- | --- |
 | Surface | `color.neutral.bg.1` | #FFFFFF |
-| Border | `color.neutral.bg.5` | #DAD9D3 |
-| Text | `color.neutral.fg.4` | #282722 |
+| Border | `color.neutral.bg.5` | #DDDBD5 |
+| Text | `color.neutral.fg.4` | #1F1E1A |
 | Standard section gap | `space.3` | 12px |
 | Compact gap | `space.2` | 8px |
 | Container radius | `radius.16` | 16px |
 | Body | `font.size.14 / line.height.20` | 14 / 20px |
 
-QueryToolbar、RecordList、Pagination、Checkbox、Batch Action 的内部几何由各自 Owner 持有。
+QueryToolbar、RecordList、Checkbox、Batch Action 的内部几何由各自 Owner 持有；Pagination 作为 RecordList 的内部可选插槽，由 RecordList 统一承载。
 
 ---
 

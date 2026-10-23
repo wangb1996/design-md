@@ -25,14 +25,14 @@ spec_version: v2.0.0-draft
 | Font | `font.family.default` | PingFang SC / Microsoft YaHei / Arial / sans-serif |
 | Module name | `font.size.16 / line.height.20` | 16 / 20px |
 | Menu item | `font.size.14 / line.height.20` | 14 / 20px |
-| Text | `color.neutral.fg.4` | #282722 |
-| Secondary | `color.neutral.fg.3` | #53534E |
-| Muted | `color.neutral.fg.2` | #878682 |
+| Text | `color.neutral.fg.4` | #1F1E1A |
+| Secondary | `color.neutral.fg.3` | #4D4B45 |
+| Muted | `color.neutral.fg.2` | #6E6C64 |
 | Navigation background | `color.neutral.bg.2` | #FAFAF9 |
 | Panel surface | `color.neutral.bg.1` | #FFFFFF |
-| Hover / selected surface | `color.neutral.bg.3` | #F2F2EF |
-| Border | `color.neutral.bg.5` | #DAD9D3 |
-| Active / Focus | `color.blue.2` | #0071E3 |
+| Hover / selected surface | `color.neutral.bg.3` | #F5F4F1 |
+| Border | `color.neutral.bg.5` | #DDDBD5 |
+| Active / Focus | `color.primary` | #0071E3 |
 | Internal gap | `space.2` | 8px |
 | Panel padding | `space.3` | 12px |
 | Trigger / item radius | `radius.12` | 12px |
