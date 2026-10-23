@@ -261,6 +261,17 @@ Input / Selection 类控件：
 
 ---
 
+## 9A. 全局新建操作载体 / Create Dialog Contract
+
+- 所有业务“新建 / 新增 / 创建”记录、对象、任务、合同等操作，统一以**视口水平和垂直居中的模态 Dialog**承载，不使用 Drawer、Popover 或独立新建页替代。
+- 标准目标宽度为 **680–1280px**，由字段复杂度与组件 Owner 确定具体值；标准目标高度为 **480px–80vh**。
+- 为满足 1024×576 和 200% zoom，在可用视口不足时可缩小至安全可用区域，不强制最小宽高导致裁切；禁止整窗 CSS scale / zoom。
+- Header、Body、Footer 分区明确，Body 独立滚动，主要操作按钮持续可见；具备关闭、取消、提交、验证错误、加载、焦点陷阱与焦点回归。
+- 本条只约束**新建操作**；详情 Drawer、编辑流程以及非新建确认提示保持各自 Owner 的独立合同。
+- 具体实现以 `components/01-foundation/foundation-dialog/foundation-dialog.md` 和 `components/03-application-module/application-form-dialog/application-form-dialog.md` 为准。
+
+---
+
 ## 10. Markdown 可生成合同
 
 每个可生成 Component / Shell / Layout / Page Type 文档，在自身作用域内至少回答：
