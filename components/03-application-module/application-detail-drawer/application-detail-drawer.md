@@ -44,7 +44,7 @@ ApplicationDetailDrawer
 ## 3. Local Geometry
 
 ```text
-standard width = 680px
+design width = 960–1280px
 height         = 100% available viewport height
 edge-attached  = right
 border-radius  = 0px
@@ -53,12 +53,13 @@ content        = independent vertical scroll owner
 bottom actions = fixed within drawer when actions exist
 ```
 
-680px 是 ApplicationDetailDrawer Owner 的局部宽度，不进入 Foundation Token。
+960–1280px 是 ApplicationDetailDrawer Owner 的业务设计宽度范围，不进入 Foundation Token。
 
 实际宽度必须满足：
 
 ```text
-actual width <= viewport width - 2 × viewport gutter
+actual width <= min(chosen design width, viewport width - 64px) (desktop)
+compact: preserve safe viewport gutter
 ```
 
 Standard viewport gutter = 16px；Compact = 8px。
@@ -119,10 +120,21 @@ Drawer 本身不得修改来源页 Page Mode。
 
 ## 10. 验收
 
-- [ ] Width = 680px，并受 viewport gutter 限制；
+- [ ] Width chosen within 960–1280px on sufficient desktop viewport; otherwise adapt to safe viewport width；
 - [ ] Height = full-height；
 - [ ] Radius = 0px；
 - [ ] Header / Footer 固定时 Content 是独立 Scroll Owner；
 - [ ] 无动作时 Footer 不占位；
 - [ ] 关闭后来源状态与焦点可恢复；
 - [ ] 1024×576 / 200% zoom 可访问。
+
+---
+
+## 详情抽屉宽度修订（2026-10）
+
+- 业务详情抽屉采用右侧附着、全视口可用高度的 Drawer；**桌面设计宽度范围为 960–1280px**，由对象信息复杂度、变体及业务 Owner 选择具体宽度；不得继续使用旧版 680px 作为默认生成宽度。
+- 响应式实际宽度必须受 `max-width: calc(100vw - 64px)` 或等价视口安全约束限制；当 viewport 不足以满足 960px 时优先保证内容可访问，不强行导致溢出。保持独立滚动、全高与 0px radius。
+- 采用项目 `ApplicationDetailDrawer` 的结构变体：标准 Head / Body / conditional Footer；对 `supervision-approval` + `headerMode='actions-only'`，操作栏浮于右上，Body 可覆盖全容器行区域，不要强制插入重复标题栏。详情字段、事实摘要与业务 Tabs 属于同一详情 Body。
+- 项目当前组件以 `--application-drawer-width` 配合 viewport max-width 控制尺寸；本规范保留 **960–1280px 的业务设计宽度合同**，不要求生成器直接消费项目 CSS 变量，也不把变量转为 Foundation Token。
+- 新建操作继续使用居中 Dialog（680–1280px），不可与右侧详情 Drawer 混淆。
+
