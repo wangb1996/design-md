@@ -14,7 +14,7 @@
 
 - 本仓库 Normative Markdown 是唯一生成事实源；
 - 不要求访问外部源码、外部仓库、设计稿、Catalog、Registry 或测试文件；
-- 不允许通过 Ant Design / Material / Bootstrap / Tailwind / shadcn / 外部 Icon Library 或“常见后台经验”补齐缺口；
+- 不允许通过 Ant Design / Material / Bootstrap / Tailwind / shadcn 或“常见后台经验”补齐缺口；图标统一按第 13 节从 Lucide 官方图标库获取；
 - CSS / HTML / React / Vue 是生成输出，不作为本规范包的并行事实源维护；
 - 外部项目只允许由规范维护者用于校准设计事实，不能成为页面生成器运行时依赖；
 - 规范无法回答生成必需问题时登记 Spec Gap，不猜测。
@@ -333,13 +333,12 @@ outputFormat
 
 ## 13. Icon / Asset
 
-所有生成必需 Icon / Asset 必须满足至少一项：
-
-1. 仓库内资产文件；
-2. 全局 Registry / Owner-local 文档提供 deterministic SVG Geometry；
-3. Foundation Token + Owner-local Geometry 足以确定性生成。
-
-禁止 Emoji、字体字符临时代替正式 Icon，禁止只写外部 Icon Library 名称。
+- **唯一功能图标来源：** [Lucide 官方图标目录](https://lucide.dev/icons)。所有生成过程中用到的功能、导航、状态与动作 Icon 必须选择官方存在的图标并使用其官方 SVG 路径；禁止自行手绘另一套图标。
+- **统一样式：** `viewBox="0 0 24 24"`、`fill="none"`、`stroke="currentColor"`、`stroke-width="2"`、`stroke-linecap="round"`、`stroke-linejoin="round"`。实际渲染尺寸由 Component Owner 指定。
+- **离线可生成：** 从 Lucide 获取的图标应在生成结果中使用内联 SVG，或由仓库维护经过版本确认的官方 SVG 快照；不得依赖运行时在线 CDN。已缓存且确认为官方版本的 SVG 可离线复用。
+- 原 `06-基础通用规范/05-图标与视觉资产/图标与视觉资产.md` 中的手工 SVG Registry 仅作历史语义对照；若几何与 Lucide 官方冲突，以 Lucide 官方几何为准。
+- 官方目录没有对应图标时，登记 Spec Gap，不得使用 Emoji、字体字符、私造 SVG 或其它图标库替代。
+- Logo、业务照片及插画不是功能 Icon，按其资产 Owner 处理。
 
 ---
 
@@ -407,5 +406,5 @@ v2 发布前，仅提供 design-md Normative Markdown，至少生成并验收：
 - [ ] Right View Mode / Presentation Settings 作用域正确；
 - [ ] State / Responsive / A11y / Acceptance 完整；
 - [ ] 不依赖 Derived CSS / HTML / framework mirror；
-- [ ] Icon / Asset 可确定性解析；
+- [ ] 所有功能 Icon 均来自 Lucide 官方目录，风格统一且离线渲染可用；
 - [ ] 可通过 Isolation Test。
