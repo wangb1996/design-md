@@ -9,7 +9,7 @@ spec_version: v2.0.0-draft
 
 ## 1. 定位
 
-用于新建或编辑记录的共享表单 Dialog。支持 small / large 两种受控宽度，以及 2 / 3 列 Schema 字段布局。
+用于新建或编辑记录的共享表单 Dialog。所有新建记录均强制使用居中模态弹窗；支持 small / large 两种业务宽度及 2 / 3 列 Schema 字段布局。
 
 ## 2. Props
 
@@ -52,11 +52,14 @@ small width = 720px
 small grid  = 2 columns
 large width = 960px
 large grid  = 3 columns
+create allowed width = 680–1280px
+create allowed height = 480px–80vh
+create position = centered in viewport
 ```
 
-720 / 960px 是 FormDialog 局部几何，不进入 Foundation Token。
+720 / 960px 是默认 FormDialog 局部几何，不进入 Foundation Token。其它新建表单可按字段复杂度选择 680–1280px 的宽度；高度不得超过 80vh，通常不低于 480px。
 
-实际宽度必须满足全局 Overlay viewport 约束；空间不足时优先减少列数，再限制宽度，不做整窗 scale。
+实际宽高必须满足全局 Overlay viewport 约束；小视口或 200% 缩放下允许低于 680×480 设计下限以保证完整可访问，优先减少列数，再限制宽度，不做整窗 scale。新建操作禁止改用右侧 Drawer / 独立页面 / Popover。
 
 ## 5. 交互
 
@@ -70,7 +73,7 @@ large grid  = 3 columns
 
 - 1024px 或 200% zoom 下 Dialog 宽度不超出有效 viewport；
 - 3 列无法满足字段最小可读宽度时降为 2 列或 1 列；
-- Header / Footer 不遮挡 Content；
+- 居中显示；Header / Footer 不遮挡 Content；
 - Content 需要时独立纵向滚动。
 
 ## 7. 禁止事项
