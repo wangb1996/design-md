@@ -65,7 +65,7 @@ Drawer
 
 ## 6. Boundary
 
-- `ApplicationDetailDrawer` 的 680px 是 Application Module Owner 的业务几何，不属于 Foundation Token；
+- `ApplicationDetailDrawer` 的业务宽度范围由 Application Module Owner 持有，不属于 Foundation Token；Foundation 不复制具体数值；
 - Drawer 不持有业务详情、保存、权限或来源恢复；
 - Dialog / Popover 的 20px Radius 不适用于 full-height Drawer；
 - 禁止使用已删除的语义 alias 作为正式合同。

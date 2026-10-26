@@ -37,5 +37,5 @@ Overlay scrim 由 `color.neutral.fg.4` 的透明混合派生，不建立 `overla
 ## 4. Boundary
 
 - Sheet 不持有业务数据、保存、权限或来源恢复；
-- Application Detail Drawer 的 680px 仍属于其 Module Owner，不能转成 Sheet/Foundation Token；
+- Application Detail Drawer 的业务宽度由其 Module Owner 持有，不能转成 Sheet/Foundation Token；Foundation 不复制具体数值；
 - 禁止使用已删除的 `--ds-color-surface / text / border / overlay / danger` 等旧 alias。

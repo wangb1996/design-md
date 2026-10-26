@@ -92,7 +92,7 @@ color.danger
 Module 局部几何直接登记，例如：
 
 ```text
-Drawer width = 680px
+Drawer business width = value or range registered by its Module Owner
 Toolbar control height = 32px
 Navigation row height = 48px
 Metric target height = 84px
