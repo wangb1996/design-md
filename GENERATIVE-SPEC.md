@@ -232,7 +232,9 @@ Timeline       → 时间轴设置
 
 ---
 
-## 8. SPLIT Contract
+## 8. LIST / SPLIT Contract
+
+LEDGER / LIST 的标准装配以 Figma `1979:2` 校准后的文字合同为准：52px 全宽 Context Area 后进入 12px Padding 的浅色内容区；有真实汇总时先放 64px 无框 Ledger Summary，再以 12px 间距进入一张 16px Radius、12px 内边距的连续白色 List Surface。Business View、Query、DataTable 与 Footer / Pagination 必须同处该 Surface。普通 LIST 的 Page Mode 入口在 QueryToolbar 右侧，不生成 Locator 或 Split Sidebar；2186px 画板宽度不是运行时固定宽度。
 
 ```text
 Context Area

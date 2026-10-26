@@ -234,7 +234,9 @@ Search 默认 Enter 或明确 Search 提交，不采用逐字请求。
 
 ---
 
-## 9. SPLIT
+## 9. LIST / SPLIT
+
+LEDGER / LIST 的规范展示结构来自 Figma `1979:2`：全宽 52px Context Area → 12px Padding 浅色内容区 → 64px 无框 Ledger Summary（有真实指标时）→ 12px 间距 → 单一 16px Radius、12px 内边距白色 List Surface。Business View、Query、DataTable、Footer / Pagination 均在同一 Surface；普通 LIST 的 Page Mode 入口位于 QueryToolbar 右侧，不生成 Locator 或 Split Sidebar。2186px 仅是视觉校准宽度。
 
 ```text
 Context Area

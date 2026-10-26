@@ -117,6 +117,27 @@ pageMode = CALENDAR
 
 Surface 内的 Settings 属于 Data Presentation，不改变 Page Mode。
 
+### LEDGER / LIST 标准装配
+
+Figma `1979:2` 固定以下普通台账列表层级：
+
+```text
+Content Canvas
+├─ Context Area / full width / 52px desktop reference
+└─ List Content / subtle background / 12px padding
+   ├─ Ledger Summary / 64px / unboxed (when meaningful)
+   ├─ 12px gap
+   └─ List Surface / white / 16px radius / 12px inner padding / min-height fills remainder
+      ├─ Business View + Query Toolbar
+      ├─ DataTable
+      └─ Result Footer + Pagination
+```
+
+- LIST Content 没有 Locator 或 Split Sidebar；
+- Summary 与 List Surface 使用同一 Result Scope，但 Summary 不受 Pagination 影响；
+- 如果没有可信 Ledger Metrics，Summary 整段收起，List Surface 上移，不保留 64px 空槽；
+- 画板 2186px 只用于比例校准，运行时使用可用内容宽度，禁止固定页面宽度或整体缩放。
+
 ---
 
 ## 5. SPLIT 特殊边界
@@ -275,6 +296,7 @@ Loading / Empty / Error / No Permission / Partial Failure 应替换或覆盖受�
 
 - [ ] `pageType / pageMode` 使用 v2 正式字段；
 - [ ] 普通模式 Page Mode Switch（如有）仅在 Data Control 右侧；
+- [ ] LEDGER / LIST 的 Context Area 横跨全宽，随后按 Ledger Summary（如有）→ 单一 List Surface 排列；
 - [ ] SPLIT Page Mode Switch（如有）仅在左侧 Locator Search-Control Row；
 - [ ] PageHeader 与 Data Display 不复制 Page Mode；
 - [ ] SPLIT Right View Mode 只改变 Data Presentation；

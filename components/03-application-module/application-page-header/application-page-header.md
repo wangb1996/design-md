@@ -7,7 +7,7 @@ spec_version: v2.0.0-draft
 
 # 页面上下文区 / ApplicationPageHeader
 
-> Canvas Context Area 的唯一组件 Owner。台账形态以 Figma `1973:17259` 的内容区 Header 为视觉校准来源；本 MD 是生成时唯一文字合同，不依赖项目代码或 Figma 在线可用性。
+> Canvas Context Area 的唯一组件 Owner。台账形态以 Figma LIST `1979:2` / Header `1979:4` 与 SPLIT `1973:17259` / Header `1973:17267` 为视觉校准来源；本 MD 是生成时唯一文字合同，不依赖项目代码或 Figma 在线可用性。
 
 ## 1. 职责与作用域
 
@@ -75,7 +75,7 @@ Bottom Divider
 
 ## 7. 强制生成与验收
 
-生成前按本文件核对台账 Header，并可用 Figma `1973:17259` 或仓库内已登记台账参考图做视觉复核。参考图仅用于校准，本 MD 是正式生成依据。
+生成前按本文件核对台账 Header，并可用 Figma LIST `1979:2`、SPLIT `1973:17259` 或仓库内已登记台账参考图做视觉复核。参考图仅用于校准，本 MD 是正式生成依据。
 
 - [ ] 台账上下文为标题 + 时间胶囊/刷新 + 主操作/More，且保留底部分割线。
 - [ ] `ledger` 的 Leading 是 inline：标题、12×12px 分隔符、时间与刷新横向同行，不把 default 的时钟装饰图标照搬。
@@ -86,5 +86,6 @@ Bottom Divider
 
 ## 8. 校准来源（不作为运行时依赖）
 
+- Figma `GAP平台 / 1979:2 / 内容区域-列表`，其中 Header 节点为 `1979:4`。
 - Figma `GAP平台 / 1973:17259 / 内容区域-分栏`，其中 Header 节点为 `1973:17267`。
 - 画板宽度 2186px 仅是设计校准尺寸，不是运行时固定宽度；实现必须在可用内容宽度内保持同一层级和动作归属。

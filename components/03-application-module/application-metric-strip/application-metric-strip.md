@@ -43,7 +43,7 @@ Metrics 不承担 Search / Filter / Pagination，也不默认承担导航。
 | variant | 使用位置 | 外观 |
 | --- | --- | --- |
 | `card-strip` | WORKBENCH 或需要独立卡片分组的页面 | 等高 Card，可有 16px Padding 与 16px Radius |
-| `ledger-summary` | LEDGER 当前结果汇总，尤其 SPLIT Right Content | 64px 紧凑无框条带；不得包成工作台数据卡片 |
+| `ledger-summary` | LEDGER 当前结果汇总；用于 LIST 全宽内容区或 SPLIT Right Content | 64px 紧凑无框条带；不得包成工作台数据卡片 |
 
 ---
 
@@ -107,14 +107,14 @@ ledger-summary item gap       = 12px
 
 ## 6. Layout
 
-- 单个 Metrics 区建议 4–6 项；Figma `1973:17376` 的 LEDGER SPLIT 标准示例为 4 项；
+- 单个 Metrics 区建议 4–6 项；Figma LIST `1979:29` 与 SPLIT `1973:17376` 的 LEDGER 标准示例均为 4 项；
 - `card-strip` 卡片等高；`ledger-summary` 各项按同一 64px 文本节奏顶对齐；
 - 数值精度、单位和更新时间口径一致；
 - 空间不足时换行；
 - 不通过缩小核心指标到不可读来维持单行；
 - Metrics 区完全没有业务价值时不渲染，也不留空区域。
 - 只渲染真实存在的指标，不为“最多 6 项”预留空 Article、空列或透明卡片；剩余横向空间自然留给 Right Content。
-- LEDGER 指标跟随 Permission Scope、当前 Locator、Business View、Search 与 Filters 重算，但不受 Pagination 影响。
+- LEDGER 指标跟随 Permission Scope、Business View、Search 与 Filters 重算；SPLIT 时还跟随当前 Locator，但始终不受 Pagination 影响。
 
 ---
 

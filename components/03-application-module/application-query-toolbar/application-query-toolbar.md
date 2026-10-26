@@ -169,6 +169,8 @@ Page Mode Switch 修改 PageState.pageMode；它与 Presentation Settings 状态
 
 模式入口使用单个紧凑下拉触发器：高度 32px、圆角 12px，显示当前模式的可理解名称与下拉指示；展开后只列出当前页面实际开放的模式，当前项同时显示勾选与 selected/current 语义。顺序固定为 LIST、CARD、SPLIT、BOARD、CALENDAR 中的实际子集。不得临时改成横排分段按钮，也不得只用图标隐藏当前模式名称。
 
+Figma `1979:60–92` 的 LEDGER / LIST 工具栏校准如下：Row 1 与 Row 2 均为 32px，中间 12px；Row 1 使用无盒 Business View line Tabs，16px Tab gap 与 2px Current Indicator；Row 2 左侧依次为 Result Summary、240px Search 参考宽度与 Add Filter，右侧依次为显示“列表”的 Page Mode Dropdown 和独立 32×32px 列设置。240px 只用于桌面比例校准，运行时允许 Search 弹性增长或换行。
+
 ### SPLIT
 
 SPLIT 的根 Page Mode Switch 位于左侧 Locator Search-Control Row 右侧；右侧 QueryToolbar 仅组合独立的 Data Presentation View Mode 和 Presentation Settings，不能复制根 Page Mode Switch。
@@ -287,6 +289,7 @@ PageState.pageMode
 - [ ] 普通模式下 Page Mode Switch 位于 Body Right Actions，且与 Presentation Settings 独立；
 - [ ] Business View line Tab gap = 16px，Current 使用 2px 底部 Indicator；
 - [ ] Enterprise 顺序为 Summary → Search → Sort/Filters；
+- [ ] LEDGER / LIST 的 Row 1、Row 2 均为 32px 且相隔 12px，并与 Table / Footer 同处一个 List Surface；
 - [ ] LEDGER / SPLIT 的 Row 1 与 Row 2 保持 12px 间距，并与 Table 同处一个 List Surface；
 - [ ] Presentation Settings 名称与当前 Presentation 一致；
 - [ ] 无设置能力时无按钮和占位；
@@ -298,7 +301,7 @@ PageState.pageMode
 
 ## 15. Figma 台账组合校准
 
-Figma `1973:17259` 确认：普通 Page Mode 的 Toolbar 可在 Row 2 右侧承载 Page Mode Dropdown；SPLIT 不得复制该根入口。SPLIT 的根 Page Mode 仅在左侧 Locator Search-Control Row 出现，右侧 Toolbar 仅管理右侧结果和 Data Presentation。不同控制分别映射 `businessView`、`pageMode`、`dataPresentation`、`presentationSettingsByType`，不得共用状态。以上为自包含文字合同，不将 Figma 或项目代码作为运行时依赖。
+Figma LIST `1979:2` 与 SPLIT `1973:17259` 共同确认：普通 Page Mode 的 Toolbar 可在 Row 2 右侧承载 Page Mode Dropdown；SPLIT 不得复制该根入口。SPLIT 的根 Page Mode 仅在左侧 Locator Search-Control Row 出现，右侧 Toolbar 仅管理右侧结果和 Data Presentation。不同控制分别映射 `businessView`、`pageMode`、`dataPresentation`、`presentationSettingsByType`，不得共用状态。以上为自包含文字合同，不将 Figma 或项目代码作为运行时依赖。
 
 ---
 

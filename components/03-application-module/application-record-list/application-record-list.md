@@ -152,7 +152,7 @@ Compact Row Action Column reference
 width = 52px
 ```
 
-**Body Cell 不再固定 68px 行高。** 行高由真实内容决定，默认通过 8px Cell Padding 控制密度；当主标识采用“主值 + 编码”两行结构时，Figma `1973:17454` 的桌面参考行为 57px。业务不得为了保持旧视觉重新写死 68px，也不得把所有单行记录强制拉高到 57px。
+**Body Cell 不再固定 68px 行高。** 行高由真实内容决定，默认通过 8px Cell Padding 控制密度；当主标识采用“主值 + 编码”两行结构时，Figma LIST `1979:99` 与 SPLIT `1973:17454` 的桌面参考行为均为 57px。业务不得为了保持旧视觉重新写死 68px，也不得把所有单行记录强制拉高到 57px。
 
 其它局部几何仍由 RecordList Owner 持有：
 
