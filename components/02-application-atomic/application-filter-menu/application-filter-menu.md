@@ -55,8 +55,9 @@ disabled
 | Muted / Chevron | `color.neutral.fg.2` | #6E6C64 |
 | Surface | `color.neutral.bg.1` | #FFFFFF |
 | Neutral interaction | `color.neutral.fg.4` 6% mix | shared neutral interaction |
-| Border | `color.neutral.bg.5` | #DDDBD5 |
+| Trigger Border | `color.neutral.fg.4` 6% mix | rgba(31, 30, 26, 0.06) |
 | Active / Focus | `color.primary` | #0071E3 |
+| Active Surface | `color.primary` 6% mix | rgba(0, 113, 227, 0.06) |
 | Trigger radius | `radius.12` | 12px |
 | Menu radius | `radius.16` | 16px |
 | Option gap | `space.2` | 8px |
@@ -67,8 +68,10 @@ disabled
 ```text
 trigger height = 32px
 trigger horizontal padding = 12px
-label ↔ chevron gap = 8px
-chevron = 14–16px
+label ↔ chevron gap = 4px
+chevron iconId = chevron-down
+chevron box = 16 × 16px
+chevron path @ 16px = M4 6L8 10L12 6
 border = 1px
 ```
 
@@ -79,9 +82,11 @@ Trigger / Menu 最终宽度由所在 Data Control 或调用方约束。
 - Default：中性 Border；
 - Hover：使用统一中性交互面；
 - Focus-visible：现有 Trigger Border 切换为 `color.primary (#0071E3)`；
-- Open / Active：允许使用 Primary Border，并可使 Label / Chevron 使用 Primary；
+- Open / Active：Figma `2015:386` 校准为 Primary 文字 / Chevron + 6% Primary Surface；现有 Border 不增粗；
 - Disabled：保留可识别结构但不可操作；
 - Focus、Active、Open 不得引发布局跳动。
+
+Chevron 必须使用正式 Lucide `chevron-down`，不得使用原生 Select 箭头、字符或 CSS 三角形；open 时保持向下，展开状态由 Menu 与 `aria-expanded` 表达。
 
 ## 7. Menu 交互合同
 
@@ -121,6 +126,7 @@ Trigger / Menu 最终宽度由所在 Data Control 或调用方约束。
 - [ ] Trigger 高度 32px；
 - [ ] Trigger Radius 12px；
 - [ ] Trigger 始终有 Chevron；
+- [ ] Chevron = 16×16px Lucide `chevron-down`，Label gap = 4px；
 - [ ] Focus-visible 使用 Primary Border；
 - [ ] Hover 使用中性交互面；
 - [ ] Selected Item 主要通过 Check + Primary 表达；

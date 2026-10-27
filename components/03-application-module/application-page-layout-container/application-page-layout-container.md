@@ -163,7 +163,7 @@ Content Canvas
 ```
 
 - Card Surface 内的 Business View、QueryToolbar、Card Grid 与分页属于同一连续工作区；
-- 当前参考存在 Business View；业务没有真实 Tabs 时整行与 12px Gap 一并收起；
+- 当前参考存在 Business View；按 Figma `2015:480` 的最新 Toolbar 节奏，业务没有真实 Tabs 时整行与 8px Gap 一并收起；
 - 记录 Card 使用 12px Radius、12px Padding、1px Border，不继承外层 Surface 的 16px Radius；
 - 2186px 画板中的 5×418px Grid 仅用于桌面校准，运行时按 CARD Owner 减少列数；
 - CARD 不生成 Lane Header，也不按 BOARD 的横向 Track 滚动。

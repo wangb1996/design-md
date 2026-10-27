@@ -20,9 +20,9 @@ ApplicationQueryToolbar
 │  ├─ Left
 │  │  ├─ Result Summary (optional)
 │  │  ├─ Search
-│  │  ├─ Sort (optional)
 │  │  ├─ Common Filters / Custom Filters
-│  │  └─ More Filters (optional)
+│  │  ├─ More Filters (optional)
+│  │  └─ Sort (optional)
 │  └─ Right  Presentation / Local Display Actions (optional)
 └─ Row 3 / Feedback (conditional)
    └─ Applied Filter Tags
@@ -31,7 +31,7 @@ ApplicationQueryToolbar
 推荐物理顺序：
 
 ```text
-Result Summary → Search → Sort / Filters → More
+Result Summary → Search → Common Filters → More Filters → Sort
 ```
 
 LIST / CARD / BOARD / CALENDAR 开放多个模式时，Page Mode Switch 位于 Row 2 Body Right Actions，并排在 Presentation Settings 之前。SPLIT 的根模式入口位于左侧 Locator Search-Control Row，不进入右侧本 Toolbar。
@@ -88,6 +88,7 @@ Batch Actions
 | Business View tab gap | `space.4` | 16px |
 | Control gap | `space.2` | 8px |
 | Major group gap | `space.3` | 12px |
+| Toolbar row gap | `space.2` | 8px |
 | Filter / Select trigger radius | `radius.12` | 12px |
 | SearchField radius (by SearchField Owner) | `radius.12` | 12px |
 
@@ -95,6 +96,10 @@ Batch Actions
 
 ```text
 standard control height = 32px
+Business View row height = 32px
+Query body row height     = 32px
+Applied feedback height   = 24px
+conditional row gap       = 8px
 ```
 
 SearchField、FilterMenu、SystemButton、Select 等内部几何由各自 Owner 持有。QueryToolbar 不用一个统一 radius 覆盖所有子组件。
@@ -110,6 +115,7 @@ Row 1 只有存在 Business View Tabs 或真实 Header Actions 时渲染；没�
 - 建议 2–4 个稳定业务口径；
 - 单字段状态不是 Business View；
 - Line Tabs 之间使用 `space.4 (16px)`；Tab 本身无盒状背景，Current 使用 Primary 文字与底部 2px Indicator；
+- Business View TabList 高 32px；Tab Trigger 使用 2px 0 内边距，不生成分段式容器底色；
 - 切换默认保留 Search / Filters / Sort；
 - 当前项必须有明确 Selected 状态。
 
@@ -132,16 +138,19 @@ Row 1 只有存在 Business View Tabs 或真实 Header Actions 时渲染；没�
 - Clear 有明确重置行为；
 - Search 位于 Result Summary 之后、主要 Filter 之前；
 - SearchField 的尺寸、12px 圆角及 Primary Border + 低强度 Focus Ring 由 SearchField Owner 持有。
+- 台账桌面校准宽度为 240px；Figma `2015:386 / 2015:480 / 2015:562` 中 Search 控件均高 32px、圆角 12px，运行时空间不足可弹性收缩或换行；不得复制第二套输入结构。
 
 需要在一次提交中组合关键词与多项条件时，可选择 `query-dialog`：Toolbar 显示只读搜索入口，入口展示当前已应用关键词或提示文案；点击、Enter 或 Space 打开居中综合查询弹窗。弹窗内编辑草稿关键词与条件，Apply 或弹窗内 Enter 才提交，Cancel 关闭且不改变已应用条件，Clear 同步清空关键词、条件、反馈标签、页码与结果集。两种模式必须由页面合同明确选择，不能在同一搜索入口混用。
 
-### Sort / Filters / More
+### Filters / More / Sort
 
 - Common Filters 常驻 2–3 个最高频维度；
 - More Filters 包含低频维度并显式 Apply；
 - Sort 只控制结果顺序；
 - 已生效条件必须通过 Trigger 或 Row 3 Feedback 可感知；
 - Filter / Select Trigger 的 32px 高度、12px 圆角等由对应组件 Owner 持有。
+- 同组 Summary / Search / Filter 的紧邻间距为 4px；Query Left 与 Right Actions 之间保持弹性空间，左右大组的最小分组间距为 12px。
+- Filter Trigger 使用 12px 水平内边距、Label 与 16px Lucide `chevron-down` 间距 4px；不得使用浏览器原生箭头、字符或 CSS 三角形。
 
 ---
 
@@ -167,11 +176,15 @@ CALENDAR  → 日历设置
 
 Page Mode Switch 修改 PageState.pageMode；它与 Presentation Settings 状态隔离，Page Header 不承载该切换。
 
-模式入口使用单个紧凑下拉触发器：高度 32px、圆角 12px，显示当前模式的可理解名称与下拉指示；展开后只列出当前页面实际开放的模式，当前项同时显示勾选与 selected/current 语义。顺序固定为 LIST、CARD、SPLIT、BOARD、CALENDAR 中的实际子集。不得临时改成横排分段按钮，也不得只用图标隐藏当前模式名称。
+模式入口使用单个紧凑下拉触发器：高度 32px、圆角 12px、12px 水平内边距、Label / Chevron gap 4px，显示当前模式的可理解名称与 16px Lucide `chevron-down`；展开后只列出当前页面实际开放的模式，当前项同时显示 16px 勾选与 selected/current 语义。Figma `2015:386` 的下拉卡片为 170px 宽、4px 内边距、16px 圆角、1px Border 与双层低强度 Shadow；Item 为 32px 高、6px 12px 内边距、12px 圆角。顺序固定为 LIST、SPLIT、CARD、BOARD、CALENDAR 中的实际子集。不得临时改成横排分段按钮，也不得只用图标隐藏当前模式名称。
 
-Figma `1979:60–92` 的 LEDGER / LIST 工具栏校准如下：Row 1 与 Row 2 均为 32px，中间 12px；Row 1 使用无盒 Business View line Tabs，16px Tab gap 与 2px Current Indicator；Row 2 左侧依次为 Result Summary、240px Search 参考宽度与 Add Filter，右侧依次为显示“列表”的 Page Mode Dropdown 和独立 32×32px 列设置。240px 只用于桌面比例校准，运行时允许 Search 弹性增长或换行。
+Figma `2015:480` 的 LEDGER / LIST 默认工具栏更新为：Row 1 与 Row 2 均为 32px，中间 8px，总高 72px；Row 1 使用无盒 Business View line Tabs，16px Tab gap 与 2px Current Indicator；Row 2 左侧依次为 Result Summary、240px Search 参考宽度与 Filters，右侧依次为显示“列表”的 Page Mode Dropdown 和独立 32×32px 列设置。240px 只用于桌面比例校准，运行时允许 Search 弹性增长或换行。本节点替代 `1979:60–92` 对 Toolbar 内部垂直间距的旧校准。
 
-Figma `1998:218` 的 LEDGER / CARD 延续同一两行结构：Row 1 为 Business View line Tabs，Row 2 左侧为 Result Summary → 240px Search 参考宽度 → Add Filter，右侧为显示“卡片”的 Page Mode Dropdown → 独立 32×32px 卡片设置。Business View 是条件行；业务没有真实 Tabs 时，Row 1 和 12px Block Gap 一并收起。
+Figma `2015:386` 是“已选择筛选项 + 展开下拉卡片”状态：在上述 72px 后以 8px 间距增加 24px Feedback Row，总高 104px；Feedback 内 Chip 间距 8px。Chip 高 24px、4px 8px 内边距、Label / Remove Icon gap 4px、12px 圆角；单条移除后同步更新 Trigger、统计、分页与结果集，Reset 清空全部已应用条件。展开的 Dropdown Card 是 Overlay，不参与 104px 文档流高度。
+
+Figma `2015:562` 是“无 Tab 切换”状态：Row 1 与它后面的 8px Gap 一并收起，只保留一行 32px Query Body；不得为了对齐其它页面生成空 Tab 容器。
+
+Figma `1998:218` 的 LEDGER / CARD 延续同一两行结构：Row 1 为 Business View line Tabs，Row 2 左侧为 Result Summary → 240px Search 参考宽度 → Add Filter，右侧为显示“卡片”的 Page Mode Dropdown → 独立 32×32px 卡片设置。Business View 是条件行；按 `2015:480` 的最新 Toolbar 节奏，业务没有真实 Tabs 时，Row 1 和 8px Block Gap 一并收起。
 
 Figma `1998:1141` 的 LEDGER / BOARD 当前仅使用一行 32px Row 2：左侧 Result Summary → 240px Search 参考宽度 → Add Filter，右侧显示“看板”的 Page Mode Dropdown → 独立 32×32px 看板设置。不得仅为了与 CARD 对齐而生成空 Business View Row。
 
@@ -190,7 +203,7 @@ List Surface / 12px inner padding
    └─ Right  Data Presentation Dropdown → Presentation Settings
 ```
 
-- 当前 Figma 参考不渲染 Business View，QueryToolbar 直接成为 List Surface 第一行；页面合同确有多个业务视图时，才在它之前条件插入 Business View line Tabs，并保持 12px 间距；
+- 当前 Figma 参考不渲染 Business View，QueryToolbar 直接成为 List Surface 第一行；页面合同确有多个业务视图时，才在它之前条件插入 Business View line Tabs，并保持 8px 间距；
 - QueryToolbar 与后续 DataTable 均属于同一白色 List Surface，不能拆成独立卡片；
 - Result Summary、Search、Add Filter、Data Presentation 与 Settings 的控制高度统一为 32px；
 - 画板中的 Search 参考宽度为 240px，但运行时可以在可用宽度内弹性增长或换行，不固定整页宽度；
@@ -293,8 +306,8 @@ PageState.pageMode
 
 - [ ] 普通模式下 Page Mode Switch 位于 Body Right Actions，且与 Presentation Settings 独立；
 - [ ] Business View line Tab gap = 16px，Current 使用 2px 底部 Indicator；
-- [ ] Enterprise 顺序为 Summary → Search → Sort/Filters；
-- [ ] LEDGER / LIST 的 Row 1、Row 2 均为 32px 且相隔 12px，并与 Table / Footer 同处一个 List Surface；
+- [ ] 台账顺序为 Summary → Search → Common Filters → More Filters → Sort；
+- [ ] LEDGER / LIST 的 Row 1、Row 2 均为 32px 且相隔 8px；有 Feedback 时再以 8px 插入 24px Row，并与 Table / Footer 同处一个 List Surface；
 - [ ] LEDGER / CARD 在有 Business View 时使用两行 32px Toolbar；无 Tabs 时 Row 1 与 Gap 完全收起；
 - [ ] LEDGER / BOARD 当前使用单行 32px Toolbar，未凭空生成 Business View Row；
 - [ ] CARD / BOARD 的右侧顺序均为 Page Mode Dropdown → 对应 32×32px Presentation Settings；
@@ -311,13 +324,15 @@ PageState.pageMode
 
 Figma LIST `1979:2`、SPLIT `1973:17259`、CARD `1998:164` 与 BOARD `1998:1087` 共同确认：普通 Page Mode 的 Toolbar 可在 Row 2 右侧承载 Page Mode Dropdown；CARD 可有条件显示 Business View Row，当前 BOARD 参考没有该行；SPLIT 不得复制根 Page Mode 入口。不同控制分别映射 `businessView`、`pageMode`、`dataPresentation`、`presentationSettingsByType`，不得共用状态。以上为自包含文字合同，不将 Figma 或项目代码作为运行时依赖。
 
+Figma `2015:386 / 2015:480 / 2015:562` 进一步固化同一 Toolbar 的三种条件装配：`Tabs + Query + Feedback = 104px`、`Tabs + Query = 72px`、`Query only = 32px`；条件行之间统一 8px，Dropdown Card 作为 Overlay 不增加 Toolbar 文档流高度。此最新校准优先于早期画板中 Toolbar 内部的 12px 行距描述。
+
 ---
 
 ## 台账项目已验证的 Query Search / Filter 交互合同（2026-10）
 
 - 台账可明确选择 `query-dialog` 搜索模式：**只读搜索入口 → 综合查询 Dialog → Apply**，而非在工具栏每次输入字符就过滤。只读入口点击、Enter 或 Space 打开查询弹窗；显示当前已应用关键词，支持 Clear。未选择该模式时继续使用 `inline-submit`。
 - 综合查询 Dialog 分离编辑中 `draftKeyword / draftFilters` 与 `appliedKeyword / appliedFilters`；打开时从 applied 初始化 draft，Enter 或 Apply 提交、Cancel 关闭不保存草稿，清空已应用条件需同步刷新当前结果。
-- Business View line Tabs 只在业务合同真实要求时作为条件首行出现，并与 Query Body 保持约 12px block gap；没有 Business View 时 Query Body 直接成为第一行，不保留空 Header。Query Body 顺序：Result Summary、Search Trigger、已配置的 Custom Filters / More Filters、Sort / 其它动作、右侧模式入口和单独的 Presentation Settings；Feedback 仅条件存在时出现。SPLIT 例外：根 Page Mode 位于左侧 Locator Search-Control Row，右侧若提供模式切换，只能是独立的 Data Presentation View Mode。
+- Business View line Tabs 只在业务合同真实要求时作为条件首行出现，并与 Query Body 保持 8px block gap；没有 Business View 时 Query Body 直接成为第一行，不保留空 Header。Query Body 顺序：Result Summary、Search Trigger、已配置的 Custom Filters / More Filters、Sort / 其它动作、右侧模式入口和单独的 Presentation Settings；Feedback 仅条件存在时以 8px 间距追加 24px Row。SPLIT 例外：根 Page Mode 位于左侧 Locator Search-Control Row，右侧若提供模式切换，只能是独立的 Data Presentation View Mode。
 - 快捷筛选 Trigger 固定显示字段名称，不以选项值取代字段名；自定义筛选配置入口允许启用最多 4 个当前页面已登记字段。More / Advanced Filters 不用单字段快捷菜单冒充复杂组合面板。筛选入口统一采用 32px 高、12px 圆角、字段名 + 下拉指示；已选项在菜单中用勾选和状态文字表达。
 - Applied Filter Feedback 使用可移除条件标签，单条移除 / Clear All 必须同步 applied 状态、字段 Trigger、统计、分页以及结果集。搜索触发器、弹窗、筛选菜单各自维护焦点与关闭恢复。
 - SPLIT 左侧 Locator Search 不属于右侧此全局 QueryToolbar，左侧筛选仅作用左侧导航；右侧 Search / Filter 仅作用当前业务结果。

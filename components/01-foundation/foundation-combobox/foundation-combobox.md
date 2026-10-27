@@ -61,9 +61,13 @@ item radius              = 12px
 item padding             = 4px 32px 4px 6px
 indicator                = 16px, right 8px
 chip radius              = 4px
+trigger chevron iconId   = chevron-down
+trigger chevron box      = 16 × 16px
 ```
 
 Trigger / Clear 的图标按钮位于 InputGroup inline-end，不另外扩大输入框外壳。
+
+Trigger Chevron 存在时必须使用正式 Lucide `chevron-down`（16×16px；16px 坐标下 `M4 6L8 10L12 6`），不得使用浏览器箭头、字符或 CSS 三角形。展开态保持向下，open 由 Popup 与 `aria-expanded` 表达；Clear 与 Chevron 同时存在时必须分别保留可点击 / 惰性区域，不得重叠。
 
 ## 5. States
 
@@ -108,6 +112,7 @@ Trigger / Clear 的图标按钮位于 InputGroup inline-end，不另外扩大输
 - [ ] Field radius = 12px，Popup radius = 16px；
 - [ ] Popup padding / List gap = 2px；
 - [ ] Trigger / Clear 属于 InputGroup inline-end；
+- [ ] Trigger Chevron 使用 16×16px Lucide `chevron-down`，无重复原生箭头；
 - [ ] Selected 有 Check / checked state；
 - [ ] Base Item 不依赖矩形 selected fill；
 - [ ] Empty / Disabled / Invalid 均有明确语义。

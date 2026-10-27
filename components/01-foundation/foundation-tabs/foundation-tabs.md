@@ -59,10 +59,16 @@ active background   = neutral bg.1
 
 ```text
 TabList
+height      = 32px
 padding     = 0
 item gap    = 16px
 list radius = 0
 background  = transparent
+
+TabTrigger
+padding       = 2px 0
+layout border = 1px transparent（仅稳定几何，不作为可见边框）
+font          = 14 / 20px regular
 
 Active Indicator
 horizontal = 2px bottom line
@@ -70,6 +76,8 @@ vertical   = 2px right line
 ```
 
 `line` 适用于详情、列表或模块内容的分区导航。其核心合同是：**移除容器 padding，Tab 项间距固定 16px，不使用分段式 active surface。**
+
+Figma `2015:386` 与 `2015:480` 的台账 Business View 校准为一行 32px 的 horizontal line TabList；当前项使用 Primary 文字与 2px 底部 Indicator，未选项保持透明背景。该行只在存在真实 Business View 时渲染；没有 Tab 时不生成空 TabList。
 
 ## 4. States / A11y
 
@@ -104,6 +112,7 @@ Tabs Trigger 可以组合 Icon，但 Icon 不是基础必选结构。是否要�
 - [ ] Default List = 32px 高、2px padding、4px gap、12px radius；
 - [ ] Trigger radius = 8px；
 - [ ] Line = 0 padding、16px gap、0 radius；
+- [ ] Horizontal Line TabList = 32px 高，Trigger padding = 2px 0；
 - [ ] Line active = 2px indicator，无 active surface；
 - [ ] Horizontal / Vertical 均有正确方向键行为；
 - [ ] Selected / Focus / Disabled 均有可访问状态。

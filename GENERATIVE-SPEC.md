@@ -208,7 +208,7 @@ Row 1 / Header (conditional)
 └─ Local Header Actions
 
 Row 2 / Body
-├─ Left   Result Summary → Search → Sort / Common Filters / More
+├─ Left   Result Summary → Search → Common Filters / More → Sort
 └─ Right  Page Mode Switch (ordinary modes, optional) → Presentation-specific Settings / Local Display Actions
 
 Row 3 / Feedback (conditional)
@@ -219,12 +219,20 @@ Row 3 / Feedback (conditional)
 
 ```text
 Business View Tabs gap  = 16px
+Conditional row gap     = 8px
+Business / Query height = 32px / 32px
+Applied Feedback height = 24px
 SearchField radius       = 12px
 Filter / Select radius   = 12px
 Filter trigger height    = 32px
+Dropdown chevron         = 16px Lucide chevron-down
 ```
 
 Search 默认 Enter 或明确 Search 提交。
+
+Figma `2015:386 / 2015:480 / 2015:562` 固化三种组合：`Tabs + Query + Feedback = 104px`、`Tabs + Query = 72px`、`Query only = 32px`。条件行之间为 8px；缺少 Tabs 或 Feedback 时对应 Row 与 Gap 同时收起。Dropdown Card 是 Overlay，不计入 Toolbar 高度。
+
+Select-like Trigger 一律使用正式 Lucide `chevron-down`：16×16px，16px 坐标路径 `M4 6L8 10L12 6`。禁止浏览器默认箭头、字符、CSS 三角形或自绘近似。NativeSelect 保留原生语义，但必须 `appearance: none` 并用惰性 Lucide Overlay；展开态箭头仍向下。Figma Page Mode Dropdown Card = 170px 宽 / 4px padding / 16px radius / 1px Border / 4px side offset；Item = 32px min-height / 6px 12px padding / 12px radius；当前项用 Check + selected 语义。
 
 ---
 
@@ -280,7 +288,7 @@ Figma `1973:17259` 的 2186px 宽度仅用于设计校准，不是运行时固�
 
 当 `availablePageModes` 同时包含 LIST 与 SPLIT 时，必须先完成 SPLIT Locator Dimension Gate。LIST 始终使用自身全宽 List Content；SPLIT 始终使用全宽 Context Area 后的 360px Locator + 弹性右栏。模式切换只保留兼容状态，不保留上一模式的物理布局；任何“半个 LIST + 半个 SPLIT”的折中结构均不合规。
 
-LEDGER / CARD 以 Figma `1998:164` 校准：全宽 52px Context Area → 12px Padding 浅色 Card Content → 64px 无框 Ledger Summary（可选）→ 12px Gap → 单一白色 Card Surface（16px Radius / 12px Padding）。当前 Card Surface 有 32px Business View Row 与 32px QueryToolbar Row，中间 12px；业务没有真实 Tabs 时首行与 Gap 完全收起。Card Grid 使用 12px Gap，桌面校准为 5×418px；Record Card 为 12px Radius、12px Padding、1px Border、195px 参考高，并严格使用 Title + Status → Identifier → Meta → Footer Values → Record Actions 的 anatomy。
+LEDGER / CARD 以 Figma `1998:164` 校准：全宽 52px Context Area → 12px Padding 浅色 Card Content → 64px 无框 Ledger Summary（可选）→ 12px Gap → 单一白色 Card Surface（16px Radius / 12px Padding）。当前 Card Surface 有 32px Business View Row 与 32px QueryToolbar Row；其内部行距按 Figma `2015:480` 更新为 8px。业务没有真实 Tabs 时首行与 Gap 完全收起。Card Grid 使用 12px Gap，桌面校准为 5×418px；Record Card 为 12px Radius、12px Padding、1px Border、195px 参考高，并严格使用 Title + Status → Identifier → Meta → Footer Values → Record Actions 的 anatomy。
 
 LEDGER / BOARD 以 Figma `1998:1087` 校准：Context、Content、Ledger Summary 与外层 Surface 层级和 CARD 同级，但当前 Board Surface 只有一行 32px QueryToolbar，不默认生成 Business View。KanbanBoard 使用横向 Lane Track；Lane 桌面参考宽 418px，Lane Header 高 46px，Header 与 Record Card 均为白色、1px Border、12px Radius、12px Padding，纵向 Gap 12px；Lane 本身没有浅灰背景或 16px 外框。Record Card 必须复用 CARD anatomy。
 
@@ -309,6 +317,8 @@ Dialog / Popover / Bubble    = 20px radius
 Full-height side Drawer      = 0px radius
 Filter Trigger               = 32px height / 12px radius / Chevron
 Tabs line                    = 0 padding / 16px gap / 2px active indicator
+Dropdown Chevron            = 16px Lucide chevron-down / no native arrow
+Dropdown Card               = 170px width / 4px padding / 16px radius
 ```
 
 Input / Selection 类控件：

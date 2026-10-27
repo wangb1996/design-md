@@ -43,10 +43,15 @@ spec_version: v2.0.0-draft
 trigger padding-left  = 10px
 trigger padding-right = 8px
 trigger radius        = 12px
-chevron               = 16px
+chevron iconId        = chevron-down
+chevron box           = 16 × 16px
+chevron path @ 16px   = M4 6L8 10L12 6
+chevron stroke        = 1.333px / round cap / round join
 ```
 
 尺寸变体只改变控件高度，不改变 Select 的状态语义。
+
+Chevron 必须复用正式 Lucide `chevron-down`。禁止使用浏览器默认箭头、Unicode 字符（如 `▼ / ▾ / ˅`）、CSS border 三角形或项目自绘近似图形；Trigger 必须为文字预留 16px Icon Box 与既定间距，不能让箭头贴到控件最右边。Figma `2015:386` 的展开态仍保持 `chevron-down` 朝下，不通过旋转箭头表达 open；open 由展开层、`aria-expanded` 与 Focus / Active 状态表达。
 
 ## 4. Panel / Option Geometry
 
@@ -97,6 +102,7 @@ check indicator  = 16px, right 8px
 
 - [ ] Default Trigger = 32px，Small Trigger = 28px；
 - [ ] Trigger Radius = 12px，Panel Radius = 16px；
+- [ ] Chevron 使用 16×16px Lucide `chevron-down`，无浏览器原生箭头或 CSS 三角形；
 - [ ] Panel Padding / Item Gap = 2px；
 - [ ] Focus-visible 只切换基础 Border；
 - [ ] Selected 通过 Check / selected state 表达；

@@ -60,6 +60,8 @@ transition            = 160ms color/background/shadow
 
 只保留一个紧凑工作栏形态，不提供 expandable / collapsed / large 等未登记 Variant。
 
+Figma `2015:386 / 2015:480 / 2015:562` 的台账工具栏使用 240×32px 作为桌面比例校准；外壳为 12px 圆角、1px `color.neutral.fg.4` 6% Border 与同源 6% Neutral Surface，Search Icon 为 16px，内部内容间距为 4px。240px 不是跨页面固定宽度；运行时由 QueryToolbar 在可用宽度内 flex / wrap，但高度、圆角、图标与 Focus 合同不变。
+
 ---
 
 ## 5. States
@@ -136,6 +138,7 @@ has-value
 ## 9. 验收
 
 - [ ] min-height / input height = 32px；
+- [ ] 台账桌面参考宽度 = 240px，运行时允许 flex / wrap；
 - [ ] Radius = 12px；
 - [ ] Body = 14 / 20px；
 - [ ] Default 使用中性交互浅底；
