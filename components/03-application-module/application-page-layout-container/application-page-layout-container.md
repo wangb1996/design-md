@@ -144,6 +144,58 @@ Content Canvas
 
 ---
 
+### LEDGER / CARD 标准装配
+
+Figma `1998:164` 固定以下层级：
+
+```text
+Content Canvas
+├─ Context Area / full width / 52px desktop reference
+└─ Card Content / subtle background / 12px padding
+   ├─ Ledger Summary / 64px / unboxed (when meaningful)
+   ├─ 12px gap
+   └─ Card Surface / white / 16px radius / 12px inner padding
+      ├─ Business View / 32px line Tabs (optional; present in current reference)
+      ├─ 12px gap (only when Business View exists)
+      ├─ QueryToolbar / 32px / Result Summary + Search + Filters | Page Mode + Settings
+      ├─ 12px gap
+      └─ Card Grid / 12px gap / 418px desktop reference cards
+```
+
+- Card Surface 内的 Business View、QueryToolbar、Card Grid 与分页属于同一连续工作区；
+- 当前参考存在 Business View；业务没有真实 Tabs 时整行与 12px Gap 一并收起；
+- 记录 Card 使用 12px Radius、12px Padding、1px Border，不继承外层 Surface 的 16px Radius；
+- 2186px 画板中的 5×418px Grid 仅用于桌面校准，运行时按 CARD Owner 减少列数；
+- CARD 不生成 Lane Header，也不按 BOARD 的横向 Track 滚动。
+
+### LEDGER / BOARD 标准装配
+
+Figma `1998:1087` 固定以下层级：
+
+```text
+Content Canvas
+├─ Context Area / full width / 52px desktop reference
+└─ Board Content / subtle background / 12px padding
+   ├─ Ledger Summary / 64px / unboxed (when meaningful)
+   ├─ 12px gap
+   └─ Board Surface / white / 16px radius / 12px inner padding
+      ├─ QueryToolbar / one 32px row
+      ├─ 12px gap
+      └─ KanbanBoard / horizontal track
+         └─ Lane* / 418px desktop reference
+            ├─ Lane Header / 46px
+            ├─ 12px gap
+            └─ Record Card* / 195px reference / 12px vertical gap
+```
+
+- 当前参考没有 Business View Row；仅在页面合同明确登记时条件插入，不保留默认空行；
+- Lane 是透明纵向 Track，不创建旧式浅灰 Lane Container；
+- Lane Header 与 Record Card 都使用白色背景、1px Border、12px Radius、12px Padding；
+- BOARD 仅在 `boardLaneDimension`、Lane 顺序与 Record → Lane 映射已确认后开放；
+- 画板中的 5×418px Lane 只用于校准，窄屏由 Board Surface 横向滚动，不压缩 Lane 或整页缩放。
+
+---
+
 ## 5. SPLIT 特殊边界
 
 ```text
@@ -293,7 +345,9 @@ Loading / Empty / Error / No Permission / Partial Failure 应替换或覆盖受�
 - 禁止在 SPLIT Navigation Header / Right Content 创建 Page Mode Slot；
 - 禁止把 View Mode 提升为 Page Mode；
 - 禁止在缺少 `splitLocatorDimension` 时从 LIST 列、Filter 或示例数据推断 SPLIT 左侧卡片逻辑；
+- 禁止在缺少 `boardLaneDimension`、Lane 顺序或 Record → Lane 映射时从 Status、Filter 或示例文案推断 BOARD；
 - 禁止把 LIST 与 SPLIT 同时挂载后通过 CSS 隐藏实现切换，或保留目标 Page Mode 合同之外的布局和细节；
+- 禁止把 CARD Grid 与 BOARD Lane Track 折中成同一套布局；
 - 禁止使用通用 View Settings 代替 Presentation-specific Settings；
 - 禁止消费 `--application-* / --ui-*`；
 - 禁止把 DETAIL / COMPOSITE 写入 `pageMode`；
@@ -306,6 +360,8 @@ Loading / Empty / Error / No Permission / Partial Failure 应替换或覆盖受�
 - [ ] `pageType / pageMode` 使用 v2 正式字段；
 - [ ] 普通模式 Page Mode Switch（如有）仅在 Data Control 右侧；
 - [ ] LEDGER / LIST 的 Context Area 横跨全宽，随后按 Ledger Summary（如有）→ 单一 List Surface 排列；
+- [ ] LEDGER / CARD 按 Context Area → Ledger Summary → 单一 Card Surface → Card Grid 排列，记录 Card 为 12px Radius；
+- [ ] LEDGER / BOARD 按 Context Area → Ledger Summary → 单一 Board Surface → Lane Track 排列，且 Lane Dimension 已确认；
 - [ ] SPLIT Page Mode Switch（如有）仅在左侧 Locator Search-Control Row；
 - [ ] PageHeader 与 Data Display 不复制 Page Mode；
 - [ ] SPLIT Right View Mode 只改变 Data Presentation；

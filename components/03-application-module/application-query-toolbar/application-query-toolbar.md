@@ -171,6 +171,12 @@ Page Mode Switch 修改 PageState.pageMode；它与 Presentation Settings 状态
 
 Figma `1979:60–92` 的 LEDGER / LIST 工具栏校准如下：Row 1 与 Row 2 均为 32px，中间 12px；Row 1 使用无盒 Business View line Tabs，16px Tab gap 与 2px Current Indicator；Row 2 左侧依次为 Result Summary、240px Search 参考宽度与 Add Filter，右侧依次为显示“列表”的 Page Mode Dropdown 和独立 32×32px 列设置。240px 只用于桌面比例校准，运行时允许 Search 弹性增长或换行。
 
+Figma `1998:218` 的 LEDGER / CARD 延续同一两行结构：Row 1 为 Business View line Tabs，Row 2 左侧为 Result Summary → 240px Search 参考宽度 → Add Filter，右侧为显示“卡片”的 Page Mode Dropdown → 独立 32×32px 卡片设置。Business View 是条件行；业务没有真实 Tabs 时，Row 1 和 12px Block Gap 一并收起。
+
+Figma `1998:1141` 的 LEDGER / BOARD 当前仅使用一行 32px Row 2：左侧 Result Summary → 240px Search 参考宽度 → Add Filter，右侧显示“看板”的 Page Mode Dropdown → 独立 32×32px 看板设置。不得仅为了与 CARD 对齐而生成空 Business View Row。
+
+CARD 与 BOARD 的 32×32px设置入口在视觉上可为 Icon-only，但 Accessible Name 必须分别为“卡片设置”“看板设置”；Figma 图层中的历史名称不能覆盖当前 Presentation 的语义名称。
+
 ### SPLIT
 
 SPLIT 的根 Page Mode Switch 位于左侧 Locator Search-Control Row 右侧；右侧 QueryToolbar 仅组合独立的 Data Presentation View Mode 和 Presentation Settings，不能复制根 Page Mode Switch。
@@ -289,6 +295,9 @@ PageState.pageMode
 - [ ] Business View line Tab gap = 16px，Current 使用 2px 底部 Indicator；
 - [ ] Enterprise 顺序为 Summary → Search → Sort/Filters；
 - [ ] LEDGER / LIST 的 Row 1、Row 2 均为 32px 且相隔 12px，并与 Table / Footer 同处一个 List Surface；
+- [ ] LEDGER / CARD 在有 Business View 时使用两行 32px Toolbar；无 Tabs 时 Row 1 与 Gap 完全收起；
+- [ ] LEDGER / BOARD 当前使用单行 32px Toolbar，未凭空生成 Business View Row；
+- [ ] CARD / BOARD 的右侧顺序均为 Page Mode Dropdown → 对应 32×32px Presentation Settings；
 - [ ] LEDGER / SPLIT 默认只有一行 32px QueryToolbar；Business View 缺失时不生成空 Row 1，且 Toolbar 与 Table 同处一个 List Surface；
 - [ ] Presentation Settings 名称与当前 Presentation 一致；
 - [ ] 无设置能力时无按钮和占位；
@@ -300,7 +309,7 @@ PageState.pageMode
 
 ## 15. Figma 台账组合校准
 
-Figma LIST `1979:2` 与 SPLIT `1973:17259` 共同确认：普通 Page Mode 的 Toolbar 可在 Row 2 右侧承载 Page Mode Dropdown；SPLIT 不得复制该根入口。SPLIT 的根 Page Mode 仅在左侧 Locator Search-Control Row 出现，右侧 Toolbar 仅管理右侧结果和 Data Presentation。不同控制分别映射 `businessView`、`pageMode`、`dataPresentation`、`presentationSettingsByType`，不得共用状态。以上为自包含文字合同，不将 Figma 或项目代码作为运行时依赖。
+Figma LIST `1979:2`、SPLIT `1973:17259`、CARD `1998:164` 与 BOARD `1998:1087` 共同确认：普通 Page Mode 的 Toolbar 可在 Row 2 右侧承载 Page Mode Dropdown；CARD 可有条件显示 Business View Row，当前 BOARD 参考没有该行；SPLIT 不得复制根 Page Mode 入口。不同控制分别映射 `businessView`、`pageMode`、`dataPresentation`、`presentationSettingsByType`，不得共用状态。以上为自包含文字合同，不将 Figma 或项目代码作为运行时依赖。
 
 ---
 

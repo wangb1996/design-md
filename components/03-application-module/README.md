@@ -200,9 +200,21 @@ Data Update 固定在 PageHeader Leading：Title → 12×12px Divider → 32px U
 ```text
 LIST
 → Page Mode + 列设置
+
+CARD
+→ Page Mode + 卡片设置
+
+BOARD
+→ Page Mode + 看板设置
 ```
 
 但 Page Mode 状态仍属于 `PageState.pageMode`。
+
+Figma `1998:164` 的 CARD 在 QueryToolbar 上方条件显示 Business View；Figma `1998:1087` 的 BOARD 当前只显示一行 QueryToolbar。两者的 Page Mode Dropdown 均在 Row 2 右侧，后接独立 32×32px Presentation Settings；缺失 Business View 或 Settings 时对应容器与间距完全收起。
+
+### DataDisplay
+
+Figma CARD `1998:164` 与 BOARD `1998:1087` 复用同一 Record Card anatomy：12px Radius、12px Padding、1px Border、418×195px 桌面参考尺寸。CARD 将其放入自适应 Grid；BOARD 将其放入横向 Lane Track，并在每列顶部使用 46px Lane Header。DataDisplay 不能用同一物理布局冒充两个 Page Mode。
 
 ### SplitListSidebar
 

@@ -54,17 +54,21 @@ DataTable / CardList / KanbanBoard / Calendar / Chart / Timeline 是数据展示
 
 ### 3.3 CardList
 
-- 使用自动填充网格，标准 gap 12px、Compact gap 8px，卡片可读最小宽度 220px；空间不足时减少列数，不压缩卡片；
-- Card 使用白色背景、1px Border、16px Radius，标准 padding 16px、Compact 12px；
-- 卡片内容固定按 Identity / Title → Summary Fields → Status / Meta → Record Actions 排列；缺失分区不留空位；
+- Figma `1998:164` 的 Ledger / CARD 使用一张白色、16px Radius、12px Padding 的连续 Card Surface；可选 Business View、QueryToolbar、Card Grid 与分页不得拆成多张外层卡片；
+- Card Grid 标准 gap 12px；2186px 校准画板中的 2138px Grid 使用 5 个 418px 等宽列。418px 是桌面参考宽度，运行时使用 `repeat(auto-fit, minmax(min(100%, 418px), 1fr))`，空间不足时减少列数；
+- Record Card 使用白色背景、1px `#DDDBD5` Border、12px Radius、12px Padding，桌面参考高度 195px、最小高度 180px；不得套用外层 Surface 的 16px Radius；
+- 卡片内部纵向 gap 8px，固定顺序为 Title + Status → Primary Identifier → Secondary Meta → Divider Footer Values → Record Actions；缺失分区不留空位；
+- Title 使用 16/20px Medium，Meta 使用 12/16px，Footer Primary Value 使用 14/20px Medium，Record Actions 使用 32px 控件并右对齐；Status Badge 高 20px、水平 Padding 8px、16px Radius，颜色按真实状态语义映射；
 - Card 整体仅在真实存在“打开对象”语义时可点击，内部 Button / More / Checkbox 不触发整卡打开；
 - 分页或 Load More 只能选择一种，且必须真实更新结果。
 
 ### 3.4 KanbanBoard
 
-- Board 横向排列业务泳道，标准 gap 12px、Compact gap 8px；每个泳道最小宽度 220px，禁止继续压缩，空间不足时由 Board Surface 横向滚动；
-- Lane 使用浅中性色 Surface、12px padding、16px Radius；Lane Header 固定在泳道顶部，显示名称、数量和登记动作；
-- Card 使用白色背景、12px padding、16px Radius，按主标识 → 摘要 → 状态/责任人 → 操作排列；
+- Figma `1998:1087` 的 Ledger / BOARD 使用一张白色、16px Radius、12px Padding 的连续 Board Surface；当前参考从一行 32px QueryToolbar 直接进入 KanbanBoard，没有默认 Business View Row；
+- Board 横向排列业务 Lane，Lane 与 Lane 内 Record Card 的标准 gap 均为 12px。2186px 校准画板使用 5 个 418px Lane；运行时使用 418px 参考列宽并由 Board Surface 横向滚动，不压缩字体或记录卡片；
+- Lane 不渲染额外浅灰背景、Padding 或 16px 外框；它是透明纵向 Track，由 46px Lane Header、12px 间距和 Record Card 列组成；
+- Lane Header 使用白色背景、1px Border、12px Radius、12px Padding，默认只显示 16/20px Medium 的 Lane Title；Count、Icon、Action 与 Collapse 仅在业务合同明确登记时出现；
+- Record Card 与 CardList 复用同一 12px Radius、12px Padding、1px Border 和字段顺序，桌面参考尺寸 418×195px；不得为 BOARD 另造卡片视觉；
 - 泳道代表真实业务状态、阶段或责任域，不把普通筛选结果伪装成泳道；
 - 拖拽只有在业务明确允许状态迁移时出现，并保留权限、确认、必填和失败回滚。
 
@@ -113,6 +117,8 @@ ApplicationDataDisplay 以本文件的文字合同定义各 Presentation 的共�
 
 业务字段、具体列宽、Series、泳道名称和日历工作时间等必须由 Page Type / 业务文档登记；本文件已经提供默认结构与几何，未登记的业务事实仍作为 Spec Gap，不由生成器猜测。
 
+CARD / BOARD 的 Figma 示例均使用相同资产记录卡片。示例中的资产名称、编码、项目、地址、状态、面积、金额及“操作按钮”不构成固定字段合同；生成时必须由当前页面登记的 Record Card Schema 替换。
+
 ## 5. Presentation Settings
 
 用户可见设置名称必须具体：
@@ -134,7 +140,7 @@ ApplicationDataDisplay 以本文件的文字合同定义各 Presentation 的共�
 - 当前 Presentation 没有真实设置项时不渲染按钮且不留占位；
 - 禁止统一显示“视图设置”。
 
-设置入口使用 32px 高、12px 圆角的紧凑文字按钮，显示与当前 Presentation 对应的具体名称和设置图标。设置面板标准宽度 320–420px，字段按“显示内容 → 顺序/分组 → 密度”分区；Apply 提交当前 Presentation 的设置，Cancel 不保存草稿，Reset 只重置当前 Presentation。没有真实设置项时入口和占位全部不渲染。
+设置入口使用 32px 高、12px 圆角的紧凑按钮。空间允许时可显示当前 Presentation 的具体名称与设置图标；Figma CARD `1998:164` 与 BOARD `1998:1087` 使用独立 32×32px Icon-only 入口，此时必须分别提供“卡片设置”“看板设置”的 `aria-label`、Tooltip 与 Accessible Name，不能沿用图层历史名称或泛化成“视图设置”。设置面板标准宽度 320–420px，字段按“显示内容 → 顺序/分组 → 密度”分区；Apply 提交当前 Presentation 的设置，Cancel 不保存草稿，Reset 只重置当前 Presentation。没有真实设置项时入口和占位全部不渲染。
 
 ## 6. SPLIT
 
