@@ -158,6 +158,12 @@ integrationMode   # only when required
 
 每个业务 Tab 必须有可解析 `iconId`；禁止纯文字业务 Tab、Emoji 或依赖外部 Icon Library 的未解析名称。
 
+### Context Area / Data Update
+
+页面 Context Area 统一复用 `ApplicationPageHeader`：52px 桌面参考高度、12px 横向内边距、浅色背景与 1px 底部分割线。Leading 顺序固定为 Title → 12×12px Divider → 32px Data Update Trigger；Trigger 内是最近一次成功更新时间 → 16×16px Refresh Icon，Hover 仅使用 `color.neutral.bg.4 (#EAE9E5)`。
+
+Figma `1996:103` 为有操作状态，右侧显示真实 Primary / Secondary Actions；`1996:126` 为无操作状态，整个 Actions 容器收起；`1996:148` 为 Refresh Hover。Data Update 不进入右侧 Actions，不拆成独立 Icon Button，也不使用客户端当前时钟冒充数据更新时间。
+
 ---
 
 ## 6. Page Mode Switch
@@ -188,6 +194,8 @@ SPLIT
 - SPLIT 下进入左侧 Locator 的搜索/控制行右侧；
 - SPLIT 右侧 View Mode / Presentation Switch 保持独立，只改变右侧内容呈现；
 - Responsive 不得把 Page Mode Switch 搬到错误作用域。
+- LEDGER 同时开放 LIST 与 SPLIT 时，生成前必须询问 SPLIT 左侧卡片按什么业务维度展示，并确认 Title / Count / Meta 与右侧 Result Scope 映射；未确认时不开放 SPLIT；
+- LIST 与 SPLIT 切换只保留兼容业务状态，布局必须完整切换到各自 Owner 的标准结构，禁止拼接或随意调整区域顺序、控制位置、间距和局部几何。
 
 ---
 
@@ -265,9 +273,11 @@ Split Surface
 - Standard Sidebar 360px，Compact 300px；
 - Right Content 使用 `minmax(0, 1fr)`。
 
-LEDGER / SPLIT 使用固定内容层级：全宽页面上下文栏 → 360px Locator + 弹性右栏。右栏先放 64px 无框台账汇总，再放一张连续白色 List Surface；Business View、查询控制、DataTable 与 Pagination 都在同一 Surface 内。内容分栏的 Locator 不是平台 `GlobalSidebar`，不能因此给基础版或集团版额外生成左侧导航。左侧 Page Mode（如“分栏”）与右侧 Data Presentation（如“列表”）互不替代。
+LEDGER / SPLIT 使用固定内容层级：全宽页面上下文栏 → 360px Locator + 弹性右栏。右栏使用 12px 内边距，先放 64px 无框台账汇总，再以 12px 间距进入一张连续白色 List Surface。Figma `1973:17259` 的当前默认结构不显示 Business View：List Surface 内直接以一行 32px 查询控制开始，随后是 DataTable 与 Pagination；只有业务合同确有多个业务视图时，才在查询行之前条件插入 Business View，且不留默认空行。内容分栏的 Locator 不是平台 `GlobalSidebar`，不能因此给基础版或集团版额外生成左侧导航。左侧 Page Mode（如“分栏”）与右侧 Data Presentation（如“列表”）互不替代。
 
 Figma `1973:17259` 的 2186px 画板宽度只用于视觉校准，不可写成运行时固定宽度；示例日期、资产名称、统计值和列宽也只能作为结构示例，必须由目标业务数据合同替换。
+
+多模式台账从 LIST 开放到 SPLIT 前，必须先完成 Locator Dimension Gate；Figma 示例中的“资产分类”不是默认答案。LIST 保持全宽列表结构，SPLIT 保持左 Locator + 右 Content 结构，二者不能因实现复用而交换或折中布局细节。
 
 ---
 

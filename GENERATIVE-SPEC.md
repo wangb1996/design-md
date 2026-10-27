@@ -110,6 +110,8 @@ Page Type 先确定任务、允许的 Page Mode 和业务内容；Page Mode 决�
 
 页面类型、Page Mode、内部结构变体、默认展示方式和控制区位置必须按各自 Normative Owner 的默认值一次确定。文档中登记多个有效变体，不等于允许生成器自行混搭；缺少选择时使用 Owner 明确登记的默认项，不随机选择。若 Owner 没有默认项且不同选择会改变整体结构，应在生成前合并询问，不要先生成再靠补充组件修正。
 
+LEDGER 同时开放 LIST 与 SPLIT 时存在强制例外：即使 SPLIT 有默认物理 Variant，也不得默认猜测左侧 Locator 卡片维度。生成前必须询问“切换到分栏后，左侧卡片按什么业务维度展示”，并确认卡片 Title / Count / Meta / Sort 与右侧 Result Scope 映射；当前上下文已有明确答案时才可直接复用。未确认时不得把 SPLIT 加入可用切换项。
+
 ---
 
 ## 4. 五层运行时模型
@@ -145,6 +147,12 @@ splitState.pageMode
 
 `structureVariant / layoutVariant` 只允许作为 Owner-local 物理结构元数据。
 
+### Context Area / Data Update
+
+页面 Context Area 的 Data Update 必须按 `ApplicationPageHeader` Owner 生成。Figma `1996:103`、`1996:126`、`1996:148` 固定以下合同：52px 桌面参考高度；Leading 为 Title → 12×12px Divider → 32px Data Update Trigger；Trigger 内为最近一次成功更新时间 → 16×16px Refresh Icon，Hover 仅增加 `#EAE9E5` 背景。有真实 Page Actions 时在右侧渲染；无动作时整个 Actions 容器收起，不留空位。
+
+禁止把 Data Update 移到右侧 Actions、把刷新图标拆成独立按钮、用客户端当前时钟冒充数据更新时间，或因有/无动作改变 Header 高度和 Leading 顺序。
+
 ---
 
 ## 5. Page Mode Switch
@@ -174,6 +182,7 @@ SPLIT
 - 普通模式下 Page Mode Switch 与 Query / Presentation Settings 同处 Data Control，但状态彼此独立；
 - SPLIT 下 Page Mode Switch 位于左侧 Locator Search-Control Row 右侧；
 - Responsive 不得把 Page Mode Switch 搬到错误作用域。
+- LIST 与 SPLIT 切换必须按目标 Page Mode Owner 完整替换 Surface；禁止为复用实现而混合 Sidebar、Toolbar 位置、Surface 层级、间距或局部几何。
 
 ### SPLIT View Mode
 
@@ -263,9 +272,11 @@ Split Surface
 - Standard Sidebar = 360px，Compact = 300px；
 - Right Content 使用 `minmax(0, 1fr)`。
 
-LEDGER / SPLIT 的规范装配以本仓库文字合同为准：全宽 Context Area 之后才进入 `360px + minmax(0,1fr)` 内容分栏；左侧是页面内部 Locator，不是 `GlobalSidebar` 或应用外层导航。右栏按“64px 无框 Ledger Summary → 单一白色 List Surface”排列；List Surface 内固定为 Business View / Query → DataTable → Footer / Pagination，不得拆成卡片堆，也不得把台账统计混入 WORKBENCH 指标卡。左侧 Page Mode 与右侧 Data Presentation 必须是两个独立控件和状态。
+LEDGER / SPLIT 的规范装配以本仓库文字合同为准：全宽 Context Area 之后才进入 `360px + minmax(0,1fr)` 内容分栏；左侧是页面内部 Locator，不是 `GlobalSidebar` 或应用外层导航。右栏使用 12px Padding，按“64px 无框 Ledger Summary → 12px Gap → 单一白色 List Surface”排列。Figma `1973:17259` 的当前默认 List Surface 直接从一行 32px QueryToolbar 开始，再进入 DataTable → Footer / Pagination；Business View 只在业务合同真实要求时条件插入，不是固定首行，也不得为空行预留高度。Toolbar、Table 与 Footer 不得拆成卡片堆，台账统计不得混入 WORKBENCH 指标卡。左侧 Page Mode 与右侧 Data Presentation 必须是两个独立控件和状态。
 
 Figma `1973:17259` 的 2186px 宽度仅用于设计校准，不是运行时固定宽度。生成器必须使用弹性右栏、表格局部横向滚动和已登记响应式规则，禁止固定页面宽度、整体缩放或为了填满画板虚构指标、列和记录。
+
+当 `availablePageModes` 同时包含 LIST 与 SPLIT 时，必须先完成 SPLIT Locator Dimension Gate。LIST 始终使用自身全宽 List Content；SPLIT 始终使用全宽 Context Area 后的 360px Locator + 弹性右栏。模式切换只保留兼容状态，不保留上一模式的物理布局；任何“半个 LIST + 半个 SPLIT”的折中结构均不合规。
 
 ---
 

@@ -179,14 +179,13 @@ Figma `1973:17408` 的 LEDGER / SPLIT 右侧工具栏采用以下稳定装配：
 
 ```text
 List Surface / 12px inner padding
-├─ Row 1 / 32px  Business View line Tabs
-├─ 12px vertical gap
-└─ Row 2 / 32px
+└─ QueryToolbar / one 32px row
    ├─ Left   Result Summary → Search → Add Filter
    └─ Right  Data Presentation Dropdown → Presentation Settings
 ```
 
-- Row 1、Row 2 与后续 DataTable 均属于同一白色 List Surface，不能拆成独立卡片；
+- 当前 Figma 参考不渲染 Business View，QueryToolbar 直接成为 List Surface 第一行；页面合同确有多个业务视图时，才在它之前条件插入 Business View line Tabs，并保持 12px 间距；
+- QueryToolbar 与后续 DataTable 均属于同一白色 List Surface，不能拆成独立卡片；
 - Result Summary、Search、Add Filter、Data Presentation 与 Settings 的控制高度统一为 32px；
 - 画板中的 Search 参考宽度为 240px，但运行时可以在可用宽度内弹性增长或换行，不固定整页宽度；
 - 右侧“列表”下拉只改变 `splitState.dataPresentation`，旁边 32×32px Settings 只调整当前 Presentation；
@@ -290,7 +289,7 @@ PageState.pageMode
 - [ ] Business View line Tab gap = 16px，Current 使用 2px 底部 Indicator；
 - [ ] Enterprise 顺序为 Summary → Search → Sort/Filters；
 - [ ] LEDGER / LIST 的 Row 1、Row 2 均为 32px 且相隔 12px，并与 Table / Footer 同处一个 List Surface；
-- [ ] LEDGER / SPLIT 的 Row 1 与 Row 2 保持 12px 间距，并与 Table 同处一个 List Surface；
+- [ ] LEDGER / SPLIT 默认只有一行 32px QueryToolbar；Business View 缺失时不生成空 Row 1，且 Toolbar 与 Table 同处一个 List Surface；
 - [ ] Presentation Settings 名称与当前 Presentation 一致；
 - [ ] 无设置能力时无按钮和占位；
 - [ ] Feedback 只在有筛选时出现；
@@ -309,7 +308,7 @@ Figma LIST `1979:2` 与 SPLIT `1973:17259` 共同确认：普通 Page Mode 的 T
 
 - 台账可明确选择 `query-dialog` 搜索模式：**只读搜索入口 → 综合查询 Dialog → Apply**，而非在工具栏每次输入字符就过滤。只读入口点击、Enter 或 Space 打开查询弹窗；显示当前已应用关键词，支持 Clear。未选择该模式时继续使用 `inline-submit`。
 - 综合查询 Dialog 分离编辑中 `draftKeyword / draftFilters` 与 `appliedKeyword / appliedFilters`；打开时从 applied 初始化 draft，Enter 或 Apply 提交、Cancel 关闭不保存草稿，清空已应用条件需同步刷新当前结果。
-- 第一行保持 Business View line Tabs 和 local actions；与第二行 Query Body 保持约 12px block gap。第二行顺序：Result Summary、Search Trigger、已配置的 Custom Filters / More Filters、Sort / 其它动作、右侧 Page Mode Dropdown 和单独的 Presentation Settings；Feedback 仅条件存在时出现。SPLIT 例外：根 Page Mode 位于左侧 Locator Search-Control Row，右侧若提供模式切换，只能是独立的 Data Presentation View Mode。
+- Business View line Tabs 只在业务合同真实要求时作为条件首行出现，并与 Query Body 保持约 12px block gap；没有 Business View 时 Query Body 直接成为第一行，不保留空 Header。Query Body 顺序：Result Summary、Search Trigger、已配置的 Custom Filters / More Filters、Sort / 其它动作、右侧模式入口和单独的 Presentation Settings；Feedback 仅条件存在时出现。SPLIT 例外：根 Page Mode 位于左侧 Locator Search-Control Row，右侧若提供模式切换，只能是独立的 Data Presentation View Mode。
 - 快捷筛选 Trigger 固定显示字段名称，不以选项值取代字段名；自定义筛选配置入口允许启用最多 4 个当前页面已登记字段。More / Advanced Filters 不用单字段快捷菜单冒充复杂组合面板。筛选入口统一采用 32px 高、12px 圆角、字段名 + 下拉指示；已选项在菜单中用勾选和状态文字表达。
 - Applied Filter Feedback 使用可移除条件标签，单条移除 / Clear All 必须同步 applied 状态、字段 Trigger、统计、分页以及结果集。搜索触发器、弹窗、筛选菜单各自维护焦点与关闭恢复。
 - SPLIT 左侧 Locator Search 不属于右侧此全局 QueryToolbar，左侧筛选仅作用左侧导航；右侧 Search / Filter 仅作用当前业务结果。

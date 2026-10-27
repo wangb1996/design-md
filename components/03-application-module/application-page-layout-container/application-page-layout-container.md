@@ -82,7 +82,9 @@ SPLIT
 - 普通模式由对应 Data Control 承载；SPLIT 由左侧 Locator Control 承载；
 - Container 不建立第二个 Page Mode Slot；
 - 不在 PageHeader、Data Display 或 SPLIT Right Content 复制；
-- 任一页面同一时刻最多一组 Page Mode Switch。
+- 任一页面同一时刻最多一组 Page Mode Switch；
+- 当同一页面同时开放 LIST 与 SPLIT 时，Container 只有在 `splitLocatorDimension` 已由用户或业务合同确认后才能暴露 SPLIT；未确认时必须由生成阶段提问，不能由 Container 猜测；
+- 模式切换按 `pageMode` 挂载目标 Owner 的完整 Surface，不通过隐藏/显示局部区域把 LIST 与 SPLIT 组合成混合 DOM 结构。
 
 ---
 
@@ -116,6 +118,8 @@ pageMode = CALENDAR
 ```
 
 Surface 内的 Settings 属于 Data Presentation，不改变 Page Mode。
+
+以上五种 Surface 互斥。共享 Query State、Selection 或基础组件不授权修改各自的结构合同；尤其 LIST 必须保持全宽内容区，SPLIT 必须保持左 Locator + 右 Content，不能因为代码复用而交换 Toolbar、Sidebar、Surface、间距或控制位置。
 
 ### LEDGER / LIST 标准装配
 
@@ -187,14 +191,17 @@ Content Canvas
    ├─ ApplicationSplitListSidebar / 360px
    └─ Right Content / minmax(0, 1fr) / 12px padding
       ├─ Ledger Summary / 64px
-      ├─ 24px vertical separation from Right Content top to List Surface
+      ├─ 12px gap
       └─ List Surface / white / 16px radius / 12px inner padding
-         ├─ Business View + Query Toolbar
+         ├─ Business View (optional; absent in current Figma reference)
+         ├─ Query Toolbar / one 32px row
+         ├─ 12px gap
          ├─ DataTable
+         ├─ 12px gap
          └─ Result Footer + Pagination
 ```
 
-解释：Right Content 顶部 12px Padding 后先放 64px Ledger Summary；其后再保留 24px 到 List Surface 顶部的视觉间隔。List Surface 内部从 12px Padding 开始组织 Toolbar、Table 与 Footer。不得把 Metrics 塞进白色 List Surface，也不得把 Toolbar、Table、Pagination拆成多张卡片。
+解释：Right Content 顶部 12px Padding 后先放 64px Ledger Summary；Summary 与 List Surface 之间是 12px Gap。List Surface 内部从 12px Padding 开始，当前 Figma 参考直接组织一行 32px Toolbar；Toolbar 与 Table、Table 与 Footer 之间分别保持 12px 间距。Business View 仅在业务合同真实要求时条件插入 Toolbar 之前；缺失时不保留空行或额外间距。不得把 Metrics 塞进白色 List Surface，也不得把 Toolbar、Table、Pagination 拆成多张卡片。
 
 - Context Area 横跨完整内容宽度，不能缩进到右栏，也不能被左侧 Locator 截断；
 - 360px Sidebar 是页面内部 Locator，不是应用外层左侧导航或平台 `GlobalSidebar`；
@@ -285,6 +292,8 @@ Loading / Empty / Error / No Permission / Partial Failure 应替换或覆盖受�
 - 禁止在 PageHeader 或 Data Display 创建 Page Mode Slot；
 - 禁止在 SPLIT Navigation Header / Right Content 创建 Page Mode Slot；
 - 禁止把 View Mode 提升为 Page Mode；
+- 禁止在缺少 `splitLocatorDimension` 时从 LIST 列、Filter 或示例数据推断 SPLIT 左侧卡片逻辑；
+- 禁止把 LIST 与 SPLIT 同时挂载后通过 CSS 隐藏实现切换，或保留目标 Page Mode 合同之外的布局和细节；
 - 禁止使用通用 View Settings 代替 Presentation-specific Settings；
 - 禁止消费 `--application-* / --ui-*`；
 - 禁止把 DETAIL / COMPOSITE 写入 `pageMode`；
@@ -300,6 +309,8 @@ Loading / Empty / Error / No Permission / Partial Failure 应替换或覆盖受�
 - [ ] SPLIT Page Mode Switch（如有）仅在左侧 Locator Search-Control Row；
 - [ ] PageHeader 与 Data Display 不复制 Page Mode；
 - [ ] SPLIT Right View Mode 只改变 Data Presentation；
+- [ ] LIST + SPLIT 同时开放时，`splitLocatorDimension` 与卡片展示逻辑已确认；
+- [ ] 当前只挂载当前 Page Mode 的完整标准 Surface，未混合两套布局；
 - [ ] LEDGER / SPLIT 的 Context Area 横跨全宽，随后才进入 360px + `minmax(0,1fr)` 分栏；
 - [ ] 右栏按 Ledger Summary → 单一 List Surface 排列，Toolbar / Table / Pagination 不拆卡；
 - [ ] 页面内部 Locator 不被误生成成平台 `GlobalSidebar` 或第二套应用导航；

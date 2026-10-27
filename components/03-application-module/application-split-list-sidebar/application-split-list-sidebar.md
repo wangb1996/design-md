@@ -56,6 +56,15 @@ activeItemId?: string
 onItemSelect(item)
 title?: string
 summary?: string
+locatorDimension: {
+  id
+  label
+  itemTitleField / labelSource
+  countScope
+  itemMetaRule
+  sortRule?
+  resultScopeMapping
+}
 searchValue?: string
 onSearchValueChange?(value)
 availablePageModes?: PageMode[]
@@ -65,6 +74,8 @@ directorySettings?: optional action
 ```
 
 具体框架 API 可以不同，但生成结果必须保留相同插槽职责。
+
+在 LIST + SPLIT 多模式台账中，`locatorDimension` 是进入 SPLIT 前必须确认的配置，不提供隐式默认值。生成阶段需要向用户确认左侧卡片按什么维度展示；组件不得读取 LIST 第一列、Filter、Business View 或 Figma 示例来猜测分组逻辑。运行时组件只消费已确认配置，不负责弹出设计询问。
 
 ---
 
@@ -137,6 +148,7 @@ Directory Search               Page Mode Switch
 - 当前选择必须有可见和可访问的 Current 状态；
 - Count / Summary 属于目录元信息，不伪装为筛选条件。
 - Locator 类型必须由业务合同确定；可以是资产类别、组织、空间、资产组、层级或保存集合，不能固定生成“业务目录”，也不能无依据固定生成“资产类别”；
+- Locator Item 的 Label、Count、Meta、排序与右侧 Result Scope 必须全部来自同一份已确认的 `locatorDimension` 配置，不能在渲染层各自猜测；
 - 切换 Locator 只改变右侧 Result Scope，并联动重算右侧 Ledger Metrics、Result Summary 与结果集；不得隐式切换 Page Mode、Business View 或 Data Presentation。
 
 ---
@@ -199,6 +211,7 @@ Page Mode 的**状态 Owner 仍是 PageState**，Sidebar 只提供物理挂载�
 - 禁止消费 `--application-* / --ui-*`；
 - 禁止本组件定义 SPLIT 根宽度；
 - 禁止依赖外部源码决定颜色/间距。
+- 禁止缺少 Locator Dimension 时退回“资产分类”示例或任意字段分组；
 
 ---
 
@@ -208,6 +221,7 @@ Page Mode 的**状态 Owner 仍是 PageState**，Sidebar 只提供物理挂载�
 - [ ] LEDGER / SPLIT 可在 Search-Control Row 右侧呈现唯一 Page Mode Switch；
 - [ ] Sidebar 不拥有 Page Mode 状态副本；
 - [ ] Search 与 Page Mode 状态分离但物理同行；
+- [ ] LIST + SPLIT 多模式台账的 Locator Dimension 与 Item 展示逻辑已确认且同源；
 - [ ] 标准 Sidebar 为 360px、12px Padding、右侧 1px Divider；Locator Item 为 12px Padding / 12px Radius / 8px Gap；
 - [ ] Current Item 的背景、Border、Count 与说明文字均可辨识；
 - [ ] Right View Mode / Settings 不进入 Sidebar；

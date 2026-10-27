@@ -183,13 +183,15 @@ Module 可以提供物理插槽，但不能擅自拥有页面级状态。
 
 ```text
 owns:
-Page Identity / Status / Refresh / Page Actions
+Page Identity / Data Update (last successful update time + Refresh) / Page Actions
 
 does not own:
 Page Mode
 View Mode
 Presentation Settings
 ```
+
+Data Update 固定在 PageHeader Leading：Title → 12×12px Divider → 32px Update Trigger。Actions 是独立条件区；没有真实动作时整个容器收起。Figma `1996:103` / `1996:126` / `1996:148` 分别校准有操作、无操作和 Refresh Hover。
 
 ### QueryToolbar
 
