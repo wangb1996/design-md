@@ -7,20 +7,38 @@ spec_version: v2.0.0-draft
 
 # 业务详情抽屉 / ApplicationDetailDrawer
 
-> 以右侧附着、全高 Drawer 承载 DETAIL 业务能力；与独立详情页默认复用同一 `ApplicationRecordDetailBody`。台账详情的桌面视觉基准为 Figma `GAP平台 / 1981:727 / 抽屉-常规` 与 `1981:920 / 抽屉-带图片`。
+> 以右侧附着、全高 Drawer 承载 DETAIL 业务能力；与独立详情页默认复用同一 `ApplicationRecordDetailBody`。台账详情的桌面视觉基准为 Figma `GAP平台 / 1981:727 / 抽屉-常规`、`1981:920 / 抽屉-带图片` 与 `1984:1026 / 抽屉-常规-左右分区`。
 
-## 1. 正式变体
+## 1. 正式变体与布局
 
 ```text
 detailDrawerVariant = regular | media-summary
+contentLayout       = single | main-aside
 ```
 
-| Variant | 使用条件 | 首屏结构 |
+内容语义与物理布局是两个独立状态轴：
+
+| Content Variant | 使用条件 | 首屏结构 |
 | --- | --- | --- |
-| `regular` | 单条记录以文本详情为主，没有必须前置的媒体或统计摘要 | Main Title + Status → Detail Surface |
-| `media-summary` | 图片、视频或 VR 是对象识别的重要部分，且存在真实摘要、标签或核心指标 | Media + Identity Summary + Metrics → Tabbed Detail Surface |
+| `regular` | 单条记录以文本详情为主，没有必须前置的媒体或统计摘要 | Main Title + Status → Detail Content |
+| `media-summary` | 图片、视频或 VR 是对象识别的重要部分，且存在真实摘要、标签或核心指标 | Media + Identity Summary + Metrics → Tabbed Detail Content |
+
+| Content Layout | 使用条件 | 详情内容结构 |
+| --- | --- | --- |
+| `single` | 一个连续详情工作区足以承载对象内容 | One Detail Surface |
+| `main-aside` | 主详情与辅助详情需要同时可见、分别成组 | Full-width Core Metrics → Flexible Main Surface + 320px Aside Surface |
 
 `media-summary` 只能在存在真实媒体和摘要数据时使用；不得为了丰富视觉而生成占位媒体、虚构标签或虚构指标。没有这些内容时使用 `regular`。
+
+当前已登记组合：
+
+| Figma | `detailDrawerVariant` | `contentLayout` |
+| --- | --- | --- |
+| `1981:727` | `regular` | `single` |
+| `1981:920` | `media-summary` | `single` |
+| `1984:1026` | `regular` | `main-aside` |
+
+`media-summary + main-aside` 尚无正式设计基准，不得由生成器自行混搭。
 
 ## 2. 标准结构
 
@@ -34,11 +52,11 @@ ApplicationDetailDrawer
 │     └─ Close
 └─ Content / independent vertical scroll
    └─ ApplicationRecordDetailBody
-      ├─ regular
-      └─ media-summary
+      ├─ Content Variant / regular | media-summary
+      └─ Content Layout / single | main-aside
 ```
 
-两个 Figma 校准变体都使用 Header Actions，不生成 Bottom Actions。只有业务流程明确要求持续可见的提交/办理动作时才允许增加固定 Footer；没有真实 Footer Actions 时 Footer 整体不渲染、不留占位。
+三个 Figma 校准组合都使用 Header Actions，不生成 Bottom Actions。只有业务流程明确要求持续可见的提交/办理动作时才允许增加固定 Footer；没有真实 Footer Actions 时 Footer 整体不渲染、不留占位。
 
 ## 3. Foundation Token 映射
 
@@ -70,7 +88,7 @@ content                  = min-height: 0 / independent vertical scroll owner
 content padding          = 12px
 ```
 
-1280px 是两个 Figma 节点的桌面校准宽度；960–1280px 是业务允许范围。实际宽度必须满足：
+1280px 是三个 Figma 节点的桌面校准宽度；960–1280px 是业务允许范围。实际宽度必须满足：
 
 ```text
 actual width <= min(chosen design width, viewport width - 64px)  # desktop
@@ -112,9 +130,24 @@ media-summary
 └─ Media Summary / 200px desktop reference
    ↓ 12px
    Tabbed Detail Surface / white / 16px radius / 12px padding
+
+regular + main-aside
+└─ Title + Status / 32px reference row
+   ↓ 12px
+   Object Core Metrics / 4 columns / 72px reference / unboxed (when real)
+   ↓ 12px
+   Detail Content / minmax(0, 1fr) 320px / gap 12px
+   ├─ Main Surface / white / 16px radius / 12px padding
+   │  ├─ Main Tabs / 32px reference / conditional
+   │  └─ Active Main Section
+   └─ Aside Surface / white / 16px radius / 12px padding
 ```
 
-Detail Surface 填充剩余可用高度，但不得用示例画板高度固定业务内容。正文超过可用高度时由 Drawer Content 纵向滚动；内部 Table、Timeline 或媒体查看器只有确有需要时建立自己的局部滚动，不得形成无法操作的双重滚动。
+Detail Surface 或 Main / Aside Surfaces 填充剩余可用高度，但不得用示例画板高度固定业务内容。`main-aside` 的主区必须使用 `minmax(0, 1fr)`，右侧辅助区固定为 320px；两块 Surface 是同级白色区域，不在外层再包一张白色 Card。
+
+`regular + main-aside` 有真实指标时，在 Identity Row 与两列 Detail Content 之间放置一条对象级 Core Metrics：桌面参考 4 个等宽指标，Label / Meta 为 12/16px，Value 为 24/24px Semibold，单项内部间距 8px，整条参考高度 72px。指标直接位于浅色 Content 背景，不生成 Card、Border、Shadow 或 Icon。Main Surface 内部可以使用 32px Tabs，Tab Gap 16px、Current Indicator 2px；Tabs 只切换 Main，不改变 Aside。
+
+正文超过可用高度时由 Drawer Content 纵向滚动；Main / Aside 默认共用该滚动上下文，不各自创建整列纵向滚动。内部 Table、Timeline 或媒体查看器只有确有需要时建立自己的局部滚动，不得形成无法操作的双重滚动。
 
 ## 7. 内容复用
 
@@ -157,6 +190,9 @@ Drawer 本身不得修改来源页 Page Mode、Query 或 Data Presentation。
 - 200% zoom 下 Header、Close、主要动作和正文均可达；
 - `media-summary` 在水平空间不足时改为纵向排列，媒体区最大宽度为 100%，摘要与指标在其后自然重排；
 - 指标从 4 列降为 2 列或 1 列，不能压缩文字到 14px 以下；
+- `main-aside` 在 Standard / Condensed 使用 `minmax(0, 1fr) 320px`；Compact 改为单列，Main 在前、Aside 在后，两区均为 `width: 100%`；
+- `main-aside` 的 Core Metrics 在 Compact 从 4 列降为 2 列或 1 列；Main Tabs 保持可访问，必要时使用自身横向滚动；
+- Compact 重排不得隐藏 Aside、改变两区业务语义或创建新的 Page Mode；
 - Full-height 形态保持 0px Radius，不因为 Compact 恢复圆角。
 
 ## 11. 禁止事项
@@ -169,10 +205,15 @@ Drawer 本身不得修改来源页 Page Mode、Query 或 Data Presentation。
 - 禁止 Drawer 改变来源 Page Mode / Query；
 - 禁止 Fixed Header / Footer 遮挡正文；
 - 禁止把媒体、标签、指标或 Tabs 当作两个变体都必须出现的装饰项。
+- 禁止把 `main-aside` 误写为来源页 `pageMode = SPLIT`；
+- 禁止未登记地生成 `media-summary + main-aside`；
+- 禁止将 320px Aside 等分为 50/50 两列或在外层增加共享白色容器。
+- 禁止让 Main Tabs 同时切换、清空或替换 Aside；
+- 禁止把对象 Core Metrics 误写为来源台账列表汇总，或用虚构值补齐 4 项。
 
 ## 12. 验收
 
-- [ ] 已按真实数据选择 `regular` 或 `media-summary`；
+- [ ] 已分别选择 `detailDrawerVariant` 与 `contentLayout`，并使用已登记组合；
 - [ ] 充足桌面视口下目标宽度在 960–1280px，Figma 校准目标为 1280px；
 - [ ] Height = full-height，Radius = 0px；
 - [ ] Header = 48px，动作顺序为 Primary → Secondary → Close；
@@ -180,4 +221,6 @@ Drawer 本身不得修改来源页 Page Mode、Query 或 Data Presentation。
 - [ ] 没有真实 Footer Actions 时 Footer 不渲染；
 - [ ] Close 后来源状态与焦点可恢复；
 - [ ] 1024×576 / 200% zoom 下媒体、动作、Tabs 与正文可访问；
+- [ ] `main-aside` 桌面为弹性 Main + 320px Aside + 12px Gap，Compact 为 Main → Aside 单列；
+- [ ] `regular + main-aside` 有真实指标时在分栏前使用对象 Core Metrics；Main Tabs 只控制 Main；
 - [ ] 未生成虚构媒体、指标、标签或操作。
