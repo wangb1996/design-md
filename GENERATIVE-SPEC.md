@@ -301,9 +301,12 @@ Input / Selection 类控件：
 ## 9A. 全局新建操作载体 / Create Dialog Contract
 
 - 所有业务“新建 / 新增 / 创建”记录、对象、任务、合同等操作，统一以**视口水平和垂直居中的模态 Dialog**承载，不使用 Drawer、Popover 或独立新建页替代。
-- 标准目标宽度为 **680–1280px**，由字段复杂度与组件 Owner 确定具体值；标准目标高度为 **480px–80vh**。
+- 标准目标宽度为 **680–1280px**，由字段复杂度与组件 Owner 确定具体值；标准目标高度为 **540px–80vh**；Dialog Shell 必须水平、垂直完全居中，不使用固定 Top Offset。
 - 为满足 1024×576 和 200% zoom，在可用视口不足时可缩小至安全可用区域，不强制最小宽高导致裁切；禁止整窗 CSS scale / zoom。
 - Header、Body、Footer 分区明确，Body 独立滚动，主要操作按钮持续可见；具备关闭、取消、提交、验证错误、加载、焦点陷阱与焦点回归。
+- Header 默认只显示 Title 与必要 Close；没有明确业务要求时禁止自动生成 Description、Subtitle、Summary、说明文案或状态辅助信息。
+- 必填字段名称后的 Required Indicator 必须使用 `color.danger (#D93025)`，并同时具备 `required / aria-required` 或框架等价语义。
+- 输入、选择及其它字段 Control 必须优先复用本仓库对应 Foundation / Atomic 组件规范；不得在新建 Dialog 内自定义第二套样式或交互。没有满足需求的正式组件时登记 Spec Gap。
 - 本条只约束**新建操作**；详情 Drawer、编辑流程以及非新建确认提示保持各自 Owner 的独立合同。
 - 具体实现以 `components/01-foundation/foundation-dialog/foundation-dialog.md` 和 `components/03-application-module/application-form-dialog/application-form-dialog.md` 为准。
 

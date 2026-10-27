@@ -23,6 +23,7 @@ spec_version: v2.0.0-draft
 | Border reference | `color.neutral.bg.5` | #DDDBD5 |
 | Focus reference | `color.primary` | #0071E3 |
 | Error | `color.danger` | #D93025 |
+| Required indicator | `color.danger` | #D93025 |
 | Internal gap | `space.1 / space.2` | 4 / 8px |
 
 ## 3. Structure / States
@@ -30,6 +31,7 @@ spec_version: v2.0.0-draft
 ```text
 Field
 ├─ Label
+│  └─ Required Indicator (required only)
 ├─ Control
 ├─ Description (optional)
 └─ Error Message (optional)
@@ -38,11 +40,14 @@ Field
 状态：`default / disabled / required / invalid`。
 
 - Description 使用 fg.2；
-- Error Message 使用 red.1；
+- Required Indicator 位于字段名称后，使用 `color.danger (#D93025)`，不得使用其它颜色或将整个 Label 染红；
+- Required Indicator 不能替代真实 `required / aria-required` 或框架等价语义；
+- Error Message 使用 `color.danger`；
 - Field 不覆盖子控件自己的 radius、focus 或尺寸 Owner。
 
 ## 4. Boundary
 
 - 不持有业务校验规则、提交、权限或数据保存；
 - Label / Input / Select 等基础视觉继续由对应 Foundation Owner 持有；
+- 表单装配必须优先组合已登记 Input / InputGroup / Select / NativeSelect / Combobox / Textarea / Checkbox / RadioGroup / Switch / Calendar；禁止在 Field 内重新实现同类控件；
 - 禁止使用已删除的 `--ds-color-surface / text / text-placeholder / border / application-accent / danger` 等旧 alias。

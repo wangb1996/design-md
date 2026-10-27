@@ -29,7 +29,8 @@ spec_version: v2.0.0-draft
 
 - Label 必须通过 `for` / `id` 或等价语义与目标控件建立关系；
 - disabled 使用 fg.2；
-- Required 标记可以使用 red.1，但真实 required 状态仍必须由表单语义表达；
+- Required 标记必须位于字段名称后，使用 `color.danger (#D93025)`；通常使用“*”，与字段名称保持 `space.1 (4px)` 间距；
+- 不把整个 Label 染红；真实 required 状态仍必须由 `required / aria-required` 或框架等价语义表达，不能只靠红色标记；
 - Label 不创建 Surface、Border 或 Focus 外框。
 
 ## 4. Boundary

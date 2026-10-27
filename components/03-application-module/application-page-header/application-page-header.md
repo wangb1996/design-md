@@ -63,7 +63,7 @@ Bottom Divider
 - 时间胶囊中的刷新入口有明确 `aria-label='刷新数据'`；仅在提供 `onRefresh` 时可触发刷新，没有回调时展示只读时间信息。
 - 刷新经过 `idle → loading → success → idle` 可感知状态；加载期间避免重复点击。异常由业务页提供反馈，不将错误吞掉后误报成功。
 - 刷新不清空 Business View、Search、Filters、Sort、Page Mode、当前 Locator、滚动与来源状态。
-- Primary Action 有且最多一个；「新建」按钮的后续操作载体使用全局规定的**居中 Dialog，680–1280px 宽、480px–80vh 高**，不可使用详情 Drawer 冒充新建窗。
+- Primary Action 有且最多一个；「新建」按钮的后续操作载体使用全局规定的**水平、垂直居中 Dialog，680–1280px 宽、540px–80vh 高**，不可使用详情 Drawer 冒充新建窗。Dialog Header 未获明确业务输入时只显示 Title，不自动生成辅助信息。
 - More 通过 Dropdown 展开，由调用方传入页面级动作。无动作时 More 入口整个隐藏；操作菜单具备聚焦、Escape 关闭及焦点恢复。
 - 内容分栏等场景可按任务隐藏 Primary，但**仍保留标题、更新时间、刷新和底部 Divider**；不因隐藏动作而压缩出错误的空行。
 
