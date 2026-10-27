@@ -72,7 +72,7 @@ ApplicationDetailDrawer
 | Content padding | `space.3` | 12px |
 | Header action gap | `space.1` | 4px |
 | Full-height Drawer radius | `radius.0` | 0px |
-| Action radius | `radius.16` | 16px |
+| Action radius | `radius.12` | 12px |
 | Close radius | `radius.12` | 12px |
 
 ## 4. Drawer Shell Geometry
@@ -109,8 +109,8 @@ Header
 
 动作规则：
 
-- Primary Action 最多 1 个，32px 高、16px 水平内边距、16px Radius，使用 `color.primary`；
-- Secondary Action 为 32px 高、16px 水平内边距、16px Radius，使用浅色背景与 1px Border；
+- Primary Action 最多 1 个，32px 高、16px 水平内边距、12px Radius，使用 `color.primary`；
+- Secondary Action 为 32px 高、16px 水平内边距、12px Radius，使用浅色背景与 1px Border；
 - Close 固定排在最右，32×32px 点击区、16×16px 图标、12px Radius，并具有明确可访问名称；
 - Header Context Label 表达当前承载语义，例如“资产详情”，不重复业务主标题；
 - 只渲染当前对象状态与权限允许的真实动作，不按 Figma 示例机械生成四个次要按钮；
@@ -216,7 +216,7 @@ Drawer 本身不得修改来源页 Page Mode、Query 或 Data Presentation。
 - [ ] 已分别选择 `detailDrawerVariant` 与 `contentLayout`，并使用已登记组合；
 - [ ] 充足桌面视口下目标宽度在 960–1280px，Figma 校准目标为 1280px；
 - [ ] Height = full-height，Radius = 0px；
-- [ ] Header = 48px，动作顺序为 Primary → Secondary → Close；
+- [ ] Header = 48px，Primary / Secondary Action Radius = 12px，动作顺序为 Primary → Secondary → Close；
 - [ ] Content 使用 12px Padding 并是独立 Scroll Owner；
 - [ ] 没有真实 Footer Actions 时 Footer 不渲染；
 - [ ] Close 后来源状态与焦点可恢复；

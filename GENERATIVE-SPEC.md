@@ -104,9 +104,11 @@ Page Type 先确定任务、允许的 Page Mode 和业务内容；Page Mode 决�
 | 集团版业务应用 | 集团信息栏 48px → 应用一级导航 48px → 应用二级导航 48px → 内容区域 | 不生成 `GlobalSidebar` 或其它额外行 |
 | 平台版 | 左侧 `GlobalSidebar` + 右侧应用一级导航 48px → 应用二级导航 48px → 内容区域 | 视口宽度 >1180px 时侧栏 260px，<=1180px 时 56px；不生成集团信息栏 |
 
-用户明确要求“基础版业务应用”或独立运行的业务应用时，采用基础版。只有用户明确要求“集团版”或“平台版”时才使用对应形态。若外层版本未明示且会改变结构，应在生成前询问；不得使用其它外层名称替代上述三种形态，不得组合出额外外层。`GlobalSidebar` 只属于平台版；集团信息栏只属于集团版。
+用户未明确指定外层形态时，默认 `applicationShell = BASIC_BUSINESS_APP`，不再把外层版本作为前置询问项。只有用户明确要求“集团版”或“平台版”时才分别使用 `GROUP_BUSINESS_APP` 或 `PLATFORM_APP`。不得根据页面复杂度、模块数量、业务名称、视觉偏好或响应式状态自动升级外层；不得使用其它外层名称替代上述三种形态，也不得组合出额外外层。`GlobalSidebar` 只属于平台版；集团信息栏只属于集团版。
 
-导航动作按画板固定归属：基础版用户菜单位于应用一级导航末尾；集团版应用切换与用户菜单位于集团信息栏右侧；平台版用户上下文位于 `GlobalSidebar`。三种形态的二级导航均为左侧 168px 模块槽、中间业务 Tab、右侧 32×32px Navigation Settings。应用动作和业务 Tab 只按目标参考与应用配置生成，不能按通用后台习惯推断、补充、迁移或重排。
+导航动作按画板固定归属：基础版用户菜单位于应用一级导航末尾；集团版应用切换与用户菜单位于集团信息栏右侧；平台版用户上下文位于 `GlobalSidebar`。三种形态的二级导航均为左侧 168px 模块槽、中间业务 Tab、右侧 32×32px Navigation Settings。Module Switcher 打开 168px 左侧菜单列（Label + conditional Check），不生成 320px Popover 或 Module Icon；Navigation Settings 打开 260px 右侧设置区，显隐与排序即时应用且不生成 Save / Apply Footer。应用动作和业务 Tab 只按目标参考与应用配置生成，不能按通用后台习惯推断、补充、迁移或重排。
+
+默认基础版使用固定装配模板：48px Application Primary Navigation → 48px Application Secondary Navigation → Content Canvas。一级导航的 Identity / Global Actions、二级导航的 Module Slot / Business Tabs / Navigation Settings，以及数据页面 Context Area 的 Title / Data Update / Page Actions 均按各自 Component Owner 原样装配。生成器只替换 Logo、Title、Module、Tab、真实更新时间、获授权动作与页面业务内容；不得改动行序、行高、槽位、控件几何、状态样式、动作归属或响应式规则。没有能力或权限的动作按 Owner 条件收起，但剩余动作不得重排到其它区域。
 
 页面类型、Page Mode、内部结构变体、默认展示方式和控制区位置必须按各自 Normative Owner 的默认值一次确定。文档中登记多个有效变体，不等于允许生成器自行混搭；缺少选择时使用 Owner 明确登记的默认项，不随机选择。若 Owner 没有默认项且不同选择会改变整体结构，应在生成前合并询问，不要先生成再靠补充组件修正。
 
@@ -475,6 +477,8 @@ v2 发布前，仅提供 design-md Normative Markdown，至少生成并验收：
 - [ ] Foundation 值只来自 `01-设计Token.md`；
 - [ ] Owner-local Geometry 明确；
 - [ ] 使用当前五层模型；
+- [ ] 未指定外层时默认 `BASIC_BUSINESS_APP`，基础版固定装配只替换已登记内容；
+- [ ] Secondary Navigation 的 Module / Tabs / Settings 几何、状态、路由和偏好行为可确定；
 - [ ] Page Mode Switch 在普通模式的 Data Control 与 SPLIT 的左侧 Locator Control 中位置正确；
 - [ ] Right View Mode / Presentation Settings 作用域正确；
 - [ ] State / Responsive / A11y / Acceptance 完整；

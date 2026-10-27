@@ -41,6 +41,8 @@ Application Secondary Navigation
 业务 Tab 每项保持 `Icon + Label`。二级导航使用 Foundation Tabs 的 `line` 变体，不自行复制另一套 underline tabs。
 左侧导航槽始终保留当前模块标识；有多个可切换模块时显示选择器，只有一个模块时按应用配置显示静态模块名。不得因模块数、视口变化或生成器判断而移除此区域或添加第二个模块入口。
 
+本行在默认基础版以及集团版、平台版中使用同一固定装配。生成器只替换 Module 的 `id / label / defaultRoute / tabs`、Business Tab 的 `id / label / icon / route` 及用户导航偏好；不得更改三区顺序、168px Module Slot、Tabs `line` 结构、Settings 位置或交互状态。业务内容变化不能成为复制第二套二级导航或另造 Tabs 样式的理由。
+
 ---
 
 ## 3. Foundation Token 映射
@@ -59,6 +61,7 @@ Application Secondary Navigation
 | Icon / Label gap | `space.1` | 4px |
 | Settings gap | `space.2` | 8px |
 | Settings drawer padding | `space.1` | 4px |
+| Settings list gap | `space.1` | 4px |
 | Settings item radius | `radius.12` | 12px |
 | Drawer edge radius | `radius.0` | 0px |
 
@@ -78,8 +81,12 @@ Navigation Settings action    = 32 × 32px
 Settings Drawer width         = 260px
 Settings Drawer top           = current secondary row bottom
 Settings Drawer bottom        = viewport bottom
+Settings Header height        = 36px
+Settings List top             = 42px (4px outer padding + 36px Header + 2px gap)
+Settings List item gap        = 4px
 Settings Item min-height      = 40px
 Drag Handle                   = 16 × 16px
+Visibility Switch             = Foundation Switch / 32 × 18px
 Drop insertion indicator      = 2px
 ```
 
@@ -115,6 +122,18 @@ route / navigation target
 - 当前 Tab 来自真实路由/模块状态，不创建视觉-only selected 状态；
 - 缺失专属 Icon 语义时使用已登记 deterministic fallback；Registry 也没有合适语义时视为 Spec Gap。
 
+状态固定为：
+
+```text
+inactive      = muted text / transparent / no indicator
+hover         = primary text / transparent / no indicator
+selected      = primary text / medium / 2px bottom indicator
+focus-visible = selected or inactive visual + explicit Primary focus cue
+disabled      = muted disabled visual / no navigation
+```
+
+Hover 不得伪造 Selected Indicator；Focus 不得修改真实 Route；当前 Tab 再次点击不重复导航。
+
 Icon Geometry 使用全局线性图标合同，再缩放到本组件 16×16px。
 
 Business Tab 的名称、数量、顺序与目标由应用需求或应用配置唯一确定。不得把画板中的重复示例标签复制成真实菜单、自动增加占位 Tab 或重排业务 Tab；生成完整应用而模块或 Tab 清单未提供时，先询问并确认清单。
@@ -130,11 +149,13 @@ Business Tab 的名称、数量、顺序与目标由应用需求或应用配置�
 ```text
 Navigation Settings Trigger
 └─ Right Drawer (non-modal application utility)
-   ├─ Title: 二级导航设置
-   └─ Item*
-      ├─ Drag Handle
-      ├─ Label
-      └─ Visibility Switch
+   ├─ Header / 36px
+   │  └─ Title: 二级导航设置
+   └─ Settings List / 4px item gap
+      └─ Item* / 40px
+         ├─ Drag Handle
+         ├─ Label
+         └─ Visibility Switch
 ```
 
 **不再使用 Popover 作为当前 Navigation Settings 标准承载。**
@@ -149,6 +170,7 @@ top          = Secondary Navigation Settings Trigger 所在模块行底部
 bottom       = 0
 height       = viewport - dynamic top
 padding      = 4px
+child-gap    = 2px
 border-left  = 1px
 radius       = 0
 background   = application canvas equivalent
@@ -159,6 +181,8 @@ modal         = false
 
 Drawer 从二级导航行下方开始，不遮住应用导航本身；作为非模态设置区时，背景遮罩不得阻断对应用上下文的理解。
 
+Header 高 36px，Title 使用单行文本且不自动增加描述、副标题或 Footer。Settings List 从 Drawer 顶部 42px 处开始，宽度填满扣除 Border / Padding 后的可用空间，Item Gap 固定为 4px；在 260px 参考宽度下，Figma 校准的 List 为 251px 宽。列表超出可用高度时仅列表区纵向滚动。
+
 ### 6.2 Item / Drag Contract
 
 ```text
@@ -167,6 +191,7 @@ item padding    = 0 8px
 item gap        = 4px
 item radius     = 12px
 handle          = 16px
+switch          = 32 × 18px (Foundation Switch)
 ```
 
 拖拽重排支持明确 `before / after` 插入位置：
@@ -184,7 +209,17 @@ Visibility：
 - 修改顺序/可见性不改变 Tab 的业务 ID、Route 或 Icon 语义；
 - Active Tab 的隐藏策略由宿主登记；未登记时不得让当前路由失联。
 
-拖拽不是完整键盘可访问替代；如业务要求键盘重排，必须另外提供上移/下移等正式动作。
+拖拽不是完整键盘可访问替代。当前标准要求提供与拖拽等价的“上移 / 下移”键盘动作，不把拖拽作为唯一排序方式。到达首项或末项时，对应动作 Disabled 并提供可理解状态。
+
+### 6.3 应用、路由与持久化
+
+- Visibility 与 Order 修改默认即时应用，不额外生成未登记的“保存”按钮；
+- 每次有效修改都更新受控 `navigationPreferences`，默认作用域为 `current user + application + module`；
+- 宿主有真实持久化服务时提交该偏好；没有服务时只能明确作为当前会话偏好，不得伪造“已保存”；
+- 隐藏当前 Active Tab 时，必须先导航到同一模块中最近的可见 Tab：优先当前项之后的第一项，否则使用之前的最后一项；Route 更新成功后再隐藏原 Tab；
+- 修改顺序只改变视觉与键盘顺序，不改变 Tab `id / route / icon`；
+- Drawer 关闭后焦点返回 Settings Trigger；修改后的 Active Tab 必须滚入可见区。
+- 当前设计未登记 Apply / Save / Cancel Footer；不得自行补充。即时提交失败时应恢复最近成功偏好并在 Panel 内给出可理解错误反馈。
 
 ---
 
@@ -204,6 +239,7 @@ Navigation Settings 固定在二级导航最右侧，不得省略、复制或进
 - Business Tab 不承载 Page Mode、Search、Filters 或对象动作；
 - Settings Drawer 关闭后焦点回到 Trigger；
 - Navigation Settings 不参与 Tab selection。
+- Tab Visibility / Order 默认即时生效，并按 `current user + application + module` 作用域持久化；
 
 ---
 
@@ -238,6 +274,7 @@ Navigation Settings 固定在二级导航最右侧，不得省略、复制或进
 - 禁止纯文字业务 Tab 作为当前标准；
 - 禁止用 Settings Trigger 冒充业务 Tab；
 - 禁止把 Navigation Settings 恢复成无明确空间边界的 Popover 作为当前标准；
+- 禁止为 Navigation Settings 自动增加 Save / Apply Footer、帮助描述或二级标题；
 - 禁止隐藏所有 Business Tabs；
 - 禁止自定义设置改变真实 Route / ID；
 - 禁止把 Secondary Row 普通 PC 高度缩成 40px；
@@ -257,8 +294,20 @@ Navigation Settings 固定在二级导航最右侧，不得省略、复制或进
 - [ ] Tabs 使用 `line`：0 padding + 16px gap；
 - [ ] Active = 2px bottom indicator，无胶囊背景；
 - [ ] Navigation Settings 使用右侧 260px Drawer；
-- [ ] Drawer 从当前二级导航行底部开始，modal=false，overlay 透明；
+- [ ] Drawer 从当前二级导航行底部开始，modal=false，overlay 透明，4px Padding / 2px Child Gap / 0px Radius；
+- [ ] Header = 36px；List Top = 42px；Item Gap = 4px；Item = 40px / 0 8px Padding / 12px Radius；
+- [ ] Visibility 使用 Foundation Switch 32×18px，未自定义另一套开关；
 - [ ] Drag Drop 有 before / after 2px 插入提示；
 - [ ] 至少保留 1 个可见 Tab；
 - [ ] Navigation Settings 不进入 Tab selection；
+- [ ] Tab 状态遵守 inactive / hover / selected / focus-visible / disabled 固定表现；
+- [ ] Visibility / Order 即时应用，Active Tab 被隐藏时先安全切换 Route；
+- [ ] 拖拽具有等价的上移 / 下移键盘动作；
 - [ ] 200% zoom 下导航与设置可访问。
+
+---
+
+## 13. 校准来源（不作为运行时依赖）
+
+- Figma `2010:4643`（“模块切换、tab设置”）：Business Tab 行、260px 右侧设置区、36px Header、4px List Gap、40px Item 与 Foundation Switch。
+- `references/visual-assets/standards-showcase/module-switcher-menu.png`：模块菜单、业务 Tab 与二级导航设置同时展开的视觉校准。

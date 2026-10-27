@@ -153,9 +153,13 @@ integrationMode   # only when required
 | 集团版 | 集团信息栏 → 应用一级导航 → 应用二级导航 → 内容区域 | 48px + 48px + 48px = 144px |
 | 平台版 | 左侧 `GlobalSidebar` + 右侧应用一级导航 → 应用二级导航 → 内容区域 | >1180px 侧栏 260px，<=1180px 侧栏 56px；右侧导航 96px |
 
+未明确指定外层形态时默认生成基础版 `BASIC_BUSINESS_APP`，不追加 Shell 选择问题；只有用户明确要求集团版或平台版时才切换对应形态。不得根据页面复杂度、模块数量或视觉偏好自动升级外层。
+
 基础版和集团版不显示左侧导航或占位；平台版显示 `GlobalSidebar`，但不显示集团信息栏。应用一级导航在三种形态中均为 48px，Primary Identity 为 `120×32px`（32×32px Application Logo + 14/20px Visible Title）。基础版用户菜单在应用一级导航末尾；集团版应用切换和用户菜单在集团信息栏右侧；平台版用户上下文在 `GlobalSidebar`。
 
 应用二级导航为 48px，左侧固定 168px 模块导航槽，中间显示按应用配置排序的 `16px Icon + Visible Label` 业务 Tab，并使用 `Tabs variant = line`，右侧固定 32×32px“自定义二级导航”入口。账号、应用切换、搜索等动作不得由生成器自动补入本行。
+
+基础版是固定装配模板：一级导航、二级导航和数据页面 Context Area 的行序、尺寸、槽位、交互状态与响应式行为不变；生成器只替换 Logo、应用名称、Module、Tab、真实更新时间、获授权动作及业务内容。Business Tab 的 `line` 标准为 TabList 0 Padding、Item Gap 16px、2px Active Indicator，不再使用旧 8px Tab Gap。Module Switcher 打开固定 168px 左侧菜单列而非 320px Popover；Navigation Settings 打开 260px 右侧设置区，显隐与排序即时应用，不生成 Save / Apply Footer。
 
 每个业务 Tab 必须有可解析 `iconId`；禁止纯文字业务 Tab、Emoji 或依赖外部 Icon Library 的未解析名称。
 

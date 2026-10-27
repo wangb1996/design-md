@@ -243,6 +243,8 @@ SPLIT
 
 Application Primary Navigation 在三种形态中均为 48px，身份区为 120×32px（32×32px Logo + 14/20px Title），不含 Title Description。Application Secondary Navigation 为 48px，左侧模块槽固定 168px，业务 Tab 使用 16×16px Icon + Visible Label，右侧固定 32×32px Navigation Settings；账号及其它 Shell Utility 不进入本行。
 
+未指定外层形态时默认 `BASIC_BUSINESS_APP`。基础版使用固定装配，只替换 Identity、Module、Tab、真实 Data Update 和获授权动作内容。Secondary Business Tabs 固定使用 `line`：TabList 0 Padding、Item Gap 16px、2px Active Indicator；Module Switcher 的 Trigger 固定为 Label + Chevron，打开 168px 全高左侧菜单列，Item 为 Label + conditional Check，并同步切换 Module、Business Tabs 与 Route；Navigation Settings 使用 260px 右侧 Drawer、36px Header、4px Gap 的 40px Item 列表，显隐/排序默认即时应用且至少保留一个可见 Tab。
+
 ---
 
 ## 8. Statistics Module

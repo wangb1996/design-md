@@ -13,6 +13,8 @@ spec_version: v2.0.0-draft
 
 承担页面标题、数据更新时间、刷新及状态、页面级主操作和次要操作。Data Update 是 Context Area 左侧 Leading 的固定组成，不是右侧 Page Actions，也不是独立 Card / Region。对于台账（`variant='ledger'`）必须呈现**页面标题 + 分隔符 + 更新时间/刷新入口**；页面动作只在真实存在且获授权时出现在右侧。
 
+在默认 `BASIC_BUSINESS_APP` 中，数据型 Page Type 默认以本组件作为 Context Area。生成器只替换 Page Title、真实更新时间、刷新能力与获授权 Page Actions；不得改变 `Title → Divider → Data Update Trigger` 的 Leading 顺序、右侧 Actions 归属、52px 桌面节奏或状态样式。只有 Page Type Owner 明确登记为非数据页面或无 Context Area 时才可省略。
+
 明确不承担 Business View Tabs、Search、Filters、Sort、Batch Actions、Record Actions、Presentation Settings 及 Page Mode Switch。根 Page Mode Switch 在普通 LIST/CARD/BOARD/CALENDAR 的 Data Control 右侧，在 SPLIT 左侧 Locator Search-Control Row 右侧；SPLIT 右侧 Data Presentation Switch 独立留在右侧。任何旧文档把 Page Mode Switch 固定在 Context Area 的描述都视作已废弃。
 
 ## 2. Variants 与组件中心预设
@@ -99,6 +101,7 @@ Header Leading 必须横向排列为“标题 → 12×12px 分隔符 → 更新�
 - [ ] 刷新和主操作真实响应；空动作不留占位；Data Update Trigger 的加载/完成状态可见。
 - [ ] SPLIT 下 Header 不移动页面模式入口；标题与数据更新时间仍在页面上下文区。
 - [ ] 样式沿用 Token 与已有 Button/Icon 合同；1024×576 和 200% zoom 核心能力可访问。
+- [ ] 默认基础版数据页面只替换标题、更新时间与获授权动作，未改变 Context Area 固定装配。
 
 ## 8. 校准来源（不作为运行时依赖）
 
