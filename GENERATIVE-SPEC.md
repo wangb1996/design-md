@@ -208,12 +208,14 @@ Row 1 / Header (conditional)
 └─ Local Header Actions
 
 Row 2 / Body
-├─ Left   Result Summary → Search → Common Filters / More → Sort
+├─ Left   Result Summary → Search → 2 Inline Filters → 显示更多（条件）→ 自定义 → More / Advanced（条件）→ Sort
 └─ Right  Page Mode Switch (ordinary modes, optional) → Presentation-specific Settings / Local Display Actions
 
 Row 3 / Feedback (conditional)
 └─ Applied Filter Tags
 ```
+
+默认生成 2 个内联快捷筛选；“自定义”最多启用 4 个字段，第 3–4 个默认折叠并由“显示更多 / 收起”控制。Sort 默认展示，可由用户偏好隐藏，不计入筛选项上限；隐藏 Trigger 不得静默清空仍生效的排序。More / Advanced Filters 与“显示更多”是不同能力。
 
 已校准关键值：
 

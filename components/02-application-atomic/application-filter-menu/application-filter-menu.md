@@ -104,6 +104,8 @@ Chevron 必须使用正式 Lucide `chevron-down`，不得使用原生 Select 箭
 
 当业务需要多字段组合、Apply / Reset、复杂条件编辑时，应由 `More Filters / Advanced Filter` 上层 Owner 承载。若采用独立 Popover，该 Owner 必须登记自己的宽度；常规快捷 FilterMenu 不因为高级筛选存在而扩大到面板尺寸。
 
+工具栏中的“自定义”字段配置与“显示更多 / 收起”由 `ApplicationQueryToolbar` 持有：前者选择最多 4 个快捷筛选字段，后者只展开第 3–4 个已启用字段。本组件只渲染其中一个字段 Trigger，不拥有配置数量、展开状态、Sort 可见性或上述按钮文案。
+
 ## 9. 使用边界
 
 - 本组件只表达一个筛选字段的选择，不拥有页面级 Query 事实；

@@ -32,7 +32,7 @@ ApplicationFilterList / List Surface
 ├─ ApplicationQueryToolbar
 │  ├─ Row 1 / Header (conditional)
 │  ├─ Row 2 / Body
-│  │  ├─ Left   Summary → Search → Common Filters / More → Sort
+│  │  ├─ Left   Summary → Search → 2 Inline Filters → 显示更多（条件）→ 自定义 → More / Advanced（条件）→ Sort
 │  │  └─ Right  Host Body Actions (optional)
 │  └─ Row 3 / Feedback (conditional)
 ├─ Toolbar Footer / Supplemental Control (optional, exceptional)

@@ -17,7 +17,7 @@
 | [![shell-update-manager-panel.png](visual-assets/standards-showcase/shell-update-manager-panel.png)](visual-assets/standards-showcase/shell-update-manager-panel.png) | SHELL | `Global Action Popover` | 更新管理版本比较 |
 | [![secondary-navigation-settings-drawer.png](visual-assets/standards-showcase/secondary-navigation-settings-drawer.png)](visual-assets/standards-showcase/secondary-navigation-settings-drawer.png) | SHELL | `Secondary Navigation Drawer` | 二级导航显隐与顺序 |
 | [![module-switcher-menu.png](visual-assets/standards-showcase/module-switcher-menu.png)](visual-assets/standards-showcase/module-switcher-menu.png) | SHELL | `Module Switcher` | 模块组切换 |
-| [![query-toolbar-more-filters.png](visual-assets/standards-showcase/query-toolbar-more-filters.png)](visual-assets/standards-showcase/query-toolbar-more-filters.png) | LEDGER | `QueryToolbar / Filters` | 自定义筛选条件 |
+| [![query-toolbar-more-filters.png](visual-assets/standards-showcase/query-toolbar-more-filters.png)](visual-assets/standards-showcase/query-toolbar-more-filters.png) | LEDGER | `QueryToolbar / Filters` | 旧版几何参考；当前“自定义 / 显示更多 / Sort 显隐”以 Owner 文字合同为准 |
 
 ## 维护约定
 
@@ -34,4 +34,4 @@
 - `05-页面类型/01-工作台/工作台.md`：工作台。
 - `05-页面类型/02-台账/台账.md`：五种台账模式。
 - `05-页面类型/06-详情页面/详情页面.md`：资产详情抽屉。
-- `components/03-application-module/application-query-toolbar/application-query-toolbar.md`：自定义筛选。
+- `components/03-application-module/application-query-toolbar/application-query-toolbar.md`：默认 2 个快捷筛选、最多 4 个、“自定义 / 显示更多”与 Sort 显隐。
