@@ -212,7 +212,7 @@ BOARD
 
 Figma `1998:164` 的 CARD 在 QueryToolbar 上方条件显示 Business View；Figma `1998:1087` 的 BOARD 当前只显示一行 QueryToolbar。两者的 Page Mode Dropdown 均在 Row 2 右侧，后接独立 32×32px Presentation Settings；缺失 Business View 或 Settings 时对应容器与间距完全收起。
 
-Figma `2015:386 / 2015:480 / 2015:562` 更新同一 QueryToolbar 的状态装配：`Tabs + Query + Feedback = 104px`、`Tabs + Query = 72px`、`Query only = 32px`；条件行间距为 8px。Query Left 顺序固定为 Result Summary → Search → 2 个内联快捷筛选 → 显示更多（第 3–4 个存在时）→ 自定义 → More / Advanced Filters（如有）→ Sort；快捷筛选最多配置 4 个，Sort 默认显示并可隐藏。Page Mode Dropdown Card 是 Overlay，不增加 Toolbar 文档流高度。
+Figma `2015:386 / 2015:480 / 2015:562` 固化同一 QueryToolbar 的状态装配：`Tabs + Query + Feedback = 104px`、`Tabs + Query = 72px`、`Query only = 32px`；条件行间距为 8px。Query Left 顺序固定为 Context Summary → Divider → Search → Sort → 2 个 Inline Quick Filters → Custom Quick Filters → Detailed Filter。Sort 固定显示且不可重排；Custom 是 32×32px Icon-only Action，Tooltip 为“自定义筛选项”；Detailed Filter 打开包含全部筛选项的弹窗。Page Mode Dropdown Card 是 Overlay，不增加 Toolbar 文档流高度。
 
 ### DataDisplay
 

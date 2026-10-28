@@ -62,6 +62,8 @@ transition            = 160ms color/background/shadow
 
 Figma `2015:386 / 2015:480 / 2015:562` 的台账工具栏使用 240×32px 作为桌面比例校准；外壳为 12px 圆角、1px `color.neutral.fg.4` 6% Border 与同源 6% Neutral Surface，Search Icon 为 16px，内部内容间距为 4px。240px 不是跨页面固定宽度；运行时由 QueryToolbar 在可用宽度内 flex / wrap，但高度、圆角、图标与 Focus 合同不变。
 
+同一 Figma 组件的图层名登记了完整搜索范围“平台编号、外部单号、往来对象或摘要”，可见 Placeholder 则为紧凑的“搜索编号、外部单号、对方…”。宿主必须将完整范围提供给 accessible name / description 或附近帮助文字，不把截断 Placeholder 当作唯一语义来源。
+
 ---
 
 ## 5. States
@@ -111,6 +113,8 @@ has-value
 - 页面标准查询默认由所属 Query Module 在 Enter 或明确搜索动作时提交；
 - Clear Action 只负责清空输入并向上层回传清除语义；
 - SearchField 不保存业务 Filter 状态。
+
+Figma `2015:386 / 2015:480 / 2015:562` 是静态视觉状态，未证明 Enter、逐字、失焦或搜索图标中的哪一种提交机制，也未展示 has-value / Clear 状态。这些交互继续由 Query Module / Page Owner 按上述合同明确，不标记为 Figma 已验证。
 
 ---
 

@@ -31,7 +31,8 @@ spec_version: v2.0.0-draft
 Figma `2015:386` 的 Page Mode Dropdown Card 是本组件的台账校准实例：
 
 ```text
-content width       = 170px
+content width       = 136px current reference
+content height      = 170px current five-item reference
 min / max width     = 136 / 320px
 max height          = 814px（仍需受 viewport collision 约束）
 content padding     = 4px
@@ -66,7 +67,7 @@ Elevation：`0 4px 6px -1px rgba(0,0,0,.10), 0 2px 4px -2px rgba(0,0,0,.10)`。�
 
 ## 6. 验收
 
-- [ ] Figma 校准 Dropdown Card = 170px width / 4px padding / 16px radius / 1px border；
+- [ ] Figma 校准 Dropdown Card = 136px current width / 170px current five-item height / 4px padding / 16px radius / 1px border；
 - [ ] Item = 32px min-height / 6px 12px padding / 12px radius；
 - [ ] Current Item 使用 Check + selected state，不只靠颜色；
 - [ ] Overlay 与 Trigger 约 4px side offset，并执行 viewport collision / flip；

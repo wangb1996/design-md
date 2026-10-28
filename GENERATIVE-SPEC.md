@@ -212,14 +212,14 @@ Row 1 / Header (conditional)
 └─ Local Header Actions
 
 Row 2 / Body
-├─ Left   Result Summary → Search → 2 Inline Filters → 显示更多（条件）→ 自定义 → More / Advanced（条件）→ Sort
+├─ Left   Context Summary → Divider → Search → Sort → 2 Inline Quick Filters → Custom Quick Filters → Detailed Filter
 └─ Right  Page Mode Switch (ordinary modes, optional) → Presentation-specific Settings / Local Display Actions
 
 Row 3 / Feedback (conditional)
 └─ Applied Filter Tags
 ```
 
-默认生成 2 个内联快捷筛选；“自定义”最多启用 4 个字段，第 3–4 个默认折叠并由“显示更多 / 收起”控制。Sort 默认展示，可由用户偏好隐藏，不计入筛选项上限；隐藏 Trigger 不得静默清空仍生效的排序。More / Advanced Filters 与“显示更多”是不同能力。
+当前桌面参考在 Sort 后内联生成 2 个 Quick Filter。Sort 必须固定显示在 Search 后、Filters 前，不允许用户隐藏、移动或重排。Custom Quick Filters 是 32×32px Icon-only Action，Tooltip / Accessible Name 为“自定义筛选项”；Detailed Filter 使用可见文案“详细筛选”并打开包含全部筛选项的弹窗。不生成“显示更多 / 收起”按钮，不假定未在设计中登记的快捷字段上限。
 
 已校准关键值：
 
@@ -238,7 +238,7 @@ Search 默认 Enter 或明确 Search 提交。
 
 Figma `2015:386 / 2015:480 / 2015:562` 固化三种组合：`Tabs + Query + Feedback = 104px`、`Tabs + Query = 72px`、`Query only = 32px`。条件行之间为 8px；缺少 Tabs 或 Feedback 时对应 Row 与 Gap 同时收起。Dropdown Card 是 Overlay，不计入 Toolbar 高度。
 
-Select-like Trigger 一律使用正式 Lucide `chevron-down`：16×16px，16px 坐标路径 `M4 6L8 10L12 6`。禁止浏览器默认箭头、字符、CSS 三角形或自绘近似。NativeSelect 保留原生语义，但必须 `appearance: none` 并用惰性 Lucide Overlay；展开态箭头仍向下。Figma Page Mode Dropdown Card = 170px 宽 / 4px padding / 16px radius / 1px Border / 4px side offset；Item = 32px min-height / 6px 12px padding / 12px radius；当前项用 Check + selected 语义。
+Select-like Trigger 一律使用正式 Lucide `chevron-down`：16×16px，16px 坐标路径 `M4 6L8 10L12 6`。禁止浏览器默认箭头、字符、CSS 三角形或自绘近似。NativeSelect 保留原生语义，但必须 `appearance: none` 并用惰性 Lucide Overlay；展开态箭头仍向下。Figma Page Mode Dropdown Card = 136px current width / 170px current five-item height / 4px padding / 16px radius / 1px Border / 4px side offset；Item = 32px min-height / 6px 12px padding / 12px radius；当前项用 Check + selected 语义。
 
 ---
 
@@ -324,7 +324,7 @@ Full-height side Drawer      = 0px radius
 Filter Trigger               = 32px height / 12px radius / Chevron
 Tabs line                    = 0 padding / 16px gap / 2px active indicator
 Dropdown Chevron            = 16px Lucide chevron-down / no native arrow
-Dropdown Card               = 170px width / 4px padding / 16px radius
+Dropdown Card               = 136px current width / 4px padding / 16px radius
 ```
 
 Input / Selection 类控件：

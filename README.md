@@ -212,14 +212,14 @@ Row 1 / Header (conditional)
 └─ Local Header Actions
 
 Row 2 / Body
-├─ Left   Result Summary → Search → 2 Inline Filters → 显示更多（条件）→ 自定义 → More / Advanced（条件）→ Sort
+├─ Left   Context Summary → Divider → Search → Sort → 2 Inline Quick Filters → Custom Quick Filters → Detailed Filter
 └─ Right  Page Mode Switch (ordinary modes, optional) → Presentation-specific Settings / Local Display Actions
 
 Row 3 / Feedback (conditional)
 └─ Applied Filter Tags
 ```
 
-快捷筛选默认只内联前 2 个；“自定义”最多启用 4 个字段，第 3–4 个由“显示更多 / 收起”展开。Sort 默认展示、允许用户隐藏，且不计入 4 个筛选项上限；“显示更多”不得冒充 More / Advanced Filters。
+当前桌面参考内联 2 个 Quick Filter。Sort 固定在 Search 后、Filters 前且不允许隐藏；Custom Quick Filters 使用 Icon-only Action，Hover / Focus Tooltip 为“自定义筛选项”；Detailed Filter 打开包含全部筛选项的弹窗。不生成“显示更多 / 收起”，也不将未在设计中登记的“最多 4 个”当作当前合同。
 
 关键校准：
 
@@ -236,7 +236,7 @@ Dropdown Chevron        = 16px Lucide chevron-down
 
 Search 默认 Enter 或明确 Search 提交，不采用逐字请求。
 
-Figma `2015:386 / 2015:480 / 2015:562` 分别登记 `Tabs + Query + Feedback = 104px`、`Tabs + Query = 72px` 与 `Query only = 32px`。条件行间距统一为 8px；没有 Tabs / Feedback 时 Row 与 Gap 同时收起。Select-like Trigger 统一使用 16×16px Lucide `chevron-down`，禁止浏览器默认箭头、字符与 CSS 三角形；NativeSelect 使用 `appearance: none` + 惰性 Icon Overlay。Dropdown Card 校准为 170px 宽、4px 内边距、16px 圆角，Item 高 32px；当前项使用 Check + selected 语义。
+Figma `2015:386 / 2015:480 / 2015:562` 分别登记 `Tabs + Query + Feedback = 104px`、`Tabs + Query = 72px` 与 `Query only = 32px`。条件行间距统一为 8px；没有 Tabs / Feedback 时 Row 与 Gap 同时收起。Select-like Trigger 统一使用 16×16px Lucide `chevron-down`，禁止浏览器默认箭头、字符与 CSS 三角形；NativeSelect 使用 `appearance: none` + 惰性 Icon Overlay。Page Mode Dropdown Card 当前为 `136×170px`、4px 内边距、16px 圆角，Item 高 32px；当前项使用 Check + selected 语义。
 
 ---
 

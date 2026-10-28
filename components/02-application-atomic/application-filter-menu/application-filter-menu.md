@@ -33,6 +33,7 @@ Chevron 是 Trigger 的稳定组成，不因 active / open 状态消失。
 - `value / onValueChange`
 - `values / onOptionChange`
 - `active?: boolean`
+- `emphasized?: boolean` (visual only; host must declare semantics)
 
 状态：
 
@@ -42,6 +43,7 @@ hover
 focus-visible
 open
 active
+emphasized
 disabled
 ```
 
@@ -82,11 +84,13 @@ Trigger / Menu 最终宽度由所在 Data Control 或调用方约束。
 - Default：中性 Border；
 - Hover：使用统一中性交互面；
 - Focus-visible：现有 Trigger Border 切换为 `color.primary (#0071E3)`；
-- Open / Active：Figma `2015:386` 校准为 Primary 文字 / Chevron + 6% Primary Surface；现有 Border 不增粗；
+- Open / Active / Emphasized 可使用 Primary 文字 / Chevron + 6% Primary Surface，现有 Border 不增粗；三种语义必须由结构状态、`aria-expanded`、已应用 Tag 或其它非颜色反馈区分；
 - Disabled：保留可识别结构但不可操作；
 - Focus、Active、Open 不得引发布局跳动。
 
 Chevron 必须使用正式 Lucide `chevron-down`，不得使用原生 Select 箭头、字符或 CSS 三角形；open 时保持向下，展开状态由 Menu 与 `aria-expanded` 表达。
+
+Figma `2015:480 / 2015:562` 的默认画面中，“单据类型”在无 Feedback Row 时已使用 Primary + 6% Primary Surface。设计没有说明这是 open、active、focus 还是常驻 emphasis；因此不得把该颜色组合无条件等同于“筛选已生效”。
 
 ## 7. Menu 交互合同
 
@@ -104,7 +108,7 @@ Chevron 必须使用正式 Lucide `chevron-down`，不得使用原生 Select 箭
 
 当业务需要多字段组合、Apply / Reset、复杂条件编辑时，应由 `More Filters / Advanced Filter` 上层 Owner 承载。若采用独立 Popover，该 Owner 必须登记自己的宽度；常规快捷 FilterMenu 不因为高级筛选存在而扩大到面板尺寸。
 
-工具栏中的“自定义”字段配置与“显示更多 / 收起”由 `ApplicationQueryToolbar` 持有：前者选择最多 4 个快捷筛选字段，后者只展开第 3–4 个已启用字段。本组件只渲染其中一个字段 Trigger，不拥有配置数量、展开状态、Sort 可见性或上述按钮文案。
+工具栏中的 Custom Quick Filters Action 与 Detailed Filter 由 `ApplicationQueryToolbar` 持有：前者配置内联快捷字段，后者打开包含全部筛选项的弹窗。本组件只渲染一个字段 Trigger，不拥有快捷字段数量、自定义面板、Detailed Filter Dialog 或 Sort 可见性。
 
 ## 9. 使用边界
 

@@ -1,7 +1,7 @@
 # 规范展示应用视觉参考索引
 
 > 截图由用户提供；仅用于视觉校准，Normative Markdown 仍为结构、Token、状态、交互的唯一规范事实。
-> 来源：SupervisionPlatform / 规范展示应用；收录：2026-10-12；原始图片无裁剪、无重绘。
+> 来源：SupervisionPlatform / 规范展示应用与 Figma 导出；收录：2026-10-12、2026-10-28；原始图片无裁剪、无重绘。
 
 | 图片 | 页面/区域 | 结构或模式 | 校准要点 |
 |---|---|---|---|
@@ -17,12 +17,25 @@
 | [![shell-update-manager-panel.png](visual-assets/standards-showcase/shell-update-manager-panel.png)](visual-assets/standards-showcase/shell-update-manager-panel.png) | SHELL | `Global Action Popover` | 更新管理版本比较 |
 | [![secondary-navigation-settings-drawer.png](visual-assets/standards-showcase/secondary-navigation-settings-drawer.png)](visual-assets/standards-showcase/secondary-navigation-settings-drawer.png) | SHELL | `Secondary Navigation Drawer` | 二级导航显隐与顺序 |
 | [![module-switcher-menu.png](visual-assets/standards-showcase/module-switcher-menu.png)](visual-assets/standards-showcase/module-switcher-menu.png) | SHELL | `Module Switcher` | 模块组切换 |
-| [![query-toolbar-more-filters.png](visual-assets/standards-showcase/query-toolbar-more-filters.png)](visual-assets/standards-showcase/query-toolbar-more-filters.png) | LEDGER | `QueryToolbar / Filters` | 旧版几何参考；当前“自定义 / 显示更多 / Sort 显隐”以 Owner 文字合同为准 |
+| [![query-toolbar-more-filters.png](visual-assets/standards-showcase/query-toolbar-more-filters.png)](visual-assets/standards-showcase/query-toolbar-more-filters.png) | LEDGER | `QueryToolbar / Filters` | 旧版几何参考；其中“+筛选条件 / 显示更多 / Sort 可隐藏”已失效，当前以 Figma 节点与 Owner 文字合同为准 |
+
+## QueryToolbar 组件条带参考
+
+| 图片 | 对应 Figma 节点 | 状态 | 校准要点 |
+|---|---|---|---|
+| [![query-toolbar-default.png](visual-assets/standards-showcase/query-toolbar-default.png)](visual-assets/standards-showcase/query-toolbar-default.png) | `2015:480` | `Tabs + Query` | 1878×72px 导出；Row 1 / Row 2 均为 32px，中间 8px；Sort 固定在 Search 后、Filters 前 |
+| [![query-toolbar-without-tabs.png](visual-assets/standards-showcase/query-toolbar-without-tabs.png)](visual-assets/standards-showcase/query-toolbar-without-tabs.png) | `2015:562` | `Query only` | 1878×32px 导出；Tab Row 与对应 8px Gap 同时收起 |
+| [![query-toolbar-selected-filters-dropdown.png](visual-assets/standards-showcase/query-toolbar-selected-filters-dropdown.png)](visual-assets/standards-showcase/query-toolbar-selected-filters-dropdown.png) | `2015:386` | `Tabs + Query + Feedback / dropdown open` | 1878×255px 导出；Toolbar 文档流为 104px，Page Mode Dropdown 是 Overlay，不计入文档流高度 |
+
+以上三张条带图是对应 Figma 节点的静态导出，用于离线视觉校准；设计备注和未显示状态仍以对应 Normative Owner 的文字合同为准。
 
 ## Figma 节点校准
 
 | Figma 节点 | 页面/区域 | 结构或模式 | 校准要点 |
 |---|---|---|---|
+| [`2015:386 / 已选择筛选项、下拉卡片`](https://www.figma.com/design/M0LYoEPnwKuqzX268RT1Fr/GAP%E5%B9%B3%E5%8F%B0?node-id=2015-386&m=dev) | QueryToolbar | `Tabs + Query + Feedback / dropdown open` | 固定顺序、24px Applied Filter Tag、“重置”、136×170px Page Mode Dropdown |
+| [`2015:480 / 默认`](https://www.figma.com/design/M0LYoEPnwKuqzX268RT1Fr/GAP%E5%B9%B3%E5%8F%B0?node-id=2015-480&m=dev) | QueryToolbar | `Tabs + Query` | Sort 固定在 Search 后 / Filters 前；Custom 为 Icon-only + Tooltip；Detailed Filter 打开全部筛选弹窗 |
+| [`2015:562 / 无 Tab 切换`](https://www.figma.com/design/M0LYoEPnwKuqzX268RT1Fr/GAP%E5%B9%B3%E5%8F%B0?node-id=2015-562&m=dev) | QueryToolbar | `Query only` | Tab Row 与 8px Gap 同时收起，仅保留 32px Query Row |
 | [`2026:1267 / 工作台结构`](https://www.figma.com/design/M0LYoEPnwKuqzX268RT1Fr/GAP%E5%B9%B3%E5%8F%B0?node-id=2026-1267&m=dev) | WORKBENCH | `overview / COMPOSITE / hybrid` | 52px Context、6 项 Metrics、左列 Analysis → Pending、右侧跨高单列 Quick Actions Rail |
 | [`2038:2548 / 全部待办`](https://www.figma.com/design/M0LYoEPnwKuqzX268RT1Fr/GAP%E5%B9%B3%E5%8F%B0?node-id=2038-2548&m=dev) | WORKBENCH | `all-pending / list-dominant scene` | Header 返回 + 2 个筛选 + Refresh；保留 6 项 Metrics；20px 圆角 Surface 内为纯文本 Tabs + 4 列表格，当前节点无 Pagination |
 
@@ -35,7 +48,7 @@ Figma 节点链接用于规范维护和人工校准，不是页面生成时的�
 - 截图中的业务演示文案和模拟数据不作为规范字段或数据口径。
 - 若截图与 Normative Owner 冲突，以 Owner 为准并明确标记 Drift。
 - 截图如包含账户、联系方式、真实业务对象或敏感信息，合入前应完成审查和脱敏。
-- 这批截图约 2048×1040，具体像素尺寸以各文件为准。
+- 既有整页截图约 2048×1040；新增 QueryToolbar 条带分别为 1878×72、1878×32、1878×255px，具体像素尺寸以各文件为准。
 
 ## 对应规范
 
@@ -43,4 +56,4 @@ Figma 节点链接用于规范维护和人工校准，不是页面生成时的�
 - `05-页面类型/01-工作台/工作台.md`：工作台。
 - `05-页面类型/02-台账/台账.md`：五种台账模式。
 - `05-页面类型/06-详情页面/详情页面.md`：资产详情抽屉。
-- `components/03-application-module/application-query-toolbar/application-query-toolbar.md`：默认 2 个快捷筛选、最多 4 个、“自定义 / 显示更多”与 Sort 显隐。
+- `components/03-application-module/application-query-toolbar/application-query-toolbar.md`：Context Summary、Search、固定 Sort、Quick Filters、Custom Quick Filters、Detailed Filter 与 Applied Feedback。
