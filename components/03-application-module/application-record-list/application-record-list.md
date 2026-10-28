@@ -129,7 +129,7 @@ Toolbar、Table、Batch、Pagination 在视觉上属于同一个 List 工作区�
 Table Container
 padding = 12px
 gap     = 12px
-radius  = 16px
+radius  = 20px
 
 Table Header
 height             = 36px

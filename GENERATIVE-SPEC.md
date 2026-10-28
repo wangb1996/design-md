@@ -112,6 +112,10 @@ Page Type 先确定任务、允许的 Page Mode 和业务内容；Page Mode 决�
 
 页面类型、Page Mode、内部结构变体、默认展示方式和控制区位置必须按各自 Normative Owner 的默认值一次确定。文档中登记多个有效变体，不等于允许生成器自行混搭；缺少选择时使用 Owner 明确登记的默认项，不随机选择。若 Owner 没有默认项且不同选择会改变整体结构，应在生成前合并询问，不要先生成再靠补充组件修正。
 
+WORKBENCH 默认使用 `workbenchScene = overview`，按“52px Context Area → 6 项 Core Metrics 桌面槽位 → Main Grid”生成。Main Grid 为“左侧主列 + 右侧单列 Quick Actions Rail”；左侧主列先显示单一 Analysis Surface，再显示 Pending Surface，Quick Actions Rail 跨越两个区域的总高。不得生成“Pending / Quick Actions 约 60:40 + 底部 Analysis”，也不得把 Quick Actions 改成默认两列。
+
+“所有待办”切换到 `workbenchScene = all-pending`，渲染“Page Header 筛选 + 同口径 Metrics + 全宽 Pending List Surface”；不以 Dialog / Drawer / Popover 承载，不继续渲染 Quick Actions / Analysis。该 Surface 内只包含工作台 Pending Type Tabs 与 RecordList，不自动生成设计中没有的完整 QueryToolbar、Search、Sort 或 Pagination。不将两个场景误登记为新 Page Type、Business View 或 COMPOSITE Variant。结构校准参考 Figma [`2026:1267 / 工作台结构`](https://www.figma.com/design/M0LYoEPnwKuqzX268RT1Fr/GAP%E5%B9%B3%E5%8F%B0?node-id=2026-1267&m=dev) 与 [`2038:2548 / 全部待办`](https://www.figma.com/design/M0LYoEPnwKuqzX268RT1Fr/GAP%E5%B9%B3%E5%8F%B0?node-id=2038-2548&m=dev)；正式生成仍以 WORKBENCH Owner 的自包含文字合同为准。
+
 LEDGER 同时开放 LIST 与 SPLIT 时存在强制例外：即使 SPLIT 有默认物理 Variant，也不得默认猜测左侧 Locator 卡片维度。生成前必须询问“切换到分栏后，左侧卡片按什么业务维度展示”，并确认卡片 Title / Count / Meta / Sort 与右侧 Result Scope 映射；当前上下文已有明确答案时才可直接复用。未确认时不得把 SPLIT 加入可用切换项。
 
 ---

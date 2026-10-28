@@ -19,6 +19,15 @@
 | [![module-switcher-menu.png](visual-assets/standards-showcase/module-switcher-menu.png)](visual-assets/standards-showcase/module-switcher-menu.png) | SHELL | `Module Switcher` | 模块组切换 |
 | [![query-toolbar-more-filters.png](visual-assets/standards-showcase/query-toolbar-more-filters.png)](visual-assets/standards-showcase/query-toolbar-more-filters.png) | LEDGER | `QueryToolbar / Filters` | 旧版几何参考；当前“自定义 / 显示更多 / Sort 显隐”以 Owner 文字合同为准 |
 
+## Figma 节点校准
+
+| Figma 节点 | 页面/区域 | 结构或模式 | 校准要点 |
+|---|---|---|---|
+| [`2026:1267 / 工作台结构`](https://www.figma.com/design/M0LYoEPnwKuqzX268RT1Fr/GAP%E5%B9%B3%E5%8F%B0?node-id=2026-1267&m=dev) | WORKBENCH | `overview / COMPOSITE / hybrid` | 52px Context、6 项 Metrics、左列 Analysis → Pending、右侧跨高单列 Quick Actions Rail |
+| [`2038:2548 / 全部待办`](https://www.figma.com/design/M0LYoEPnwKuqzX268RT1Fr/GAP%E5%B9%B3%E5%8F%B0?node-id=2038-2548&m=dev) | WORKBENCH | `all-pending / list-dominant scene` | Header 返回 + 2 个筛选 + Refresh；保留 6 项 Metrics；20px 圆角 Surface 内为纯文本 Tabs + 4 列表格，当前节点无 Pagination |
+
+Figma 节点链接用于规范维护和人工校准，不是页面生成时的网络依赖。节点更新后应把已确认的结构、几何、状态与交互同步回对应 Normative Owner；如链接与 Owner 文字合同冲突，在修订合同前仍以 Owner 为准。
+
 ## 维护约定
 
 - 命名：`{domain}-{state-or-mode}.png`，避免覆盖其它版本；只保留真实项目截图。
