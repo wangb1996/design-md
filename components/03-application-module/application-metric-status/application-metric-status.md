@@ -35,7 +35,7 @@ spec_version: v2.0.0-draft
 | Info | `color.info` | #0071E3 |
 | Padding | `space.4` | 16px |
 | Gap | `space.2` | 8px |
-| Radius | `radius.16` | 16px |
+| Radius | `radius.20` | 20px |
 
 Status 是本组件对基础色的局部语义映射，不创建 `--application-success/warning/danger/info` 全局 alias。
 

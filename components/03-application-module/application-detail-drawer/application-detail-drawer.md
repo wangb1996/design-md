@@ -124,12 +124,12 @@ Content 使用 `color.neutral.bg.3 (#F5F4F1)`、12px Padding。内部信息层�
 regular
 └─ Title + Status / 32px reference row
    ↓ 12px
-   Detail Surface / white / 16px radius / 12px padding
+   Detail Surface / white / 20px radius / 12px padding
 
 media-summary
 └─ Media Summary / 200px desktop reference
    ↓ 12px
-   Tabbed Detail Surface / white / 16px radius / 12px padding
+   Tabbed Detail Surface / white / 20px radius / 12px padding
 
 regular + main-aside
 └─ Title + Status / 32px reference row
@@ -137,10 +137,10 @@ regular + main-aside
    Object Core Metrics / 4 columns / 72px reference / unboxed (when real)
    ↓ 12px
    Detail Content / minmax(0, 1fr) 320px / gap 12px
-   ├─ Main Surface / white / 16px radius / 12px padding
+   ├─ Main Surface / white / 20px radius / 12px padding
    │  ├─ Main Tabs / 32px reference / conditional
    │  └─ Active Main Section
-   └─ Aside Surface / white / 16px radius / 12px padding
+   └─ Aside Surface / white / 20px radius / 12px padding
 ```
 
 Detail Surface 或 Main / Aside Surfaces 填充剩余可用高度，但不得用示例画板高度固定业务内容。`main-aside` 的主区必须使用 `minmax(0, 1fr)`，右侧辅助区固定为 320px；两块 Surface 是同级白色区域，不在外层再包一张白色 Card。

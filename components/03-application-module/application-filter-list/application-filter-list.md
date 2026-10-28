@@ -45,7 +45,7 @@ ApplicationFilterList / List Surface
 
 默认优先 `queryToolbarProps` + RecordList。`toolbar / toolbarFooter` 属于受控扩展，不应绕过标准 QueryToolbar 创建第二套主查询栏。
 
-Figma `1973:17406` 的 LEDGER / SPLIT 右侧 List Surface 使用白色背景、16px 圆角与 12px 内边距。当前参考从一行 32px QueryToolbar 直接开始，随后是 Table 和 Pagination Footer；Business View 只在业务合同真实要求时条件插入 Toolbar 之前。上述内容均在这一张连续 Surface 内；List Surface 本身不再叠加第二层 Card、Shadow 或分离 Border。Ledger Summary 位于 List Surface 之前的 Right Content 浅色背景上，不属于本组件内部。
+Figma `1973:17406` 的 LEDGER / SPLIT 右侧 List Surface 使用白色背景、20px 圆角与 12px 内边距。当前参考从一行 32px QueryToolbar 直接开始，随后是 Table 和 Pagination Footer；Business View 只在业务合同真实要求时条件插入 Toolbar 之前。上述内容均在这一张连续 Surface 内；List Surface 本身不再叠加第二层 Card、Shadow 或分离 Border。Ledger Summary 位于 List Surface 之前的 Right Content 浅色背景上，不属于本组件内部。
 
 ---
 
@@ -128,7 +128,7 @@ row actions (optional)
 | Text | `color.neutral.fg.4` | #1F1E1A |
 | Standard section gap | `space.3` | 12px |
 | Compact gap | `space.2` | 8px |
-| Container radius | `radius.16` | 16px |
+| Container radius | `radius.20` | 20px |
 | Body | `font.size.14 / line.height.20` | 14 / 20px |
 
 QueryToolbar、RecordList、Checkbox、Batch Action 的内部几何由各自 Owner 持有；Pagination 作为 RecordList 的内部可选插槽，由 RecordList 统一承载。

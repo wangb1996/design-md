@@ -54,9 +54,9 @@ DataTable / CardList / KanbanBoard / Calendar / Chart / Timeline 是数据展示
 
 ### 3.3 CardList
 
-- Figma `1998:164` 的 Ledger / CARD 使用一张白色、16px Radius、12px Padding 的连续 Card Surface；可选 Business View、QueryToolbar、Card Grid 与分页不得拆成多张外层卡片；
+- Figma `1998:164` 的 Ledger / CARD 使用一张白色、20px Radius、12px Padding 的连续 Card Surface；可选 Business View、QueryToolbar、Card Grid 与分页不得拆成多张外层卡片；
 - Card Grid 标准 gap 12px；2186px 校准画板中的 2138px Grid 使用 5 个 418px 等宽列。418px 是桌面参考宽度，运行时使用 `repeat(auto-fit, minmax(min(100%, 418px), 1fr))`，空间不足时减少列数；
-- Record Card 使用白色背景、1px `#DDDBD5` Border、12px Radius、12px Padding，桌面参考高度 195px、最小高度 180px；不得套用外层 Surface 的 16px Radius；
+- Record Card 使用白色背景、1px `#DDDBD5` Border、12px Radius、12px Padding，桌面参考高度 195px、最小高度 180px；不得套用外层内容背景 Surface 的 20px Radius；
 - 卡片内部纵向 gap 8px，固定顺序为 Title + Status → Primary Identifier → Secondary Meta → Divider Footer Values → Record Actions；缺失分区不留空位；
 - Title 使用 16/20px Medium，Meta 使用 12/16px，Footer Primary Value 使用 14/20px Medium，Record Actions 使用 32px 控件并右对齐；Status Badge 高 20px、水平 Padding 8px、16px Radius，颜色按真实状态语义映射；
 - Card 整体仅在真实存在“打开对象”语义时可点击，内部 Button / More / Checkbox 不触发整卡打开；
@@ -64,9 +64,9 @@ DataTable / CardList / KanbanBoard / Calendar / Chart / Timeline 是数据展示
 
 ### 3.4 KanbanBoard
 
-- Figma `1998:1087` 的 Ledger / BOARD 使用一张白色、16px Radius、12px Padding 的连续 Board Surface；当前参考从一行 32px QueryToolbar 直接进入 KanbanBoard，没有默认 Business View Row；
+- Figma `1998:1087` 的 Ledger / BOARD 使用一张白色、20px Radius、12px Padding 的连续 Board Surface；当前参考从一行 32px QueryToolbar 直接进入 KanbanBoard，没有默认 Business View Row；
 - Board 横向排列业务 Lane，Lane 与 Lane 内 Record Card 的标准 gap 均为 12px。2186px 校准画板使用 5 个 418px Lane；运行时使用 418px 参考列宽并由 Board Surface 横向滚动，不压缩字体或记录卡片；
-- Lane 不渲染额外浅灰背景、Padding 或 16px 外框；它是透明纵向 Track，由 46px Lane Header、12px 间距和 Record Card 列组成；
+- Lane 不渲染额外浅灰背景、Padding 或 20px 外框；它是透明纵向 Track，由 46px Lane Header、12px 间距和 Record Card 列组成；
 - Lane Header 使用白色背景、1px Border、12px Radius、12px Padding，默认只显示 16/20px Medium 的 Lane Title；Count、Icon、Action 与 Collapse 仅在业务合同明确登记时出现；
 - Record Card 与 CardList 复用同一 12px Radius、12px Padding、1px Border 和字段顺序，桌面参考尺寸 418×195px；不得为 BOARD 另造卡片视觉；
 - 泳道代表真实业务状态、阶段或责任域，不把普通筛选结果伪装成泳道；
@@ -82,7 +82,7 @@ DataTable / CardList / KanbanBoard / Calendar / Chart / Timeline 是数据展示
 
 ### 3.6 Chart
 
-- Chart 使用白色 Surface、16px Radius、16px padding；标准最小高度 280px，Compact 最小高度 240px；
+- Chart 使用白色内容背景 Surface、20px Radius、16px padding；标准最小高度 280px，Compact 最小高度 240px；
 - 标题 / 指标摘要位于左上，Legend 位于标题行右侧或图表上方；空间不足时 Legend 换行，不覆盖绘图区；
 - 坐标轴、刻度和图例使用 12/16px，业务数值与正文不低于 14/20px；Grid 使用低强调 Border 色；
 - 每个页面必须用文字登记指标、维度、Series 顺序、颜色映射、单位、Tooltip 字段和钻取行为；未登记时不得随机生成 Series 或调色板；

@@ -34,7 +34,7 @@ spec_version: v2.0.0-draft
 | Optional negative tone | `color.danger` | #D93025 |
 | Gap | `space.2` | 8px |
 | Padding | `space.4` | 16px |
-| Radius | `radius.16` | 16px |
+| Radius | `radius.20` | 20px |
 
 颜色不是趋势方向的唯一表达；必须同时使用方向 Icon 或文本。
 

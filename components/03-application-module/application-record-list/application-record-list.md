@@ -115,7 +115,7 @@ Toolbar、Table、Batch、Pagination 在视觉上属于同一个 List 工作区�
 | Cell compact spacing | `space.2` | 8px |
 | Header inline spacing | `space.3` | 12px |
 | Table container spacing | `space.3` | 12px |
-| Container radius | `radius.16` | 16px |
+| Container radius | `radius.20` | 20px |
 | Table top radius | `radius.12` | 12px |
 | Selection radius | `radius.4` | 4px |
 
@@ -170,7 +170,7 @@ fill-height behavior
 ## 6. Table Surface / Scroll
 
 - 外层 RecordList Card 自身不额外叠加装饰 Border / Shadow；
-- Table Container 提供 16px 圆角内容面；
+- Table Container 提供 20px 圆角内容背景面；
 - Table 自己承担横向滚动；
 - Table `min-width = max(100%, configured min-width)`；
 - 最后一列需要持续可访问时允许 sticky-right；
@@ -356,7 +356,7 @@ RecordList 本身不拥有 Page Mode 状态。
 - [ ] Body Cell = auto height + 8px padding；
 - [ ] 两行 Primary Row 的桌面参考高度为 57px，但单行或多行内容仍按真实内容自适应；
 - [ ] 不存在固定 68px Body Row 标准；
-- [ ] Container = 16px radius + 12px padding/gap；
+- [ ] Container = 20px radius + 12px padding/gap；
 - [ ] Selection Column = 42px；
 - [ ] Row Detail 与 Row Actions 不冲突；
 - [ ] Selection / Batch 作用域明确；

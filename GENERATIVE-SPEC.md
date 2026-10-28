@@ -253,7 +253,7 @@ Timeline       → 时间轴设置
 
 ## 8. LIST / SPLIT / CARD / BOARD Contract
 
-LEDGER / LIST 的标准装配以 Figma `1979:2` 校准后的文字合同为准：52px 全宽 Context Area 后进入 12px Padding 的浅色内容区；有真实汇总时先放 64px 无框 Ledger Summary，再以 12px 间距进入一张 16px Radius、12px 内边距的连续白色 List Surface。Business View、Query、DataTable 与 Footer / Pagination 必须同处该 Surface。普通 LIST 的 Page Mode 入口在 QueryToolbar 右侧，不生成 Locator 或 Split Sidebar；2186px 画板宽度不是运行时固定宽度。
+LEDGER / LIST 的标准装配以 Figma `1979:2` 校准后的文字合同为准：52px 全宽 Context Area 后进入 12px Padding 的浅色内容区；有真实汇总时先放 64px 无框 Ledger Summary，再以 12px 间距进入一张 20px Radius、12px 内边距的连续白色 List Surface。Business View、Query、DataTable 与 Footer / Pagination 必须同处该 Surface。普通 LIST 的 Page Mode 入口在 QueryToolbar 右侧，不生成 Locator 或 Split Sidebar；2186px 画板宽度不是运行时固定宽度。
 
 ```text
 Context Area
@@ -288,9 +288,9 @@ Figma `1973:17259` 的 2186px 宽度仅用于设计校准，不是运行时固�
 
 当 `availablePageModes` 同时包含 LIST 与 SPLIT 时，必须先完成 SPLIT Locator Dimension Gate。LIST 始终使用自身全宽 List Content；SPLIT 始终使用全宽 Context Area 后的 360px Locator + 弹性右栏。模式切换只保留兼容状态，不保留上一模式的物理布局；任何“半个 LIST + 半个 SPLIT”的折中结构均不合规。
 
-LEDGER / CARD 以 Figma `1998:164` 校准：全宽 52px Context Area → 12px Padding 浅色 Card Content → 64px 无框 Ledger Summary（可选）→ 12px Gap → 单一白色 Card Surface（16px Radius / 12px Padding）。当前 Card Surface 有 32px Business View Row 与 32px QueryToolbar Row；其内部行距按 Figma `2015:480` 更新为 8px。业务没有真实 Tabs 时首行与 Gap 完全收起。Card Grid 使用 12px Gap，桌面校准为 5×418px；Record Card 为 12px Radius、12px Padding、1px Border、195px 参考高，并严格使用 Title + Status → Identifier → Meta → Footer Values → Record Actions 的 anatomy。
+LEDGER / CARD 以 Figma `1998:164` 校准：全宽 52px Context Area → 12px Padding 浅色 Card Content → 64px 无框 Ledger Summary（可选）→ 12px Gap → 单一白色 Card Surface（20px Radius / 12px Padding）。当前 Card Surface 有 32px Business View Row 与 32px QueryToolbar Row；其内部行距按 Figma `2015:480` 更新为 8px。业务没有真实 Tabs 时首行与 Gap 完全收起。Card Grid 使用 12px Gap，桌面校准为 5×418px；Record Card 为 12px Radius、12px Padding、1px Border、195px 参考高，并严格使用 Title + Status → Identifier → Meta → Footer Values → Record Actions 的 anatomy。
 
-LEDGER / BOARD 以 Figma `1998:1087` 校准：Context、Content、Ledger Summary 与外层 Surface 层级和 CARD 同级，但当前 Board Surface 只有一行 32px QueryToolbar，不默认生成 Business View。KanbanBoard 使用横向 Lane Track；Lane 桌面参考宽 418px，Lane Header 高 46px，Header 与 Record Card 均为白色、1px Border、12px Radius、12px Padding，纵向 Gap 12px；Lane 本身没有浅灰背景或 16px 外框。Record Card 必须复用 CARD anatomy。
+LEDGER / BOARD 以 Figma `1998:1087` 校准：Context、Content、Ledger Summary 与外层 Surface 层级和 CARD 同级，但当前 Board Surface 只有一行 32px QueryToolbar，不默认生成 Business View。KanbanBoard 使用横向 Lane Track；Lane 桌面参考宽 418px，Lane Header 高 46px，Header 与 Record Card 均为白色、1px Border、12px Radius、12px Padding，纵向 Gap 12px；Lane 本身没有浅灰背景或 20px 外框。Record Card 必须复用 CARD anatomy。
 
 开放 BOARD 前必须完成 Lane Dimension Gate：明确 `laneDimension.id / label`、Lane Title 来源、顺序、空 Lane 策略与 Record → Lane 映射。未确认时不得从 Status、Filter、Card 字段或 Figma 示例“看板维度”推断。CARD 与 BOARD 切换必须完整替换 Card Grid / Lane Track，不能折中布局。
 
@@ -311,7 +311,7 @@ Button icon-label gap        = 4px
 SearchField radius           = 12px
 Input / Select / Textarea    = 12px radius
 Checkbox                     = 4px radius
-Outer Card/Board Surface     = 16px radius
+Content Background Surface  = 20px radius
 CARD/BOARD Record Card       = 12px radius
 Dialog / Popover / Bubble    = 20px radius
 Full-height side Drawer      = 0px radius

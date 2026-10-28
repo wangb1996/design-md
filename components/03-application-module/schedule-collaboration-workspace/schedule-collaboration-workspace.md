@@ -358,7 +358,7 @@ CreateSchedule
 | Region gap | `space.3` | 12px |
 | Compact gap | `space.2` | 8px |
 | Surface padding | `space.4` | 16px |
-| Radius | `radius.16` | 16px |
+| Radius | `radius.20` | 20px |
 
 Calendar cell / time slot / event block / Dialog geometry 属于 Calendar / Workspace 子 Owner，不进入 Foundation Token。
 

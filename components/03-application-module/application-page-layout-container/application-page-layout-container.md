@@ -131,7 +131,7 @@ Content Canvas
 └─ List Content / subtle background / 12px padding
    ├─ Ledger Summary / 64px / unboxed (when meaningful)
    ├─ 12px gap
-   └─ List Surface / white / 16px radius / 12px inner padding / min-height fills remainder
+   └─ List Surface / white / 20px radius / 12px inner padding / min-height fills remainder
       ├─ Business View + Query Toolbar
       ├─ DataTable
       └─ Result Footer + Pagination
@@ -154,7 +154,7 @@ Content Canvas
 └─ Card Content / subtle background / 12px padding
    ├─ Ledger Summary / 64px / unboxed (when meaningful)
    ├─ 12px gap
-   └─ Card Surface / white / 16px radius / 12px inner padding
+   └─ Card Surface / white / 20px radius / 12px inner padding
       ├─ Business View / 32px line Tabs (optional; present in current reference)
       ├─ 12px gap (only when Business View exists)
       ├─ QueryToolbar / 32px / Result Summary + Search + Filters | Page Mode + Settings
@@ -164,7 +164,7 @@ Content Canvas
 
 - Card Surface 内的 Business View、QueryToolbar、Card Grid 与分页属于同一连续工作区；
 - 当前参考存在 Business View；按 Figma `2015:480` 的最新 Toolbar 节奏，业务没有真实 Tabs 时整行与 8px Gap 一并收起；
-- 记录 Card 使用 12px Radius、12px Padding、1px Border，不继承外层 Surface 的 16px Radius；
+- 记录 Card 使用 12px Radius、12px Padding、1px Border，不继承外层内容背景 Surface 的 20px Radius；
 - 2186px 画板中的 5×418px Grid 仅用于桌面校准，运行时按 CARD Owner 减少列数；
 - CARD 不生成 Lane Header，也不按 BOARD 的横向 Track 滚动。
 
@@ -178,7 +178,7 @@ Content Canvas
 └─ Board Content / subtle background / 12px padding
    ├─ Ledger Summary / 64px / unboxed (when meaningful)
    ├─ 12px gap
-   └─ Board Surface / white / 16px radius / 12px inner padding
+   └─ Board Surface / white / 20px radius / 12px inner padding
       ├─ QueryToolbar / one 32px row
       ├─ 12px gap
       └─ KanbanBoard / horizontal track
@@ -244,7 +244,7 @@ Content Canvas
    └─ Right Content / minmax(0, 1fr) / 12px padding
       ├─ Ledger Summary / 64px
       ├─ 12px gap
-      └─ List Surface / white / 16px radius / 12px inner padding
+      └─ List Surface / white / 20px radius / 12px inner padding
          ├─ Business View (optional; absent in current Figma reference)
          ├─ Query Toolbar / one 32px row
          ├─ 12px gap

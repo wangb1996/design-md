@@ -84,7 +84,7 @@ ChartMetricCard
 | Default block padding | `space.3` | 12px |
 | Cards padding | `space.4` | 16px |
 | Icon radius | `radius.12` | 12px |
-| Card radius | `radius.16` | 16px |
+| Card radius | `radius.20` | 20px |
 
 Icon Background = `color.primary (#0071E3)` 的 10% 本地透明混合；Trend Area = 同色 12% 混合。它们属于本组件局部组合，不创建新全局 Token。
 

@@ -34,7 +34,7 @@ spec_version: v2.0.0-draft
 | Section gap | `space.3` | 12px |
 | Internal gap | `space.2` | 8px |
 | Padding | `space.4` | 16px |
-| Radius | `radius.16` | 16px |
+| Radius | `radius.20` | 20px |
 
 ## 4. 呈现与交互
 

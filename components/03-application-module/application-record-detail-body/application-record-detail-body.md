@@ -49,7 +49,7 @@ spec_version: v2.0.0-draft
 | Section gap | `space.3` | 12px |
 | Surface / Compact padding | `space.3` | 12px |
 | Summary inner gap | `space.2` | 8px |
-| Card radius | `radius.16` | 16px |
+| Content background radius | `radius.20` | 20px |
 
 Status tone 如 Success / Warning / Danger 由具体状态组件 Owner 映射到 `color.success / orange.1 / red.1`，本 Body 不统一重定义业务状态语义。
 
@@ -68,7 +68,7 @@ ApplicationRecordDetailBody / regular
 
 - Identity Row 与 Detail Surface 间距为 12px；
 - Status 与 Main Title 邻近，间距 8px；
-- Detail Surface 使用白色背景、16px Radius、12px Padding；
+- Detail Surface 使用白色背景、20px Radius、12px Padding；
 - 没有真实 Status 时不生成 Badge，也不留空位；
 - `regular + single` 不自动生成媒体、指标或 Tabs；已登记的 `regular + main-aside` 结构按 4.3 节处理。
 
@@ -106,7 +106,7 @@ ApplicationRecordDetailBody / media-summary
 | Metric label / meta | 12 / 16px Muted |
 | Metric value | 24 / 24px Semibold |
 | Summary-to-Detail Surface gap | 12px |
-| Detail Surface | white / 16px radius / 12px padding |
+| Detail Surface | white / 20px radius / 12px padding |
 | Tab list height / tab gap | 32px / 16px |
 | Active Tab indicator | 2px / `color.primary` |
 
@@ -144,11 +144,11 @@ ApplicationRecordDetailBody / regular / main-aside
 | Metrics-to-Detail Content gap | 12px |
 | Detail Content columns | `minmax(0, 1fr) 320px` |
 | Main-to-Aside gap | 12px |
-| Main Surface | white / 16px radius / 12px padding |
+| Main Surface | white / 20px radius / 12px padding |
 | Main Surface internal gap | 12px |
 | Main Tab list height / tab gap | 32px / 16px |
 | Main Active Tab indicator | 2px / `color.primary` |
-| Aside Surface | white / 16px radius / 12px padding |
+| Aside Surface | white / 20px radius / 12px padding |
 | Surface height | fill remaining available height |
 | Outer shared white container | none |
 
@@ -200,7 +200,7 @@ Main 承载对象的主要详情任务；其 Tabs 只切换 Main 内部 Section�
 - [ ] `regular` 只包含真实 Title / Status 与详情内容；
 - [ ] `media-summary` 的媒体为 360×200px 桌面参考并支持窄屏重排；
 - [ ] 媒体摘要中 Title、Status、Supporting Text、Tags、Metrics 按真实数据条件渲染；
-- [ ] Detail Surface = white / 16px Radius / 12px Padding；
+- [ ] Detail Surface = white / 20px Radius / 12px Padding；
 - [ ] Tabs 无真实切换内容时不渲染；
 - [ ] `main-aside` = `minmax(0, 1fr) 320px` / 12px Gap / 两张独立白色 Surface；
 - [ ] 分栏前 Object Core Metrics 为 4 列桌面参考、72px、无框，并使用真实对象数据；

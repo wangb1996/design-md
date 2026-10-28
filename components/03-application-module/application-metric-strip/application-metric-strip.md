@@ -42,7 +42,7 @@ Metrics 不承担 Search / Filter / Pagination，也不默认承担导航。
 
 | variant | 使用位置 | 外观 |
 | --- | --- | --- |
-| `card-strip` | WORKBENCH 或需要独立卡片分组的页面 | 等高 Card，可有 16px Padding 与 16px Radius |
+| `card-strip` | WORKBENCH 或需要独立卡片分组的页面 | 等高 Card，可有 16px Padding 与 20px Radius |
 | `ledger-summary` | LEDGER 当前结果汇总；用于 LIST 全宽内容区或 SPLIT Right Content | 64px 紧凑无框条带；不得包成工作台数据卡片 |
 
 ---
@@ -83,7 +83,7 @@ MetricItem
 | Focus | `color.primary` | #0071E3 |
 | Gap | `space.3` | 12px |
 | Card padding | `space.4` | 16px |
-| Card radius | `radius.16` | 16px |
+| Card radius | `radius.20` | 20px |
 
 状态/趋势/Series 颜色必须由对应 Metric / Page Owner 显式映射 Foundation Color Primitive 或 local resolved value，不建立全局语义 alias。
 

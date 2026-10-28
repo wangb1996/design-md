@@ -22,7 +22,7 @@ spec_version: v2.0.0-draft
 | Border | `color.neutral.bg.5` | #DDDBD5 |
 | Default density | `space.4` | 16px |
 | Small density | `space.3` | 12px |
-| Radius | `radius.16` | 16px |
+| Radius | `radius.20` | 20px |
 
 ## 3. Variants / Local Contract
 
@@ -33,7 +33,7 @@ default → 16px internal rhythm
 sm      → 12px internal rhythm
 ```
 
-两档统一使用 16px Radius。Card 默认**没有装饰性阴影**；信息层级不得依赖默认漂浮效果。
+两档统一使用 20px Radius。Card 默认**没有装饰性阴影**；信息层级不得依赖默认漂浮效果。
 
 结构可包含：`Header / Title / Description / Action / Content / Footer`。未使用的分区不保留空位。
 

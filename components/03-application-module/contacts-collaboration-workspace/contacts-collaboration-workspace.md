@@ -250,7 +250,7 @@ CreateSchedule(person)
 | Region gap | `space.3` | 12px |
 | Item gap | `space.2` | 8px |
 | Surface padding | `space.4` | 16px |
-| Radius | `radius.16` | 16px |
+| Radius | `radius.20` | 20px |
 
 人员 Table、QueryToolbar、Drawer 的内部几何由对应共享 Owner 持有。
 

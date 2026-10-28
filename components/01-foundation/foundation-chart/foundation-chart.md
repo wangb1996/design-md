@@ -22,7 +22,7 @@ spec_version: v2.0.0-draft
 | Text | `color.neutral.fg.4` | #1F1E1A |
 | Secondary / axis | `color.neutral.fg.2` | #6E6C64 |
 | Grid / border | `color.neutral.bg.5` | #DDDBD5 |
-| Container radius | `radius.16` | 16px |
+| Container radius | `radius.20` | 20px |
 
 ## 3. Chart Color Ownership
 

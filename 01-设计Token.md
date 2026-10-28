@@ -128,6 +128,8 @@ Foundation Token
 | `radius.16` | `16px` |
 | `radius.20` | `20px` |
 
+内容背景卡片统一使用 `radius.20 (20px)`。该规则适用于承载主要内容的 List / Card / Board / Calendar / Detail / Composite Surface，以及具有卡片背景的指标与图表容器；无框 `ledger-summary` 不因此增加背景或圆角。Record Card、下拉卡片、按钮与表单控件继续读取各自 Owner 的局部圆角，不随内容背景卡片一起放大。
+
 ---
 
 ## 6. Color Primitive
@@ -180,7 +182,7 @@ Foundation Token
 
 ```text
 SearchField horizontal padding = space.3 (12px)
-Card radius = radius.16 (16px)
+Content background Card radius = radius.20 (20px)
 Body text = font.size.14 (14px) / line.height.20 (20px)
 Primary focus color = color.primary (#0071E3)
 ```
