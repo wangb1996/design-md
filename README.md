@@ -212,14 +212,14 @@ Row 1 / Header (conditional)
 └─ Local Header Actions
 
 Row 2 / Body
-├─ Left   Context Summary → Divider → Search → Sort → 2 Inline Quick Filters → Custom Quick Filters → Detailed Filter
+├─ Left   Context Summary → Divider → Search → Sort → 全部已选 Quick Filters（最多 4 个）→ Custom Quick Filters → Detailed Filter
 └─ Right  Page Mode Switch (ordinary modes, optional) → Presentation-specific Settings / Local Display Actions
 
 Row 3 / Feedback (conditional)
 └─ Applied Filter Tags
 ```
 
-当前桌面参考内联 2 个 Quick Filter。Sort 固定在 Search 后、Filters 前且不允许隐藏；Custom Quick Filters 使用 Icon-only Action，Hover / Focus Tooltip 为“自定义筛选项”；Detailed Filter 打开包含全部筛选项的弹窗。不生成“显示更多 / 收起”，也不将未在设计中登记的“最多 4 个”当作当前合同。
+用户最多选择 4 个 Quick Filter，所选项全部直接展示在 Sort 之后。Sort 固定在 Search 后、Filters 前且不允许隐藏；Custom Quick Filters 使用 Icon-only Action，Hover / Focus Tooltip 为“自定义筛选项”；Detailed Filter 打开包含全部筛选项的弹窗。Toolbar 不持有额外展开动作或展开状态。
 
 关键校准：
 
@@ -306,6 +306,7 @@ LEDGER / BOARD 来自 Figma `1998:1087`：外层层级与 CARD 同级，但当�
 - full-height side Drawer：0px Radius；
 - ApplicationDetailDrawer 的业务宽度由自己的 Owner 登记；
 - Drawer / Independent Detail 默认复用同一业务详情内容；
+- Detail Body 的摘要字段名使用 Tertiary 文字色且不改变字段值颜色；基础信息字段名使用 Tertiary 色与 14/20px，字段值保持正文色和原字号；
 - Close / Return 后恢复来源查询、Page Mode、当前对象和滚动上下文。
 
 ---

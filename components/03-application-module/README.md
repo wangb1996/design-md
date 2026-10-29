@@ -212,7 +212,7 @@ BOARD
 
 Figma `1998:164` 的 CARD 在 QueryToolbar 上方条件显示 Business View；Figma `1998:1087` 的 BOARD 当前只显示一行 QueryToolbar。两者的 Page Mode Dropdown 均在 Row 2 右侧，后接独立 32×32px Presentation Settings；缺失 Business View 或 Settings 时对应容器与间距完全收起。
 
-Figma `2015:386 / 2015:480 / 2015:562` 固化同一 QueryToolbar 的状态装配：`Tabs + Query + Feedback = 104px`、`Tabs + Query = 72px`、`Query only = 32px`；条件行间距为 8px。Query Left 顺序固定为 Context Summary → Divider → Search → Sort → 2 个 Inline Quick Filters → Custom Quick Filters → Detailed Filter。Sort 固定显示且不可重排；Custom 是 32×32px Icon-only Action，Tooltip 为“自定义筛选项”；Detailed Filter 打开包含全部筛选项的弹窗。Page Mode Dropdown Card 是 Overlay，不增加 Toolbar 文档流高度。
+Figma `2015:386 / 2015:480 / 2015:562` 固化同一 QueryToolbar 的状态装配：`Tabs + Query + Feedback = 104px`、`Tabs + Query = 72px`、`Query only = 32px`；条件行间距为 8px。Query Left 顺序固定为 Context Summary → Divider → Search → Sort → 全部已选 Quick Filters（最多 4 个）→ Custom Quick Filters → Detailed Filter。已选快捷筛选全部直接展示，Toolbar 不持有展开状态；Sort 固定显示且不可重排；Custom 是 32×32px Icon-only Action，Tooltip 为“自定义筛选项”；Detailed Filter 打开包含全部筛选项的弹窗。Page Mode Dropdown Card 是 Overlay，不增加 Toolbar 文档流高度。
 
 ### DataDisplay
 
@@ -236,6 +236,10 @@ SPLIT
 ### ApplicationFilterList
 
 组合 QueryToolbar + RecordList，可以成为 LIST Page Mode 的物理承载容器；SPLIT Right 复用时不得复制 Page Mode。
+
+### DetailDrawer / RecordDetailBody
+
+`ApplicationDetailDrawer` 只持有抽屉 Shell、Header、Content Padding 与滚动；字段、摘要、文件等内容样式由 `ApplicationRecordDetailBody` 持有。摘要字段名使用 `color.neutral.fg.2`（实现映射 `--ds-color-text-tertiary`），字段值颜色保持不变；基础信息字段名使用同一 Tertiary 色与 14/20px，字段值继续使用正文色和原字号。实现变量只用于与生产组件对照，不替代本仓库的 Foundation Token Owner。
 
 ---
 

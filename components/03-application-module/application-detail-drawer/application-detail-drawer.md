@@ -148,7 +148,7 @@ regular + main-aside
 
 Detail Surface 或 Main / Aside Surfaces 填充剩余可用高度，但不得用示例画板高度固定业务内容。`main-aside` 的主区必须使用 `minmax(0, 1fr)`，右侧辅助区固定为 320px；两块 Surface 是同级白色区域，不在外层再包一张白色 Card。
 
-常见字段与文件只是 `ApplicationRecordDetailBody` 内的条件内容块：Field Grid、File Item、Preview / Download、降列与换行规则全部由 Body Owner 持有。Drawer 只提供 Content 背景、Padding 与统一滚动，不为字段或文件复制第二套局部样式。Figma `2006:3706` 的示例字段、文件名、创建人、时间和大小都不是业务默认值。
+常见字段与文件只是 `ApplicationRecordDetailBody` 内的条件内容块：Field Grid、File Item、Preview / Download、降列与换行规则全部由 Body Owner 持有。Drawer 只提供 Content 背景、Padding 与统一滚动，不为字段或文件复制第二套局部样式。摘要字段名统一使用 `--ds-color-text-tertiary` 且保持字段值颜色不变；基础信息字段名同样使用 `--ds-color-text-tertiary` 与 14/20px，字段值继续使用正文色和原字号。Figma `2006:3706` 的示例字段、文件名、创建人、时间和大小都不是业务默认值。
 
 `regular + main-aside` 有真实指标时，在 Identity Row 与两列 Detail Content 之间放置一条对象级 Core Metrics：桌面参考 4 个等宽指标，Label / Meta 为 12/16px，Value 为 24/24px Semibold，单项内部间距 8px，整条参考高度 72px。指标直接位于浅色 Content 背景，不生成 Card、Border、Shadow 或 Icon。Main Surface 内部可以使用 32px Tabs，Tab Gap 16px、Current Indicator 2px；Tabs 只切换 Main，不改变 Aside。
 

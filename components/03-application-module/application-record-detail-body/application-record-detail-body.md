@@ -56,7 +56,8 @@ spec_version: v2.0.0-draft
 | Surface / Compact padding | `space.3` | 12px |
 | Summary inner gap | `space.2` | 8px |
 | Content background radius | `radius.20` | 20px |
-| Field label | `font.size.12 / line.height.16` + `color.neutral.fg.2` | 12 / 16px / #6E6C64 |
+| Summary field label | `color.neutral.fg.2` / `--ds-color-text-tertiary` | #6E6C64 / value color unchanged |
+| Basic information field label | `font.size.14 / line.height.20` + `color.neutral.fg.2` / `--ds-color-text-tertiary` | 14 / 20px / #6E6C64 |
 | Field value | `font.size.14 / line.height.20` + `font.weight.medium` | 14 / 20px / Medium |
 | File item surface | `color.neutral.bg.3` | #F5F4F1 |
 | File action surface | `color.neutral.fg.4` 6% mix | shared neutral interaction |
@@ -114,7 +115,7 @@ ApplicationRecordDetailBody / media-summary
 | Tag / Status text | 14 / 16px |
 | Tag horizontal / vertical padding | 8 / 6px |
 | Core Metric columns | 4 equal flexible columns |
-| Metric label / meta | 12 / 16px Muted |
+| Metric label / meta | 12 / 16px / tertiary (`--ds-color-text-tertiary`) |
 | Metric value | 24 / 24px Semibold |
 | Summary-to-Detail Surface gap | 12px |
 | Detail Surface | white / 20px radius / 12px padding |
@@ -124,6 +125,8 @@ ApplicationRecordDetailBody / media-summary
 媒体区可以承载图片、视频或 VR 入口，但必须提供等价文本；加载失败时显示可识别的 Error / Fallback，不得只保留灰色空块。多媒体轮播、全屏或播放控制由具体媒体组件 Owner 定义。
 
 Core Metrics 使用真实对象级摘要，不受来源列表 Pagination 影响。Figma 示例为 4 项，但实际按真实数据渲染；不存在的指标不留空列。Tabs 仅在两个及以上真实详情分区需要切换时出现；没有 Tabs 时 Active Section Content 直接成为 Surface 第一项。
+
+摘要字段名（例如“主要金额 / 业务日期 / 来源 / 入账状态”）统一使用 `color.neutral.fg.2` 对应实现变量 `--ds-color-text-tertiary`，字段值颜色保持不变，字号与字重继续遵守各自既有合同。
 
 ### 4.3 `contentLayout = main-aside`
 
@@ -149,7 +152,7 @@ ApplicationRecordDetailBody / regular / main-aside
 | --- | ---: |
 | Identity-to-Metrics gap | 12px |
 | Object Core Metrics | 4 equal columns / 72px reference / unboxed |
-| Metric label / meta | 12 / 16px Muted |
+| Metric label / meta | 12 / 16px / tertiary (`--ds-color-text-tertiary`) |
 | Metric value | 24 / 24px Semibold |
 | Metric internal gap | 8px |
 | Metrics-to-Detail Content gap | 12px |
@@ -178,7 +181,7 @@ Field Content Block
 ├─ Section Title / 16px / 20px / Semibold
 └─ Field Grid / desktop 4 columns / row gap 12px / column gap 12px
    └─ Field Item*
-      ├─ Label / 12px / 16px / Regular / Muted
+      ├─ Label / 14px / 20px / Regular / Tertiary
       └─ Value / 14px / 20px / Medium / Primary
 ```
 
@@ -192,10 +195,10 @@ Field Content Block
 | Row / column gap | 12 / 12px |
 | Field item surface / border / shadow | none |
 | Label-to-value gap | 4px |
-| Label | 12 / 16px Regular / Muted |
+| Label | 14 / 20px Regular / Tertiary (`--ds-color-text-tertiary`) |
 | Value | 14 / 20px Medium / Primary |
 
-`infoItems` 按业务定义的稳定顺序渲染，不为了补齐 4 列或 2 行复制字段。字段值保留自身语义：日期、金额、数量、状态、链接等先由业务格式化，再进入同一 Label / Value 信息层级；交互值必须使用对应可访问控件，不能把链接或动作伪装成普通文本。长值默认在当前列内安全换行；确需截断时必须可查看完整值。空值按业务合同使用明确的空值文本或不渲染该字段，不使用 Figma 示例文案。
+`infoItems` 按业务定义的稳定顺序渲染，不为了补齐 4 列或 2 行复制字段。基础信息字段名（例如“平台单据编号”）统一使用 `--ds-color-text-tertiary`，字号 / 行高固定为 14 / 20px；字段值继续使用正文色与原有字号，不随 Label 调整。字段值保留自身语义：日期、金额、数量、状态、链接等先由业务格式化，再进入同一 Label / Value 信息层级；交互值必须使用对应可访问控件，不能把链接或动作伪装成普通文本。长值默认在当前列内安全换行；确需截断时必须可查看完整值。空值按业务合同使用明确的空值文本或不渲染该字段，不使用 Figma 示例文案。
 
 ### 5.2 File List
 
@@ -267,7 +270,7 @@ File Item 无 Border、无 Shadow。Preview 与 Download 使用 Foundation Butto
 - File List 始终为单列；空间不足时 Meta 与 Actions Row 可换行，Actions 作为完整组移动到下一行，不压缩或裁切按钮；
 - Compact 下 Creator 与 Created At 可换行，Preview / Download 保持 28px 高和清晰 Focus，不隐藏文件大小；
 - Header Actions 的折叠由 Drawer Owner 负责，Body 不创建第二组动作；
-- Primary Body / Field Value 不缩小到 14px 以下；Field Label、File Meta 与 Compact Action Label 可使用已登记的 12/16px；
+- Primary Body / Field Value 与基础信息 Field Label 不缩小到 14px；File Meta 与 Compact Action Label 可使用已登记的 12/16px；
 - 200% zoom 下字段值、Section Title 和局部操作保持可访问。
 
 ## 8. 禁止事项
@@ -300,7 +303,7 @@ File Item 无 Border、无 Shadow。Preview 与 Download 使用 Foundation Butto
 - [ ] `main-aside` = `minmax(0, 1fr) 320px` / 12px Gap / 两张独立白色 Surface；
 - [ ] 分栏前 Object Core Metrics 为 4 列桌面参考、72px、无框，并使用真实对象数据；
 - [ ] Main Tabs = 32px / 16px Gap / 2px Indicator，且只控制 Main；
-- [ ] Common Field Grid = 4 列桌面参考 / 12px Gap；Label = 12/16px、Value = 14/20px Medium、内部间距 4px；
+- [ ] Common Field Grid = 4 列桌面参考 / 12px Gap；Label = 14/20px Tertiary、Value = 14/20px Medium 正文色、内部间距 4px；
 - [ ] File List = 单列 / 12px Gap；Item = subtle surface / 12px Radius / 12px Padding / 8px Internal Gap；
 - [ ] File Item 首行为 Name + Size，次行为 Creator + Created At | Preview → Download；动作按能力与权限条件渲染；
 - [ ] Condensed / Compact 下字段网格降列，文件 Meta / Actions 可换行且不裁切；

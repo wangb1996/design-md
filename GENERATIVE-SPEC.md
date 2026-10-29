@@ -212,14 +212,14 @@ Row 1 / Header (conditional)
 └─ Local Header Actions
 
 Row 2 / Body
-├─ Left   Context Summary → Divider → Search → Sort → 2 Inline Quick Filters → Custom Quick Filters → Detailed Filter
+├─ Left   Context Summary → Divider → Search → Sort → 全部已选 Quick Filters（最多 4 个）→ Custom Quick Filters → Detailed Filter
 └─ Right  Page Mode Switch (ordinary modes, optional) → Presentation-specific Settings / Local Display Actions
 
 Row 3 / Feedback (conditional)
 └─ Applied Filter Tags
 ```
 
-当前桌面参考在 Sort 后内联生成 2 个 Quick Filter。Sort 必须固定显示在 Search 后、Filters 前，不允许用户隐藏、移动或重排。Custom Quick Filters 是 32×32px Icon-only Action，Tooltip / Accessible Name 为“自定义筛选项”；Detailed Filter 使用可见文案“详细筛选”并打开包含全部筛选项的弹窗。不生成“显示更多 / 收起”按钮，不假定未在设计中登记的快捷字段上限。
+Sort 后直接生成用户已选的全部 Quick Filter，最多 4 个。Sort 必须固定显示在 Search 后、Filters 前，不允许用户隐藏、移动或重排。Custom Quick Filters 是 32×32px Icon-only Action，Tooltip / Accessible Name 为“自定义筛选项”；Detailed Filter 使用可见文案“详细筛选”并打开包含全部筛选项的弹窗。不得生成额外快捷筛选展开按钮、隐藏已选项或维护展开状态。
 
 已校准关键值：
 

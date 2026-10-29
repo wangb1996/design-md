@@ -32,7 +32,7 @@ ApplicationFilterList / List Surface
 ├─ ApplicationQueryToolbar
 │  ├─ Row 1 / Header (conditional)
 │  ├─ Row 2 / Body
-│  │  ├─ Left   Context Summary → Divider → Search → Sort → 2 Inline Quick Filters → Custom Quick Filters → Detailed Filter
+│  │  ├─ Left   Context Summary → Divider → Search → Sort → 全部已选 Quick Filters（最多 4 个）→ Custom Quick Filters → Detailed Filter
 │  │  └─ Right  Host Body Actions (optional)
 │  └─ Row 3 / Feedback (conditional)
 ├─ Toolbar Footer / Supplemental Control (optional, exceptional)

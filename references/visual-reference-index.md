@@ -17,7 +17,7 @@
 | [![shell-update-manager-panel.png](visual-assets/standards-showcase/shell-update-manager-panel.png)](visual-assets/standards-showcase/shell-update-manager-panel.png) | SHELL | `Global Action Popover` | 更新管理版本比较 |
 | [![secondary-navigation-settings-drawer.png](visual-assets/standards-showcase/secondary-navigation-settings-drawer.png)](visual-assets/standards-showcase/secondary-navigation-settings-drawer.png) | SHELL | `Secondary Navigation Drawer` | 二级导航显隐与顺序 |
 | [![module-switcher-menu.png](visual-assets/standards-showcase/module-switcher-menu.png)](visual-assets/standards-showcase/module-switcher-menu.png) | SHELL | `Module Switcher` | 模块组切换 |
-| [![query-toolbar-more-filters.png](visual-assets/standards-showcase/query-toolbar-more-filters.png)](visual-assets/standards-showcase/query-toolbar-more-filters.png) | LEDGER | `QueryToolbar / Filters` | 旧版几何参考；其中“+筛选条件 / 显示更多 / Sort 可隐藏”已失效，当前以 Figma 节点与 Owner 文字合同为准 |
+| [![query-toolbar-more-filters.png](visual-assets/standards-showcase/query-toolbar-more-filters.png)](visual-assets/standards-showcase/query-toolbar-more-filters.png) | LEDGER | `QueryToolbar / Filters` | 旧版几何参考；其中旧版快捷筛选展开动作与 Sort 可隐藏已失效，当前以“最多 4 个全部直显”的 Owner 文字合同为准 |
 
 ## QueryToolbar 组件条带参考
 
@@ -33,8 +33,8 @@
 
 | Figma 节点 | 页面/区域 | 结构或模式 | 校准要点 |
 |---|---|---|---|
-| [`2015:386 / 已选择筛选项、下拉卡片`](https://www.figma.com/design/M0LYoEPnwKuqzX268RT1Fr/GAP%E5%B9%B3%E5%8F%B0?node-id=2015-386&m=dev) | QueryToolbar | `Tabs + Query + Feedback / dropdown open` | 固定顺序、24px Applied Filter Tag、“重置”、136×170px Page Mode Dropdown |
-| [`2015:480 / 默认`](https://www.figma.com/design/M0LYoEPnwKuqzX268RT1Fr/GAP%E5%B9%B3%E5%8F%B0?node-id=2015-480&m=dev) | QueryToolbar | `Tabs + Query` | Sort 固定在 Search 后 / Filters 前；Custom 为 Icon-only + Tooltip；Detailed Filter 打开全部筛选弹窗 |
+| [`2015:386 / 已选择筛选项、下拉卡片`](https://www.figma.com/design/M0LYoEPnwKuqzX268RT1Fr/GAP%E5%B9%B3%E5%8F%B0?node-id=2015-386&m=dev) | QueryToolbar | `Tabs + Query + Feedback / dropdown open` | 固定顺序、最多 4 个 Quick Filter 全部直显、24px Applied Filter Tag、“重置”、136×170px Page Mode Dropdown |
+| [`2015:480 / 默认`](https://www.figma.com/design/M0LYoEPnwKuqzX268RT1Fr/GAP%E5%B9%B3%E5%8F%B0?node-id=2015-480&m=dev) | QueryToolbar | `Tabs + Query` | Sort 固定在 Search 后 / Filters 前；最多 4 个已选 Quick Filter 全部直显；Custom 为 Icon-only + Tooltip；Detailed Filter 打开全部筛选弹窗 |
 | [`2015:562 / 无 Tab 切换`](https://www.figma.com/design/M0LYoEPnwKuqzX268RT1Fr/GAP%E5%B9%B3%E5%8F%B0?node-id=2015-562&m=dev) | QueryToolbar | `Query only` | Tab Row 与 8px Gap 同时收起，仅保留 32px Query Row |
 | [`2026:1267 / 工作台结构`](https://www.figma.com/design/M0LYoEPnwKuqzX268RT1Fr/GAP%E5%B9%B3%E5%8F%B0?node-id=2026-1267&m=dev) | WORKBENCH | `overview / COMPOSITE / hybrid` | 52px Context、6 项 Metrics、左列 Analysis → Pending、右侧跨高单列 Quick Actions Rail |
 | [`2038:2548 / 全部待办`](https://www.figma.com/design/M0LYoEPnwKuqzX268RT1Fr/GAP%E5%B9%B3%E5%8F%B0?node-id=2038-2548&m=dev) | WORKBENCH | `all-pending / list-dominant scene` | Header 返回 + 2 个筛选 + Refresh；保留 6 项 Metrics；20px 圆角 Surface 内为纯文本 Tabs + 4 列表格，当前节点无 Pagination |
