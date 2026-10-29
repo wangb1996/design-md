@@ -131,8 +131,9 @@ Content Canvas
 └─ List Content / subtle background / 12px padding
    ├─ Ledger Summary / 64px / unboxed (when meaningful)
    ├─ 12px gap
-   └─ List Surface / white / 20px radius / 12px inner padding / min-height fills remainder
+   └─ List Surface / white / 20px radius / 12px inner padding / border none / shadow none / min-height fills remainder
       ├─ Business View + Query Toolbar
+      ├─ 12px gap
       ├─ DataTable
       └─ Result Footer + Pagination
 ```
@@ -154,7 +155,7 @@ Content Canvas
 └─ Card Content / subtle background / 12px padding
    ├─ Ledger Summary / 64px / unboxed (when meaningful)
    ├─ 12px gap
-   └─ Card Surface / white / 20px radius / 12px inner padding
+   └─ Card Surface / white / 20px radius / 12px inner padding / border none / shadow none
       ├─ Business View / 32px line Tabs (optional; present in current reference)
       ├─ 12px gap (only when Business View exists)
       ├─ QueryToolbar / 32px / Result Summary + Search + Filters | Page Mode + Settings
@@ -178,7 +179,7 @@ Content Canvas
 └─ Board Content / subtle background / 12px padding
    ├─ Ledger Summary / 64px / unboxed (when meaningful)
    ├─ 12px gap
-   └─ Board Surface / white / 20px radius / 12px inner padding
+   └─ Board Surface / white / 20px radius / 12px inner padding / border none / shadow none
       ├─ QueryToolbar / one 32px row
       ├─ 12px gap
       └─ KanbanBoard / horizontal track
@@ -244,7 +245,7 @@ Content Canvas
    └─ Right Content / minmax(0, 1fr) / 12px padding
       ├─ Ledger Summary / 64px
       ├─ 12px gap
-      └─ List Surface / white / 20px radius / 12px inner padding
+      └─ List Surface / white / 20px radius / 12px inner padding / border none / shadow none
          ├─ Business View (optional; absent in current Figma reference)
          ├─ Query Toolbar / one 32px row
          ├─ 12px gap
@@ -253,7 +254,7 @@ Content Canvas
          └─ Result Footer + Pagination
 ```
 
-解释：Right Content 顶部 12px Padding 后先放 64px Ledger Summary；Summary 与 List Surface 之间是 12px Gap。List Surface 内部从 12px Padding 开始，当前 Figma 参考直接组织一行 32px Toolbar；Toolbar 与 Table、Table 与 Footer 之间分别保持 12px 间距。Business View 仅在业务合同真实要求时条件插入 Toolbar 之前；缺失时不保留空行或额外间距。不得把 Metrics 塞进白色 List Surface，也不得把 Toolbar、Table、Pagination 拆成多张卡片。
+解释：Right Content 顶部 12px Padding 后先放 64px Ledger Summary；Summary 与 List Surface 之间是 12px Gap。List Surface 内部从 12px Padding 开始，当前 Figma 参考直接组织一行 32px Toolbar；Toolbar 与 Table、Table 与 Footer 之间分别保持 12px 间距。Business View 仅在业务合同真实要求时条件插入 Toolbar 之前；缺失时不保留空行或额外间距。不得把 Metrics 塞进白色 List Surface，也不得把 Toolbar、Table、Pagination 拆成多张卡片。List / Card / Board Surface 均是无 Border、无 Shadow 的外层内容背景面；只有 Record Card、Lane Header、Table Divider 等已登记的内部元素可以使用 Border。
 
 - Context Area 横跨完整内容宽度，不能缩进到右栏，也不能被左侧 Locator 截断；
 - 360px Sidebar 是页面内部 Locator，不是应用外层左侧导航或平台 `GlobalSidebar`；

@@ -36,7 +36,7 @@ DataTable / CardList / KanbanBoard / Calendar / Chart / Timeline 是数据展示
 
 ### 3.1 共享基线
 
-- 展示主体使用白色 Surface，不默认增加装饰性阴影；
+- 展示主体使用白色 Surface；外层内容背景 Surface 不使用 Border，也不使用 Shadow；
 - 主体与 Data Control 间距为 12px，Compact 为 8px；
 - Loading 保持接近最终结构，Empty / Error 在主体区域内替换内容，不改变 Toolbar 位置；
 - 展示切换保持同一 Result Set、查询条件、当前对象和可恢复滚动位置；
@@ -106,7 +106,7 @@ ApplicationDataDisplay 以本文件的文字合同定义各 Presentation 的共�
 | --- | --- | --- |
 | Surface | `color.neutral.bg.1` | #FFFFFF |
 | Subtle state area | `color.neutral.bg.3` | #F5F4F1 |
-| Border | `color.neutral.bg.5` | #DDDBD5 |
+| Border Token（仅限 Table Divider / Record Card / Lane Header） | `color.neutral.bg.5` | #DDDBD5 |
 | Primary text | `color.neutral.fg.4` | #1F1E1A |
 | Secondary text | `color.neutral.fg.3` | #4D4B45 |
 | Muted | `color.neutral.fg.2` | #6E6C64 |

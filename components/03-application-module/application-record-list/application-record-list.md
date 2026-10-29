@@ -130,6 +130,7 @@ Table Container
 padding = 12px
 gap     = 12px
 radius  = 20px
+Toolbar-to-Table gap = 12px
 
 Table Header
 height             = 36px
@@ -169,7 +170,7 @@ fill-height behavior
 
 ## 6. Table Surface / Scroll
 
-- 外层 RecordList Card 自身不额外叠加装饰 Border / Shadow；
+- 外层 List Surface：`border: none; box-shadow: none`；它是连续内容背景面，不是 Foundation Card；
 - Table Container 提供 20px 圆角内容背景面；
 - Table 自己承担横向滚动；
 - Table `min-width = max(100%, configured min-width)`；

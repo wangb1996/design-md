@@ -39,6 +39,7 @@ sm      → 12px internal rhythm
 
 ## 4. Boundary
 
+- Content Surface 不等于 Foundation Card；List / Card / Board 等外层内容背景 Surface 默认无 Border、无 Shadow，不得仅因白底和圆角就套用本 Primitive；
 - Card 本身不强制可点击；如果业务把整卡定义为动作，调用方必须补充真实键盘与可访问语义；
 - 普通 Table、Canvas 或简单布局块不应为了“卡片感”机械包裹 Card；
 - 业务页面可以控制 Card 的布局位置、跨度与内容，但不得重定义其基础 Surface、Radius、Border 或内部 density；

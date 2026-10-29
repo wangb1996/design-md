@@ -7,7 +7,7 @@ spec_version: v2.0.0-draft
 
 # 业务详情抽屉 / ApplicationDetailDrawer
 
-> 以右侧附着、全高 Drawer 承载 DETAIL 业务能力；与独立详情页默认复用同一 `ApplicationRecordDetailBody`。台账详情的桌面视觉基准为 Figma `GAP平台 / 1981:727 / 抽屉-常规`、`1981:920 / 抽屉-带图片` 与 `1984:1026 / 抽屉-常规-左右分区`。
+> 以右侧附着、全高 Drawer 承载 DETAIL 业务能力；与独立详情页默认复用同一 `ApplicationRecordDetailBody`。台账详情的桌面视觉基准为 Figma `GAP平台 / 1981:727 / 抽屉-常规`、`1981:920 / 抽屉-带图片`、`1984:1026 / 抽屉-常规-左右分区` 与 [`2006:3706 / 抽屉-常规-字段与文件内容`](https://www.figma.com/design/M0LYoEPnwKuqzX268RT1Fr/GAP%E5%B9%B3%E5%8F%B0?node-id=2006-3706&m=dev)。
 
 ## 1. 正式变体与布局
 
@@ -32,11 +32,12 @@ contentLayout       = single | main-aside
 
 当前已登记组合：
 
-| Figma | `detailDrawerVariant` | `contentLayout` |
-| --- | --- | --- |
-| `1981:727` | `regular` | `single` |
-| `1981:920` | `media-summary` | `single` |
-| `1984:1026` | `regular` | `main-aside` |
+| Figma | `detailDrawerVariant` | `contentLayout` | Calibration Scope |
+| --- | --- | --- | --- |
+| `1981:727` | `regular` | `single` | Regular Shell / Body |
+| `1981:920` | `media-summary` | `single` | Media Summary |
+| `1984:1026` | `regular` | `main-aside` | Main + Aside |
+| `2006:3706` | `regular` | `single` | Common Field Grid + File List |
 
 `media-summary + main-aside` 尚无正式设计基准，不得由生成器自行混搭。
 
@@ -56,7 +57,7 @@ ApplicationDetailDrawer
       └─ Content Layout / single | main-aside
 ```
 
-三个 Figma 校准组合都使用 Header Actions，不生成 Bottom Actions。只有业务流程明确要求持续可见的提交/办理动作时才允许增加固定 Footer；没有真实 Footer Actions 时 Footer 整体不渲染、不留占位。
+已登记的 Figma 校准组合都使用 Header Actions，不生成 Bottom Actions。只有业务流程明确要求持续可见的提交/办理动作时才允许增加固定 Footer；没有真实 Footer Actions 时 Footer 整体不渲染、不留占位。
 
 ## 3. Foundation Token 映射
 
@@ -88,7 +89,7 @@ content                  = min-height: 0 / independent vertical scroll owner
 content padding          = 12px
 ```
 
-1280px 是三个 Figma 节点的桌面校准宽度；960–1280px 是业务允许范围。实际宽度必须满足：
+1280px 是已登记 Figma 节点的桌面校准宽度；960–1280px 是业务允许范围。实际宽度必须满足：
 
 ```text
 actual width <= min(chosen design width, viewport width - 64px)  # desktop
@@ -125,6 +126,8 @@ regular
 └─ Title + Status / 32px reference row
    ↓ 12px
    Detail Surface / white / 20px radius / 12px padding
+   ├─ Common Field Grid / 4 columns desktop reference (conditional)
+   └─ File List / one column (conditional)
 
 media-summary
 └─ Media Summary / 200px desktop reference
@@ -144,6 +147,8 @@ regular + main-aside
 ```
 
 Detail Surface 或 Main / Aside Surfaces 填充剩余可用高度，但不得用示例画板高度固定业务内容。`main-aside` 的主区必须使用 `minmax(0, 1fr)`，右侧辅助区固定为 320px；两块 Surface 是同级白色区域，不在外层再包一张白色 Card。
+
+常见字段与文件只是 `ApplicationRecordDetailBody` 内的条件内容块：Field Grid、File Item、Preview / Download、降列与换行规则全部由 Body Owner 持有。Drawer 只提供 Content 背景、Padding 与统一滚动，不为字段或文件复制第二套局部样式。Figma `2006:3706` 的示例字段、文件名、创建人、时间和大小都不是业务默认值。
 
 `regular + main-aside` 有真实指标时，在 Identity Row 与两列 Detail Content 之间放置一条对象级 Core Metrics：桌面参考 4 个等宽指标，Label / Meta 为 12/16px，Value 为 24/24px Semibold，单项内部间距 8px，整条参考高度 72px。指标直接位于浅色 Content 背景，不生成 Card、Border、Shadow 或 Icon。Main Surface 内部可以使用 32px Tabs，Tab Gap 16px、Current Indicator 2px；Tabs 只切换 Main，不改变 Aside。
 
@@ -210,6 +215,8 @@ Drawer 本身不得修改来源页 Page Mode、Query 或 Data Presentation。
 - 禁止将 320px Aside 等分为 50/50 两列或在外层增加共享白色容器。
 - 禁止让 Main Tabs 同时切换、清空或替换 Aside；
 - 禁止把对象 Core Metrics 误写为来源台账列表汇总，或用虚构值补齐 4 项。
+- 禁止在 Drawer Shell 中复制 Common Field Grid 或 File List 样式；
+- 禁止用 `2006:3706` 的示例字段或文件数据填充真实详情。
 
 ## 12. 验收
 
@@ -223,4 +230,5 @@ Drawer 本身不得修改来源页 Page Mode、Query 或 Data Presentation。
 - [ ] 1024×576 / 200% zoom 下媒体、动作、Tabs 与正文可访问；
 - [ ] `main-aside` 桌面为弹性 Main + 320px Aside + 12px Gap，Compact 为 Main → Aside 单列；
 - [ ] `regular + main-aside` 有真实指标时在分栏前使用对象 Core Metrics；Main Tabs 只控制 Main；
+- [ ] `regular + single` 的 Common Field Grid / File List 已复用 Body Owner，并按真实数据条件渲染；
 - [ ] 未生成虚构媒体、指标、标签或操作。
