@@ -81,6 +81,7 @@ Header Leading 必须横向排列为“标题 → 12×12px 分隔符 → 更新�
 - 刷新成功后才更新 `updatedAt`；失败时保留上一次成功更新时间，并提供可感知错误反馈。
 - 刷新不清空 Business View、Search、Filters、Sort、Page Mode、当前 Locator、滚动与来源状态。
 - Primary Action 有且最多一个；「新建」按钮的后续操作载体使用全局规定的**水平、垂直居中 Dialog，680–1280px 宽、540px–80vh 高**，不可使用详情 Drawer 冒充新建窗。Dialog Header 未获明确业务输入时只显示 Title，不自动生成辅助信息。
+- 新建前必须先选择创建对象时，Primary Action 使用 `SystemCreateButton`：单个 32px、12px Radius 按钮打开右对齐选择菜单；选择后预填创建类型并打开上述真实新建 Dialog。它不是 split button，也不把 Form Dialog 内容放进菜单。
 - More 通过 Dropdown 展开，由调用方传入页面级动作。无动作时 More 入口整个隐藏；操作菜单具备聚焦、Escape 关闭及焦点恢复。
 - 内容分栏或无页面动作场景可隐藏整组 Actions，但**仍保留标题、Data Update 和底部 Divider**；不渲染空 Actions 容器，也不因隐藏动作而改变 Leading 的顺序。
 

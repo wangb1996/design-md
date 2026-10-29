@@ -36,6 +36,8 @@
 | [`2015:386 / 已选择筛选项、下拉卡片`](https://www.figma.com/design/M0LYoEPnwKuqzX268RT1Fr/GAP%E5%B9%B3%E5%8F%B0?node-id=2015-386&m=dev) | QueryToolbar | `Tabs + Query + Feedback / dropdown open` | 固定顺序、最多 4 个 Quick Filter 全部直显、24px Applied Filter Tag、“重置”、136×170px Page Mode Dropdown |
 | [`2015:480 / 默认`](https://www.figma.com/design/M0LYoEPnwKuqzX268RT1Fr/GAP%E5%B9%B3%E5%8F%B0?node-id=2015-480&m=dev) | QueryToolbar | `Tabs + Query` | Sort 固定在 Search 后 / Filters 前；最多 4 个已选 Quick Filter 全部直显；Custom 为 Icon-only + Tooltip；Detailed Filter 打开全部筛选弹窗 |
 | [`2015:562 / 无 Tab 切换`](https://www.figma.com/design/M0LYoEPnwKuqzX268RT1Fr/GAP%E5%B9%B3%E5%8F%B0?node-id=2015-562&m=dev) | QueryToolbar | `Query only` | Tab Row 与 8px Gap 同时收起，仅保留 32px Query Row |
+| [`2077:302 / 新建选择-默认`](https://www.figma.com/design/M0LYoEPnwKuqzX268RT1Fr/GAP%E5%B9%B3%E5%8F%B0?node-id=2077-302&m=dev) | SystemCreateButton | `新建选择 / 默认` | 单个 Primary Button + 向下箭头；按钮高 32px、Radius 12px，不是 split button |
+| [`2077:303 / 新建选择-展开`](https://www.figma.com/design/M0LYoEPnwKuqzX268RT1Fr/GAP%E5%B9%B3%E5%8F%B0?node-id=2077-303&m=dev) | SystemCreateButton | `新建选择 / 展开` | 按钮向上箭头；右对齐 208px 菜单，卡片 Radius 16px、菜单项 Radius 12px |
 | [`2026:1267 / 工作台结构`](https://www.figma.com/design/M0LYoEPnwKuqzX268RT1Fr/GAP%E5%B9%B3%E5%8F%B0?node-id=2026-1267&m=dev) | WORKBENCH | `overview / COMPOSITE / hybrid` | 52px Context、6 项 Metrics、左列 Analysis → Pending、右侧跨高单列 Quick Actions Rail |
 | [`2038:2548 / 全部待办`](https://www.figma.com/design/M0LYoEPnwKuqzX268RT1Fr/GAP%E5%B9%B3%E5%8F%B0?node-id=2038-2548&m=dev) | WORKBENCH | `all-pending / list-dominant scene` | Header 返回 + 2 个筛选 + Refresh；保留 6 项 Metrics；20px 圆角 Surface 内为纯文本 Tabs + 4 列表格，当前节点无 Pagination |
 

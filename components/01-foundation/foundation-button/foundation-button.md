@@ -87,6 +87,7 @@ default / hover / active / focus-visible / disabled / aria-expanded / aria-inval
 - Foundation Button 不持有业务权限、业务路由或数据状态；
 - 页面不得复制第二套 Button Radius / Hover / Focus；
 - `SystemButton` 可以把这些基础 Variant 映射为应用动作意图，但不能回写 Foundation Geometry；
+- `SystemCreateButton` 的 Trigger 继续使用 Foundation `radius.12 (12px)`；其 16px 菜单卡片是独立 Overlay Surface，不得把按钮本体改成 `radius.16`；
 - 不依赖已删除的历史颜色 Token ID；
 - 不使用外部框架默认值补齐未登记 Geometry。
 

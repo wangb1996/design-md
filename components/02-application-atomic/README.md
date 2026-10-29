@@ -24,6 +24,11 @@ Application Atomic 表达可单独复用的应用级 UI 能力，不拥有完整
 ### button-color-system
 - `system-button-application`
 
+组件中心“原子组件 → 语义按钮”必须使用真实 `SystemCreateButton` 提供以下预览，不得复制一套仅展示用的私有菜单：
+
+- **新建选择 / 默认** — Figma `2077:302`，单个 32px Primary Button、12px Radius、向下箭头；
+- **新建选择 / 展开** — Figma `2077:303`，按钮仍为 12px Radius，向上箭头；右对齐菜单为 208px 宽、8px Padding、16px Radius，菜单项为 12px Radius。
+
 ## Atomic 判定
 
 Atomic 必须满足：

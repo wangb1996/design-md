@@ -345,6 +345,7 @@ Input / Selection 类控件：
 - Header 默认只显示 Title 与必要 Close；没有明确业务要求时禁止自动生成 Description、Subtitle、Summary、说明文案或状态辅助信息。
 - 必填字段名称后的 Required Indicator 必须使用 `color.danger (#D93025)`，并同时具备 `required / aria-required` 或框架等价语义。
 - 输入、选择及其它字段 Control 必须优先复用本仓库对应 Foundation / Atomic 组件规范；不得在新建 Dialog 内自定义第二套样式或交互。没有满足需求的正式组件时登记 Spec Gap。
+- 新建前需要先选择创建对象时使用 `SystemCreateButton`：按钮本体高 32px、`radius.12 (12px)`，菜单卡片宽 208px、8px Padding、`radius.16 (16px)`，菜单项高 32px、6px 12px Padding、`radius.12 (12px)`、间距 8px；选择后预填创建类型并打开真实新建 Dialog。禁止把按钮本体误写为 16px 圆角或实现为 split button。
 - 本条只约束**新建操作**；详情 Drawer、编辑流程以及非新建确认提示保持各自 Owner 的独立合同。
 - 具体实现以 `components/01-foundation/foundation-dialog/foundation-dialog.md` 和 `components/03-application-module/application-form-dialog/application-form-dialog.md` 为准。
 
