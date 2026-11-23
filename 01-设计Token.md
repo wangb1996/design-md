@@ -139,19 +139,19 @@ Foundation Token
 | Token | Value |
 | --- | --- |
 | `color.neutral.bg.1` | `#FFFFFF` |
-| `color.neutral.bg.2` | `#FAFAF9` |
-| `color.neutral.bg.3` | `#F5F4F1` |
+| `color.neutral.bg.2` | `#FAF9F7` |
+| `color.neutral.bg.3` | `#F5F5F3` |
 | `color.neutral.bg.4` | `#EAE9E5` |
-| `color.neutral.bg.5` | `#DDDBD5` |
-| `color.neutral.bg.6` | `#B5A86D` |
+| `color.neutral.bg.5` | `#DBD9CE` |
+| `color.neutral.bg.6` | `#DBD9CE` |
 
 ### 6.2 Neutral Foreground Scale
 
 | Token | Value |
 | --- | --- |
-| `color.neutral.fg.1` | `#757169` |
-| `color.neutral.fg.2` | `#6E6C64` |
-| `color.neutral.fg.3` | `#4D4B45` |
+| `color.neutral.fg.1` | `#B9B8B6` |
+| `color.neutral.fg.2` | `#696865` |
+| `color.neutral.fg.3` | `#9A9994` |
 | `color.neutral.fg.4` | `#1F1E1A` |
 
 ### 6.3 Base Chromatic Colors
@@ -160,15 +160,25 @@ Foundation Token
 | --- | --- |
 | `color.primary` | `#0071E3` |
 | `color.info` | `#0071E3` |
-| `color.success` | `#0D8F50` |
-| `color.warning` | `#E68A00` |
-| `color.danger` | `#D93025` |
+| `color.success` | `#0DBE73` |
+| `color.warning` | `#FF7B00` |
+| `color.danger` | `#E11919` |
 
 这些条目只登记直接 resolved value。即使名称表达了用途，也不在本文件建立 `Accent / Status / Surface / Canvas / Hover` 等派生关系；具体语义映射仍由正式 Theme / Component / Page Owner 持有。
 
 旧颜色族名称或运行时兼容 alias 不属于 Foundation 事实源，新规范不得依赖兼容 alias 作为唯一 Token 引用。
 
 ---
+
+### 6.4 GAP Design Kit 校准基线（2026-11-23）
+
+此节记录 Figma `PS4I3rCMCtVQzYouWtQtKP` 的基础色实测值；上表数值已更新为此版本。上述 `neutral.fg` Token 按旧编号保留以维持引用稳定，其视觉语义依次对应第四级浅文字、二级文字、三级文字、主要文字；新写文档应在对应 Owner 声明使用场景，不能根据数字大小推断深浅。
+
+- 容器色：`#FFFFFF`、`#FAF9F7`、`#F5F5F3`、`#DBD9CE`。
+- 主要文字 `#1F1E1A`；二级 `#696865`；三级 `#9A9994`；浅色 `#B9B8B6`。
+- 主要操作色 `#0071E3`；Hover `#157FEB`；Pressed `#006AD5`；禁用表面 `#569FE9`。
+- 业务辅助色：成功 `#0DBE73`、等待 `#FF7B00`、进行 `#0066FF`、危险 `#E11919`。蓝色状态徽标采用 `#0066FF`，不要把它与主操作蓝色混为同一色值。
+- 组件的 Hover、透明度与状态映射仍由自身 Owner 负责；Figma 中的应用语义变量不因此升级为 Foundation 组件状态 Token。
 
 ## 7. 引用方式
 
