@@ -508,3 +508,8 @@ v2 发布前，仅提供 design-md Normative Markdown，至少生成并验收：
 - [ ] 不依赖 Derived CSS / HTML / framework mirror；
 - [ ] 所有功能 Icon 均来自 Lucide 官方目录，风格统一且离线渲染可用；
 - [ ] 可通过 Isolation Test。
+
+
+## GAP Design Kit 财务组件 Owner（2026-11-23）
+
+`components/03-application-module/application-invoice-document/application-invoice-document.md` 持有电子发票 read/edit 视图唯一业务组件合同；`245:125` 的两种 Figma 变体为维护时证据。它不生成新 Page Type、不代替会计或税务流程。非发票内容不使用发票的红色文档表格皮肤，发票数据规则不允许从静态示例推断。

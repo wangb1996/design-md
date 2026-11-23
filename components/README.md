@@ -112,7 +112,7 @@ var(...) 作为 Normative MD 的唯一设计说明
 ```text
 Surface = color.neutral.bg.1 (#FFFFFF)
 Text = color.neutral.fg.4 (#1F1E1A)
-Border = color.neutral.bg.5 (#DDDBD5)
+Border = color.neutral.bg.5 (#DBD9CE)
 Focus = color.primary (#0071E3)
 ```
 
@@ -169,9 +169,9 @@ Foundation Token 只提供基础色值，不提供全局 `success / warning / da
 
 ```text
 Primary / Focus = color.primary (#0071E3)
-Success = color.success (#0D8F50)
-Warning = color.warning (#E68A00)
-Danger = color.danger (#D93025)
+Success = color.success (#0DBE73)
+Warning = color.warning (#FF7B00)
+Danger = color.danger (#E11919)
 Surface = color.neutral.bg.1 (#FFFFFF)
 ```
 
@@ -198,6 +198,10 @@ Surface = color.neutral.bg.1 (#FFFFFF)
 组件不得重新定义全局 viewport breakpoint。
 
 ---
+
+### Finance Module 的新增 Owner
+
+`03-application-module/application-invoice-document/application-invoice-document.md` 负责当前 GAP Design Kit 电子发票的 read/edit 结构、局部几何和编辑响应；它是新增业务组件，不在 Foundation 建立第二套输入/表格，也不把 Figma 示例上升为税务、冲红或会计处理流程。
 
 ## 8. v2 Ready 门禁
 

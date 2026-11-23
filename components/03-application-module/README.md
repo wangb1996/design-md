@@ -253,6 +253,10 @@ Application Primary Navigation 在三种形态中均为 48px，身份区为 120�
 
 ---
 
+### Invoice Document / 发票查看与编辑
+
+Figma GAP Design Kit `245:125` 的电子发票只登记只读、编辑两种业务呈现。正式 Owner 为 `application-invoice-document/application-invoice-document.md`，复用 Input、Select、Badge 和 Table；不能被自动推导为发票验真、冲红或记账流程。阅读/编辑 909px 参考宽度、8 项项目明细、总额区、Buyer/Seller 双栏等仅由其 Owner 登记，业务字段校验和保存由调用方负责。
+
 ## 8. Statistics Module
 
 Metrics 默认：
