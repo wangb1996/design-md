@@ -54,7 +54,7 @@ disabled
 | Font | `font.family.default` | PingFang SC / Microsoft YaHei / Arial / sans-serif |
 | Body | `font.size.14 / line.height.20` | 14 / 20px |
 | Text | `color.neutral.fg.4` | #1F1E1A |
-| Muted / Chevron | `color.neutral.fg.2` | #6E6C64 |
+| Muted / Chevron | `color.neutral.fg.2` | #696865 |
 | Surface | `color.neutral.bg.1` | #FFFFFF |
 | Neutral interaction | `color.neutral.fg.4` 6% mix | shared neutral interaction |
 | Trigger Border | `color.neutral.fg.4` 6% mix | rgba(31, 30, 26, 0.06) |
