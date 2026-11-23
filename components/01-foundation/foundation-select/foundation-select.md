@@ -19,10 +19,10 @@ spec_version: v2.0.0-draft
 | Body | `font.size.14 / line.height.20` | 14 / 20px |
 | Panel Surface | `color.neutral.bg.1` | #FFFFFF |
 | Text | `color.neutral.fg.4` | #1F1E1A |
-| Placeholder / disabled | `color.neutral.fg.2` | #6E6C64 |
-| Border | `color.neutral.bg.5` | #DDDBD5 |
+| Placeholder / disabled | `color.neutral.fg.2` | #696865 |
+| Border | `color.neutral.bg.5` | #DBD9CE |
 | Focus / checked cue | `color.primary` | #0071E3 |
-| Invalid | `color.danger` | #D93025 |
+| Invalid | `color.danger` | #E11919 |
 | Trigger radius | `radius.12` | 12px |
 | Panel radius | `radius.16` | 16px |
 | Item radius | `radius.12` | 12px |
@@ -41,7 +41,7 @@ spec_version: v2.0.0-draft
 
 ```text
 trigger padding-left  = 10px
-trigger padding-right = 8px
+trigger padding-right = 10px
 trigger radius        = 12px
 chevron iconId        = chevron-down
 chevron box           = 16 × 16px
@@ -70,6 +70,12 @@ check indicator  = 16px, right 8px
 - checked 默认保持透明背景，并显示 Check Indicator；
 - 组件中心的 FilterMenu 示例可以由上层 Overlay Owner 增加中性 Hover 面，但不能反向改变基础 Select 合同。
 
+### 4.1 GAP Design Kit Trigger 校准（2026-11-23）
+
+Figma `39:2309 / 表单选择` 中当前 320×32px Trigger 的左右 Padding 均为 10px、图文 Gap 4px，Radius 12px，Chevron 16px；Default 白色 + `#DBD9CE` Border；Hover / Active 使用 Primary Border；Pressed 使用 `#FAF9F7` 背景与 Primary Border；Disabled 使用 `#FAF9F7` 背景及 Neutral Border；Invalid 使用 `#E11919` Border 和可访问的错误文案。已选择为默认白色背景与 `#1F1E1A` 文本。
+
+该 Figma 控件的 Active / Open 视觉不自动改变已登记的 Option Panel 交互逻辑，Panel 仍遵循本 Owner 对选中、键盘和 Overlay 的合同。
+
 ## 5. States
 
 `default / hover / open / focus-visible / disabled / invalid / highlighted-option / selected-option`
@@ -78,7 +84,7 @@ check indicator  = 16px, right 8px
 - Focus-visible 将现有 Trigger Border 切换为 `color.primary (#0071E3)`；
 - Selected Option 通过 Check Indicator + selected/checked state 表达，不只依赖颜色；
 - Disabled 降低可见强度并阻止交互；
-- Invalid 使用 `color.danger (#D93025)` 并提供文本或可访问错误描述。
+- Invalid 使用 `color.danger (#E11919)` 并提供文本或可访问错误描述。
 
 ## 6. Keyboard / A11y
 
