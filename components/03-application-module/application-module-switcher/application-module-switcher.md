@@ -25,6 +25,7 @@ spec_version: v2.0.0-draft
 ```text
 ApplicationModuleSwitcher
 ├─ Trigger
+│  ├─ Generic Module Switch Icon / 16px
 │  ├─ Current Module Label
 │  └─ Chevron Down
 └─ Module Menu Region（open；固定 168px 左列）
@@ -45,12 +46,12 @@ Module Menu Region 是从 Secondary Navigation 下边缘延伸到可用视口底
 | Module name | `font.size.16 / line.height.20` | 16 / 20px |
 | Menu item | `font.size.14 / line.height.20` | 14 / 20px |
 | Text | `color.neutral.fg.4` | #1F1E1A |
-| Secondary | `color.neutral.fg.3` | #4D4B45 |
-| Muted | `color.neutral.fg.2` | #6E6C64 |
-| Navigation background | `color.neutral.bg.2` | #FAFAF9 |
-| Menu surface | `color.neutral.bg.2` | #FAFAF9 |
-| Hover / selected surface | `color.neutral.bg.3` | #F5F4F1 |
-| Border | `color.neutral.bg.5` | #DDDBD5 |
+| Secondary | `color.neutral.fg.3` | #9A9994 |
+| Muted | `color.neutral.fg.2` | #696865 |
+| Navigation background | `color.neutral.bg.2` | #FAF9F7 |
+| Menu surface | `color.neutral.bg.2` | #FAF9F7 |
+| Hover / selected surface | `color.neutral.bg.3` | #F5F5F3 |
+| Border | `color.neutral.bg.5` | #DBD9CE |
 | Active / Focus | `color.primary` | #0071E3 |
 | Internal gap | `space.2` | 8px |
 | Menu padding | `space.1` | 4px |
@@ -75,9 +76,9 @@ Module Menu Region 是从 Secondary Navigation 下边缘延伸到可用视口底
 
 Module Switcher 所在导航槽在基础版、集团版和平台版均固定为 168px，不得因 Compact、模块数量或 Label 长度收缩、移除或重排。Trigger 与 Menu Region 使用同一 168px 左右边界，Menu Region 右侧使用 1px Divider。
 
-Menu Region 默认位于 Trigger 正下方、与 Module Slot 左边缘对齐，宽 168px，高度为从 Secondary Row Bottom 到可用视口底部。其背景为 `#FAFAF9`、Padding 4px、Row Gap 2px、右边界 1px、Radius 0；Module Items 超出可用高度时只由 Menu Region 自身纵向滚动。
+Menu Region 默认位于 Trigger 正下方、与 Module Slot 左边缘对齐，宽 168px，高度为从 Secondary Row Bottom 到可用视口底部。其背景为 `#FAF9F7`、Padding 4px、Row Gap 2px、右边界 1px、Radius 0；Module Items 超出可用高度时只由 Menu Region 自身纵向滚动。
 
-Trigger 内容顺序固定为 Label → Chevron；Label 占据剩余宽度并使用 ellipsis，Chevron 不随文字长度漂移。Module Item 高 40px，使用 8px 12px Padding、8px Gap、12px Radius；Selected 使用 Primary Label + 16px Check，Hover 使用低强度 Surface，二者不得混淆，也不显示 Module Icon。
+Trigger 内容顺序固定为通用 `icon/模块切换`（16px）→ Label → Chevron；Label 占据剩余宽度并使用 ellipsis，Chevron 不随文字长度漂移。Module Item 高 40px，使用 8px 12px Padding、8px Gap、12px Radius；Selected 使用 Primary Label + 16px Check，Hover 使用低强度 Surface，二者不得混淆，也不显示 Module Icon。
 
 ## 6. States / Interaction
 
@@ -121,20 +122,24 @@ menu:    closed / open / scrolling
 - 禁止依赖外部源码决定尺寸；
 - 禁止当前模块点击产生无意义重复路由。
 - 禁止把 Module Menu 恢复成 320px Popover 或 20px 圆角浮层；
-- 禁止在 Trigger / Menu Item 中自动添加模块 Icon；
+- 禁止在 Menu Item 中添加业务模块 Icon；Trigger 仅允许已登记的通用 `icon/模块切换`；
 - 禁止单模块时显示无内容 Chevron 或空 Menu Region；
 - 禁止切换 Module 后继续显示上一 Module 的 Business Tabs；
 - 禁止通过只改 Label、不更新 Route 与 Tabs 的方式伪造 Module 切换。
 
 ## 9. 验收
 
-- [ ] 多模块 Trigger = Label → Chevron，单模块 Static Anchor 无 Chevron / Empty Menu；
+- [ ] 多模块 Trigger = 16px 通用切换 Icon → Label → Chevron，单模块 Static Anchor 无 Chevron / Empty Menu；
 - [ ] Module Menu = 168px / Secondary Bottom → Viewport Bottom / 4px Padding / 2px Row Gap / 1px Right Divider / 0px Radius；
 - [ ] Module Item = 40px / 8px 12px Padding / 8px Gap / 12px Radius / conditional 16px Check / no Icon；
 - [ ] default / hover / open / focus-visible / disabled / selected 状态可辨识；
 - [ ] 切换 Module 同步更新 Module、Business Tabs 与 Route，并恢复有效 Active Tab；
 - [ ] Escape / 外部关闭 / 选择后焦点恢复正确；
 - [ ] 200% zoom 下 Trigger、Menu Region、滚动和当前模块可访问。
+
+### 9.1 GAP Design Kit Trigger 结构（2026-11-23）
+
+Figma `24:83 / 应用二级模块切换` 组件宽 168px、高 48px，明确包含通用模块切换图标 `299:1888`（16px）+ 当前模块名称 + Chevron。图标只是模块选择能力，不是当前模块 Logo。展开列表项仍为 Label + conditional Check，禁止机械把 Trigger 的图标复制到所有菜单项。
 
 ## 10. 校准来源（不作为运行时依赖）
 

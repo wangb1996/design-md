@@ -66,12 +66,12 @@ Header Leading 必须横向排列为“标题 → 12×12px 分隔符 → 更新�
 ## 4. Geometry / Foundation Mapping
 
 - Data Update Context Area 桌面参考高度 52px，横向内边距 12px；32px 内容行垂直居中，底部分割线 1px。内容换行时允许自然增高，不能固定 52px 后裁切。
-- 标题为 16/28px；更新时间为 16/20px；标题与更新时间之间使用 12×12px 的竖向分隔元素，其右边界为 1px `#DDDBD5`，不用文字斜杠或额外标签代替。
-- Data Update Trigger 最小高度 32px、水平内边距 12px、内容间距 4px、圆角 12px；刷新图标 16×16px，位于时间文字之后。Figma 示例 Trigger 宽 185px 由时间内容自然形成，不是固定宽度；不渲染额外时钟 Icon。
+- 标题为 16/28px；更新时间为 16/20px；标题与更新时间之间使用 12×12px 的竖向分隔元素，其右边界为 1px `#DBD9CE`，不用文字斜杠或额外标签代替。
+- Data Update Trigger 最小高度 32px、水平内边距 12px、内容间距 4px、圆角 12px；刷新图标 12×12px（当前 GAP Data Update 实测），位于时间文字之后。旧 Figma 示例 Trigger 宽 185px 由时间内容自然形成；新 Figma `300:2325` 的时间 + 12px 图标内容本体为 122×16px，不能误作完整点击热区，不是固定宽度；不渲染额外时钟 Icon。
 - Header Actions 高度 32px、圆角 12px、水平内边距 12px，按钮间距 4px；Primary 使用强调色，Secondary 使用白色 Surface 与 1px Border。
 - Data Update 默认背景透明；Hover 背景为 `color.neutral.bg.4 (#EAE9E5)`，不增加 Border、Shadow，不改变 32px 高度或内部 Padding。
-- Header 背景为 `color.neutral.bg.3 (#F5F4F1)`，不是白色悬浮卡片；下方直接衔接页面模式 Surface。
-- 应用色值来自 `01-设计Token.md`（背景 #FFFFFF、主字 #1F1E1A、次字 #4D4B45、弱字 #6E6C64、分隔 #DDDBD5、强调 #0071E3）。交互 Button 复用系统 Button Owner，不创建私有按钮视觉。
+- Header 背景为 `color.neutral.bg.3 (#F5F5F3)`，不是白色悬浮卡片；下方直接衔接页面模式 Surface。
+- 应用色值来自 `01-设计Token.md`（背景 #FFFFFF、主字 #1F1E1A、二级 #696865、三级 #9A9994、分隔 #DBD9CE、强调 #0071E3）。交互 Button 复用系统 Button Owner，不创建私有按钮视觉。
 - 图标必须采用 Lucide 官方 SVG：`refresh-cw`、`loader-circle`、`check`、`more-horizontal` 等按状态使用，遵循全局 Icon Owner。
 
 ## 5. Refresh / Action 交互
@@ -91,12 +91,18 @@ Header Leading 必须横向排列为“标题 → 12×12px 分隔符 → 更新�
 - 无时间显示 `--:--:--` 或业务明确的未知值；无权限不渲染相应动作，Disabled / Loading / Success / Error 不只用颜色表达。
 - Refresh、Primary、More 均有键盘可访问名称和 visible focus，Popovers 关闭恢复触发器焦点。
 
+### 6.1 GAP Design Kit 更新组件几何（2026-11-23）
+
+`300:2325` 包含默认/移入/点击三种视觉状态：时间 106×16px + 4px Gap + Refresh Icon 12×12px，内容合计 122×16px；整个刷新点击区仍须至少 32px 高。仅 Data Update 使用局部 12px Refresh，不修改其它工具按钮的 16px 图标。
+
+`24:1521` 的数据更新组件有六个 52px 变体：有操作/无操作/二级页面 × 布局左右/上下。上下/左右是 Context Area 的局部组织形式，非新 Shell / Page Mode；无动作时仍应彻底收起动作占位。
+
 ## 7. 强制生成与验收
 
 生成前按本文件核对 Data Update Header，并可用 Figma `1996:103`、`1996:126`、`1996:148` 及完整台账画板做视觉复核。参考图仅用于校准，本 MD 是正式生成依据。
 
 - [ ] Context Area 为标题 + 12×12px 分隔符 + Data Update，且保留浅色背景与底部分割线。
-- [ ] Data Update 是 32px 单一 Trigger：更新时间在前、16×16px 刷新图标在后；Hover 只使用 `#EAE9E5` 背景。
+- [ ] Data Update 是 32px 单一 Trigger：更新时间在前、12×12px 刷新图标在后；Hover 只使用 `#EAE9E5` 背景。
 - [ ] 有操作时右侧动作真实存在；无操作时 Actions 容器整体收起且不留占位。
 - [ ] 不存在 Query、Filters、Business View、批量操作、Page Mode Switch 或右侧视图切换进入 Header。
 - [ ] 刷新和主操作真实响应；空动作不留占位；Data Update Trigger 的加载/完成状态可见。

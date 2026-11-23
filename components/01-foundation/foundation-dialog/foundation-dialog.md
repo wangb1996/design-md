@@ -17,8 +17,8 @@ spec_version: v2.0.0-draft
 | --- | --- | --- |
 | Surface | `color.neutral.bg.1` | #FFFFFF |
 | Text | `color.neutral.fg.4` | #1F1E1A |
-| Secondary | `color.neutral.fg.2` | #6E6C64 |
-| Border | `color.neutral.bg.5` | #DDDBD5 |
+| Secondary | `color.neutral.fg.2` | #696865 |
+| Border | `color.neutral.bg.5` | #DBD9CE |
 | Focus | `color.primary` | #0071E3 |
 | Padding | `space.4` | 16px |
 | Section gap | `space.3` | 12px |
@@ -29,7 +29,7 @@ Overlay scrim 由 `color.neutral.fg.4` 的透明混合派生，不建立 `overla
 ## 3. Local Geometry / A11y
 
 ```text
-generic dialog default max width = 560px (non-create dialogs only)
+generic dialog reference width = 680px (non-create default / notice)
 create dialog width = 680–1280px (design target)
 create dialog height = 540px–80vh (design target)
 create dialog placement = exact horizontal + vertical viewport center
@@ -42,6 +42,10 @@ create dialog placement = exact horizontal + vertical viewport center
 - Title 必须提供可访问名称；Dialog Header 默认不渲染 Description / Subtitle / Summary，只有上层业务明确提供时才按可访问关系关联；
 - Escape / 外部点击关闭策略由具体上层合同明确；
 - Content 溢出时建立明确内部滚动，不让固定操作区遮挡内容。
+
+### 3.1 GAP Design Kit Dialog（2026-11-23）
+
+Figma `188:686 / 弹窗` 含普通 680×401px 和提示 680×240px 两种内容模板，Radius 20px、Header 高 48px、Footer 高 56px。上述高度是 Figma 展示样例，不是任何业务都固定的高度；尤其所有“新建”业务仍受 680–1280px 宽、540px–80vh 高的独立合同约束。高风险确认使用正式 AlertDialog 语义，不能仅凭“提示”字样跳过确认。
 
 ## 4. Boundary
 

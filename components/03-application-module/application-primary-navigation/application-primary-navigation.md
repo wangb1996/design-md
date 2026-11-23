@@ -37,15 +37,15 @@ Application Primary Navigation
 | Font | `font.family.default` | PingFang SC / Microsoft YaHei / Arial / sans-serif |
 | Title | `font.size.14 / line.height.20` | 14 / 20px |
 | Text | `color.neutral.fg.4` | #1F1E1A |
-| Muted | `color.neutral.fg.2` | #6E6C64 |
-| Navigation background | `color.neutral.bg.2` | #FAFAF9 |
-| Logo surface / neutral hover | `color.neutral.bg.3` | #F5F4F1 |
-| Divider | `color.neutral.bg.5` | #DDDBD5 |
+| Muted | `color.neutral.fg.2` | #696865 |
+| Navigation background | `color.neutral.bg.2` | #FAF9F7 |
+| Logo surface / neutral hover | `color.neutral.bg.3` | #F5F5F3 |
+| Divider | `color.neutral.bg.5` | #DBD9CE |
 | Accent / Focus | `color.primary` | #0071E3 |
 | Identity gap | `space.1` | 4px |
 | Action group gap | `space.1` | 4px |
 | Row vertical padding | `space.2` | 8px |
-| Logo radius | `radius.12` | 12px |
+| Application Logo radius | Owner-local | 6px |
 | Utility radius | `radius.16` | 16px |
 
 ---
@@ -56,12 +56,12 @@ Application Primary Navigation
 Row height / min-height = 48px
 Vertical padding        = 8px
 Identity content height = 32px
-Application Logo        = 32 × 32px
-Application Identity    = 120 × 32px
+Application Logo        = 24 × 24px
+Application Identity    = 112 × 32px
 Application Title line  = 20px
 Utility action          = 32px height / 10px inline padding
 Utility icon            = 18 × 18px
-Icon / label gap        = 6px
+Icon / label gap        = 4px
 Basic account trigger   = 24 × 24px
 ```
 
@@ -73,7 +73,7 @@ Basic account trigger   = 24 × 24px
 
 ## 5. Application Identity
 
-- Logo 固定 32×32px；
+- Logo 固定 24×24px；
 - Logo 与 Title 使用 `space.1 (4px)`；
 - Title 必须始终可识别；
 - 超长 Title 使用 ellipsis，并提供完整名称访问方式；
@@ -126,13 +126,13 @@ container >= 1200px -> icon + visible label
 
 应用级动作按目标画板固定显示、排序和归属。组件本身不判断应用版本或生成外层选择，也不自动增添帮助、搜索、显示模式或其它通用动作。
 
-当外层未指定而默认生成 `BASIC_BUSINESS_APP` 时，本组件直接使用基础版固定装配：左侧 120×32px Application Identity，右侧按“消息 → 待办 → 总览 → 风险预警 → 设置 → 用户菜单”排列已启用 Action Slot。生成器只替换 Logo、Title 以及各已启用动作的真实 Label / Icon / Target，不得改变左右归属、槽位顺序、几何和状态样式。业务明确未启用或当前用户无权限的动作整项收起、不留占位；剩余动作保持原相对顺序。
+当外层未指定而默认生成 `BASIC_BUSINESS_APP` 时，本组件直接使用基础版固定装配：左侧 112×32px Application Identity，右侧按“消息 → 待办 → 总览 → 风险预警 → 设置 → 用户菜单”排列已启用 Action Slot。生成器只替换 Logo、Title 以及各已启用动作的真实 Label / Icon / Target，不得改变左右归属、槽位顺序、几何和状态样式。业务明确未启用或当前用户无权限的动作整项收起、不留占位；剩余动作保持原相对顺序。
 
 ---
 
 ## 8. 响应式
 
-在正式支持的 PC 视口中保持 48px 行高与 32px Logo，不通过缩小应用身份换空间。
+在正式支持的 PC 视口中保持 48px 行高与 24px Logo，不通过缩小应用身份换空间。
 
 空间不足时：
 
@@ -170,11 +170,15 @@ container >= 1200px -> icon + visible label
 
 ---
 
+### 10.1 GAP Design Kit Primary Navigation（2026-11-23）
+
+Figma `18:125 / 应用一级导航` 行高 48px，`18:43 / 应用一级logo-名称` 身份组合为 112×32px；Logo `18:41` 为 **24×24px**、局部 Radius 6px，Title 14/20px，间距 4px。全局按钮 `18:46` 高 32px、18px Icon、4px Icon/Label Gap、左右 Padding 10px。旧 120×32 Identity 与 32px Logo 已由本校准替换，但真实品牌 Logo 仍必须由业务资产提供，不能复制示例图形。
+
 ## 11. 验收
 
 - [ ] Identity 只有 Logo + Title；
 - [ ] Row = 48px；
-- [ ] Identity = 120×32px，Logo = 32×32px，Title = 14/20px Regular；
+- [ ] Identity = 112×32px，Logo = 24×24px，Title = 14/20px Regular；
 - [ ] vertical padding = 8px；
 - [ ] 无辅助 Description；
 - [ ] Global Action Label 在容器 >=1200px 时允许展开；

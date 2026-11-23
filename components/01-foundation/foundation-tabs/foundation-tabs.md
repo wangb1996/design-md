@@ -17,10 +17,10 @@ spec_version: v2.0.0-draft
 | --- | --- | --- |
 | Font / body | `font.family.default / font.size.14 / line.height.20` | default / 14 / 20px |
 | Text | `color.neutral.fg.4` | #1F1E1A |
-| Inactive | `color.neutral.fg.2` | #6E6C64 |
-| Default list surface | `color.neutral.bg.3` | #F5F4F1 |
+| Inactive | `color.neutral.fg.2` | #696865 |
+| Default list surface | `color.neutral.bg.3` | #F5F5F3 |
 | Default active surface | `color.neutral.bg.1` | #FFFFFF |
-| Divider / focus border | `color.neutral.bg.5 / color.primary` | #DDDBD5 / #0071E3 |
+| Divider / focus border | `color.neutral.bg.5 / color.primary` | #DBD9CE / #0071E3 |
 | List radius | `radius.12` | 12px |
 | Trigger radius | `radius.8` | 8px |
 | Line list radius | `radius.0` | 0px |
@@ -97,6 +97,10 @@ Tabs Trigger 可以组合 Icon，但 Icon 不是基础必选结构。是否要�
 - Application Secondary Navigation 要求 `Icon + Label`；
 - 普通 Foundation Tabs 不强制 Icon；
 - Icon 存在时不得替代可见 Label / accessible name。
+
+### 5.1 Drawer Detail Tabs 局部例外（2026-11-23）
+
+Figma `151:2024 / 抽屉Tab` 是 24px 本地 Tab Trigger，14/20px 文字；Inactive `#696865`、Hover `#1F1E1A`、Selected `#0071E3` / Semibold / 2px 指示线。该局部高度由 ApplicationRecordDetailBody 持有，不反向覆盖基础 32px Line TabList 或查询工具栏 32px Business View Row；选中、键盘导航、可访问焦点仍沿用本 Foundation Tabs 合同。
 
 ## 6. Boundary
 
