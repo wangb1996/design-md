@@ -52,10 +52,10 @@ Application Secondary Navigation
 | Font | `font.family.default` | PingFang SC / Microsoft YaHei / Arial / sans-serif |
 | Body | `font.size.14 / line.height.20` | 14 / 20px |
 | Text / active indicator | `color.neutral.fg.4` | #1F1E1A |
-| Muted | `color.neutral.fg.2` | #6E6C64 |
-| Navigation background | `color.neutral.bg.2` | #FAFAF9 |
-| Neutral hover | `color.neutral.bg.3` | #F5F4F1 |
-| Divider | `color.neutral.bg.5` | #DDDBD5 |
+| Muted | `color.neutral.fg.2` | #696865 |
+| Navigation background | `color.neutral.bg.2` | #FAF9F7 |
+| Neutral hover | `color.neutral.bg.3` | #F5F5F3 |
+| Divider | `color.neutral.bg.5` | #DBD9CE |
 | Focus / drop indicator | `color.primary` | #0071E3 |
 | Tab item gap (`line`) | `space.4` | 16px |
 | Icon / Label gap | `space.1` | 4px |
@@ -86,7 +86,7 @@ Settings List top             = 42px (4px outer padding + 36px Header + 2px gap)
 Settings List item gap        = 4px
 Settings Item min-height      = 40px
 Drag Handle                   = 16 × 16px
-Visibility Switch             = Foundation Switch / 32 × 18px
+Visibility Switch             = Foundation Switch / 60 × 32px
 Drop insertion indicator      = 2px
 ```
 
@@ -160,6 +160,10 @@ Navigation Settings Trigger
 
 **不再使用 Popover 作为当前 Navigation Settings 标准承载。**
 
+### 5.1 GAP Design Kit 模块入口与开关校准（2026-11-23）
+
+Figma `24:83 / 应用二级模块切换` 的多个模块触发器为 `16px 通用模块切换 Icon → 当前模块 Label → Chevron`，整体 Module Slot 168×48px；这不是让每个业务模块都配置一个私有 Logo。Figma `147:596 / 表单开关` 为 60×32px（Thumb 26px），本 Navigation Settings 复用当前 Foundation Switch，不再保留旧 32×18px 私有形态。40px Item 仍应允许它完整显示且保留垂直触达区；不足时按照 Owner 的确定性布局规则处理，不得拉伸或裁切开关。
+
 ### 6.1 Drawer Geometry
 
 ```text
@@ -191,7 +195,7 @@ item padding    = 0 8px
 item gap        = 4px
 item radius     = 12px
 handle          = 16px
-switch          = 32 × 18px (Foundation Switch)
+switch          = 60 × 32px (Foundation Switch)
 ```
 
 拖拽重排支持明确 `before / after` 插入位置：

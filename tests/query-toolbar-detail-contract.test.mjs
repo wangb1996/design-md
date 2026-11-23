@@ -61,24 +61,45 @@ test('QueryToolbar 文档只保留最多 4 个全部直显的快捷筛选合同'
   assert.match(owner, /不持有[^\n]*展开状态/);
 });
 
-test('详情抽屉摘要和基础信息字段名使用 tertiary，基础信息标签为 14/20px', async () => {
-  const owner = await readFile(
-    path.join(
-      repoRoot,
-      'components/03-application-module/application-record-detail-body/application-record-detail-body.md',
-    ),
-    'utf8',
-  );
+test('GAP 详情字段、抽屉组合和局部 Tabs 使用最新 Owner 合同', async () => {
+  const [body, drawer] = await Promise.all([
+    readFile(path.join(repoRoot, 'components/03-application-module/application-record-detail-body/application-record-detail-body.md'), 'utf8'),
+    readFile(path.join(repoRoot, 'components/03-application-module/application-detail-drawer/application-detail-drawer.md'), 'utf8'),
+  ]);
+  assert.match(body, /vertical \/ regular[^\n]*12\/16px Regular/);
+  assert.match(body, /vertical \/ statistic[^\n]*32\/32px Semibold/);
+  assert.match(body, /Label-to-value gap[^\n]*6px/);
+  assert.match(body, /media-summary \+ main-aside/);
+  assert.match(body, /360px/);
+  assert.match(body, /24px \/ 16px/);
+  assert.match(drawer, /GAP .?151:2115/);
+  assert.match(drawer, /240×160/);
+  assert.doesNotMatch(body, /--ds-color-text-tertiary/);
+  assert.doesNotMatch(drawer, /--ds-color-text-tertiary/);
+});
 
-  assert.match(
-    owner,
-    /摘要字段名[^\n]*--ds-color-text-tertiary[^\n]*字段值颜色保持不变/,
+test('GAP 查询、基础控件、表格、分页及财务模块尺寸同步', async () => {
+  const entries = await Promise.all(
+    [
+      'components/03-application-module/application-query-toolbar/application-query-toolbar.md',
+      'components/01-foundation/foundation-input/foundation-input.md',
+      'components/01-foundation/foundation-switch/foundation-switch.md',
+      'components/01-foundation/foundation-table/foundation-table.md',
+      'components/02-application-atomic/list-table-pagination/list-table-pagination.md',
+      'components/03-application-module/application-invoice-document/application-invoice-document.md',
+    ].map((file) => readFile(path.join(repoRoot, file), 'utf8')),
   );
-  assert.match(
-    owner,
-    /基础信息字段名[^\n]*--ds-color-text-tertiary[^\n]*14\s*\/\s*20px/,
-  );
-  assert.doesNotMatch(owner, /Field label[^\n]*12\s*\/\s*16px/);
+  const [toolbar, input, sw, table, pagination, invoice] = entries;
+  assert.match(toolbar, /Applied Filter Tag height\s*=\s*28px/);
+  assert.match(toolbar, /32 \/ 72 \/ 108px/);
+  assert.match(input, /2px outside/);
+  assert.match(input, /15%/);
+  assert.match(sw, /track size\s*=\s*60 × 32px/);
+  assert.match(sw, /thumb size\s*=\s*26 × 26px/);
+  assert.match(table, /16 \/ 20px Regular/);
+  assert.match(pagination, /Footer[\s\S]*?56px/);
+  assert.match(invoice, /mode = read \| edit/);
+  assert.match(invoice, /itemName/);
 });
 
 test('查询结果摘要不包含金额精度说明文案', async () => {
