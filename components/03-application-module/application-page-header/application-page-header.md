@@ -112,3 +112,8 @@ Header Leading 必须横向排列为“标题 → 12×12px 分隔符 → 更新�
 - Figma `GAP平台 / 1996:126 / 数据更新-无操作`。
 - Figma `GAP平台 / 1996:148 / 数据更新-刷新hover`。
 - 画板宽度 2186px 仅是设计校准尺寸，不是运行时固定宽度；实现必须在可用内容宽度内保持同一层级和动作归属。
+
+
+## GAP Design Kit 新版组件差异（2026-11-23）
+
+最新参考文件 `PS4I3rCMCtVQzYouWtQtKP` 的 `33:1059` 登记 `数据更新-二级页面 / 有操作 / 无操作` 三种类型，分别具有 `布局=左右`、`布局=上下` 两种物理组织变体，均为 52px 高；这些是 Context Area Owner-local 变体，不创建新的 Shell、Page Type 或 Page Mode。Figma `300:2325` 的 Data Update 时间内容区域为 122×16px，刷新图标为 **12×12px**，与旧文档的 16px 有明确差异。文字及刷新图标共同归属现有受控数据更新触发器，122px 是示例内容自然宽度，不是固定 Trigger 宽度；交互和 Loading/Error 仍按当前合同实现。该 12px 仅属于 Data Update 图标，不修改全局 `refresh-cw` 的其它组件尺寸。
