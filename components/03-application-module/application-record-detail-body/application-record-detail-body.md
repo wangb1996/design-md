@@ -46,20 +46,20 @@ spec_version: v2.0.0-draft
 | Body | `font.size.14 / line.height.20` | 14 / 20px |
 | Meta | `font.size.12 / line.height.16` | 12 / 16px |
 | Surface | `color.neutral.bg.1` | #FFFFFF |
-| Subtle section | `color.neutral.bg.3` | #F5F4F1 |
+| Subtle section | `color.neutral.bg.3` | #F5F5F3 |
 | Text | `color.neutral.fg.4` | #1F1E1A |
-| Secondary | `color.neutral.fg.3` | #4D4B45 |
-| Muted | `color.neutral.fg.2` | #6E6C64 |
-| Border | `color.neutral.bg.5` | #DDDBD5 |
+| Secondary | `color.neutral.fg.3` | #9A9994 |
+| Muted | `color.neutral.fg.2` | #696865 |
+| Border | `color.neutral.bg.5` | #DBD9CE |
 | Accent / Focus | `color.primary` | #0071E3 |
 | Section gap | `space.3` | 12px |
 | Surface / Compact padding | `space.3` | 12px |
 | Summary inner gap | `space.2` | 8px |
 | Content background radius | `radius.20` | 20px |
-| Summary field label | `color.neutral.fg.2` / `--ds-color-text-tertiary` | #6E6C64 / value color unchanged |
-| Basic information field label | `font.size.14 / line.height.20` + `color.neutral.fg.2` / `--ds-color-text-tertiary` | 14 / 20px / #6E6C64 |
-| Field value | `font.size.14 / line.height.20` + `font.weight.medium` | 14 / 20px / Medium |
-| File item surface | `color.neutral.bg.3` | #F5F4F1 |
+| Summary field label | `color.neutral.fg.3` | #9A9994 / value color unchanged |
+| Default vertical field label | `font.size.12 / line.height.16` + `color.neutral.fg.3` | 12 / 16px / #9A9994 |
+| Default vertical field value | `font.size.14 / line.height.20` + `font.weight.regular` | 14 / 20px / Regular |
+| File item surface | `color.neutral.bg.3` | #F5F5F3 |
 | File action surface | `color.neutral.fg.4` 6% mix | shared neutral interaction |
 | File item / action radius | `radius.12` | 12px |
 
@@ -88,15 +88,15 @@ ApplicationRecordDetailBody / regular
 
 ```text
 ApplicationRecordDetailBody / media-summary
-├─ Media Summary / 200px desktop reference
-│  ├─ Media / 360×200px / 16px radius
+├─ Media Summary / 160px desktop reference
+│  ├─ Media / 240×160px / 16px radius
 │  └─ Identity Summary / flexible
 │     ├─ Main Title + Status
 │     ├─ Supporting Text
 │     ├─ Tags
 │     └─ Core Metrics / 4 columns reference
 └─ Detail Surface / fill remaining height
-   ├─ Tabs / 32px reference (conditional)
+   ├─ Drawer Tabs / 24px reference (conditional)
    └─ Active Section Content
 ```
 
@@ -104,8 +104,8 @@ ApplicationRecordDetailBody / media-summary
 
 | Property | Value |
 | --- | ---: |
-| Media Summary height | 200px reference, content may grow when wrapping |
-| Media width / height | 360 / 200px |
+| Media Summary height | 160px reference, content may grow when wrapping |
+| Media width / height | 240 / 160px |
 | Media radius | 16px |
 | Media-to-summary gap | 8px |
 | Identity Summary vertical padding | 12px |
@@ -114,19 +114,19 @@ ApplicationRecordDetailBody / media-summary
 | Supporting Text | 14 / 20px Muted |
 | Tag / Status text | 14 / 16px |
 | Tag horizontal / vertical padding | 8 / 6px |
-| Core Metric columns | 4 equal flexible columns |
-| Metric label / meta | 12 / 16px / tertiary (`--ds-color-text-tertiary`) |
-| Metric value | 24 / 24px Semibold |
+| Core Metric columns | data-driven; new Figma reference shows 6, not a mandatory fixed count |
+| Metric label / meta | 12 / 16px / tertiary (`color.neutral.fg.3 (#9A9994)`) |
+| Metric value | 32 / 32px Semibold |
 | Summary-to-Detail Surface gap | 12px |
 | Detail Surface | white / 20px radius / 12px padding |
-| Tab list height / tab gap | 32px / 16px |
+| Drawer Tab list height / tab gap | 24px / 16px |
 | Active Tab indicator | 2px / `color.primary` |
 
 媒体区可以承载图片、视频或 VR 入口，但必须提供等价文本；加载失败时显示可识别的 Error / Fallback，不得只保留灰色空块。多媒体轮播、全屏或播放控制由具体媒体组件 Owner 定义。
 
-Core Metrics 使用真实对象级摘要，不受来源列表 Pagination 影响。Figma 示例为 4 项，但实际按真实数据渲染；不存在的指标不留空列。Tabs 仅在两个及以上真实详情分区需要切换时出现；没有 Tabs 时 Active Section Content 直接成为 Surface 第一项。
+Core Metrics 使用真实对象级摘要，不受来源列表 Pagination 影响。新 GAP Design Kit 示例为 6 项（旧 Figma 曾展示 4 项），但实际按真实数据渲染；不存在的指标不留空列。Tabs 仅在两个及以上真实详情分区需要切换时出现；没有 Tabs 时 Active Section Content 直接成为 Surface 第一项。
 
-摘要字段名（例如“主要金额 / 业务日期 / 来源 / 入账状态”）统一使用 `color.neutral.fg.2` 对应实现变量 `--ds-color-text-tertiary`，字段值颜色保持不变，字号与字重继续遵守各自既有合同。
+摘要字段名使用 `color.neutral.fg.3 (#9A9994)`，具体字号和金额展示由 Detail Field Owner-local 变体控制；原有生产 CSS 变量别名不能成为事实源。
 
 ### 4.3 `contentLayout = main-aside`
 
@@ -140,9 +140,9 @@ ApplicationRecordDetailBody / regular / main-aside
 ├─ Object Core Metrics / 4 columns / unboxed (conditional)
 └─ Detail Content / fill remaining height
    ├─ Main Surface / minmax(0, 1fr)
-   │  ├─ Main Tabs (conditional)
+   │  ├─ Drawer Tabs (24px, conditional)
    │  └─ Primary Sections / Fields / Timeline / Cards
-   └─ Aside Surface / 320px
+   └─ Aside Surface / 360px
       └─ Auxiliary Sections / Related Context / Supporting Actions
 ```
 
@@ -152,23 +152,31 @@ ApplicationRecordDetailBody / regular / main-aside
 | --- | ---: |
 | Identity-to-Metrics gap | 12px |
 | Object Core Metrics | 4 equal columns / 72px reference / unboxed |
-| Metric label / meta | 12 / 16px / tertiary (`--ds-color-text-tertiary`) |
-| Metric value | 24 / 24px Semibold |
+| Metric label / meta | 12 / 16px / tertiary (`color.neutral.fg.3 (#9A9994)`) |
+| Metric value | 32 / 32px Semibold |
 | Metric internal gap | 8px |
 | Metrics-to-Detail Content gap | 12px |
-| Detail Content columns | `minmax(0, 1fr) 320px` |
+| Detail Content columns | `minmax(0, 1fr) 360px` |
 | Main-to-Aside gap | 12px |
 | Main Surface | white / 20px radius / 12px padding |
 | Main Surface internal gap | 12px |
-| Main Tab list height / tab gap | 32px / 16px |
+| Main Drawer Tab list height / tab gap | 24px / 16px |
 | Main Active Tab indicator | 2px / `color.primary` |
 | Aside Surface | white / 20px radius / 12px padding |
 | Surface height | fill remaining available height |
 | Outer shared white container | none |
 
-Core Metrics 是当前对象的摘要，不是来源 LEDGER 的列表汇总，也不受来源列表 Pagination 影响。Figma 为 4 项桌面参考；实际只渲染真实存在且对当前对象有判断价值的指标，不存在的指标不留空列。
+Core Metrics 是当前对象的摘要，不是来源 LEDGER 的列表汇总，也不受来源列表 Pagination 影响。新 GAP Design Kit 为 6 项桌面示例；实际只渲染真实存在且对当前对象有判断价值的指标，不存在的指标不留空列。
 
-Main 承载对象的主要详情任务；其 Tabs 只切换 Main 内部 Section，不切换、清空或替换 Aside。Aside 只承载与当前对象直接相关、需要并行查看的辅助信息或辅助动作。没有真实 Aside 内容时必须回退 `contentLayout = single`，不保留 320px 空列。Main / Aside 的业务内容与优先级由 Page Type / Feature 明确，本组件不凭示例“模块标题”推断字段。
+Main 承载对象的主要详情任务；其 Tabs 只切换 Main 内部 Section，不切换、清空或替换 Aside。Aside 只承载与当前对象直接相关、需要并行查看的辅助信息或辅助动作。没有真实 Aside 内容时必须回退 `contentLayout = single`，不保留 360px 空列。Main / Aside 的业务内容与优先级由 Page Type / Feature 明确，本组件不凭示例“模块标题”推断字段。
+
+### 4.4 GAP Design Kit 图文详情与分栏组合（2026-11-23）
+
+新版 Figma `151:1096 / 常规`、`151:1941 / 流程类左右`、`151:2115 / 图文详情` 都采用 1278px 宽/48px Header 的全高右侧抽屉示例；其中主辅区示例 Main 882px + Gap 12px + Aside 360px。`151:2115` 为正式的 `media-summary + main-aside` 组合：顶部 Media 240×160px 与文字摘要同行，下方分离独立 Main 和 Aside。没有真实 Media 时回退 regular；没有真实 Aside 时回退 single。不能从截图强制生成六个指标。
+
+### 4.5 Drawer Tab 本地几何
+
+Figma `151:2024 / 抽屉Tab` 是 24px 行高、14/20px 字体、选中时 Semibold 与 Primary 2px 下划线。它不覆盖 Foundation Tabs 默认 32px，也不改变查询 Business View 的 32px 行高。
 
 ## 5. 常见字段与文件内容块
 
@@ -181,8 +189,8 @@ Field Content Block
 ├─ Section Title / 16px / 20px / Semibold
 └─ Field Grid / desktop 4 columns / row gap 12px / column gap 12px
    └─ Field Item*
-      ├─ Label / 14px / 20px / Regular / Tertiary
-      └─ Value / 14px / 20px / Medium / Primary
+      ├─ Label / 12px / 16px / Regular / #9A9994 (vertical regular)
+      └─ Value / 14px / 20px / Regular / #1F1E1A (vertical regular)
 ```
 
 桌面几何：
@@ -194,11 +202,28 @@ Field Content Block
 | Grid columns | 4 equal flexible columns |
 | Row / column gap | 12 / 12px |
 | Field item surface / border / shadow | none |
-| Label-to-value gap | 4px |
-| Label | 14 / 20px Regular / Tertiary (`--ds-color-text-tertiary`) |
-| Value | 14 / 20px Medium / Primary |
+| Label-to-value gap | 6px (vertical regular field) |
+| Label | default vertical 12 / 16px Regular / #9A9994 |
+| Value | default vertical 14 / 20px Regular / Primary |
 
-`infoItems` 按业务定义的稳定顺序渲染，不为了补齐 4 列或 2 行复制字段。基础信息字段名（例如“平台单据编号”）统一使用 `--ds-color-text-tertiary`，字号 / 行高固定为 14 / 20px；字段值继续使用正文色与原有字号，不随 Label 调整。字段值保留自身语义：日期、金额、数量、状态、链接等先由业务格式化，再进入同一 Label / Value 信息层级；交互值必须使用对应可访问控件，不能把链接或动作伪装成普通文本。长值默认在当前列内安全换行；确需截断时必须可查看完整值。空值按业务合同使用明确的空值文本或不渲染该字段，不使用 Figma 示例文案。
+`infoItems` 按业务定义的稳定顺序渲染，不为了补齐 4 列或 2 行复制字段。基础信息默认字段以 Figma `151:1356` 的竖向 regular 组合表示：Label 12/16px / `#9A9994`，Value 14/20px Regular / `#1F1E1A`，Gap 6px；横向或 large 状态按下方字段变体表单独指定。字段值保留自身语义：日期、金额、数量、状态、链接等先由业务格式化，再进入同一 Label / Value 信息层级；交互值必须使用对应可访问控件，不能把链接或动作伪装成普通文本。长值默认在当前列内安全换行；确需截断时必须可查看完整值。空值按业务合同使用明确的空值文本或不渲染该字段，不使用 Figma 示例文案。
+
+### 5.1.1 GAP Design Kit 八种字段展示变体
+
+Figma `151:1357 / 字段` 登记以下组合；内容宽度随真实文字与业务布局计算：
+
+| Variant | Label | Value | Gap / Surface |
+| --- | --- | --- | --- |
+| vertical / regular | 12/16px Regular `#9A9994` | 14/20px Regular | vertical 6px / no card |
+| vertical / large | 14/16px Regular `#696865` | 16/20px Medium | vertical 6px / no card |
+| horizontal / regular | 14/20px Regular `#9A9994` | 14/20px Medium | horizontal 16px / no card |
+| horizontal / large | 14/20px Regular `#696865` | 16/20px Medium | horizontal 16px / no card |
+| vertical / statistic / text | 12/16px Regular `#9A9994` | 32/32px Semibold | vertical 6px / no card |
+| vertical / statistic / amount | 12/16px Regular `#9A9994` | 32/32px Semibold | vertical 6px / no card |
+| vertical / statistic / text / card | same statistic label | 32/32px Semibold | white / radius 12px / padding 12px |
+| vertical / statistic / amount / card | same statistic label | 32/32px Semibold | white / radius 12px / padding 12px |
+
+具体字段的 orientation / size / kind / card 与格式（金额符号、单位、空值、异常）必须由业务数据声明。统计值 32px 是此组件的 Owner-local 尺度，不据此增加全局 Token 或强制其它指标组件放大。
 
 ### 5.2 File List
 
@@ -263,7 +288,7 @@ File Item 无 Border、无 Shadow。Preview 与 Download 使用 Foundation Butto
 - 多列信息区在空间不足时向少列重排；
 - `media-summary` 空间不足时由横向 Media + Summary 改为纵向；Media 最大宽度为 100%，保持媒体比例；
 - Core Metrics 从 4 列降为 2 列或 1 列，Tag 允许换行；
-- `main-aside` 在 Standard / Condensed 保持弹性 Main + 320px Aside；Compact 改为 Main → Aside 单列，两区宽度均为 100%；
+- `main-aside` 在 Standard / Condensed 保持弹性 Main + 360px Aside；Compact 改为 Main → Aside 单列，两区宽度均为 100%；
 - `main-aside` 的 Object Core Metrics 从 4 列降为 2 列或 1 列；Main Tabs 必要时在自身范围横向滚动；
 - Main / Aside 默认跟随 Drawer Content 共同纵向滚动，不创建两个等高独立滚动列；
 - Common Field Grid 在 Standard 使用 4 列，Condensed 降为 2 列，Compact 降为 1 列；字段值换行时不得覆盖相邻列；
@@ -282,8 +307,8 @@ File Item 无 Border、无 Shadow。Preview 与 Download 使用 Foundation Butto
 - 禁止用模拟图片、标签或指标补齐 Figma 示例；
 - 禁止把对象内部 Tabs 写回来源页 Business View / Page Mode；
 - 禁止把 `main-aside` 当作 `pageMode = SPLIT` 或创建 `splitState`；
-- 禁止无真实 Aside 内容时保留 320px 空列；
-- 禁止自行生成尚未登记的 `media-summary + main-aside`；
+- 禁止无真实 Aside 内容时保留 360px 空列；
+- `media-summary + main-aside` 已由 GAP Design Kit `151:2115` 登记。禁止缺少真实媒体或辅助信息时伪造此组合；
 - 禁止让 Main Tabs 控制 Aside；
 - 禁止把 Object Core Metrics 与来源台账 Ledger Summary 混为同一数据口径；
 - 禁止给 Common Field Item 增加 Card、Border、Shadow 或图标装饰；
@@ -296,11 +321,11 @@ File Item 无 Border、无 Shadow。Preview 与 Download 使用 Foundation Butto
 ## 9. 验收
 
 - [ ] `regular` 只包含真实 Title / Status 与详情内容；
-- [ ] `media-summary` 的媒体为 360×200px 桌面参考并支持窄屏重排；
+- [ ] `media-summary` 的媒体为 240×160px 桌面参考并支持窄屏重排；
 - [ ] 媒体摘要中 Title、Status、Supporting Text、Tags、Metrics 按真实数据条件渲染；
 - [ ] Detail Surface = white / 20px Radius / 12px Padding；
 - [ ] Tabs 无真实切换内容时不渲染；
-- [ ] `main-aside` = `minmax(0, 1fr) 320px` / 12px Gap / 两张独立白色 Surface；
+- [ ] `main-aside` = `minmax(0, 1fr) 360px` / 12px Gap / 两张独立白色 Surface；
 - [ ] 分栏前 Object Core Metrics 为 4 列桌面参考、72px、无框，并使用真实对象数据；
 - [ ] Main Tabs = 32px / 16px Gap / 2px Indicator，且只控制 Main；
 - [ ] Common Field Grid = 4 列桌面参考 / 12px Gap；Label = 14/20px Tertiary、Value = 14/20px Medium 正文色、内部间距 4px；
