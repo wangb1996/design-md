@@ -22,9 +22,10 @@ spec_version: v2.0.0-draft
 | Helper / muted | `color.neutral.fg.2` | #6E6C64 |
 | Border reference | `color.neutral.bg.5` | #DDDBD5 |
 | Focus reference | `color.primary` | #0071E3 |
-| Error | `color.danger` | #D93025 |
+| Error | `color.danger` | #E11919 |
 | Required indicator | `color.danger` | #D93025 |
-| Internal gap | `space.1 / space.2` | 4 / 8px |
+| Label-Control gap | Owner-local | 6px |
+| Required mark gap | Owner-local | 2px |
 
 ## 3. Structure / States
 
@@ -44,6 +45,10 @@ Field
 - Required Indicator 不能替代真实 `required / aria-required` 或框架等价语义；
 - Error Message 使用 `color.danger`；
 - Field 不覆盖子控件自己的 radius、focus 或尺寸 Owner。
+
+### 3.1 GAP Design Kit 字段组合实测（2026-11-23）
+
+Figma `179:300 / 表单完整`：20px Label、6px Gap、32px Input，单行高 58px；错误、说明和长标签自然扩展高度。Figma `179:288 / 179:290` 的必填 `*` 和名称相距 2px，非必填状态没有可见星号。Field 不能覆盖 Input/Select 的 2px outside Focus Ring。
 
 ## 4. Boundary
 

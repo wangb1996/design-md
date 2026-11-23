@@ -73,8 +73,8 @@ Dialog Shell 必须相对有效 viewport 水平、垂直完全居中，不使用
 
 ### Required Label
 
-- 必填字段名称后显示 Required Indicator，使用 `color.danger (#D93025)`；
-- Required Indicator 通常为“*”，与字段名称保持 `space.1 (4px)` 间距；
+- 必填字段名称后显示 Required Indicator，使用 `color.danger (#E11919)`；
+- Required Indicator 通常为“*”，与字段名称保持 2px 间距（由 Foundation Label Owner 持有）；
 - 不把整个字段名称染红；同时保留 HTML `required`、`aria-required='true'` 或框架等价语义，不能只靠红色表达必填。
 
 ### Control Reuse
@@ -91,6 +91,10 @@ date / date range              → Foundation Calendar 及已登记字段组合
 ```
 
 Field 负责 Label / Control / Description / Error Message 关系；各 Control 的尺寸、Radius、Hover、Focus、Disabled、Selected、Popup 与键盘交互服从对应组件 Owner。禁止为新建弹窗重新绘制私有 Input / Select 或用自定义容器模拟已有控件。现有组件无法表达真实需求时登记 Spec Gap，由对应 Owner 补充正式 Variant 后再使用。
+
+### 5.1 新版 Figma 字段组合约束（2026-11-23）
+
+普通 Form Field 组合为 Label 20px + Gap 6px + Control 32px。Input/Select 的 Focus 采用 Primary Border + 2px outside 15% Ring，表单容器不得吞掉外侧焦点指示；错误提示时提供文本。此数值由 Foundation Field 与具体 Control Owner 持有，ApplicationFormDialog 只消费，不复制私有控件。
 
 ## 6. 交互
 

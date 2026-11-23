@@ -32,16 +32,17 @@ SearchField
 | --- | --- | --- |
 | Font | `font.family.default` | PingFang SC / Microsoft YaHei / Arial / sans-serif |
 | Text | `color.neutral.fg.4` | #1F1E1A |
-| Placeholder / muted | `color.neutral.fg.3 / fg.2` | #4D4B45 / #6E6C64 |
+| Placeholder | Figma Owner-local | #B9B8B6 |
+| Muted | `color.neutral.fg.2` | #696865 |
 | Focus surface | `color.neutral.bg.1` | #FFFFFF |
 | Neutral interaction | `color.neutral.fg.4` 6% mix | shared neutral interaction |
 | Focus accent | `color.primary` | #0071E3 |
 | Body | `font.size.14 / line.height.20` | 14 / 20px |
-| Horizontal padding | `space.3` | 12px |
+| Input/Icon layout | Owner-local arrangement | 24px icon area + flexible text field in 240px desktop reference |
 | Internal gap | `space.1` | 4px |
 | Radius | `radius.12` | 12px |
 
-SearchField 的 neutral hover/default interaction surface 是从正文色 6% 混合得到的组件交互色，不作为新的 Foundation Primitive 登记。
+SearchField 当前使用白色 Surface，Hover 用 Primary Border；Neutral 6% 是其它组件的 Hover 而不是 SearchField 默认背景。
 
 ---
 
@@ -53,16 +54,16 @@ input height          = 32px
 search icon           = 16px
 clear action hit box  = 24px
 border                = 1px
-focus ring            = 3px
+focus ring            = 2px outside / #0071E3 at 15% opacity
 radius                = 12px
 transition            = 160ms color/background/shadow
 ```
 
 只保留一个紧凑工作栏形态，不提供 expandable / collapsed / large 等未登记 Variant。
 
-Figma `2015:386 / 2015:480 / 2015:562` 的台账工具栏使用 240×32px 作为桌面比例校准；外壳为 12px 圆角、1px `color.neutral.fg.4` 6% Border 与同源 6% Neutral Surface，Search Icon 为 16px，内部内容间距为 4px。240px 不是跨页面固定宽度；运行时由 QueryToolbar 在可用宽度内 flex / wrap，但高度、圆角、图标与 Focus 合同不变。
+Figma `2015:386 / 2015:480 / 2015:562` 的台账工具栏使用 240×32px 作为桌面比例校准；新版 GAP Design Kit (`39:2199`) 外壳为 12px 圆角、1px `#DBD9CE` Border 与 `#FFFFFF` Surface，Search Icon 为 16px，内部内容间距为 4px。240px 不是跨页面固定宽度；运行时由 QueryToolbar 在可用宽度内 flex / wrap，但高度、圆角、图标与 Focus 合同不变。
 
-同一 Figma 组件的图层名登记了完整搜索范围“平台编号、外部单号、往来对象或摘要”，可见 Placeholder 则为紧凑的“搜索编号、外部单号、对方…”。宿主必须将完整范围提供给 accessible name / description 或附近帮助文字，不把截断 Placeholder 当作唯一语义来源。
+旧 GAP 平台参照图中的图层名登记了完整搜索范围“平台编号、外部单号、往来对象或摘要”，可见 Placeholder 则为紧凑的“搜索编号、外部单号、对方…”。宿主必须将完整范围提供给 accessible name / description 或附近帮助文字，不把截断 Placeholder 当作唯一语义来源。
 
 ---
 
@@ -78,20 +79,20 @@ has-value
 
 ### Default
 
-- 外壳使用中性浅交互面，而不是纯白输入框卡片；
-- 默认 Border 可以透明，由 Surface 自身提供轻量边界感；
+- 外壳为白色 `#FFFFFF` Surface + 1px `#DBD9CE` Border，Placeholder 使用 `#B9B8B6`；
+- 搜索图标 16px；可见输入文本的内边距由 SearchField 自己安排，不覆盖基础 Input；
 - 输入文字 14 / 20px。
 
 ### Hover
 
-- Border 与 Background 都使用中性交互面；
+- Surface 保持白色 `#FFFFFF`，Border 改为 Primary `#0071E3`；
 - 不改变布局、Radius 或控件高度。
 
 ### Focus-within
 
 - Border 切换为 `color.primary (#0071E3)`；
 - Background 切回 `color.neutral.bg.1 (#FFFFFF)`；
-- 增加 3px、低强度 Primary Ring；
+- 增加 2px outside、15% 透明 `#0071E3` Ring（Figma `39:2207`），不再使用旧 3px Ring；
 - Input 本身清除浏览器/框架额外 outline 与 ring，避免双重焦点框。
 
 这取代旧的“Focus 只切换 Border、不允许 Ring”合同。
@@ -145,9 +146,14 @@ Figma `2015:386 / 2015:480 / 2015:562` 是静态视觉状态，未证明 Enter�
 - [ ] 台账桌面参考宽度 = 240px，运行时允许 flex / wrap；
 - [ ] Radius = 12px；
 - [ ] Body = 14 / 20px；
-- [ ] Default 使用中性交互浅底；
-- [ ] Focus = Primary Border + 白色 Surface + 3px Ring；
+- [ ] Default 为 `#FFFFFF` 白底 + 1px `#DBD9CE` Border；
+- [ ] Focus = Primary Border + 白色 Surface + 2px outside `#0071E3` at 15% Ring；
 - [ ] Input 不绘制第二个 outline / ring；
 - [ ] Clear Action 有独立可访问名称与键盘焦点反馈；
 - [ ] 不存在历史颜色 Token 引用；
 - [ ] 不需要外部源码才能确定组件。
+
+
+## GAP Design Kit 当前视觉来源（2026-11-23）
+
+新版 `39:2199 / 搜索` 的 Default / Hover / Active / Has Value 实测为 240×32px、12px Radius。Default 1px Neutral Border；Hover 1px Primary Border；Active / Has Value 在 Primary Border 之外另有 2px outside Primary 15% Ring（独立 Rectangle）。Figma `2015:386` 等旧图仅用于查询语义与布局参考，不覆盖此组件最新 Geometry / State。
