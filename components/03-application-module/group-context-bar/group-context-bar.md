@@ -38,11 +38,11 @@ generation_policy: normative-document
 | Font | `font.family.default` | PingFang SC / Microsoft YaHei / Arial / sans-serif |
 | Group name | `font.size.20 / owner-local line-height` | 20 / 30px, Semibold 600 |
 | Trial / contact text | owner-local size / `line.height.16` | 11 / 16px, Semibold 600 |
-| Navigation background | `color.neutral.bg.2` | #FAFAF9 |
+| Navigation background | `color.neutral.bg.2` | #FAF9F7 |
 | Text | `color.neutral.fg.4` | #1F1E1A |
-| Muted | `color.neutral.fg.2` | #6E6C64 |
-| Hover | `color.neutral.bg.3` | #F5F4F1 |
-| Divider | `color.neutral.bg.5` | #DDDBD5 |
+| Muted | `color.neutral.fg.2` | #696865 |
+| Hover | `color.neutral.bg.3` | #F5F5F3 |
+| Divider | `color.neutral.bg.5` | #DBD9CE |
 | Focus | `color.primary` | #0071E3 |
 | Inline padding | `space.3` | 12px |
 | Identity item gap | `space.2` | 8px |

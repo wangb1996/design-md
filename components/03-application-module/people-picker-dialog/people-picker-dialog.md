@@ -241,11 +241,11 @@ Dialog 打开时从 `initialSelectedIds` 恢复临时选择；每次重新打开
 | Body | `font.size.14 / line.height.20` | 14 / 20px |
 | Meta / Count | `font.size.12 / line.height.16` | 12 / 16px |
 | Surface | `color.neutral.bg.1` | #FFFFFF |
-| Hover / selected subtle | `color.neutral.bg.3` | #F5F4F1 |
+| Hover / selected subtle | `color.neutral.bg.3` | #F5F5F3 |
 | Text | `color.neutral.fg.4` | #1F1E1A |
-| Secondary | `color.neutral.fg.3` | #4D4B45 |
-| Muted | `color.neutral.fg.2` | #6E6C64 |
-| Border | `color.neutral.bg.5` | #DDDBD5 |
+| Secondary | `color.neutral.fg.3` | #9A9994 |
+| Muted | `color.neutral.fg.2` | #696865 |
+| Border | `color.neutral.bg.5` | #DBD9CE |
 | Selected / Focus | `color.primary` | #0071E3 |
 | Section gap | `space.3` | 12px |
 | Item gap | `space.2` | 8px |

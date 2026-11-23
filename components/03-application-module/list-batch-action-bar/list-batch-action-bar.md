@@ -23,10 +23,10 @@ spec_version: v2.0.0-draft
 | --- | --- | --- |
 | Font | `font.family.default` | PingFang SC / Microsoft YaHei / Arial / sans-serif |
 | Body | `font.size.14 / line.height.20` | 14 / 20px |
-| Surface | `color.neutral.bg.3` | #F5F4F1 |
+| Surface | `color.neutral.bg.3` | #F5F5F3 |
 | Text | `color.neutral.fg.4` | #1F1E1A |
-| Secondary | `color.neutral.fg.3` | #4D4B45 |
-| Border | `color.neutral.bg.5` | #DDDBD5 |
+| Secondary | `color.neutral.fg.3` | #9A9994 |
+| Border | `color.neutral.bg.5` | #DBD9CE |
 | Focus / key action | `color.primary` | #0071E3 |
 | Internal gap | `space.2` | 8px |
 | Inline padding | `space.3` | 12px |
