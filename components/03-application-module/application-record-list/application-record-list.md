@@ -106,11 +106,11 @@ Toolbar、Table、Batch、Pagination 在视觉上属于同一个 List 工作区�
 | Body | `font.size.14 / line.height.20` | 14 / 20px |
 | Meta | `font.size.12 / line.height.16` | 12 / 16px |
 | Surface | `color.neutral.bg.1` | #FFFFFF |
-| Table header | `color.neutral.bg.3` | #F5F4F1 |
+| Table header | `color.neutral.bg.3` | #F5F5F3 |
 | Text | `color.neutral.fg.4` | #1F1E1A |
-| Secondary | `color.neutral.fg.3` | #4D4B45 |
-| Label / tertiary | `color.neutral.fg.2` | #6E6C64 |
-| Border / divider | `color.neutral.bg.5` | #DDDBD5 |
+| Secondary | `color.neutral.fg.3` | #9A9994 |
+| Label / tertiary | `color.neutral.fg.2` | #696865 |
+| Border / divider | `color.neutral.bg.5` | #DBD9CE |
 | Focus / action accent | `color.primary` | #0071E3 |
 | Cell compact spacing | `space.2` | 8px |
 | Header inline spacing | `space.3` | 12px |
@@ -133,12 +133,12 @@ radius  = 20px
 Toolbar-to-Table gap = 12px
 
 Table Header
-height             = 36px
+height             = 44px
 horizontal padding = 12px
 font               = 14 / 20px regular
 
 Body Cell
-height  = auto
+height  = auto; Figma single-line Cell reference = 56px
 padding = 8px
 font    = 14 / 20px
 
@@ -147,7 +147,7 @@ height  = 57px including divider
 content = 20px primary + 4px gap + 16px meta + 8px vertical padding
 
 Selection Column
-width = 42px
+width = 48px
 
 Compact Row Action Column reference
 width = 52px
@@ -167,6 +167,10 @@ fill-height behavior
 业务页面可以提供 `tableMinWidth`，但必须基于真实字段密度。
 
 ---
+
+### 5.1 GAP Design Kit 结构差异（2026-11-23）
+
+新组件库 `123:5483 / 列表` 的表头参考高度 44px；选择列的表头/表体宽度均为 48px；普通表体单元格预览为 56px，带辅助内容的组合行预览为 72px；Pagination Row 为 56px。旧 36px 表头、42px 选择列属于旧版规范，本次以 Figma 为准。现有两行记录内容仍可按真实内容自动增高，不应因为示例 72px 就把所有记录固定为该高度。表格组合的 16px 外层圆角是内部表格组件的结构，不取代连续 List Surface 的 20px 圆角。
 
 ## 6. Table Surface / Scroll
 
