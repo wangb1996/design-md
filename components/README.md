@@ -215,3 +215,34 @@ Surface = color.neutral.bg.1 (#FFFFFF)
 - [ ] 状态、Responsive、A11y、验收完整；
 - [ ] 1024px 和 200% zoom 有确定行为；
 - [ ] 单独提供 design-md 即可还原组件。
+
+
+---
+
+## GAP Design Kit 全库盘点索引（Informative / 2026-11-23）
+
+设计来源：Figma `PS4I3rCMCtVQzYouWtQtKP`。本节仅用于规范维护与覆盖审计；**生成时关键尺寸、状态、交互仍以对应唯一 Owner 文档为准**，不因本索引复制造型参数。
+
+已检查整个 Figma 文件的 10 个页面：**38 个 Component Sets、259 个 Component Nodes**（含变体，不代表 259 个独立业务组件）、110 个变量（基础/应用两组，均只有一个 Mode），7 个 Effect Styles。91 个组件节点含原型交互，合计 124 条反应记录；完整视觉回归尚未自动执行。
+
+| Figma 页面 | Component Sets / Nodes | 主要对应 Normative Owner / 处理结果 |
+| --- | ---: | --- |
+| 框架结构 | 11 / 39 | `02-应用外层框架`、Primary/SecondaryNavigation、ModuleSwitcher、GlobalSidebar；身份区/平台侧栏已校准 |
+| 数据更新、操作 | 2 / 9 | ApplicationPageHeader、SystemButton；局部上下/左右组织、12px 刷新图标已校准 |
+| 图标 | 2 / 56 | 全局 Icon & Asset Contract；同名异义隔离、尺寸/方向变换说明已补充 |
+| 标签 | 1 / 15 | Foundation Badge；3 尺寸 × 5 色调已校准 |
+| 按钮 | 1 / 21 | Foundation Button；32px 基准与视觉/交互色已校准 |
+| 搜索筛选 | 1 / 8 | SearchField、QueryToolbar、FilterMenu；28px Tag 与 108px 工具栏已校准 |
+| 输入选择 | 10 / 51 | Input、Select、Combobox、Field、Checkbox、RadioGroup、Switch；Focus/菜单/状态/开关已校准 |
+| 列表 | 5 / 42 | Foundation Table、ApplicationRecordList、Pagination；单行/双行、分页结构已区分 |
+| 抽屉弹窗 | 4 / 16 | DetailDrawer、RecordDetailBody、Foundation Dialog；三种抽屉组合、八种详情字段、普通/提示弹窗已校准 |
+| 财务组件 | 1 / 2 | 新增 ApplicationInvoiceDocument Owner；只读/编辑两种发票视图 |
+
+**已确认的限制 / 维护待办**：
+
+- Figma 仅含单一 Token Mode；不能据此证明 Dark Mode 已完成校准。
+- Switch 两个变体的 `Mouse Enter` 原型连线具有空目标；其 `On Click` 双向切换目标正常。不可将空目标原型当成设计行为。
+- Figma 存在 `Property 1`、`Variant2`、`类型10` 等非语义化命名，后续可在原 Figma 文件逐步改名，但不影响本仓库使用稳定组件 ID。
+- Icon 需要官方 Lucide SVG 的实际几何核验与离线资产验证；本次只完成图标语义/尺寸/变换核对，不声称所有 SVG 已逐一与 Lucide 对应。
+- 某些旧 Foundation 中性色阶（例如仍有历史 Hover 色和数值重复项）缺乏最新 Figma 一一映射证据，不能凭猜测改成其它色值；合并前应人工评估保留或去重。
+- **本次已完成组件结构、Token、局部视觉属性与原型的批量对照及 Markdown 校准；尚无所有生成页面的自动化视觉截图对比、完整 A11y/Responsive 执行结果。**
