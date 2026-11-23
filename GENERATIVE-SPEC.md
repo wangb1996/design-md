@@ -312,8 +312,8 @@ Figma `1998:164` 与 `1998:1087` 的 2186px 画板、资产示例字段、数值
 Button default height        = 32px
 Button sizes                 = 24 / 28 / 32 / 36px
 Button radius                = 12px
-Button horizontal padding    = 12px
-Button icon-label gap        = 4px
+Button horizontal padding    = 10px
+Button icon-label gap        = 2px
 SearchField radius           = 12px
 Input / Select / Textarea    = 12px radius
 Checkbox                     = 4px radius
@@ -343,7 +343,7 @@ Input / Selection 类控件：
 - 为满足 1024×576 和 200% zoom，在可用视口不足时可缩小至安全可用区域，不强制最小宽高导致裁切；禁止整窗 CSS scale / zoom。
 - Header、Body、Footer 分区明确，Body 独立滚动，主要操作按钮持续可见；具备关闭、取消、提交、验证错误、加载、焦点陷阱与焦点回归。
 - Header 默认只显示 Title 与必要 Close；没有明确业务要求时禁止自动生成 Description、Subtitle、Summary、说明文案或状态辅助信息。
-- 必填字段名称后的 Required Indicator 必须使用 `color.danger (#D93025)`，并同时具备 `required / aria-required` 或框架等价语义。
+- 必填字段名称后的 Required Indicator 必须使用 `color.danger (#E11919)`，并同时具备 `required / aria-required` 或框架等价语义。
 - 输入、选择及其它字段 Control 必须优先复用本仓库对应 Foundation / Atomic 组件规范；不得在新建 Dialog 内自定义第二套样式或交互。没有满足需求的正式组件时登记 Spec Gap。
 - 新建前需要先选择创建对象时使用 `SystemCreateButton`：按钮本体高 32px、`radius.12 (12px)`，菜单卡片宽 208px、8px Padding、`radius.16 (16px)`，菜单项高 32px、6px 12px Padding、`radius.12 (12px)`、间距 8px；选择后预填创建类型并打开真实新建 Dialog。禁止把按钮本体误写为 16px 圆角或实现为 split button。
 - 本条只约束**新建操作**；详情 Drawer、编辑流程以及非新建确认提示保持各自 Owner 的独立合同。
@@ -486,6 +486,12 @@ v2 发布前，仅提供 design-md Normative Markdown，至少生成并验收：
 - 同一事实只有一个 Owner。
 
 ---
+
+## 16A. GAP Design Kit 校准覆盖范围（2026-11-23）
+
+本次规范维护对照 Figma `PS4I3rCMCtVQzYouWtQtKP`，已确认并更新 Foundation Token、Button、Badge、Input、Select、Table、FilterMenu、PageHeader、RecordList、Shell 与 GlobalSidebar 的对应 Owner。最新 Button 32px：Padding 10px / Gap 2px；Badge Small/Regular/Large：20/24/32px 与 Radius 20px；表头高 44px、表体标准示例 56px、选择列宽 48px；平台侧栏折叠外框 76px；Data Update 局部刷新图标 12px。以上事项以已更新的组件 Owner 为唯一最终尺寸来源，文档中尚未迁移的旧例子与旧绝对数值不得覆盖 Owner。
+
+该校准尚不代表整份设计库全部组件与业务图层已经过设计验收。未核对的组件、额外变体和跨组件视觉影响需要继续按照本规范的 Spec Gap / Isolation Test 处理；不要把新 Figma 的展示尺寸当作业务强制固定宽度。
 
 ## 17. v2 Ready Gate
 
