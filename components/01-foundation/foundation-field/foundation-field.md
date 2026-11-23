@@ -19,11 +19,11 @@ spec_version: v2.0.0-draft
 | Label / body | `font.size.14 / line.height.20` | 14 / 20px |
 | Helper / error | `font.size.12 / line.height.16` | 12 / 16px |
 | Text | `color.neutral.fg.4` | #1F1E1A |
-| Helper / muted | `color.neutral.fg.2` | #6E6C64 |
-| Border reference | `color.neutral.bg.5` | #DDDBD5 |
+| Helper / muted | `color.neutral.fg.2` | #696865 |
+| Border reference | `color.neutral.bg.5` | #DBD9CE |
 | Focus reference | `color.primary` | #0071E3 |
 | Error | `color.danger` | #E11919 |
-| Required indicator | `color.danger` | #D93025 |
+| Required indicator | `color.danger` | #E11919 |
 | Label-Control gap | Owner-local | 6px |
 | Required mark gap | Owner-local | 2px |
 
@@ -41,7 +41,7 @@ Field
 状态：`default / disabled / required / invalid`。
 
 - Description 使用 fg.2；
-- Required Indicator 位于字段名称后，使用 `color.danger (#D93025)`，不得使用其它颜色或将整个 Label 染红；
+- Required Indicator 位于字段名称后，使用 `color.danger (#E11919)`，不得使用其它颜色或将整个 Label 染红；
 - Required Indicator 不能替代真实 `required / aria-required` 或框架等价语义；
 - Error Message 使用 `color.danger`；
 - Field 不覆盖子控件自己的 radius、focus 或尺寸 Owner。

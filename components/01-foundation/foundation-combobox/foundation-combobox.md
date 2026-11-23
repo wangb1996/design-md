@@ -19,8 +19,8 @@ spec_version: v2.0.0-draft
 | Body | `font.size.14 / line.height.20` | 14 / 20px |
 | Panel Surface | `color.neutral.bg.1` | #FFFFFF |
 | Text | `color.neutral.fg.4` | #1F1E1A |
-| Placeholder / disabled | `color.neutral.fg.2` | #6E6C64 |
-| Border | `color.neutral.bg.5` | #DDDBD5 |
+| Placeholder / disabled | `color.neutral.fg.2` | #696865 |
+| Border | `color.neutral.bg.5` | #DBD9CE |
 | Focus / selected cue | `color.primary` | #0071E3 |
 | Invalid | `color.danger` | #E11919 |
 | Field / chips radius | `radius.12` | 12px |
@@ -77,7 +77,7 @@ Trigger Chevron 存在时必须使用正式 Lucide `chevron-down`（16×16px；1
 - Base Item Highlighted = neutral `#1F1E1A` at 6% 背景；Selected = Primary `#0071E3` at 6% 背景及 Check/Checkbox/级联状态；选择仍用 ARIA 状态表达；
 - Selected 必须提供 Check Indicator 或等价结构语义，不只依赖颜色；
 - Clear Action 仅在有可清除值且产品允许时显示；
-- Invalid 使用 `color.danger (#D93025)`，并配合可访问错误说明；
+- Invalid 使用 `color.danger (#E11919)`，并配合可访问错误说明；
 - Empty 发生在 Popup 内，不伪造候选项。
 
 ### 5.1 选项项几何来源

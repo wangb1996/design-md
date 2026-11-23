@@ -19,7 +19,7 @@ spec_version: v2.0.0-draft
 | Body | `font.size.14 / line.height.20` | 14 / 20px |
 | Weight | `font.weight.medium` | 500 |
 | Text | `color.neutral.fg.4` | #1F1E1A |
-| Disabled / secondary | `color.neutral.fg.2` | #6E6C64 |
+| Disabled / secondary | `color.neutral.fg.2` | #696865 |
 | Required / error cue | `color.danger` | #E11919 |
 | Required indicator gap | Owner-local | 2px |
 
@@ -29,7 +29,7 @@ spec_version: v2.0.0-draft
 
 - Label 必须通过 `for` / `id` 或等价语义与目标控件建立关系；
 - disabled 使用 fg.2；
-- Required 标记必须位于字段名称后，使用 `color.danger (#D93025)`；通常使用“*”，与字段名称保持 2px 间距（Figma `179:288`）；
+- Required 标记必须位于字段名称后，使用 `color.danger (#E11919)`；通常使用“*”，与字段名称保持 2px 间距（Figma `179:288`）；
 - 不把整个 Label 染红；真实 required 状态仍必须由 `required / aria-required` 或框架等价语义表达，不能只靠红色标记；
 - Label 不创建 Surface、Border 或 Focus 外框。
 
