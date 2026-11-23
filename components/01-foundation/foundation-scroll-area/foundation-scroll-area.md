@@ -15,9 +15,9 @@ spec_version: v2.0.0-draft
 
 | 语义 | Foundation Token | Value |
 | --- | --- | --- |
-| Thumb | `color.neutral.bg.5` | #DDDBD5 |
-| Thumb hover | `color.neutral.fg.1` | #757169 |
-| Track | `color.neutral.bg.2` | #FAFAF9 |
+| Thumb | `color.neutral.bg.5` | #DBD9CE |
+| Thumb hover | `color.neutral.fg.1` | #B9B8B6 |
+| Track | `color.neutral.bg.2` | #FAF9F7 |
 | Focus | `color.primary` | #0071E3 |
 | Thumb radius | `radius.16` | 16px |
 

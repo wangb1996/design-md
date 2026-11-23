@@ -15,7 +15,7 @@ spec_version: v2.0.0-draft
 
 | 语义 | Foundation Token | Value |
 | --- | --- | --- |
-| Base | `color.neutral.bg.3` | #F5F4F1 |
+| Base | `color.neutral.bg.3` | #F5F5F3 |
 | Highlight | `color.neutral.bg.4` | #EAE9E5 |
 | Default radius | `radius.8` | 8px |
 | Large block radius | `radius.16` | 16px |

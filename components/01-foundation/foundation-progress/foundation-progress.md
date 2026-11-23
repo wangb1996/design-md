@@ -17,10 +17,10 @@ spec_version: v2.0.0-draft
 | --- | --- | --- |
 | Track | `color.neutral.bg.4` | #EAE9E5 |
 | Indicator | `color.primary` | #0071E3 |
-| Success reference | `color.success` | #0D8F50 |
-| Warning reference | `color.warning` | #E68A00 |
-| Danger reference | `color.danger` | #D93025 |
-| Meta text | `color.neutral.fg.2` | #6E6C64 |
+| Success reference | `color.success` | #0DBE73 |
+| Warning reference | `color.warning` | #FF7B00 |
+| Danger reference | `color.danger` | #E11919 |
+| Meta text | `color.neutral.fg.2` | #696865 |
 | Radius | `radius.16` | 16px |
 
 ## 3. Local Geometry / States

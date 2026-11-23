@@ -15,9 +15,9 @@ spec_version: v2.0.0-draft
 
 | 语义 | Foundation Token | Value |
 | --- | --- | --- |
-| Divider / handle | `color.neutral.bg.5` | #DDDBD5 |
-| Handle hover | `color.neutral.bg.3` | #F5F4F1 |
-| Handle text / icon | `color.neutral.fg.3` | #4D4B45 |
+| Divider / handle | `color.neutral.bg.5` | #DBD9CE |
+| Handle hover | `color.neutral.bg.3` | #F5F5F3 |
+| Handle text / icon | `color.neutral.fg.3` | #9A9994 |
 | Focus / dragging cue | `color.primary` | #0071E3 |
 | Handle radius | `radius.8` | 8px |
 | Internal control gap | `space.1` | 4px |
