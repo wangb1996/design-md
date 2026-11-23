@@ -191,7 +191,7 @@ Foundation Token
 例如：
 
 ```text
-SearchField horizontal padding = space.3 (12px)
+Button horizontal padding = Owner-local (10px)
 Content background Card radius = radius.20 (20px)
 Body text = font.size.14 (14px) / line.height.20 (20px)
 Primary focus color = color.primary (#0071E3)

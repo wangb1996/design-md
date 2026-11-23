@@ -212,7 +212,7 @@ BOARD
 
 Figma `1998:164` 的 CARD 在 QueryToolbar 上方条件显示 Business View；Figma `1998:1087` 的 BOARD 当前只显示一行 QueryToolbar。两者的 Page Mode Dropdown 均在 Row 2 右侧，后接独立 32×32px Presentation Settings；缺失 Business View 或 Settings 时对应容器与间距完全收起。
 
-Figma `2015:386 / 2015:480 / 2015:562` 固化同一 QueryToolbar 的状态装配：`Tabs + Query + Feedback = 104px`、`Tabs + Query = 72px`、`Query only = 32px`；条件行间距为 8px。Query Left 顺序固定为 Context Summary → Divider → Search → Sort → 全部已选 Quick Filters（最多 4 个）→ Custom Quick Filters → Detailed Filter。已选快捷筛选全部直接展示，Toolbar 不持有展开状态；Sort 固定显示且不可重排；Custom 是 32×32px Icon-only Action，Tooltip 为“自定义筛选项”；Detailed Filter 打开包含全部筛选项的弹窗。Page Mode Dropdown Card 是 Overlay，不增加 Toolbar 文档流高度。
+新版 Figma `84:2803` 确认查询工具栏三行结构（旧 `2015:386 / 2015:480 / 2015:562` 只保留布局/语义参考）：`Tabs + Query + Feedback = 108px`、`Tabs + Query = 72px`、`Query only = 32px`；条件行间距为 8px。Query Left 顺序固定为 Context Summary → Divider → Search → Sort → 全部已选 Quick Filters（最多 4 个）→ Custom Quick Filters → Detailed Filter。已选快捷筛选全部直接展示，Toolbar 不持有展开状态；Sort 固定显示且不可重排；Custom 是 32×32px Icon-only Action，Tooltip 为“自定义筛选项”；Detailed Filter 打开包含全部筛选项的弹窗。Page Mode Dropdown Card 是 Overlay，不增加 Toolbar 文档流高度。
 
 ### DataDisplay
 
@@ -239,17 +239,17 @@ SPLIT
 
 ### DetailDrawer / RecordDetailBody
 
-`ApplicationDetailDrawer` 只持有抽屉 Shell、Header、Content Padding 与滚动；字段、摘要、文件等内容样式由 `ApplicationRecordDetailBody` 持有。摘要字段名使用 `color.neutral.fg.2`（实现映射 `--ds-color-text-tertiary`），字段值颜色保持不变；基础信息字段名使用同一 Tertiary 色与 14/20px，字段值继续使用正文色和原字号。实现变量只用于与生产组件对照，不替代本仓库的 Foundation Token Owner。
+`ApplicationDetailDrawer` 只持有抽屉 Shell、Header、Content Padding 与滚动；字段、摘要、文件等内容样式由 `ApplicationRecordDetailBody` 持有。当前 GAP 的默认竖向字段 Label 为 12/16px、`color.neutral.fg.3 (#9A9994)`、Value 为 14/20px，Gap 6px；横向/大号/统计按 Body Owner 的显式字段矩阵。`media-summary + main-aside` 已有 Figma 组合基准，Aside 360px。不得再引入历史 `--ds-color-text-tertiary` 别名。
 
 ---
 
 ## 7. Navigation Module
 
-应用外层采用三种互斥形态：基础版两行 48px、集团版三行 48px（第一行为集团信息栏）、平台版左侧 `GlobalSidebar` 加右侧两行 48px。平台侧栏在视口宽度大于 1180px 时为 260px，不超过 1180px 时为 56px；基础版和集团版没有左侧导航，平台版没有集团信息栏。
+应用外层采用三种互斥形态：基础版两行 48px、集团版三行 48px（第一行为集团信息栏）、平台版左侧 `GlobalSidebar` 加右侧两行 48px。平台侧栏在视口宽度大于 1180px 时为 260px，不超过 1180px 时为 76px；基础版和集团版没有左侧导航，平台版没有集团信息栏。
 
-Application Primary Navigation 在三种形态中均为 48px，身份区为 120×32px（32×32px Logo + 14/20px Title），不含 Title Description。Application Secondary Navigation 为 48px，左侧模块槽固定 168px，业务 Tab 使用 16×16px Icon + Visible Label，右侧固定 32×32px Navigation Settings；账号及其它 Shell Utility 不进入本行。
+Application Primary Navigation 在三种形态中均为 48px，身份区为 112×32px（24×24px Logo + 14/20px Title），不含 Title Description。Application Secondary Navigation 为 48px，左侧模块槽固定 168px，业务 Tab 使用 16×16px Icon + Visible Label，右侧固定 32×32px Navigation Settings；账号及其它 Shell Utility 不进入本行。
 
-未指定外层形态时默认 `BASIC_BUSINESS_APP`。基础版使用固定装配，只替换 Identity、Module、Tab、真实 Data Update 和获授权动作内容。Secondary Business Tabs 固定使用 `line`：TabList 0 Padding、Item Gap 16px、2px Active Indicator；Module Switcher 的 Trigger 固定为 Label + Chevron，打开 168px 全高左侧菜单列，Item 为 Label + conditional Check，并同步切换 Module、Business Tabs 与 Route；Navigation Settings 使用 260px 右侧 Drawer、36px Header、4px Gap 的 40px Item 列表，显隐/排序默认即时应用且至少保留一个可见 Tab。
+未指定外层形态时默认 `BASIC_BUSINESS_APP`。基础版使用固定装配，只替换 Identity、Module、Tab、真实 Data Update 和获授权动作内容。Secondary Business Tabs 固定使用 `line`：TabList 0 Padding、Item Gap 16px、2px Active Indicator；Module Switcher 的 Trigger 固定为通用 16px 模块切换 Icon + Label + Chevron，打开 168px 全高左侧菜单列，Item 为 Label + conditional Check，并同步切换 Module、Business Tabs 与 Route；Navigation Settings 使用 260px 右侧 Drawer、36px Header、4px Gap 的 40px Item 列表，显隐/排序默认即时应用且至少保留一个可见 Tab。
 
 ---
 

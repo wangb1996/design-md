@@ -43,7 +43,7 @@ Container 负责：
 | Standard section gap | `space.3` | 12px |
 | Compact section gap | `space.2` | 8px |
 | Primary text | `color.neutral.fg.4` | #1F1E1A |
-| Canvas subtle background | `color.neutral.bg.3` | #F5F4F1 |
+| Canvas subtle background | `color.neutral.bg.3` | #F5F5F3 |
 | Body | `font.size.14 / line.height.20` | 14 / 20px |
 
 Surface、Sidebar、Card Grid、Board Lane、Calendar、Drawer 等专用几何由对应 Owner 持有。

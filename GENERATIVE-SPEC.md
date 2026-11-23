@@ -102,11 +102,11 @@ Page Type 先确定任务、允许的 Page Mode 和业务内容；Page Mode 决�
 | --- | --- | --- |
 | 基础版业务应用 | 应用一级导航 48px → 应用二级导航 48px → 内容区域 | 不生成 `GlobalSidebar`、集团信息栏或左侧占位 |
 | 集团版业务应用 | 集团信息栏 48px → 应用一级导航 48px → 应用二级导航 48px → 内容区域 | 不生成 `GlobalSidebar` 或其它额外行 |
-| 平台版 | 左侧 `GlobalSidebar` + 右侧应用一级导航 48px → 应用二级导航 48px → 内容区域 | 视口宽度 >1180px 时侧栏 260px，<=1180px 时 56px；不生成集团信息栏 |
+| 平台版 | 左侧 `GlobalSidebar` + 右侧应用一级导航 48px → 应用二级导航 48px → 内容区域 | 视口宽度 >1180px 时侧栏 260px，<=1180px 时 76px；不生成集团信息栏 |
 
 用户未明确指定外层形态时，默认 `applicationShell = BASIC_BUSINESS_APP`，不再把外层版本作为前置询问项。只有用户明确要求“集团版”或“平台版”时才分别使用 `GROUP_BUSINESS_APP` 或 `PLATFORM_APP`。不得根据页面复杂度、模块数量、业务名称、视觉偏好或响应式状态自动升级外层；不得使用其它外层名称替代上述三种形态，也不得组合出额外外层。`GlobalSidebar` 只属于平台版；集团信息栏只属于集团版。
 
-导航动作按画板固定归属：基础版用户菜单位于应用一级导航末尾；集团版应用切换与用户菜单位于集团信息栏右侧；平台版用户上下文位于 `GlobalSidebar`。三种形态的二级导航均为左侧 168px 模块槽、中间业务 Tab、右侧 32×32px Navigation Settings。Module Switcher 打开 168px 左侧菜单列（Label + conditional Check），不生成 320px Popover 或 Module Icon；Navigation Settings 打开 260px 右侧设置区，显隐与排序即时应用且不生成 Save / Apply Footer。应用动作和业务 Tab 只按目标参考与应用配置生成，不能按通用后台习惯推断、补充、迁移或重排。
+导航动作按画板固定归属：基础版用户菜单位于应用一级导航末尾；集团版应用切换与用户菜单位于集团信息栏右侧；平台版用户上下文位于 `GlobalSidebar`。三种形态的二级导航均为左侧 168px 模块槽、中间业务 Tab、右侧 32×32px Navigation Settings。Module Switcher 的 Trigger 为 16px 通用切换 Icon + Label + Chevron，打开 168px 左侧菜单列（菜单项仅 Label + conditional Check），不生成 320px Popover 或 Module Icon；Navigation Settings 打开 260px 右侧设置区，显隐与排序即时应用且不生成 Save / Apply Footer。应用动作和业务 Tab 只按目标参考与应用配置生成，不能按通用后台习惯推断、补充、迁移或重排。
 
 默认基础版使用固定装配模板：48px Application Primary Navigation → 48px Application Secondary Navigation → Content Canvas。一级导航的 Identity / Global Actions、二级导航的 Module Slot / Business Tabs / Navigation Settings，以及数据页面 Context Area 的 Title / Data Update / Page Actions 均按各自 Component Owner 原样装配。生成器只替换 Logo、Title、Module、Tab、真实更新时间、获授权动作与页面业务内容；不得改动行序、行高、槽位、控件几何、状态样式、动作归属或响应式规则。没有能力或权限的动作按 Owner 条件收起，但剩余动作不得重排到其它区域。
 
@@ -236,7 +236,7 @@ Dropdown chevron         = 16px Lucide chevron-down
 
 Search 默认 Enter 或明确 Search 提交。
 
-Figma `2015:386 / 2015:480 / 2015:562` 固化三种组合：`Tabs + Query + Feedback = 104px`、`Tabs + Query = 72px`、`Query only = 32px`。条件行之间为 8px；缺少 Tabs 或 Feedback 时对应 Row 与 Gap 同时收起。Dropdown Card 是 Overlay，不计入 Toolbar 高度。
+Figma `2015:386 / 2015:480 / 2015:562` 固化三种组合：`Tabs + Query + Feedback = 108px`、`Tabs + Query = 72px`、`Query only = 32px`。条件行之间为 8px；缺少 Tabs 或 Feedback 时对应 Row 与 Gap 同时收起。Dropdown Card 是 Overlay，不计入 Toolbar 高度。
 
 Select-like Trigger 一律使用正式 Lucide `chevron-down`：16×16px，16px 坐标路径 `M4 6L8 10L12 6`。禁止浏览器默认箭头、字符、CSS 三角形或自绘近似。NativeSelect 保留原生语义，但必须 `appearance: none` 并用惰性 Lucide Overlay；展开态箭头仍向下。Figma Page Mode Dropdown Card = 136px current width / 170px current five-item height / 4px padding / 16px radius / 1px Border / 4px side offset；Item = 32px min-height / 6px 12px padding / 12px radius；当前项用 Check + selected 语义。
 
@@ -329,8 +329,8 @@ Dropdown Card               = 136px current width / 4px padding / 16px radius
 
 Input / Selection 类控件：
 
-- 标准 Input / Select / Textarea Focus 主要通过现有 Border 切换为 `color.primary (#0071E3)`；
-- SearchField 是登记的例外：Focus 使用 Primary Border + 白色 Surface + 3px 低强度 Primary Ring；
+- 标准 Input / Select 的 Focus 使用 1px Primary Border + 2px outside Primary 15% Ring；Textarea 的焦点由自己的 Owner 单独登记，不得按旧输入框状态推断；
+- SearchField 与 Input/Select 一样使用 Primary Border + 白色 Surface + 2px outside Primary at 15% Ring；不得重复叠加两圈；
 - Selected Menu Item 主要使用 Check / selected state 表达，不能只依赖高饱和背景色；
 - Icon-only Action 必须有自身可见 focus-visible 反馈。
 
@@ -489,7 +489,7 @@ v2 发布前，仅提供 design-md Normative Markdown，至少生成并验收：
 
 ## 16A. GAP Design Kit 校准覆盖范围（2026-11-23）
 
-本次规范维护对照 Figma `PS4I3rCMCtVQzYouWtQtKP`，已确认并更新 Foundation Token、Button、Badge、Input、Select、Table、FilterMenu、PageHeader、RecordList、Shell 与 GlobalSidebar 的对应 Owner。最新 Button 32px：Padding 10px / Gap 2px；Badge Small/Regular/Large：20/24/32px 与 Radius 20px；表头高 44px、表体标准示例 56px、选择列宽 48px；平台侧栏折叠外框 76px；Data Update 局部刷新图标 12px。以上事项以已更新的组件 Owner 为唯一最终尺寸来源，文档中尚未迁移的旧例子与旧绝对数值不得覆盖 Owner。
+本次规范维护对照 Figma `PS4I3rCMCtVQzYouWtQtKP`，已确认并更新 Foundation Token、Button、Badge、Input、Select、Switch、SearchField、Table、Pagination、FilterMenu、PageHeader、RecordList、DetailDrawer、RecordDetailBody、Shell 与 Navigation 的对应 Owner，并新增业务发票视图 Owner。最新 Button 32px：Padding 10px / Gap 2px；Badge Small/Regular/Large：20/24/32px 与 Radius 20px；表头高 44px、表体标准示例 56px、选择列宽 48px；平台侧栏折叠外框 76px；Data Update 局部刷新图标 12px。以上事项以已更新的组件 Owner 为唯一最终尺寸来源，文档中尚未迁移的旧例子与旧绝对数值不得覆盖 Owner。
 
 该校准尚不代表整份设计库全部组件与业务图层已经过设计验收。未核对的组件、额外变体和跨组件视觉影响需要继续按照本规范的 Spec Gap / Isolation Test 处理；不要把新 Figma 的展示尺寸当作业务强制固定宽度。
 
@@ -513,3 +513,8 @@ v2 发布前，仅提供 design-md Normative Markdown，至少生成并验收：
 ## GAP Design Kit 财务组件 Owner（2026-11-23）
 
 `components/03-application-module/application-invoice-document/application-invoice-document.md` 持有电子发票 read/edit 视图唯一业务组件合同；`245:125` 的两种 Figma 变体为维护时证据。它不生成新 Page Type、不代替会计或税务流程。非发票内容不使用发票的红色文档表格皮肤，发票数据规则不允许从静态示例推断。
+
+
+### GAP Design Kit 2026-11-23 完整校准变更
+
+当前生成必须以对应 Owner 最新合同为准：Primary Application Identity 112×32px、Logo 24×24px、平台 Sidebar 折叠态 76px；Button 默认 Padding 10px / Icon Gap 2px；Input/Select/SearchField Focus 为 1px Primary Border + 2px outside Primary 15% Ring；Switch 60×32px、Thumb 26px；QueryToolbar 32/72/108px，Applied Filter Tag 28px；Table Header 44px，普通单行 16/20px、历史业务双行密度由业务合同选择；Pagination Footer 56px；Drawer Aside 360px / Media 240×160px，显式支持 `media-summary + main-aside`；电子发票只读/编辑两种视图由独立 Invoice Owner 约束。静态画板不证明保存、税务校验或真实权限；未登记业务操作仍须按 Spec Gap 处理。
