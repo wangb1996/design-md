@@ -20,13 +20,13 @@ spec_version: v2.0.0-draft
 | Weight | `font.weight.regular` | 400 |
 | Surface | `color.neutral.bg.1` | #FFFFFF |
 | Text | `color.neutral.fg.4` | #1F1E1A |
-| Muted / disabled | `color.neutral.fg.2` | #6E6C64 |
+| Muted / disabled | `color.neutral.fg.2` | #696865 |
 | Neutral hover | `color.neutral.fg.4` 6% mix | shared neutral interaction |
-| Border | `color.neutral.bg.5` | #DDDBD5 |
+| Border | `color.neutral.bg.5` | #DBD9CE |
 | Primary / Focus | `color.primary` | #0071E3 |
-| Danger | `color.danger` | #D93025 |
-| Horizontal padding | `space.3` | 12px |
-| Icon / label gap | `space.1` | 4px |
+| Danger | `color.danger` | #E11919 |
+| Horizontal padding | Owner-local | 10px |
+| Icon / label gap | Owner-local | 2px |
 | Radius | `radius.12` | 12px |
 
 ## 3. Size Variants
@@ -46,9 +46,9 @@ spec_version: v2.0.0-draft
 
 规则：
 
-- 默认 horizontal padding = 12px；
-- 默认 Icon / Label gap = 4px；
-- 有 inline-start / inline-end Icon 时，靠近 Icon 一侧 padding 可收紧到 8px；
+- 默认 horizontal padding = 10px；
+- 默认 Icon / Label gap = 2px；
+- 有 inline-start / inline-end Icon 时，保留 10px 横向内边距；不得擅自收紧到 8px；
 - 所有尺寸共用 `radius.12 (12px)`，不再以 `radius.16` 作为当前 Button 标准；
 - 尺寸变体只改变局部 Geometry，不改变动作意图。
 
@@ -57,17 +57,25 @@ spec_version: v2.0.0-draft
 基础视觉变体：
 
 ```text
-default / outline / secondary / ghost / destructive / link
+default / secondary / destructive / ghost-primary / ghost / icon（以及经业务单独登记的 link）
 ```
 
-- `default`：主要动作，使用 Primary 语义面与反白文字；
+- `default`：主要动作，使用 `#0071E3` 背景与白色文字；Hover `#157FEB`；Pressed `#006AD5`；Disabled 背景 `#569FE9`。
 - `outline`：边框 + 当前 Surface，Hover 使用中性 Hover 面；
-- `secondary`：次要 Surface，Hover 使用中性 Hover 面；
-- `ghost`：透明 Surface，Hover 使用中性 Hover 面；
-- `destructive`：使用 Danger 语义色及低强度 Danger Surface；
+- `secondary`：白色背景、`#DBD9CE` 边框、主要文字；Hover 保持白色背景和边框、文字变为 `#0071E3`；Pressed 使用 15% Primary 背景与 `#157FEB` 边框。
+- `ghost-primary`：透明背景与边框、Primary 文字；Hover 使用 6% Primary 背景，Pressed 使用 15% Primary 背景。\n- `ghost`：透明背景与边框、主要文字；Hover 使用 6% 主要文字背景，Pressed 使用 25% 主要文字背景。
+- `destructive`：默认白色背景 + `#DBD9CE` 边框 + `#E11919` 文字；Hover 保留白色背景但边框变为 `#E11919`；Pressed 使用 10% Danger 背景与 Danger Border。
 - `link`：Primary 文字，Hover 使用 underline。
 
 Hover / selected / expanded 的交互面属于组件交互语义，不通过新增 Foundation Primitive 表达。
+
+### 4.1 GAP Design Kit 实测状态（2026-11-23）
+
+Figma `24:2110 / Button` 的当前标准预览为 32px 高、12px Radius，常规按钮的左右内边距各 10px、内部 Icon / Label 间距 2px，Icon 16px。示例包含两侧 Icon 插槽；是否展示由具体用例确定，不得因示例同时有两个图标而强制生成双图标。
+
+Icon-only 使用 32×32px、12px Radius；Hover 使用主要文字 6% 背景，Pressed 使用主要文字 25% 背景。Figma 展示的“点击”是 Pressed 视觉状态，不自动等同持续 Selected。
+
+本文件声明的其它尺寸（24/28/36px）属兼容规范，尚未在本次 Figma Button 页面验证，应在后续设计校准中复核。
 
 ## 5. States
 
@@ -97,9 +105,9 @@ default / hover / active / focus-visible / disabled / aria-expanded / aria-inval
 - [ ] `xs / sm / default / lg` = 24 / 28 / 32 / 36px；
 - [ ] Icon-only 同步支持对应四档；
 - [ ] Radius = 12px；
-- [ ] Default padding = 12px，Icon/Label gap = 4px；
+- [ ] Default padding = 10px，Icon/Label gap = 2px；
 - [ ] Primary / Focus 使用 `color.primary (#0071E3)`；
-- [ ] Destructive 使用 `color.danger (#D93025)`；
+- [ ] Destructive 使用 `color.danger (#E11919)`；
 - [ ] Neutral Hover 不依赖旧 bg.3 固定色块；
 - [ ] Focus / Invalid 有明确 Ring；
 - [ ] 不存在历史颜色 Token 引用。
