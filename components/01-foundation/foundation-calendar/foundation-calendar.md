@@ -20,8 +20,8 @@ spec_version: v2.0.0-draft
 | Meta / weekday | `font.size.12 / line.height.16` | 12 / 16px |
 | Surface | `color.neutral.bg.1` | #FFFFFF |
 | Text | `color.neutral.fg.4` | #1F1E1A |
-| Muted / outside month | `color.neutral.fg.2` | #6E6C64 |
-| Hover | `color.neutral.bg.3` | #F5F4F1 |
+| Muted / outside month | `color.neutral.fg.2` | #696865 |
+| Hover | `color.neutral.bg.3` | #F5F5F3 |
 | Selected / focus | `color.primary` | #0071E3 |
 | On selected | `color.neutral.bg.1` | #FFFFFF |
 | Cell radius | `radius.12` | 12px |

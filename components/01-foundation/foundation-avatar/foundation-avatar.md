@@ -15,9 +15,9 @@ spec_version: v2.0.0-draft
 
 | 语义 | Foundation Token | Value |
 | --- | --- | --- |
-| Fallback Surface | `color.neutral.bg.3` | #F5F4F1 |
+| Fallback Surface | `color.neutral.bg.3` | #F5F5F3 |
 | Fallback Text | `color.neutral.fg.4` | #1F1E1A |
-| Border | `color.neutral.bg.5` | #DDDBD5 |
+| Border | `color.neutral.bg.5` | #DBD9CE |
 | Font | `font.family.default` | default |
 | Fallback weight | `font.weight.medium` | 500 |
 

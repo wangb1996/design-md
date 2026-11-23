@@ -17,10 +17,10 @@ spec_version: v2.0.0-draft
 | --- | --- | --- |
 | Surface | `color.neutral.bg.1` | #FFFFFF |
 | Text | `color.neutral.fg.4` | #1F1E1A |
-| Description | `color.neutral.fg.2` | #6E6C64 |
-| Border | `color.neutral.bg.5` | #DDDBD5 |
+| Description | `color.neutral.fg.2` | #696865 |
+| Border | `color.neutral.bg.5` | #DBD9CE |
 | Focus | `color.primary` | #0071E3 |
-| Danger action reference | `color.danger` | #D93025 |
+| Danger action reference | `color.danger` | #E11919 |
 | Padding / section gap | `space.4` | 16px |
 | Action gap | `space.2` | 8px |
 | Radius | `radius.20` | 20px |
@@ -81,7 +81,7 @@ border-top     = 1px
 - [ ] Content padding / section gap = 16px；
 - [ ] Footer 默认 row + right aligned + 8px gap；
 - [ ] `size="sm"` 允许两列等分 Actions；
-- [ ] Danger 使用 `color.danger (#D93025)`；
+- [ ] Danger 使用 `color.danger (#E11919)`；
 - [ ] Focus 使用 `color.primary (#0071E3)`；
 - [ ] Confirm / Cancel 有明确可访问名称；
 - [ ] 不存在历史颜色 Token 引用。

@@ -16,7 +16,7 @@ spec_version: v2.0.0-draft
 ButtonGroup 本身仅使用组合间距与边界：
 
 - Group gap：`space.1 (4px)`；
-- Divider/Border：`color.neutral.bg.5 (#DDDBD5)`；
+- Divider/Border：`color.neutral.bg.5 (#DBD9CE)`；
 - Focus：`color.primary (#0071E3)`；
 - Font：`font.family.default`。
 
