@@ -19,10 +19,10 @@ spec_version: v2.0.0-draft
 | Body | `font.size.14 / line.height.20` | 14 / 20px |
 | Surface | `color.neutral.bg.1` | #FFFFFF |
 | Text | `color.neutral.fg.4` | #1F1E1A |
-| Placeholder / muted | `color.neutral.fg.2` | #6E6C64 |
-| Border | `color.neutral.bg.5` | #DDDBD5 |
+| Placeholder / muted | `color.neutral.fg.2` | #696865 |
+| Border | `color.neutral.bg.5` | #DBD9CE |
 | Focus | `color.primary` | #0071E3 |
-| Invalid | `color.danger` | #D93025 |
+| Invalid | `color.danger` | #E11919 |
 | Internal gap | `space.1` | 4px |
 | Radius | `radius.12` | 12px |
 

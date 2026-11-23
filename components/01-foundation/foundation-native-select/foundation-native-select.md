@@ -19,10 +19,10 @@ spec_version: v2.0.0-draft
 | Body | `font.size.14 / line.height.20` | 14 / 20px |
 | Surface | `color.neutral.bg.1` | #FFFFFF |
 | Text | `color.neutral.fg.4` | #1F1E1A |
-| Placeholder / disabled | `color.neutral.fg.2` | #6E6C64 |
-| Border | `color.neutral.bg.5` | #DDDBD5 |
+| Placeholder / disabled | `color.neutral.fg.2` | #696865 |
+| Border | `color.neutral.bg.5` | #DBD9CE |
 | Focus | `color.primary` | #0071E3 |
-| Invalid | `color.danger` | #D93025 |
+| Invalid | `color.danger` | #E11919 |
 | Radius | `radius.12` | 12px |
 
 ## 3. Geometry / Chevron
@@ -49,7 +49,7 @@ Chevron 使用正式 Lucide 资产作为惰性覆盖层；不得使用 Data URI 
 
 - 浏览器原生 option 展开层不由本组件伪造第二套菜单皮肤；
 - Focus 使用 `color.primary (#0071E3)`；
-- Invalid 使用 `color.danger (#D93025)`，并提供可访问错误说明。
+- Invalid 使用 `color.danger (#E11919)`，并提供可访问错误说明。
 
 ## 5. Boundary
 
