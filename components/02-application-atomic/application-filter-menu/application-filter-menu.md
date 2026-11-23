@@ -69,7 +69,7 @@ disabled
 
 ```text
 trigger height = 32px
-trigger horizontal padding = 12px
+trigger horizontal padding = 10px
 label ↔ chevron gap = 4px
 chevron iconId = chevron-down
 chevron box = 16 × 16px
@@ -139,3 +139,8 @@ Figma `2015:480 / 2015:562` 的默认画面中，“单据类型”在无 Feedba
 - [ ] 多选不会每次点击都关闭 Menu；
 - [ ] Escape 返回 Trigger；
 - [ ] 不存在历史 Token 引用。
+
+
+## GAP Design Kit 筛选触发器校准（2026-11-23）
+
+Figma `39:2328 / 筛选-选择` 实测高 32px、水平 Padding 10px、图标间距 2px、Radius 12px、Chevron 16px；默认白底 + `#DBD9CE` Border；Hover 使用 Primary Border；Pressed 使用 `#FAF9F7` 背景与 Primary Border；Active 为 Primary 6% 背景、Primary Border 与文字；已选择但关闭的状态恢复白底与中性 Border，Label 使用 Primary 文字。不能凭蓝色文字推断 Popover 已展开。Figma 仅确认 Trigger 视觉与上述状态；选择结果、提交、键盘和高级筛选依然按既有业务合同。
