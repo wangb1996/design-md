@@ -92,7 +92,7 @@ Filter trigger height       = 32px
 Focus 合同由组件 Owner 持有：
 
 - Input / Select / Textarea 等标准输入选择控件主要通过现有 Border 切换为 `color.primary (#0071E3)` 表达 Focus；
-- SearchField 当前是明确例外：Focus 使用 Primary Border + 白色 Surface + 3px 低强度 Primary Ring；
+- SearchField 当前是明确例外：Focus 使用 Primary Border + 白色 Surface + 2px outside / Primary 15% Ring；
 - Icon-only Action 必须保留自身可见键盘焦点。
 
 ---
@@ -151,11 +151,11 @@ integrationMode   # only when required
 | --- | --- | --- |
 | 基础版 | 应用一级导航 → 应用二级导航 → 内容区域 | 48px + 48px = 96px |
 | 集团版 | 集团信息栏 → 应用一级导航 → 应用二级导航 → 内容区域 | 48px + 48px + 48px = 144px |
-| 平台版 | 左侧 `GlobalSidebar` + 右侧应用一级导航 → 应用二级导航 → 内容区域 | >1180px 侧栏 260px，<=1180px 侧栏 56px；右侧导航 96px |
+| 平台版 | 左侧 `GlobalSidebar` + 右侧应用一级导航 → 应用二级导航 → 内容区域 | >1180px 侧栏 260px，<=1180px 侧栏 76px；右侧导航 96px |
 
 未明确指定外层形态时默认生成基础版 `BASIC_BUSINESS_APP`，不追加 Shell 选择问题；只有用户明确要求集团版或平台版时才切换对应形态。不得根据页面复杂度、模块数量或视觉偏好自动升级外层。
 
-基础版和集团版不显示左侧导航或占位；平台版显示 `GlobalSidebar`，但不显示集团信息栏。应用一级导航在三种形态中均为 48px，Primary Identity 为 `120×32px`（32×32px Application Logo + 14/20px Visible Title）。基础版用户菜单在应用一级导航末尾；集团版应用切换和用户菜单在集团信息栏右侧；平台版用户上下文在 `GlobalSidebar`。
+基础版和集团版不显示左侧导航或占位；平台版显示 `GlobalSidebar`，但不显示集团信息栏。应用一级导航在三种形态中均为 48px，Primary Identity 为 `112×32px`（24×24px Application Logo + 14/20px Visible Title）。基础版用户菜单在应用一级导航末尾；集团版应用切换和用户菜单在集团信息栏右侧；平台版用户上下文在 `GlobalSidebar`。
 
 应用二级导航为 48px，左侧固定 168px 模块导航槽，中间显示按应用配置排序的 `16px Icon + Visible Label` 业务 Tab，并使用 `Tabs variant = line`，右侧固定 32×32px“自定义二级导航”入口。账号、应用切换、搜索等动作不得由生成器自动补入本行。
 
@@ -227,7 +227,7 @@ Row 3 / Feedback (conditional)
 Business View Tabs gap = 16px
 Conditional row gap    = 8px
 Business / Query row   = 32px / 32px
-Applied Feedback row   = 24px
+Applied Feedback row   = 28px
 SearchField radius      = 12px
 Filter / Select radius  = 12px
 Filter Trigger height   = 32px
@@ -236,7 +236,7 @@ Dropdown Chevron        = 16px Lucide chevron-down
 
 Search 默认 Enter 或明确 Search 提交，不采用逐字请求。
 
-Figma `2015:386 / 2015:480 / 2015:562` 分别登记 `Tabs + Query + Feedback = 104px`、`Tabs + Query = 72px` 与 `Query only = 32px`。条件行间距统一为 8px；没有 Tabs / Feedback 时 Row 与 Gap 同时收起。Select-like Trigger 统一使用 16×16px Lucide `chevron-down`，禁止浏览器默认箭头、字符与 CSS 三角形；NativeSelect 使用 `appearance: none` + 惰性 Icon Overlay。Page Mode Dropdown Card 当前为 `136×170px`、4px 内边距、16px 圆角，Item 高 32px；当前项使用 Check + selected 语义。
+Figma `2015:386 / 2015:480 / 2015:562` 分别登记 `Tabs + Query + Feedback = 108px`、`Tabs + Query = 72px` 与 `Query only = 32px`。条件行间距统一为 8px；没有 Tabs / Feedback 时 Row 与 Gap 同时收起。Select-like Trigger 统一使用 16×16px Lucide `chevron-down`，禁止浏览器默认箭头、字符与 CSS 三角形；NativeSelect 使用 `appearance: none` + 惰性 Icon Overlay。Page Mode Dropdown Card 当前为 `136×170px`、4px 内边距、16px 圆角，Item 高 32px；当前项使用 Check + selected 语义。
 
 ---
 
@@ -359,3 +359,8 @@ outputFormat
 - [ ] 仓库不依赖 Derived CSS / HTML / framework mirror 才能完成生成；
 - [ ] 同一事实只有一个 Owner；
 - [ ] 可通过 `GENERATIVE-SPEC.md` 的 Isolation Test。
+
+
+## GAP Design Kit 2026-11-23 设计同步说明
+
+当前生成优先读取 `GENERATIVE-SPEC.md` 与对应 Owner：Input/Select/Search Focus 采用 Primary Border + 2px outside 15% Ring；Switch 为 60×32px；Toolbar 三行 108px、Applied Filters 28px；平台折叠侧栏 76px；一级应用身份区 112×32px、24px Logo；Drawer 的主辅区 Aside 360px 且允许图文摘要叠加主辅分栏。电子发票 read/edit 由独立 ApplicationInvoiceDocument Owner 承载。历史规范的视觉截图仍用于业务流程校准，不覆盖新组件的已证实尺寸。
