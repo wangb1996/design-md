@@ -19,7 +19,7 @@ spec_version: v2.0.0-draft
 | Title | `font.size.16 / line.height.24` | 16 / 24px |
 | Body | `font.size.14 / line.height.20` | 14 / 20px |
 | Title Text | `color.neutral.fg.4` | #1F1E1A |
-| Description / icon | `color.neutral.fg.2` | #6E6C64 |
+| Description / icon | `color.neutral.fg.2` | #696865 |
 | Section gap | `space.2 / space.3` | 8 / 12px |
 
 ## 3. Boundary

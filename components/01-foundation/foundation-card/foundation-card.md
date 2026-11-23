@@ -18,8 +18,8 @@ spec_version: v2.0.0-draft
 | Font | `font.family.default` | default |
 | Surface | `color.neutral.bg.1` | #FFFFFF |
 | Text | `color.neutral.fg.4` | #1F1E1A |
-| Description | `color.neutral.fg.2` | #6E6C64 |
-| Border | `color.neutral.bg.5` | #DDDBD5 |
+| Description | `color.neutral.fg.2` | #696865 |
+| Border | `color.neutral.bg.5` | #DBD9CE |
 | Default density | `space.4` | 16px |
 | Small density | `space.3` | 12px |
 | Radius | `radius.20` | 20px |

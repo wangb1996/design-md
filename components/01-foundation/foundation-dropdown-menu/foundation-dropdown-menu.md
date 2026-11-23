@@ -18,11 +18,11 @@ spec_version: v2.0.0-draft
 | Font / body | `font.family.default / font.size.14 / line.height.20` | default / 14 / 20px |
 | Surface | `color.neutral.bg.1` | #FFFFFF |
 | Text | `color.neutral.fg.4` | #1F1E1A |
-| Secondary / shortcut | `color.neutral.fg.2` | #6E6C64 |
-| Border / divider | `color.neutral.bg.5` | #DDDBD5 |
-| Highlight | `color.neutral.bg.3` | #F5F4F1 |
+| Secondary / shortcut | `color.neutral.fg.2` | #696865 |
+| Border / divider | `color.neutral.bg.5` | #DBD9CE |
+| Highlight | `color.neutral.bg.3` | #F5F5F3 |
 | Focus / selected cue | `color.primary` | #0071E3 |
-| Danger command | `color.danger` | #D93025 |
+| Danger command | `color.danger` | #E11919 |
 | Panel radius | `radius.16` | 16px |
 | Item horizontal padding | `space.3` | 12px |
 
@@ -37,7 +37,7 @@ min / max width     = 136 / 320px
 max height          = 814px（仍需受 viewport collision 约束）
 content padding     = 4px
 content radius      = 16px
-content border      = 1px #DDDBD5
+content border      = 1px #DBD9CE
 trigger side offset = 4px
 item min-height     = 32px
 item padding        = 6px 12px

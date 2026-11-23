@@ -18,9 +18,9 @@ spec_version: v2.0.0-draft
 | Font / body | `font.family.default / font.size.14 / line.height.20` | default / 14 / 20px |
 | Surface | `color.neutral.bg.1` | #FFFFFF |
 | Text | `color.neutral.fg.4` | #1F1E1A |
-| Secondary / shortcut | `color.neutral.fg.2` | #6E6C64 |
-| Border | `color.neutral.bg.5` | #DDDBD5 |
-| Highlight | `color.neutral.bg.3` | #F5F4F1 |
+| Secondary / shortcut | `color.neutral.fg.2` | #696865 |
+| Border | `color.neutral.bg.5` | #DBD9CE |
+| Highlight | `color.neutral.bg.3` | #F5F5F3 |
 | Focus | `color.primary` | #0071E3 |
 | Panel radius | `radius.16` | 16px |
 | Item gap | `space.2` | 8px |
