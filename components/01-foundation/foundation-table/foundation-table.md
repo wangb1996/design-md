@@ -15,7 +15,8 @@ spec_version: v2.0.0-draft
 
 | 语义 | Foundation Token | Value |
 | --- | --- | --- |
-| Font / body | `font.family.default / font.size.14 / line.height.20` | default / 14 / 20px |
+| Header text | `font.size.14 / line.height.20` | 14 / 20px Medium |
+| Body cell text | `font.size.16 / line.height.20` | 16 / 20px Regular |
 | Surface | `color.neutral.bg.1` | #FFFFFF |
 | Header Surface | `color.neutral.bg.2` | #FAF9F7 |
 | Text | `color.neutral.fg.4` | #1F1E1A |
@@ -27,9 +28,9 @@ spec_version: v2.0.0-draft
 
 ## 3. GAP Design Kit 表格原子结构校准（2026-11-23）
 
-Figma `123:5483 / 列表` 当前表头 Cell 高 44px（左右对齐与金额列按对应列组件设定），表体单行 Cell 基准高 56px（选择单元格 48×56px），组合行的多信息预览为 72px，分页行参考高 56px。表头背景 `#FAF9F7`，表体背景 `#FFFFFF`。多级表头另有独立组件变体。
+Figma `123:5483 / 列表` 当前表头 Cell 高 44px、标题 14/20px Medium；普通 / 金额表体 Cell 为 **16/20px Regular**，单行 Cell 高 56px，左右 Padding 16px / 上下 Padding 16px；选择单元格 48×56px；辅助信息单元格为 72px；分页行高 56px。表头背景 `#FAF9F7`，表体背景 `#FFFFFF`。多级表头另有独立组件变体。
 
-56px 与 72px 分别是单行和多信息示例的参考高度，不可因示例组合行包含额外文字而将所有表体行强制设为 72px。业务 RecordList 与可编辑单元格的字段、对齐和溢出仍由其 Owner 决定。
+56px 与 72px 是两种有依据的单元格参考高度；存在可编辑 Input（32px 高）、状态 Badge 或溢出换行时要按真实内容调整，不可因示例组合行包含额外文字而将所有表体行强制设为 72px。业务 RecordList 与可编辑单元格的字段、对齐和溢出仍由其 Owner 决定。
 
 ## 4. Local Geometry / States
 
@@ -42,9 +43,16 @@ Table 的行高、列最小宽度、密度 Variant、sticky header / column 等�
 - Header 与 Data Cell 使用正确表格语义；
 - 横向空间不足时由明确的 Table/List 容器承担受控横向滚动。
 
-## 4. Boundary
+## 5. Boundary
 
 - Foundation Table 不持有业务列、排序、筛选、选择、分页或数据请求；
 - `ApplicationRecordList` / `DataTable` 等上层组件负责完整业务列表合同；
 - 页面不得复制另一套表格基础 Surface / Border / Hover；
 - 禁止使用已删除的 `--ds-color-surface / text / text-secondary / border` 等旧 alias。
+
+
+## 6. GAP Design Kit 表格结构补充
+
+- `123:5624`：普通表头支持左、中、右、金额对齐；`239:1046`：多级表头具有对应四种对齐变体，组合行 `240:1110` 高 88px，仅真实多级列启用。
+- `123:5789`：选择、常规、金额、可编辑、标签、辅助内容、操作七种 Cell；`183:425` 可编辑 Cell 参考高 56px，包含 32px Input；`123:7599` 标签 Cell 复用 Badge Owner；`303:2672` 行内动作参考 16/20px，Default `#0071E3`、Hover `#157FEB`、Pressed `#006AD5`。
+- Table 不强制所有业务页面采用 16px 数据文字。原台账两行主标识的 14/20px + 12/16px 层级属于 ApplicationRecordList 的另一个已登记内容密度；不得用单行 Cell 例子覆盖该业务行。

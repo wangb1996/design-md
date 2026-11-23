@@ -106,7 +106,7 @@ Toolbar、Table、Batch、Pagination 在视觉上属于同一个 List 工作区�
 | Body | `font.size.14 / line.height.20` | 14 / 20px |
 | Meta | `font.size.12 / line.height.16` | 12 / 16px |
 | Surface | `color.neutral.bg.1` | #FFFFFF |
-| Table header | `color.neutral.bg.3` | #F5F5F3 |
+| Table header | `color.neutral.bg.2` | #FAF9F7 |
 | Text | `color.neutral.fg.4` | #1F1E1A |
 | Secondary | `color.neutral.fg.3` | #9A9994 |
 | Label / tertiary | `color.neutral.fg.2` | #696865 |
@@ -137,10 +137,14 @@ height             = 44px
 horizontal padding = 12px
 font               = 14 / 20px regular
 
-Body Cell
-height  = auto; Figma single-line Cell reference = 56px
-padding = 8px
-font    = 14 / 20px
+Body Cell / regular table reference
+height  = auto; single-line Figma Cell = 56px
+padding = 16px horizontal / 16px vertical for 16px single-line cell
+font    = 16 / 20px Regular
+
+Body Cell / ledger compact two-line content
+height  = auto; two-line reference = 57px including divider
+padding = 8px; primary 14/20px + meta 12/16px
 
 Two-line primary row reference
 height  = 57px including divider
@@ -153,7 +157,7 @@ Compact Row Action Column reference
 width = 52px
 ```
 
-**Body Cell 不再固定 68px 行高。** 行高由真实内容决定，默认通过 8px Cell Padding 控制密度；当主标识采用“主值 + 编码”两行结构时，Figma LIST `1979:99` 与 SPLIT `1973:17454` 的桌面参考行为均为 57px。业务不得为了保持旧视觉重新写死 68px，也不得把所有单行记录强制拉高到 57px。
+**Body Cell 不再固定 68px 行高。** 当前完整 Table 单行采用 16/20px + 16px padding 作为 56px 参考；台账紧凑两行主标识则继续使用 14/20px + 12/16px、8px Padding 的已登记密度，不能混用；当主标识采用“主值 + 编码”两行结构时，Figma LIST `1979:99` 与 SPLIT `1973:17454` 的桌面参考行为均为 57px。业务不得为了保持旧视觉重新写死 68px，也不得把所有单行记录强制拉高到 57px。
 
 其它局部几何仍由 RecordList Owner 持有：
 
@@ -172,6 +176,10 @@ fill-height behavior
 
 新组件库 `123:5483 / 列表` 的表头参考高度 44px；选择列的表头/表体宽度均为 48px；普通表体单元格预览为 56px，带辅助内容的组合行预览为 72px；Pagination Row 为 56px。旧 36px 表头、42px 选择列属于旧版规范，本次以 Figma 为准。现有两行记录内容仍可按真实内容自动增高，不应因为示例 72px 就把所有记录固定为该高度。表格组合的 16px 外层圆角是内部表格组件的结构，不取代连续 List Surface 的 20px 圆角。
 
+### 5.2 文字与行类型不得混用
+
+GAP Design Kit `123:5788` 普通表体与 `221:492` 金额表体是 16/20px Regular；`123:5897` 两行辅助内容 Cell 为 72px。旧业务 LIST `1979:99` 仍采用紧凑的双层主标识密度（14/20px + 12/16px），只适用于业务明确要求双行布局时。默认完整 Table 以当前组件库单行样式为准。表头 `123:5630` 是 14/20px Medium，不能误认为 16px。
+
 ## 6. Table Surface / Scroll
 
 - 外层 List Surface：`border: none; box-shadow: none`；它是连续内容背景面，不是 Foundation Card；
@@ -182,6 +190,10 @@ fill-height behavior
 - Sticky Action Column 使用明确分隔/阴影提示，但不新增独立卡片面。
 
 ---
+
+### 6.1 行内操作与分页
+
+Figma `303:2672` 的列表操作使用 16/20px Regular，颜色随 Default/Hover/Pressed 分别为 `#0071E3` / `#157FEB` / `#006AD5`。Figma `143:1724` Footer 总高 56px，内部页码、导航与 Page Size 是 32px；完整 Footer 不应压成单行 32px 无上下 Padding。
 
 ## 7. Cell Rendering
 
@@ -243,7 +255,7 @@ selectionLabel
 ```
 
 - Checkbox 不触发行详情；
-- Selection Column 当前标准宽度 = 42px；
+- Selection Column 当前标准宽度 = 48px；
 - Select All 作用域必须明确；
 - Batch Bar 只在 selection > 0 时显示；
 - Query / Pagination 导致选择对象失效时显式更新；
@@ -270,11 +282,11 @@ page navigation
 - 分页只作用于当前 Result Set；
 - Query 改变通常回到第一页。
 
-标准 Footer 与 Table 保持在同一 List Surface 内，Table 与 Footer 间距 12px，Footer 桌面参考高度 32px：
+标准 Footer 与 Table 保持在同一 List Surface 内，Table 与 Footer 间距 12px，Footer 桌面参考高度 56px（包含垂直 Padding 12px 与内部 32px 控件）：
 
 ```text
 Footer
-├─ Left   显示范围 + 总记录数 / 14px text with 16px line-height
+├─ Left   显示范围 + 总记录数 / 14px text with 20px line-height
 └─ Right  Page Size → Previous → Current Page → Next / 4px gap
 ```
 
@@ -357,12 +369,12 @@ RecordList 本身不拥有 Page Mode 状态。
 
 ## 16. 验收
 
-- [ ] Header = 36px，horizontal padding = 12px；
-- [ ] Body Cell = auto height + 8px padding；
+- [ ] Header = 44px，高 44px / 14/20px Medium；
+- [ ] Body Cell = regular 16/20px + 16px padding（56px 单行参考）或已登记 ledger-compact 8px padding；
 - [ ] 两行 Primary Row 的桌面参考高度为 57px，但单行或多行内容仍按真实内容自适应；
 - [ ] 不存在固定 68px Body Row 标准；
 - [ ] Container = 20px radius + 12px padding/gap；
-- [ ] Selection Column = 42px；
+- [ ] Selection Column = 48px；
 - [ ] Row Detail 与 Row Actions 不冲突；
 - [ ] Selection / Batch 作用域明确；
 - [ ] Pagination 与 Result Set 一致；
