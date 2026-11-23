@@ -40,11 +40,11 @@ GlobalSidebar
 | Body | `font.size.14 / line.height.20` | 14 / 20px |
 | Meta | `font.size.12 / line.height.16` | 12 / 16px |
 | Surface | `color.neutral.bg.1` | #FFFFFF |
-| Hover | `color.neutral.bg.3` | #F5F4F1 |
+| Hover | `color.neutral.bg.3` | #F5F5F3 |
 | Text | `color.neutral.fg.4` | #1F1E1A |
-| Secondary | `color.neutral.fg.3` | #4D4B45 |
-| Muted | `color.neutral.fg.2` | #6E6C64 |
-| Divider | `color.neutral.bg.5` | #DDDBD5 |
+| Secondary | `color.neutral.fg.3` | #9A9994 |
+| Muted | `color.neutral.fg.2` | #696865 |
+| Divider | `color.neutral.bg.5` | #DBD9CE |
 | Active / Focus | `color.primary` | #0071E3 |
 | Group gap | `space.3` | 12px |
 | Item gap | `space.2` | 8px |
@@ -54,7 +54,7 @@ GlobalSidebar
 
 ```text
 expanded width                      = 260px
-collapsed width                     = 56px
+collapsed width                     = 76px
 horizontal inset                    = 12px
 expanded content width              = 235px
 platform header height              = 48px
@@ -65,9 +65,15 @@ common tool / management icon box = 36px
 business application logo box     = 36px
 ```
 
-全局导航栏贯穿应用视口高度并固定在最左侧。有效视口宽度大于 1180px 时展开宽度固定为 260px；宽度不超过 1180px 时折叠为 56px。视口高度不触发折叠；不得在两种宽度之间自行挑选中间值。右侧应用主区必须按当前展开/折叠宽度完整偏移，不能覆盖、挤压或重复绘制全局导航。
+全局导航栏贯穿应用视口高度并固定在最左侧。有效视口宽度大于 1180px 时展开宽度固定为 260px；宽度不超过 1180px 时折叠为 76px。视口高度不触发折叠；不得在两种宽度之间自行挑选中间值。右侧应用主区必须按当前展开/折叠宽度完整偏移，不能覆盖、挤压或重复绘制全局导航。
 
 业务应用列表/卡片切换属于 GlobalSidebar 内部状态，不进入 Foundation Token；导航栏宽度也不是 Page Mode 或页面内容的可选布局。
+
+### 4.1 GAP Design Kit 校准（2026-11-23）
+
+Figma `24:1069 / 导航组合-平台版本`：展开宽 260px、折叠宽 **76px**（左右各 12px Padding，内部图标/项目槽 52px），Header 高 48px；展开的导航项为 236×40px，折叠项为 52×40px，用户区展开 56px、折叠 112px。以上为组件库当前视觉事实。
+
+原规范的 `collapsed width = 56px` 已过时，折叠后是 76px 的 Sidebar 外框，不能把内部 52px 控件误认为 Sidebar 宽度。折叠态的用户区也不应被原有 56px 高的展开态规则裁切。
 
 ## 5. 交互
 
@@ -93,7 +99,7 @@ business application logo box     = 36px
 ## 7. 验收
 
 - [ ] 只在平台版显示，基础版与集团版无侧栏或占位；
-- [ ] 视口宽度 >1180px 时为 260px，<=1180px 时为 56px；
+- [ ] 视口宽度 >1180px 时为 260px，<=1180px 时为 76px；
 - [ ] 展开态依次包含 48px Platform Header、三组已登记导航内容和 56px Current User Bar；
 - [ ] Platform Header 与 Current User Bar 内部动作未省略、复制或重排；
 - [ ] 右侧应用区按侧栏实际宽度偏移且没有重叠。
