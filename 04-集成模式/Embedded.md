@@ -65,10 +65,10 @@ Host Bridge: route / auth / theme / events / error
 | Host / Surface gap | `space.3` | 12px |
 | Compact gap | `space.2` | 8px |
 | Embedded Surface | `color.neutral.bg.1` | #FFFFFF |
-| Canvas / subtle background | `color.neutral.bg.3` | #F5F4F1 |
-| Border | `color.neutral.bg.5` | #DDDBD5 |
+| Canvas / subtle background | `color.neutral.bg.3` | #F5F5F3 |
+| Border | `color.neutral.bg.5` | #DBD9CE |
 | Primary text | `color.neutral.fg.4` | #1F1E1A |
-| Secondary text | `color.neutral.fg.3` | #4D4B45 |
+| Secondary text | `color.neutral.fg.3` | #9A9994 |
 | Surface radius | `radius.12` | 12px |
 | Body | `font.size.14 / line.height.20` | 14 / 20px |
 
