@@ -14,7 +14,7 @@ spec_version: v2.0.0-draft
 ## Foundation Token 映射
 
 - Group gap：`space.1 (4px)`；
-- Divider / Border：`color.neutral.bg.5 (#DDDBD5)`；
+- Divider / Border：`color.neutral.bg.5 (#DBD9CE)`；
 - Selected / Focus：`color.primary (#0071E3)`；
 - Font：`font.family.default`。
 

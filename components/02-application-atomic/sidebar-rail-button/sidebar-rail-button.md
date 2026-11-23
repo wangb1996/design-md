@@ -26,10 +26,10 @@ spec_version: v2.0.0-draft
 | Font | `font.family.default` | PingFang SC / Microsoft YaHei / Arial / sans-serif |
 | Body | `font.size.14 / line.height.20` | 14 / 20px |
 | Surface | `color.neutral.bg.1` | #FFFFFF |
-| Hover | `color.neutral.bg.3` | #F5F4F1 |
+| Hover | `color.neutral.bg.3` | #F5F5F3 |
 | Text | `color.neutral.fg.4` | #1F1E1A |
-| Muted | `color.neutral.fg.2` | #6E6C64 |
-| Border | `color.neutral.bg.5` | #DDDBD5 |
+| Muted | `color.neutral.fg.2` | #696865 |
+| Border | `color.neutral.bg.5` | #DBD9CE |
 | Active / Focus | `color.primary` | #0071E3 |
 | Content gap | `space.2` | 8px |
 | Radius | `radius.16` | 16px |

@@ -19,10 +19,10 @@ spec_version: v2.0.0-draft
 | Body | `font.size.14 / line.height.20` | 14 / 20px |
 | Surface | `color.neutral.bg.1` | #FFFFFF |
 | Text | `color.neutral.fg.4` | #1F1E1A |
-| Placeholder / disabled | `color.neutral.fg.2` | #6E6C64 |
-| Border | `color.neutral.bg.5` | #DDDBD5 |
+| Placeholder / disabled | `color.neutral.fg.2` | #696865 |
+| Border | `color.neutral.bg.5` | #DBD9CE |
 | Focus | `color.primary` | #0071E3 |
-| Invalid | `color.danger` | #D93025 |
+| Invalid | `color.danger` | #E11919 |
 | Radius | `radius.12` | 12px |
 
 ## 3. States
@@ -30,7 +30,7 @@ spec_version: v2.0.0-draft
 `default / hover / focus-visible / disabled / invalid`
 
 - Focus-visible 只将现有 Border 切换为 `color.primary (#0071E3)`，不增加常规外层矩形 outline / box-shadow ring；
-- Invalid 使用 `color.danger (#D93025)`，并提供文本或可访问错误描述；
+- Invalid 使用 `color.danger (#E11919)`，并提供文本或可访问错误描述；
 - 多行区域允许纵向扩展或局部滚动，最小高度 / 最大高度由调用场景或组件 Owner 明确；
 - Resize 能力必须明确允许，不由浏览器默认值决定产品行为。
 

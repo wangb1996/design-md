@@ -17,7 +17,7 @@ spec_version: v2.0.0-draft
 | --- | --- | --- |
 | Tooltip Surface | `color.neutral.fg.4` | #1F1E1A |
 | Tooltip Text | `color.neutral.bg.1` | #FFFFFF |
-| Secondary reference | `color.neutral.fg.2` | #6E6C64 |
+| Secondary reference | `color.neutral.fg.2` | #696865 |
 | Padding | `space.1 / space.2` | 4 / 8px |
 | Radius | `radius.8` | 8px |
 | Font | `font.size.12 / line.height.16` | 12 / 16px |

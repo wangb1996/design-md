@@ -28,11 +28,11 @@ SystemButton 是 Foundation Button 之上的应用动作语义适配器，负责
 | Font | `font.family.default` | PingFang SC / Microsoft YaHei / Arial / sans-serif |
 | Body | `font.size.14 / line.height.20` | 14 / 20px |
 | Text | `color.neutral.fg.4` | #1F1E1A |
-| Muted / disabled | `color.neutral.fg.2` | #6E6C64 |
+| Muted / disabled | `color.neutral.fg.2` | #696865 |
 | Surface | `color.neutral.bg.1` | #FFFFFF |
-| Border | `color.neutral.bg.5` | #DDDBD5 |
+| Border | `color.neutral.bg.5` | #DBD9CE |
 | Primary / Focus | `color.primary` | #0071E3 |
-| Destructive | `color.danger` | #D93025 |
+| Destructive | `color.danger` | #E11919 |
 | Horizontal padding | Foundation Button default | 12px |
 | Icon / label gap | Foundation Button default | 4px |
 | Radius | Foundation Button | 12px |
@@ -67,7 +67,7 @@ text                       = on-primary / white
 ```text
 Foundation Button variant = outline / secondary by context
 text                       = color.neutral.fg.4 (#1F1E1A)
-border                     = color.neutral.bg.5 (#DDDBD5) when outline
+border                     = color.neutral.bg.5 (#DBD9CE) when outline
 hover                      = neutral interaction surface
 ```
 
@@ -81,7 +81,7 @@ hover                      = neutral interaction surface
 
 ### Destructive
 
-映射 Foundation Button `destructive`，使用 `color.danger (#D93025)` 与低强度 Danger Surface。不得在页面内再发明第二套危险按钮样式。
+映射 Foundation Button `destructive`，使用 `color.danger (#E11919)` 与低强度 Danger Surface。不得在页面内再发明第二套危险按钮样式。
 
 ## 6. SystemCreateButton / 新建内容选择
 
@@ -166,7 +166,7 @@ disabled?: boolean
 - [ ] Radius = 12px；
 - [ ] Padding / Gap 继承 Foundation Button；
 - [ ] Primary 使用 `color.primary (#0071E3)`；
-- [ ] Destructive 使用 `color.danger (#D93025)`；
+- [ ] Destructive 使用 `color.danger (#E11919)`；
 - [ ] Neutral Hover 与 Foundation Button 一致；
 - [ ] Focus-visible 与 Foundation Button 一致；
 - [ ] SystemCreateButton 默认态为单个 Primary Button + 向下箭头，展开态为向上箭头 + 右对齐菜单，且不是 split button；

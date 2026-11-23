@@ -16,8 +16,8 @@ spec_version: v2.0.0-draft
 - Body：`font.size.14 (14px) / line.height.20 (20px)`；
 - Surface：`color.neutral.bg.1 (#FFFFFF)`；
 - Text：`color.neutral.fg.4 (#1F1E1A)`；
-- Hover：`color.neutral.bg.3 (#F5F4F1)`；
-- Border：`color.neutral.bg.5 (#DDDBD5)`；
+- Hover：`color.neutral.bg.3 (#F5F5F3)`；
+- Border：`color.neutral.bg.5 (#DBD9CE)`；
 - Pressed / Focus：`color.primary (#0071E3)`；
 - Padding：`space.3 (12px)`；
 - Content gap：`space.1 (4px)`；

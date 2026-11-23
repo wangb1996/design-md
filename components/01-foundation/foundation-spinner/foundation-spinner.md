@@ -16,8 +16,8 @@ spec_version: v2.0.0-draft
 | 语义 | Foundation Token | Value |
 | --- | --- | --- |
 | Primary indicator | `color.primary` | #0071E3 |
-| Neutral indicator | `color.neutral.fg.2` | #6E6C64 |
-| Label text | `color.neutral.fg.3` | #4D4B45 |
+| Neutral indicator | `color.neutral.fg.2` | #696865 |
+| Label text | `color.neutral.fg.3` | #9A9994 |
 | Label gap | `space.2` | 8px |
 
 ## 3. Local Geometry / Motion
