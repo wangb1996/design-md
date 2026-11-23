@@ -56,7 +56,7 @@ DataTable / CardList / KanbanBoard / Calendar / Chart / Timeline 是数据展示
 
 - Figma `1998:164` 的 Ledger / CARD 使用一张白色、20px Radius、12px Padding 的连续 Card Surface；可选 Business View、QueryToolbar、Card Grid 与分页不得拆成多张外层卡片；
 - Card Grid 标准 gap 12px；2186px 校准画板中的 2138px Grid 使用 5 个 418px 等宽列。418px 是桌面参考宽度，运行时使用 `repeat(auto-fit, minmax(min(100%, 418px), 1fr))`，空间不足时减少列数；
-- Record Card 使用白色背景、1px `#DDDBD5` Border、12px Radius、12px Padding，桌面参考高度 195px、最小高度 180px；不得套用外层内容背景 Surface 的 20px Radius；
+- Record Card 使用白色背景、1px `#DBD9CE` Border、12px Radius、12px Padding，桌面参考高度 195px、最小高度 180px；不得套用外层内容背景 Surface 的 20px Radius；
 - 卡片内部纵向 gap 8px，固定顺序为 Title + Status → Primary Identifier → Secondary Meta → Divider Footer Values → Record Actions；缺失分区不留空位；
 - Title 使用 16/20px Medium，Meta 使用 12/16px，Footer Primary Value 使用 14/20px Medium，Record Actions 使用 32px 控件并右对齐；Status Badge 高 20px、水平 Padding 8px、16px Radius，颜色按真实状态语义映射；
 - Card 整体仅在真实存在“打开对象”语义时可点击，内部 Button / More / Checkbox 不触发整卡打开；
@@ -105,11 +105,11 @@ ApplicationDataDisplay 以本文件的文字合同定义各 Presentation 的共�
 | 语义 | Foundation Token | Value |
 | --- | --- | --- |
 | Surface | `color.neutral.bg.1` | #FFFFFF |
-| Subtle state area | `color.neutral.bg.3` | #F5F4F1 |
-| Border Token（仅限 Table Divider / Record Card / Lane Header） | `color.neutral.bg.5` | #DDDBD5 |
+| Subtle state area | `color.neutral.bg.3` | #F5F5F3 |
+| Border Token（仅限 Table Divider / Record Card / Lane Header） | `color.neutral.bg.5` | #DBD9CE |
 | Primary text | `color.neutral.fg.4` | #1F1E1A |
-| Secondary text | `color.neutral.fg.3` | #4D4B45 |
-| Muted | `color.neutral.fg.2` | #6E6C64 |
+| Secondary text | `color.neutral.fg.3` | #9A9994 |
+| Muted | `color.neutral.fg.2` | #696865 |
 | Accent / Focus | `color.primary` | #0071E3 |
 | Standard internal gap | `space.3` | 12px |
 | Compact gap | `space.2` | 8px |

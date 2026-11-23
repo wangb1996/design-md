@@ -74,9 +74,9 @@ ChartMetricCard
 | Metric value | `font.size.24 / line.height.32` | 24 / 32px |
 | Label / Detail | `font.size.12 / line.height.16` | 12 / 16px |
 | Primary text | `color.neutral.fg.4` | #1F1E1A |
-| Muted | `color.neutral.fg.2` | #6E6C64 |
+| Muted | `color.neutral.fg.2` | #696865 |
 | Card Surface | `color.neutral.bg.1` | #FFFFFF |
-| Border | `color.neutral.bg.5` | #DDDBD5 |
+| Border | `color.neutral.bg.5` | #DBD9CE |
 | Chart / Icon accent | `color.primary` | #0071E3 |
 | Trigger gap | `space.3` | 12px |
 | Chart content gap | `space.4` | 16px |

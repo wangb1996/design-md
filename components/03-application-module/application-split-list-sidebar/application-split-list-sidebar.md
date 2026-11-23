@@ -87,13 +87,13 @@ directorySettings?: optional action
 | Title | `font.size.20 / line.height.28` | 20 / 28px Semibold |
 | Body | `font.size.14 / line.height.20` | 14 / 20px |
 | Meta | `font.size.12 / line.height.16` | 12 / 16px |
-| Sidebar background | `color.neutral.bg.3` | #F5F4F1 |
+| Sidebar background | `color.neutral.bg.3` | #F5F5F3 |
 | Item surface | `color.neutral.bg.1` | #FFFFFF |
-| Hover | `color.neutral.bg.3` | #F5F4F1 |
+| Hover | `color.neutral.bg.3` | #F5F5F3 |
 | Text | `color.neutral.fg.4` | #1F1E1A |
-| Secondary | `color.neutral.fg.3` | #4D4B45 |
-| Muted | `color.neutral.fg.2` | #6E6C64 |
-| Border / Divider | `color.neutral.bg.5` | #DDDBD5 |
+| Secondary | `color.neutral.fg.3` | #9A9994 |
+| Muted | `color.neutral.fg.2` | #696865 |
+| Border / Divider | `color.neutral.bg.5` | #DBD9CE |
 | Active / Focus | `color.primary` | #0071E3 |
 | Item gap | `space.2` | 8px |
 | Section gap | `space.3` | 12px |

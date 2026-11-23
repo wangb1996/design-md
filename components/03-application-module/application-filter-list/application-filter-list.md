@@ -124,7 +124,7 @@ row actions (optional)
 | 语义 | Foundation Token | Value |
 | --- | --- | --- |
 | Surface | `color.neutral.bg.1` | #FFFFFF |
-| Border | `color.neutral.bg.5` | #DDDBD5 |
+| Border | `color.neutral.bg.5` | #DBD9CE |
 | Text | `color.neutral.fg.4` | #1F1E1A |
 | Standard section gap | `space.3` | 12px |
 | Compact gap | `space.2` | 8px |
