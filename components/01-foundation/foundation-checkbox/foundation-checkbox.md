@@ -16,11 +16,11 @@ spec_version: v2.0.0-draft
 | 语义 | Foundation Token | Value |
 | --- | --- | --- |
 | Surface | `color.neutral.bg.1` | #FFFFFF |
-| Border | `color.neutral.bg.5` | #DDDBD5 |
+| Border | `color.neutral.bg.5` | #DBD9CE |
 | Checked / focus | `color.primary` | #0071E3 |
 | On checked | `color.neutral.bg.1` | #FFFFFF |
-| Disabled | `color.neutral.fg.2` | #6E6C64 |
-| Invalid | `color.danger` | #D93025 |
+| Disabled | `color.neutral.fg.2` | #696865 |
+| Invalid | `color.danger` | #E11919 |
 | Checkbox radius | `radius.4` | 4px |
 | Label gap | `space.2` | 8px |
 
@@ -34,12 +34,16 @@ control size = 16 × 16px
 
 ## 4. States / A11y
 
-`unchecked / checked / indeterminate / focus-visible / disabled / invalid`
+`unchecked / hover / checked / indeterminate / disabled-unchecked / disabled-checked / disabled-indeterminate / focus-visible / invalid`
 
 - checked 与 indeterminate 使用 `color.primary (#0071E3)` 控制面；
 - focus-visible 使用 `color.primary`；
 - 状态必须通过原生/ARIA checked 语义表达，不能只依赖颜色；
-- Invalid 使用 `color.danger (#D93025)`，并配合错误说明。
+- Invalid 使用 `color.danger (#E11919)`，并配合错误说明。
+
+### 4.1 Figma 基础图标变体（2026-11-23）
+
+Figma `123:3867 / icon-多选` 共七个视觉变体：默认、移入、选中、部分选中、禁用、选中禁用、部分选中禁用；控制图形基准 16×16px。状态为三态 Checkbox + Disabled 的笛卡尔覆盖，业务的 `indeterminate` 不代表第三个业务值。焦点、错误态仍由基础合同提供可访问指示，而不是臆测 Figma 已为它们绘制独立变体。
 
 ## 5. Boundary
 

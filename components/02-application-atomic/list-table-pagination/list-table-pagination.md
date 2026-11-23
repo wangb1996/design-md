@@ -28,9 +28,11 @@ ListTablePagination
 ├─ Total Summary
 └─ Controls
    ├─ Page Size Control (optional)
+   ├─ First (optional)
    ├─ Previous
-   ├─ Page Item*
-   └─ Next
+   ├─ Page Item* / Ellipsis
+   ├─ Next
+   └─ Last (optional)
 ```
 
 Summary 默认表达：
@@ -51,11 +53,11 @@ Page Size 默认表达：
 | --- | --- | --- |
 | Font | `font.family.default` | PingFang SC / Microsoft YaHei / Arial / sans-serif |
 | Pagination text | `font.size.14 / line.height.20` | 14 / 20px |
-| Summary / secondary | `color.neutral.fg.3` | #4D4B45 |
+| Summary / secondary | `color.neutral.fg.3` | #9A9994 |
 | Control text | `color.neutral.fg.4` | #1F1E1A |
 | Surface | `color.neutral.bg.1` | #FFFFFF |
-| Hover | `color.neutral.bg.3` | #F5F4F1 |
-| Border | `color.neutral.bg.5` | #DDDBD5 |
+| Hover | `color.neutral.bg.3` | #F5F5F3 |
+| Border | `color.neutral.bg.5` | #DBD9CE |
 | Current / Focus | `color.primary` | #0071E3 |
 | Outer gap | `space.3` | 12px |
 | Control gap | `space.1` | 4px |
@@ -70,8 +72,8 @@ Page Size 默认表达：
 page / nav control width  = 32px
 page / nav control height = 32px
 control radius            = 12px
-previous / next icon      = 14px
-page-size chevron         = 12px
+previous / next icon      = 16px
+page-size chevron         = 16px
 page-size control width   = auto
 page-size option min-h    = 32px
 page-size option padding  = 6px 10px
@@ -84,11 +86,15 @@ page-size check           = 16px
 
 Current Page：
 
-- Border 与文字使用 `color.primary (#0071E3)`；
-- 字重使用 `font.weight.bold (700)`；
+- Border / Text 使用 `color.primary (#0071E3)`，背景使用 6% Primary；未选页码为白色背景和中性边框；
+- 数字使用 14/20px Medium（Figma `142:1544`）且具有 Primary Border/Surface，不能只通过字重区分 Current；
 - 必须暴露 `aria-current="page"` 或等价当前页语义；
 - 不只靠颜色表达当前页；
 - Current Page 不重复触发无意义的同页切换。
+
+### 6.1 GAP Design Kit Footer / Navigation（2026-11-23）
+
+Figma `143:1724 / 分页行` 高 56px，Padding Top/Right/Bottom/Left 均为 12px；内部 Page Size Select、数字、上一/下一、首末页控件高 32px，控件间 Gap 4px，方向图标为 16px。当前页选中态与 Pressed 态视觉使用 Primary 6% 填充 + Primary Border，但必须由真实页码状态决定 `aria-current`，鼠标按下不可直接改成永久选中。左侧 Summary 和右侧 Page Size/导航处于同一 Footer，不得当作两张卡片。Figma 还展示跳转页输入，但该能力仅在业务支持输入校验与页码跳转时显示；否则省略，不造假行为。
 
 ## 7. Page Size Control
 
@@ -135,8 +141,8 @@ Next
 - [ ] Summary / Controls = 14 / 20px；
 - [ ] Page / Navigation Control = 32×32px；
 - [ ] Control Radius = 12px；
-- [ ] Controls gap = 4px；
-- [ ] Current = primary border/text + bold + `aria-current`；
+- [ ] Footer 高 56px / Padding 12px，Controls gap 4px；
+- [ ] Current = Primary Border/Text/6% Surface + `aria-current`；
 - [ ] Page Size Option = min-height 32px，6×10px padding；
 - [ ] Previous / Next disabled 边界正确；
 - [ ] 200% zoom 下仍可访问。

@@ -26,15 +26,15 @@ spec_version: v2.0.0-draft
 | 语义 | Foundation Token | Value |
 | --- | --- | --- |
 | Surface | `color.neutral.bg.1` | #FFFFFF |
-| Subtle / hover | `color.neutral.bg.3` | #F5F4F1 |
-| Border | `color.neutral.bg.5` | #DDDBD5 |
+| Subtle / hover | `color.neutral.bg.3` | #F5F5F3 |
+| Border | `color.neutral.bg.5` | #DBD9CE |
 | Text / glyph | `color.neutral.fg.4` | #1F1E1A |
-| Muted | `color.neutral.fg.2` | #6E6C64 |
+| Muted | `color.neutral.fg.2` | #696865 |
 | Checked / Focus | `color.primary` | #0071E3 |
 | Radius | `radius.4` | 4px |
 | Adjacent gap | `space.2` | 8px |
 
-Checkbox 的最终 control size 属于组件局部几何；当前规范未在 Foundation Token 中建立 Checkbox 专用尺寸。
+Checkbox 复用 Foundation Checkbox 的 16×16px Control Size；Selection Column 的整体宽度由 ApplicationRecordList Owner 持有（当前 48px），不得把 16px Icon 误当成 Selection Column。
 
 ## 4. 交互合同
 
@@ -50,10 +50,14 @@ Checkbox 的最终 control size 属于组件局部几何；当前规范未在 Fo
 
 禁止使用 `--application-* / --ui-*` 作为 Normative Token。
 
+### 5.1 Figma 校准覆盖
+
+`123:3867` 的默认/移入/选中/半选/禁用/选中禁用/部分选中禁用七态可复用；列表行点击/选框点击的事件隔离由 RecordList 持有。Figma 展示图标不能覆盖业务的全选作用域、跨页选择与权限判断。
+
 ## 6. 验收
 
 - [ ] Radius 使用 `radius.4 (4px)`；
 - [ ] Checked / Focus 使用 `color.primary (#0071E3)`；
-- [ ] Border 使用 `color.neutral.bg.5 (#DDDBD5)`；
+- [ ] Border 使用 `color.neutral.bg.5 (#DBD9CE)`；
 - [ ] Checkbox 操作不触发行详情；
 - [ ] 不依赖外部源码或历史 Token alias。
