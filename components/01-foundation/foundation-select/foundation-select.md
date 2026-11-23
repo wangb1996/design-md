@@ -19,7 +19,8 @@ spec_version: v2.0.0-draft
 | Body | `font.size.14 / line.height.20` | 14 / 20px |
 | Panel Surface | `color.neutral.bg.1` | #FFFFFF |
 | Text | `color.neutral.fg.4` | #1F1E1A |
-| Placeholder / disabled | `color.neutral.fg.2` | #696865 |
+| Placeholder | Figma Owner-local | #B9B8B6 |
+| Disabled text | `color.neutral.fg.2` | #696865 |
 | Border | `color.neutral.bg.5` | #DBD9CE |
 | Focus / checked cue | `color.primary` | #0071E3 |
 | Invalid | `color.danger` | #E11919 |
@@ -57,31 +58,28 @@ Chevron 必须复用正式 Lucide `chevron-down`。禁止使用浏览器默认�
 
 ```text
 panel radius     = 16px
-panel padding    = 2px
+panel padding    = 4px
 item gap         = 2px
 base item radius = 12px
-item padding     = 4px 32px 4px 6px
-check indicator  = 16px, right 8px
+item padding     = 6px 10px
+check / cascade indicator = 16px, inline-end (or checkbox slot)
 ```
 
-基础 Primitive 的 highlighted / checked 状态不强制绘制整块矩形选中底色：
+Figma `89:3720 / 选项卡-原子`：Item 高 32px、圆角 12px、左右 Padding 10px、上下 Padding 6px、Gap 4px。Default 透明背景；Hover 为 `#1F1E1A` 6% 背景；Selected 为 `#0071E3` 6% 背景 + Primary 文字和 16px Check / Checkbox / Cascade Indicator。单选、多选与级联 yes/no 具有独立变体，不能把级联箭头当成单选对勾。
 
-- highlighted 通过文字强调、焦点状态或上层语义组合表达；
-- checked 默认保持透明背景，并显示 Check Indicator；
-- 组件中心的 FilterMenu 示例可以由上层 Overlay Owner 增加中性 Hover 面，但不能反向改变基础 Select 合同。
-
+Figma `89:3754 / 选项卡常规` 的四种菜单组合使用 16px 圆角、4px Popup Padding、2px Item Gap；140px 为示例宽度而非统一强制宽度。Selected 必须有 ARIA/checked 语义。
 ### 4.1 GAP Design Kit Trigger 校准（2026-11-23）
 
 Figma `39:2309 / 表单选择` 中当前 320×32px Trigger 的左右 Padding 均为 10px、图文 Gap 4px，Radius 12px，Chevron 16px；Default 白色 + `#DBD9CE` Border；Hover / Active 使用 Primary Border；Pressed 使用 `#FAF9F7` 背景与 Primary Border；Disabled 使用 `#FAF9F7` 背景及 Neutral Border；Invalid 使用 `#E11919` Border 和可访问的错误文案。已选择为默认白色背景与 `#1F1E1A` 文本。
 
-该 Figma 控件的 Active / Open 视觉不自动改变已登记的 Option Panel 交互逻辑，Panel 仍遵循本 Owner 对选中、键盘和 Overlay 的合同。
+Active / Open 与真正已选值分别受控；Focus Ring、选项键盘导航、Popover 与选择结果仍按各自语义独立管理。
 
 ## 5. States
 
 `default / hover / open / focus-visible / disabled / invalid / highlighted-option / selected-option`
 
 - Trigger 与展开 Panel 使用不同圆角层级；
-- Focus-visible 将现有 Trigger Border 切换为 `color.primary (#0071E3)`；
+- Focus-visible 为 1px Primary Border + 2px outside `#0071E3` at 15% Ring（Figma `89:3600`），不改变控件布局；
 - Selected Option 通过 Check Indicator + selected/checked state 表达，不只依赖颜色；
 - Disabled 降低可见强度并阻止交互；
 - Invalid 使用 `color.danger (#E11919)` 并提供文本或可访问错误描述。
@@ -109,9 +107,9 @@ Figma `39:2309 / 表单选择` 中当前 320×32px Trigger 的左右 Padding 均
 - [ ] Default Trigger = 32px，Small Trigger = 28px；
 - [ ] Trigger Radius = 12px，Panel Radius = 16px；
 - [ ] Chevron 使用 16×16px Lucide `chevron-down`，无浏览器原生箭头或 CSS 三角形；
-- [ ] Panel Padding / Item Gap = 2px；
-- [ ] Focus-visible 只切换基础 Border；
+- [ ] Panel Padding = 4px / Item Gap = 2px；
+- [ ] Focus-visible 使用 1px Primary Border + 2px outside Primary 15% Ring；
 - [ ] Selected 通过 Check / selected state 表达；
-- [ ] Base Primitive 不依赖矩形 selected fill；
+- [ ] Selected Option = 6% Primary Surface + Check/Checkbox/Cascade Indicator；
 - [ ] Escape 后焦点恢复；
 - [ ] 不依赖外部实现。
