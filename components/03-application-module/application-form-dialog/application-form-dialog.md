@@ -33,11 +33,11 @@ ApplicationFormDialog 默认使用“Title only” Header。只有业务需求�
 | Body | `font.size.14 / line.height.20` | 14 / 20px |
 | Meta / Help | `font.size.12 / line.height.16` | 12 / 16px |
 | Surface | `color.neutral.bg.1` | #FFFFFF |
-| Subtle section | `color.neutral.bg.3` | #F5F4F1 |
+| Subtle section | `color.neutral.bg.3` | #F5F5F3 |
 | Text | `color.neutral.fg.4` | #1F1E1A |
-| Secondary | `color.neutral.fg.3` | #4D4B45 |
-| Muted | `color.neutral.fg.2` | #6E6C64 |
-| Border / Divider | `color.neutral.bg.5` | #DDDBD5 |
+| Secondary | `color.neutral.fg.3` | #9A9994 |
+| Muted | `color.neutral.fg.2` | #696865 |
+| Border / Divider | `color.neutral.bg.5` | #DBD9CE |
 | Primary / Focus | `color.primary` | #0071E3 |
 | Content padding | `space.4` | 16px |
 | Field gap | `space.3` | 12px |
@@ -126,6 +126,6 @@ Field 负责 Label / Control / Description / Error Message 关系；各 Control 
 - [ ] 新建 Dialog 在可用视口允许时为 680–1280px 宽、540px–80vh 高；
 - [ ] Dialog Shell 水平、垂直完全居中，没有固定 Top Offset；
 - [ ] Header 默认只有 Title 与必要 Close；辅助信息仅在业务明确要求时出现；
-- [ ] 每个必填字段名称后都有 `color.danger (#D93025)` Required Indicator，并有等价 required 语义；
+- [ ] 每个必填字段名称后都有 `color.danger (#E11919)` Required Indicator，并有等价 required 语义；
 - [ ] Input / Select / Combobox / Textarea 等复用对应 Owner，未创建私有替代样式或交互；
 - [ ] 小视口与 200% zoom 下通过重排、限宽高和 Body 滚动保持完整可访问。
