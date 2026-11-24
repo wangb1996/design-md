@@ -61,3 +61,8 @@ Table 的行高、列最小宽度、密度 Variant、sticky header / column 等�
 ### GAP 2026-11-24 表格组合新增边界
 
 Figma 列表页已新增 `375:2137 / 表格组合`，含 `123:7771 / 默认` 与 `375:2138 / 多选`，通过 `Slot#375:0` 复用 Header/Body/Pagination。**Foundation Table 仍只拥有表头/行/单元格的基础语义与视觉**；完整多选 48px Bar、Body Slot 及分页的编排由 `ApplicationRecordList` 负责，不得因为出现复合组件而在 Foundation Table 中重复写数据、分页或多选状态。
+
+
+### GAP 2026-11-24 事项分级表体行的 Foundation 边界
+
+Figma 新增 `375:2350 / 表体行`（默认、紧急、中等、一般四个 Variant），其 `Slot2#375:1` 为真实业务单元格插槽，参考行高 72px、选择单元格宽 48px。该组件是 `ApplicationRecordList` 拥有业务 `matterLevel` 的**行组合**，不扩充 Foundation Table 的通用 `hover/selected/error` 枚举。Root 行没有 Solid Fill：分级颜色实际绑定在每个 Cell（包括选择单元格）的 Fill 上；仅给父 `tr` 上色会被不透明白色 `td` 遮挡。Hover/Focus/Selection 的状态语义与分级颜色是独立状态轴，不应相互覆盖或推测新的分级 Hover 色。精确 Light/Dark 值只读取 Theme Owner。
