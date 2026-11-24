@@ -7,13 +7,13 @@ spec_version: v2.0.0-draft
 
 # 页面上下文区 / ApplicationPageHeader
 
-> Canvas Context Area 与 Data Update 栏目的唯一组件 Owner。通用数据更新状态以 Figma `1996:103`（有操作）、`1996:126`（无操作）、`1996:148`（刷新 Hover）为视觉校准来源；台账完整页面继续参考 LIST `1979:2` / Header `1979:4` 与 SPLIT `1973:17259` / Header `1973:17267`。本 MD 是生成时唯一文字合同，不依赖项目代码或 Figma 在线可用性。
+> Canvas Context Area、Data Update Trigger 和页面级操作 Slot 的唯一组件 Owner。**最新视觉事实以 GAP Design Kit `24:1521 / 数据更新操作`（6 个状态/布局组合）和 `300:2325 / 数据更新`（3 个交互状态）为准**；旧 Figma `1996:103 / 1996:126 / 1996:148` 及台账页面仅作历史场景参考，不能覆盖最新文字颜色、Layout 和背景。无需在生成时在线访问 Figma。
 
 ## 1. 职责与作用域
 
-承担页面标题、数据更新时间、刷新及状态、页面级主操作和次要操作。Data Update 是 Context Area 左侧 Leading 的固定组成，不是右侧 Page Actions，也不是独立 Card / Region。对于台账（`variant='ledger'`）必须呈现**页面标题 + 分隔符 + 更新时间/刷新入口**；页面动作只在真实存在且获授权时出现在右侧。
+承担页面标题、数据更新时间、刷新及状态、页面级主操作和次要操作。Data Update 是 Context Area 左侧 Leading 的固定组成，不是右侧 Page Actions，也不是独立 Card / Region。对于台账（`variant='ledger'`）默认选用 **`contextLayout='inline'` 的 Title + 1×12 Divider + Data Update**；业务明确选择上下布局时改用 **`contextLayout='stacked'` 的 4×36 渐变边条 + Title/Update 双行**。页面动作只在真实存在且获授权时出现在右侧。
 
-在默认 `BASIC_BUSINESS_APP` 中，数据型 Page Type 默认以本组件作为 Context Area。生成器只替换 Page Title、真实更新时间、刷新能力与获授权 Page Actions；不得改变 `Title → Divider → Data Update Trigger` 的 Leading 顺序、右侧 Actions 归属、52px 桌面节奏或状态样式。只有 Page Type Owner 明确登记为非数据页面或无 Context Area 时才可省略。
+在默认 `BASIC_BUSINESS_APP` 中，数据型 Page Type 默认以本组件作为 Context Area。生成器只替换 Page Title、真实更新时间、刷新能力与获授权 Page Actions；不得改变已选 `contextLayout` 的结构、右侧 Actions 归属、52px 桌面节奏或状态样式。只有 Page Type Owner 明确登记为非数据页面或无 Context Area 时才可省略。
 
 明确不承担 Business View Tabs、Search、Filters、Sort、Batch Actions、Record Actions、Presentation Settings 及 Page Mode Switch。根 Page Mode Switch 在普通 LIST/CARD/BOARD/CALENDAR 的 Data Control 右侧，在 SPLIT 左侧 Locator Search-Control Row 右侧；SPLIT 右侧 Data Presentation Switch 独立留在右侧。任何旧文档把 Page Mode Switch 固定在 Context Area 的描述都视作已废弃。
 
@@ -21,21 +21,33 @@ spec_version: v2.0.0-draft
 
 | variant | 内容 | 动作 |
 | --- | --- | --- |
-| `default` | 页面标题 + 12×12px Divider + Data Update Trigger | 有权限时支持主操作和 More；无动作时整组收起 |
-| `compact` / 缩略 | 与标准 Data Update Leading 相同；按窄空间安全换行 | 可选页面动作；不为缺失动作留空位 |
-| `ledger` / 台账 | **页面标题 + 12×12px Divider + Data Update Trigger** 横向同行 | 右侧主按钮与已登记的次操作；溢出时才收纳到 More |
+| `default` | 默认 `inline`：Title + 1×12px Divider + Data Update Trigger；明确选用 `stacked` 时使用双行与左侧渐变饰条 | 有权限时支持真实操作 Slot；无动作时整组收起 |
+| `compact` / 缩略 | 默认采用 `inline` 的视觉 Owner，响应式按内容宽度安全重排 | 可选页面动作；不为缺失动作留空位 |
+| `ledger` / 台账 | 默认 `inline`：Title + 1×12px Divider + Data Update；指定 `stacked` 时使用 Title/Time 双行 + 4×36px 饰条 | 操作由真实 `页面操作` Slot 组合，未授权项不出现 |
 
 数据更新画板示例为：标题「页面名称」、更新时间「2026-07-28 10:00」、动作「主要操作 / 次要操作」；完整台账画板另示例「新增资产 / 导出」。这些都是演示数据，不是固定业务词条；生成器必须替换成当前业务对象、真实更新时间和真实动作。
 
-### Data Update 状态
+### Figma 组件状态与布局（2026-11-24 最新校准）
 
-| Figma node | 状态 | 结构要求 |
-| --- | --- | --- |
-| `1996:103` | `with-actions` / 有操作 | 左侧 Title + Data Update；右侧渲染已登记的 Primary 与 Secondary Actions |
-| `1996:126` | `without-actions` / 无操作 | 左侧结构不变；右侧 Actions 容器整体不渲染，不留宽度、占位或空按钮 |
-| `1996:148` | `refresh-hover` | 整个 Data Update Trigger 使用 `#EAE9E5` Hover 背景；尺寸、文字、图标与顺序不变 |
+`24:1521 / 数据更新操作` 只有**3 种内容类型 × 2 种明确布局 = 6 个真实变体**，不是新的 Page Type 或 Page Mode。二级页面类额外带返回 Ghost Button；有操作类包含真实 `页面操作#207:11` SLOT；无操作类不创建该 SLOT。此处的二级页面示例仍有真实页面操作，不能将“二级页面”误认为“无操作”。
 
-`with-actions / without-actions` 是内容条件状态，不是两套 Header Variant；两者都保持同一 52px 高度、背景、Leading 结构和底部分割线。
+| `类型` | `布局=左右` ID | `布局=上下` ID | 独有结构 |
+| --- | --- | --- | --- |
+| `数据更新-二级页面` | `24:1517` | `281:222` | 左侧 68×32px Ghost 返回按钮，后接 Title/Update；有权限时可装配 Page Actions |
+| `数据更新-有操作` | `24:1520` | `281:233` | 右侧真实 `页面操作#207:11` SLOT，示例 2 个 Foundation Button |
+| `数据更新-无操作` | `24:1519` | `281:242` | **没有页面操作 Slot**，剩余 Leading 自行占用宽度 |
+
+`布局=左右`：Title `16/32px` → 8px Gap → **1×12px** 中性 Divider → 8px Gap → `122×16px` Data Update 内容；`布局=上下`：左侧 **4×36px** 不透明蓝色纵向渐变饰条（0% `#005BB7` → 100% `#56AAFF`，Figma transform `[[0,1,0],[-1,0,1]]`）；右侧 Title `16/20px` 与更新时间 `12/16px` 上下排列，之间无 Gap 和 1×12 Divider。二级页面的 Ghost 返回操作与此内容并列，**不改变数据更新文本顺序**。
+
+`300:2325 / 数据更新` 是独立状态组件，并非整个 32px 点击框：
+
+| 状态 | Figma ID | 时间与刷新 Icon 同色 | 实际背景/Stroke/Effect |
+| --- | --- | --- | --- |
+| Default | `300:2324` | `#696865` | 均无（透明） |
+| Hover | `300:2326` | `#157FEB` | 均无（透明） |
+| Pressed | `300:2333` | `#006AD5` | 均无（透明） |
+
+三态实际由 Figma `MOUSE_ENTER → MOUSE_DOWN → MOUSE_UP` 与 `MOUSE_LEAVE` 做视觉转场；**这些 Prototype 线不提供真实数据刷新 API**，`onRefresh`、Loading/Success/Error 仍需业务方实现。历史 `#EAE9E5` Hover 填充已经过期，**不能再给 Date Update 增加一个灰色 Hover Background**。
 
 ### 台账 anatomy
 
@@ -53,11 +65,11 @@ ApplicationPageHeader [variant=ledger]
 Bottom Divider
 ```
 
-Header Leading 必须横向排列为“标题 → 12×12px 分隔符 → 更新时间文字 → 刷新图标”。时间与刷新图标共同组成一个 32px 高 Trigger；不能拆成标题行和更新时间行，不能只让图标可点击，也不能把 Data Update 移到右侧 Actions。右侧只渲染存在并获授权的页面动作；Primary、Secondary 与 More 均属于同一 32px 动作行。没有动作时整个 Actions 容器收起，Leading 位置与宽度不因此改变。
+默认 `inline` Leading 排列为“标题 → 1×12px 分隔线 → 更新时间文字 → 刷新图标”；显式 `stacked` 则使用“4×36px 渐变饰条 → (标题 ↑ 更新时间/刷新)”的垂直内容组合，**不能把上下变体错误还原为横向加 Divider**。Data Update 在 Figma 的视觉内容仅 `122×16px`，业务交互可用透明的至少 32px 高 Click Target 包裹，但不能给它强加固定背景、Padding 或边框；不能只让刷新图标可点击，也不能把 Data Update 移到右侧 Actions。右侧只渲染存在并获授权的页面动作；Primary、Secondary 与 More 均属于同一 32px 动作行。没有动作时整个 Actions 容器收起，Leading 位置与宽度不因此改变。
 
 ## 3. API / 业务数据合同
 
-`title?`, `headerLead?`, `updatedAt`, `updatedAtMeta?`, `showUpdate?`, `showUpdateLabel?`, `variant?: 'default'|'compact'|'ledger'`, `refreshState?: 'idle'|'refreshing'|'success'|'error'`, `onRefresh?`, `primaryAction?`, `onPrimaryAction?`, `secondaryActions?`, `headerSupplement?`, `moreActions?`, `onMoreAction?`。
+`title?`, `headerLead?`, `updatedAt`, `updatedAtMeta?`, `showUpdate?`, `showUpdateLabel?`, `variant?: 'default'|'compact'|'ledger'`, **`contextLayout?: 'inline'|'stacked'`（默认 inline）**，**`contextKind?: 'standard'|'secondary'`（默认 standard，secondary 必须有真实 `backAction`）**，`backAction?`, `refreshState?: 'idle'|'refreshing'|'success'|'error'`, `onRefresh?`, `primaryAction?`, `onPrimaryAction?`, `secondaryActions?`, `headerSupplement?`, `moreActions?`, `onMoreAction?`。
 
 `updatePlacement='actions'` 与 `showUpdateLabel=true` 仅作为历史兼容输入读取，不得用于新生成结果；新结果的 Data Update 固定在 Leading，也不额外显示“更新时间”标签或时钟装饰图标。`updatedAt` 表达当前数据最后一次成功更新的业务时间，不得用不断变化的客户端当前时钟冒充；显示格式、时区和未知值策略由页面数据合同明确。
 
@@ -65,14 +77,19 @@ Header Leading 必须横向排列为“标题 → 12×12px 分隔符 → 更新�
 
 ## 4. Geometry / Foundation Mapping
 
-- Data Update Context Area 桌面参考高度 52px，横向内边距 12px；32px 内容行垂直居中，底部分割线 1px。内容换行时允许自然增高，不能固定 52px 后裁切。
-- 标题为 16/28px；更新时间为 16/20px；标题与更新时间之间使用 12×12px 的竖向分隔元素，其右边界为 1px `#DBD9CE`，不用文字斜杠或额外标签代替。
-- Data Update Trigger 最小高度 32px、水平内边距 12px、内容间距 4px、圆角 12px；刷新图标 12×12px（当前 GAP Data Update 实测），位于时间文字之后。旧 Figma 示例 Trigger 宽 185px 由时间内容自然形成；新 Figma `300:2325` 的时间 + 12px 图标内容本体为 122×16px，不能误作完整点击热区，不是固定宽度；不渲染额外时钟 Icon。
-- Header Actions 高度 32px、圆角 12px、水平内边距 12px，按钮间距 4px；Primary 使用强调色，Secondary 使用白色 Surface 与 1px Border。
-- Data Update 默认背景透明；Hover 背景为 `color.neutral.bg.4 (#EAE9E5)`，不增加 Border、Shadow，不改变 32px 高度或内部 Padding。
-- Header 背景为 `color.neutral.bg.3 (#F5F5F3)`，不是白色悬浮卡片；下方直接衔接页面模式 Surface。
-- 应用色值来自 `01-设计Token.md`（背景 #FFFFFF、主字 #1F1E1A、二级 #696865、三级 #9A9994、分隔 #DBD9CE、强调 #0071E3）。交互 Button 复用系统 Button Owner，不创建私有按钮视觉。
-- 图标必须采用 Lucide 官方 SVG：`refresh-cw`、`loader-circle`、`check`、`more-horizontal` 等按状态使用，遵循全局 Icon Owner。
+| Layer | GAP Design Kit 实测 | 生成约束 |
+| --- | --- | --- |
+| Header Root | `1878×52px` Figma 示例、背景 `#F5F5F3`、水平 Padding `12px`、纵向 Padding `8px` | 运行时宽度弹性；52px 为桌面标准行高，宽度不足可安全重排 |
+| Bottom separator | Figma Effect Style `分割线-下`，**INNER_SHADOW offset (0,-0.5px)**、Blur 0、Spread 0、`#DBD9CE` | `box-shadow: inset 0 -0.5px 0 0 var(--line)`，不是另外生成的 1px 实体 Border |
+| Inline / 左右 | Title `16/32px`，中间 **1×12px** Divider，两个间隔各 `8px` | 仅此布局显示中间 Divider；日期视觉内容 `122×16px`，跟随业务文本自适应 |
+| Stacked / 上下 | 前导 **4×36px** 不透明 Gradient Bar：`#005BB7 → #56AAFF`；Title `16/20px` + Date `12/16px`，Gap 0 | 不出现中间 Divider；Gradient Bar 仅属于 stacked；不得将 4×36 视为普通线性 Icon |
+| Secondary Page | 68×32px Ghost Back，16px Back Icon + 14/20px 文本，和 Title/Update 并列 | 仅有真实返回目标时生成；返回操作不等于右侧 Page Actions |
+| Data Update Content | 时间 `106×16px` 示例 + `4px` Gap + Refresh Icon `12×12px`，合计 `122×16px` | 字体 `12/16px`；文案宽度随真实时间变化。三态无 Fill/Stroke/Effect，仅时间与图标变色 |
+| Data Update Hit Target | Figma 仅给 16px 内容节点，**没有定义独立的 32px 填充框** | 如支持刷新，使用透明且不改变布局的 ≥32px 交互热区；不凭空生成 `#EAE9E5` 灰色 Hover 面、1px Border 或 12px Radius 可见盒子 |
+| Actions Slot | Figma `页面操作#207:11` 为真正的 `SLOT`，示例 194×32px，两个 Button 宽 96/94px、Gap `4px` | 主次动作由业务传入且获授权，宽度动态；按钮继承 Foundation Button **10px 横向 Padding / 2px 内容 Gap / 12px Radius / 32px 高**及最新 Gradient/Highlight；不画私有白底/边框 |
+| Action-less | 无操作的两种布局根本无 Actions Slot | 删除容器及占位，不强制生成两个示例操作 |
+
+上面的组件底部效果取自 Figma `S:8069a2ca91a16576fd19da939cd6b1f74a3c9d58, / 分割线-下`。如 Theme 变化，灰色分割与背景按 Theme Owner 的语义 Token 解析，不把 Light 字面色值锁到 Dark。Row/Slot 的实测参考宽度不是运行时固定 CSS Width。Figma 示例“页面名称”“2026-07-28 10:00”“主要操作”“次要操作”和双下载图标只用于展示，必须由真实业务字段/动作替换。
 
 ## 5. Refresh / Action 交互
 
@@ -83,11 +100,11 @@ Header Leading 必须横向排列为“标题 → 12×12px 分隔符 → 更新�
 - Primary Action 有且最多一个；「新建」按钮的后续操作载体使用全局规定的**水平、垂直居中 Dialog，680–1280px 宽、540px–80vh 高**，不可使用详情 Drawer 冒充新建窗。Dialog Header 未获明确业务输入时只显示 Title，不自动生成辅助信息。
 - 新建前必须先选择创建对象时，Primary Action 使用 `SystemCreateButton`：单个 32px、12px Radius 按钮打开右对齐选择菜单；选择后预填创建类型并打开上述真实新建 Dialog。它不是 split button，也不把 Form Dialog 内容放进菜单。
 - More 通过 Dropdown 展开，由调用方传入页面级动作。无动作时 More 入口整个隐藏；操作菜单具备聚焦、Escape 关闭及焦点恢复。
-- 内容分栏或无页面动作场景可隐藏整组 Actions，但**仍保留标题、Data Update 和底部 Divider**；不渲染空 Actions 容器，也不因隐藏动作而改变 Leading 的顺序。
+- 无页面动作时整组 Actions 不占位；标题、Data Update 和底部分隔效果依然保留，`inline` 的 Title/Divider/Date 顺序与 `stacked` 的渐变饰条/双行结构分别保持，不得因为无动作发生结构切换。
 
 ## 6. 响应式与状态
 
-- 1024×576 / 200% zoom 下 Leading 与 Actions 可安全换行，保留标题与 Data Update；有权限的主操作保持可达，次要操作可折入 More，禁止整页 scale。换行后仍保持 Title → Divider → Data Update 的阅读顺序。
+- 1024×576 / 200% zoom 下 Leading 与 Actions 可安全换行，保留标题与 Data Update；有权限的主操作保持可达，次要操作可折入 More，禁止整页 scale。换行后 `inline` 保持 Title → 1×12 Divider → Date，`stacked` 保持 4×36 Accent → Title ↑ Date；Secondary Page 还必须保留真实返回操作。
 - 无时间显示 `--:--:--` 或业务明确的未知值；无权限不渲染相应动作，Disabled / Loading / Success / Error 不只用颜色表达。
 - Refresh、Primary、More 均有键盘可访问名称和 visible focus，Popovers 关闭恢复触发器焦点。
 
@@ -101,14 +118,14 @@ Header Leading 必须横向排列为“标题 → 12×12px 分隔符 → 更新�
 
 生成前按本文件核对 Data Update Header，并可用 Figma `1996:103`、`1996:126`、`1996:148` 及完整台账画板做视觉复核。参考图仅用于校准，本 MD 是正式生成依据。
 
-- [ ] Context Area 为标题 + 12×12px 分隔符 + Data Update，且保留浅色背景与底部分割线。
-- [ ] Data Update 是 32px 单一 Trigger：更新时间在前、12×12px 刷新图标在后；Hover 只使用 `#EAE9E5` 背景。
-- [ ] 有操作时右侧动作真实存在；无操作时 Actions 容器整体收起且不留占位。
+- [ ] 默认 `inline` 的 Context Area 为 Title + **1×12px 分隔线** + Data Update；显式 `stacked` 为 **4×36px 蓝色渐变饰条 + Title/Date 双行**；底部分隔效果准确且高度标准 52px。
+- [ ] Data Update 是 `122×16px` 视觉内容（时间 12/16px + 4px Gap + 12×12px 刷新 Icon），交互热区透明且至少 32px 高；Default `#696865`、Hover `#157FEB`、Pressed `#006AD5`，**三态都没有 Hover 背景或 Border**。
+- [ ] 六个 Figma 内容/布局变体正确；有操作时右侧使用真实 `页面操作#207:11` SLOT（Gap 4px）并复用 Foundation Button 最新样式；无操作时该容器完全不存在，不留占位。
 - [ ] 不存在 Query、Filters、Business View、批量操作、Page Mode Switch 或右侧视图切换进入 Header。
 - [ ] 刷新和主操作真实响应；空动作不留占位；Data Update Trigger 的加载/完成状态可见。
 - [ ] SPLIT 下 Header 不移动页面模式入口；标题与数据更新时间仍在页面上下文区。
 - [ ] 样式沿用 Token 与已有 Button/Icon 合同；1024×576 和 200% zoom 核心能力可访问。
-- [ ] 默认基础版数据页面只替换标题、更新时间与获授权动作，未改变 Context Area 固定装配。
+- [ ] 默认基础版数据页面采用默认 `inline` 布局；只有明确配置才使用 `stacked` 或 `secondary`；真实返回、更新时间和获授权动作替换 Figma 演示数据。
 
 ## 8. 校准来源（不作为运行时依赖）
 
@@ -123,3 +140,8 @@ Header Leading 必须横向排列为“标题 → 12×12px 分隔符 → 更新�
 ## GAP Design Kit 新版组件差异（2026-11-23）
 
 最新参考文件 `PS4I3rCMCtVQzYouWtQtKP` 的 `33:1059` 登记 `数据更新-二级页面 / 有操作 / 无操作` 三种类型，分别具有 `布局=左右`、`布局=上下` 两种物理组织变体，均为 52px 高；这些是 Context Area Owner-local 变体，不创建新的 Shell、Page Type 或 Page Mode。Figma `300:2325` 的 Data Update 时间内容区域为 122×16px，刷新图标为 **12×12px**，与旧文档的 16px 有明确差异。文字及刷新图标共同归属现有受控数据更新触发器，122px 是示例内容自然宽度，不是固定 Trigger 宽度；交互和 Loading/Error 仍按当前合同实现。该 12px 仅属于 Data Update 图标，不修改全局 `refresh-cw` 的其它组件尺寸。
+
+
+### GAP 2026-11-24 复核结论（优先于历史记录）
+
+Figma `24:1521` 的六个组件变体、`300:2325` 的三态及 Header `分割线-下` 效果已经完整对齐上述 Contract；历史校准记录里出现的「Hover 背景 `#EAE9E5`」「数据更新时间 16/20」「12×12px Divider」「上下布局仍强制 Title/Divider/Date 同行」「12px 操作按钮水平 Padding / 4px Icon Gap / 白底 1px Border」都是已废弃值，**不允许生成器回退使用**。未在 Figma 证实的 Loading / Error / 网络刷新反馈继续由业务状态合同承担。
