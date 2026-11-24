@@ -37,7 +37,7 @@ GENERATIVE-SPEC.md          # 生成执行合同
 03-页面布局/                # LIST / CARD / SPLIT / BOARD / CALENDAR + 特殊结构资产
 04-集成模式/                # Embedded 等
 05-页面类型/                # WORKBENCH / MANAGEMENT / LEDGER / ANALYSIS / REPORT / DETAIL
-06-基础通用规范/            # Viewport / Intake / System State / Governance / Icon & Asset
+06-基础通用规范/            # Viewport / Intake / System State / Governance / Icon & Asset / Theme
 components/                 # Foundation / Application Atomic / Application Module
 ```
 
@@ -49,7 +49,7 @@ components/                 # Foundation / Application Atomic / Application Modu
 
 ## 3. Foundation Token
 
-唯一 Normative Source：`01-设计Token.md`。
+基础 Token 的唯一 Normative Source：`01-设计Token.md`（Light 默认）；Dark / Theme Alias 的唯一 Owner：`06-基础通用规范/06-主题适配/主题适配.md`。
 
 只维护：
 
@@ -77,8 +77,8 @@ color.primary (#0071E3)
 ```text
 Button default height       = 32px
 Button radius               = 12px
-Button horizontal padding   = 12px
-Button icon-label gap       = 4px
+Button horizontal padding   = 10px
+Button icon-label gap       = 2px
 SearchField radius          = 12px
 Input / Select radius       = 12px
 Checkbox radius             = 4px
@@ -364,3 +364,10 @@ outputFormat
 ## GAP Design Kit 2026-11-23 设计同步说明
 
 当前生成优先读取 `GENERATIVE-SPEC.md` 与对应 Owner：Input/Select/Search Focus 采用 Primary Border + 2px outside 15% Ring；Switch 为 60×32px；Toolbar 三行 108px、Applied Filters 28px；平台折叠侧栏 76px；一级应用身份区 112×32px、24px Logo；Drawer 的主辅区 Aside 360px 且允许图文摘要叠加主辅分栏。电子发票 read/edit 由独立 ApplicationInvoiceDocument Owner 承载。历史规范的视觉截图仍用于业务流程校准，不覆盖新组件的已证实尺寸。
+
+## GAP Design Kit 2026-11-24 更新
+
+- 基础 Token 已新增 Dark 模式；当前 Figma 是 10 页、38 个组件集、260 个组件节点、116 个变量和 8 个效果样式。
+- `06-基础通用规范/06-主题适配/主题适配.md` 解析 Light/Dark；Foundation 文件保留 Light 默认基础值。
+- Button 的新版渐变、高光及状态由 `foundation-button` Owner 负责。
+- 新独立 Figma `348:2217 / 抽屉头部` 是三种抽屉的共用结构，其生成合同仍由 `ApplicationDetailDrawer` 持有。

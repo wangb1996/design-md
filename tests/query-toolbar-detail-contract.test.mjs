@@ -109,3 +109,29 @@ test('查询结果摘要不包含金额精度说明文案', async () => {
     assert.doesNotMatch(content, /金额以字符串精度保存/, path.relative(repoRoot, file));
   }
 });
+
+test('GAP 2026-11-24 主题、按钮渐变和抽屉 Header 与最新 Owner 一致', async () => {
+  const [theme, button, drawer, index, foundation] = await Promise.all([
+    '06-基础通用规范/06-主题适配/主题适配.md',
+    'components/01-foundation/foundation-button/foundation-button.md',
+    'components/03-application-module/application-detail-drawer/application-detail-drawer.md',
+    'components/README.md',
+    '01-设计Token.md',
+  ].map((file) => readFile(path.join(repoRoot, file), 'utf8')));
+  assert.match(theme, /theme = light \| dark/);
+  assert.match(theme, /#29272D/);
+  assert.match(theme, /#D7D5D8/);
+  assert.match(theme, /Semantic Alias|应用 Semantic Alias/);
+  assert.match(button, /按钮高光/);
+  assert.match(button, /4%.*6%/);
+  assert.match(button, /8%.*10%/);
+  assert.match(button, /12%.*16%/);
+  assert.match(button, /#672010/);
+  assert.match(button, /Gradient Stop/);
+  assert.match(drawer, /348:2217/);
+  assert.match(drawer, /Record Identifier/);
+  assert.match(drawer, /gap 10px/);
+  assert.match(index, /260 个 Component Nodes/);
+  assert.match(index, /116 个变量/);
+  assert.match(foundation, /Light \/ Dark/);
+});

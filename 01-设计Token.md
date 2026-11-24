@@ -47,7 +47,7 @@ Foundation Token
 - Legacy / Compatibility alias；
 - 文件路径、commit、代码 Owner、实现来源等维护信息。
 
-上述规则应分别由对应 Shell、Component、Layout、Theme 或基础通用规范持有。
+上述规则应分别由对应 Shell、Component、Layout、Theme 或基础通用规范持有。其中 `06-基础通用规范/06-主题适配/主题适配.md` 是 Light / Dark 主题映射、语义别名与主题选择行为的唯一 Owner，Theme 变量不进入本 Foundation 表。
 
 ---
 
@@ -172,13 +172,14 @@ Foundation Token
 
 ### 6.4 GAP Design Kit 校准基线（2026-11-23）
 
-此节记录 Figma `PS4I3rCMCtVQzYouWtQtKP` 的基础色实测值；上表数值已更新为此版本。上述 `neutral.fg` Token 按旧编号保留以维持引用稳定，其视觉语义依次对应第四级浅文字、二级文字、三级文字、主要文字；新写文档应在对应 Owner 声明使用场景，不能根据数字大小推断深浅。
+此节记录 Figma `PS4I3rCMCtVQzYouWtQtKP` 的 **Light 默认**基础色实测值；上表数值已更新为此版本。2026-11-24 已出现 `浅色 / 深色` 双模式，Dark 色的确定值只从 Theme Owner 读取，本表不增加主题派生列。上述 `neutral.fg` Token 按旧编号保留以维持引用稳定，其视觉语义依次对应第四级浅文字、二级文字、三级文字、主要文字；新写文档应在对应 Owner 声明使用场景，不能根据数字大小推断深浅。
 
 - 容器色：`#FFFFFF`、`#FAF9F7`、`#F5F5F3`、`#DBD9CE`。
 - 主要文字 `#1F1E1A`；二级 `#696865`；三级 `#9A9994`；浅色 `#B9B8B6`。
 - 主要操作色 `#0071E3`；Hover `#157FEB`；Pressed `#006AD5`；禁用表面 `#569FE9`。
 - 业务辅助色：成功 `#0DBE73`、等待 `#FF7B00`、进行 `#0066FF`、危险 `#E11919`。蓝色状态徽标采用 `#0066FF`，不要把它与主操作蓝色混为同一色值。
 - 组件的 Hover、透明度与状态映射仍由自身 Owner 负责；Figma 中的应用语义变量不因此升级为 Foundation 组件状态 Token。
+- 2026-11-24 新增的 `按钮背景/*` 六个色标变量属于 Button 的 Owner-local 交互视觉，不能在本文件新增六个 Foundation Primitive。
 
 ## 7. 引用方式
 

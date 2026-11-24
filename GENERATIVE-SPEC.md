@@ -27,6 +27,7 @@
 | --- | --- |
 | 应用架构 / 五层模型 | `00-应用UI框架总纲.md` |
 | Foundation Token | `01-设计Token.md` |
+| Light / Dark Theme mapping | `06-基础通用规范/06-主题适配/主题适配.md` |
 | Shell | `02-应用外层框架/` |
 | Page Mode / 特殊结构 | `03-页面布局/` |
 | Integration | `04-集成模式/` |
@@ -37,6 +38,8 @@
 同一事实只能有一个 Normative Owner。其它文档只能引用或增加自身作用域的更具体约束。
 
 ### Token Owner Boundary
+
+`01-设计Token.md` 的 resolved 值是 Light 默认尺度，Dark 值由 Theme Owner 持有。Figma 应用级语义变量在单一 Mode 内引用多模式基础变量，不意味着生成时锁定 Light。Button 交互渐变/高光由 Button Owner 持有。
 
 Foundation Token 只维护：
 
@@ -59,6 +62,8 @@ GENERATIVE-SPEC.md
 00-应用UI框架总纲.md
         ↓
 01-设计Token.md
+        ↓
+06-基础通用规范/06-主题适配/主题适配.md（按 Theme 解析）
         ↓
 06-基础通用规范/
         ↓
@@ -493,11 +498,18 @@ v2 发布前，仅提供 design-md Normative Markdown，至少生成并验收：
 
 该校准尚不代表整份设计库全部组件与业务图层已经过设计验收。未核对的组件、额外变体和跨组件视觉影响需要继续按照本规范的 Spec Gap / Isolation Test 处理；不要把新 Figma 的展示尺寸当作业务强制固定宽度。
 
+### 16B. GAP 2026-11-24 主题和高光增量
+
+- `基础token` 已含浅色/深色两个模式；Dark 颜色、应用 Semantic Alias 和 Theme 切换只由 `06-基础通用规范/06-主题适配/主题适配.md` 解释。
+- Button 主要状态继续使用纯蓝表面 + 高光；Secondary/Ghost/Icon 根据 Theme、状态选择两端低透明度渐变和高光。Figma Gradient Stop 目前部分未绑定变量，不得硬编码 Light Stop 到 Dark；Danger Pressed 的深色特殊值应保留 Spec Gap。
+- 三类 DetailDrawer 都复用 Figma `348:2217` 的 48px 头部，左侧 Context Label + 可选业务编号，右侧仅呈现真实授权动作和 Close。
+- 主题变更不影响 L1–L5、PageMode、业务数据或权限，实际页面需在 Light/Dark 下分别进行 A11y 与视觉回归。
+
 ## 17. v2 Ready Gate
 
 - [ ] 自身足以理解和生成；
 - [ ] 无外部 repository / commit / Catalog / source path 生成提示；
-- [ ] Foundation 值只来自 `01-设计Token.md`；
+- [ ] Light Foundation 值来自 `01-设计Token.md`；Dark resolved 值与应用语义别名来自唯一 Theme Owner；
 - [ ] Owner-local Geometry 明确；
 - [ ] 使用当前五层模型；
 - [ ] 未指定外层时默认 `BASIC_BUSINESS_APP`，基础版固定装配只替换已登记内容；
