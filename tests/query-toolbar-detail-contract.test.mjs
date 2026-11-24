@@ -110,28 +110,54 @@ test('查询结果摘要不包含金额精度说明文案', async () => {
   }
 });
 
-test('GAP 2026-11-24 主题、按钮渐变和抽屉 Header 与最新 Owner 一致', async () => {
-  const [theme, button, drawer, index, foundation] = await Promise.all([
+test('GAP 2026-11-24 主题、交互表面、搜索筛选与抽屉 Header 规范一致', async () => {
+  const [theme, surface, button, search, filter, toolbar, drawer, index, foundation, gen] = await Promise.all([
     '06-基础通用规范/06-主题适配/主题适配.md',
+    '06-基础通用规范/07-交互表面/交互表面.md',
     'components/01-foundation/foundation-button/foundation-button.md',
+    'components/02-application-atomic/search-field/search-field.md',
+    'components/02-application-atomic/application-filter-menu/application-filter-menu.md',
+    'components/03-application-module/application-query-toolbar/application-query-toolbar.md',
     'components/03-application-module/application-detail-drawer/application-detail-drawer.md',
     'components/README.md',
     '01-设计Token.md',
+    'GENERATIVE-SPEC.md',
   ].map((file) => readFile(path.join(repoRoot, file), 'utf8')));
+
   assert.match(theme, /theme = light \| dark/);
+  assert.match(theme, /57 个变量/);
+  assert.match(theme, /63 个变量/);
   assert.match(theme, /#29272D/);
   assert.match(theme, /#D7D5D8/);
-  assert.match(theme, /Semantic Alias|应用 Semantic Alias/);
-  assert.match(button, /按钮高光/);
-  assert.match(button, /4%.*6%/);
-  assert.match(button, /8%.*10%/);
-  assert.match(button, /12%.*16%/);
+  assert.match(theme, /#EBE9E1/);
+  assert.match(theme, /#4E4B52/);
+  assert.match(theme, /中性色\/白50/);
+  assert.match(theme, /主色中性色\/文字白/);
+  assert.match(theme, /3\.14:1/);
+  assert.match(theme, /4\.01:1/);
+  assert.match(surface, /按钮高光/);
+  assert.match(surface, /4%.*6%/);
+  assert.match(surface, /8%.*10%/);
+  assert.match(surface, /12%.*16%/);
+  assert.match(surface, /39:2198|39:2199/);
+  assert.match(surface, /39:2328/);
+  assert.match(surface, /39:2304/);
+  assert.match(surface, /13 个/);
   assert.match(button, /#672010/);
-  assert.match(button, /Gradient Stop/);
+  assert.match(button, /共享/);
+  assert.doesNotMatch(button, /\| Light 0% Stop → 100% Stop/);
+  assert.match(search, /Has Value/);
+  assert.match(search, /2px outside/);
+  assert.match(search, /8\/10%/);
+  assert.match(filter, /chevron-up/);
+  assert.match(filter, /2px/);
+  assert.match(filter, /4\/6%/);
+  assert.match(toolbar, /39:2304/);
+  assert.match(toolbar, /07-交互表面/);
   assert.match(drawer, /348:2217/);
   assert.match(drawer, /Record Identifier/);
-  assert.match(drawer, /gap 10px/);
   assert.match(index, /260 个 Component Nodes/);
-  assert.match(index, /116 个变量/);
+  assert.match(index, /120 个变量/);
   assert.match(foundation, /Light \/ Dark/);
+  assert.match(gen, /07-交互表面\/交互表面\.md/);
 });

@@ -37,7 +37,7 @@ GENERATIVE-SPEC.md          # 生成执行合同
 03-页面布局/                # LIST / CARD / SPLIT / BOARD / CALENDAR + 特殊结构资产
 04-集成模式/                # Embedded 等
 05-页面类型/                # WORKBENCH / MANAGEMENT / LEDGER / ANALYSIS / REPORT / DETAIL
-06-基础通用规范/            # Viewport / Intake / System State / Governance / Icon & Asset / Theme
+06-基础通用规范/            # Viewport / Intake / State / Governance / Icon & Asset / Theme / Shared Interaction Surface
 components/                 # Foundation / Application Atomic / Application Module
 ```
 
@@ -91,8 +91,8 @@ Filter trigger height       = 32px
 
 Focus 合同由组件 Owner 持有：
 
-- Input / Select / Textarea 等标准输入选择控件主要通过现有 Border 切换为 `color.primary (#0071E3)` 表达 Focus；
-- SearchField 当前是明确例外：Focus 使用 Primary Border + 白色 Surface + 2px outside / Primary 15% Ring；
+- Input / Select 的 Focus 使用 1px Primary Border + 2px outside Primary 15% Ring；Textarea 仍按自己的 Owner 定义焦点，不照搬 Input 细节；
+- SearchField 的 Focus 同样有 2px outside Primary 15% Ring，但当前表面是共享 Default 渐变（无高光），不是固定白底；有值不等于真正 Focus；
 - Icon-only Action 必须保留自身可见键盘焦点。
 
 ---
@@ -165,7 +165,7 @@ integrationMode   # only when required
 
 ### Context Area / Data Update
 
-页面 Context Area 统一复用 `ApplicationPageHeader`：52px 桌面参考高度、12px 横向内边距、浅色背景与 1px 底部分割线。Leading 顺序固定为 Title → 12×12px Divider → 32px Data Update Trigger；Trigger 内是最近一次成功更新时间 → 16×16px Refresh Icon，Hover 仅使用 `color.neutral.bg.4 (#EAE9E5)`。
+页面 Context Area 统一复用 `ApplicationPageHeader`：52px 桌面参考高度、12px 横向内边距、浅色背景与 1px 底部分割线。Leading 顺序固定为 Title → 12×12px Divider → 32px Data Update Trigger；Trigger 内是最近一次成功更新时间 → 12×12px Refresh Icon（Figma `300:2325`），Hover 由 PageHeader Owner 的主题感知 Surface 决定；历史 Light `#EAE9E5` 不得硬编码到 Dark。
 
 Figma `1996:103` 为有操作状态，右侧显示真实 Primary / Secondary Actions；`1996:126` 为无操作状态，整个 Actions 容器收起；`1996:148` 为 Refresh Hover。Data Update 不进入右侧 Actions，不拆成独立 Icon Button，也不使用客户端当前时钟冒充数据更新时间。
 
@@ -367,7 +367,7 @@ outputFormat
 
 ## GAP Design Kit 2026-11-24 更新
 
-- 基础 Token 已新增 Dark 模式；当前 Figma 是 10 页、38 个组件集、260 个组件节点、116 个变量和 8 个效果样式。
+- 基础 Token 已新增 Dark 模式；当前 Figma 是 10 页、38 个组件集、260 个组件节点、**120 个变量（基础 57 / 应用 63）**和 8 个效果样式。
 - `06-基础通用规范/06-主题适配/主题适配.md` 解析 Light/Dark；Foundation 文件保留 Light 默认基础值。
-- Button 的新版渐变、高光及状态由 `foundation-button` Owner 负责。
+- 双色渐变/高光的唯一共享视觉 Owner 是 `06-基础通用规范/07-交互表面/交互表面.md`，Button、SearchField、Filter Trigger 与查询摘要仅负责各自状态/布局；不为普通 Input/Select 添加渐变。
 - 新独立 Figma `348:2217 / 抽屉头部` 是三种抽屉的共用结构，其生成合同仍由 `ApplicationDetailDrawer` 持有。

@@ -28,6 +28,7 @@
 | 应用架构 / 五层模型 | `00-应用UI框架总纲.md` |
 | Foundation Token | `01-设计Token.md` |
 | Light / Dark Theme mapping | `06-基础通用规范/06-主题适配/主题适配.md` |
+| Shared interaction gradient/highlight | `06-基础通用规范/07-交互表面/交互表面.md` |
 | Shell | `02-应用外层框架/` |
 | Page Mode / 特殊结构 | `03-页面布局/` |
 | Integration | `04-集成模式/` |
@@ -39,7 +40,7 @@
 
 ### Token Owner Boundary
 
-`01-设计Token.md` 的 resolved 值是 Light 默认尺度，Dark 值由 Theme Owner 持有。Figma 应用级语义变量在单一 Mode 内引用多模式基础变量，不意味着生成时锁定 Light。Button 交互渐变/高光由 Button Owner 持有。
+`01-设计Token.md` 的 resolved 值是 Light 默认尺度，Dark 值由 Theme Owner 持有。Figma 应用级语义变量在单一 Mode 内引用多模式基础变量，不意味着生成时锁定 Light。跨组件双色标/高光由 Shared Interaction Surface Owner 持有；Button、SearchField、ApplicationFilterMenu、QueryToolbar 只持有各自使用条件。
 
 Foundation Token 只维护：
 
@@ -64,6 +65,8 @@ GENERATIVE-SPEC.md
 01-设计Token.md
         ↓
 06-基础通用规范/06-主题适配/主题适配.md（按 Theme 解析）
+        ↓
+06-基础通用规范/07-交互表面/交互表面.md（共享双色标/高光，按组件使用条件）
         ↓
 06-基础通用规范/
         ↓
@@ -160,7 +163,7 @@ splitState.pageMode
 
 ### Context Area / Data Update
 
-页面 Context Area 的 Data Update 必须按 `ApplicationPageHeader` Owner 生成。Figma `1996:103`、`1996:126`、`1996:148` 固定以下合同：52px 桌面参考高度；Leading 为 Title → 12×12px Divider → 32px Data Update Trigger；Trigger 内为最近一次成功更新时间 → 16×16px Refresh Icon，Hover 仅增加 `#EAE9E5` 背景。有真实 Page Actions 时在右侧渲染；无动作时整个 Actions 容器收起，不留空位。
+页面 Context Area 的 Data Update 必须按 `ApplicationPageHeader` Owner 生成。Figma `1996:103`、`1996:126`、`1996:148` 固定以下合同：52px 桌面参考高度；Leading 为 Title → 12×12px Divider → 32px Data Update Trigger；Trigger 内为最近一次成功更新时间 → 12×12px Refresh Icon（Figma `300:2325`）；Hover 的历史 Light `#EAE9E5` 仅作旧图回溯，不为 Dark 伪造对应值。最终背景采用 PageHeader Owner 已登记的主题交互值或登记 Spec Gap。有真实 Page Actions 时在右侧渲染；无动作时整个 Actions 容器收起，不留空位。
 
 禁止把 Data Update 移到右侧 Actions、把刷新图标拆成独立按钮、用客户端当前时钟冒充数据更新时间，或因有/无动作改变 Header 高度和 Leading 顺序。
 
@@ -335,7 +338,7 @@ Dropdown Card               = 136px current width / 4px padding / 16px radius
 Input / Selection 类控件：
 
 - 标准 Input / Select 的 Focus 使用 1px Primary Border + 2px outside Primary 15% Ring；Textarea 的焦点由自己的 Owner 单独登记，不得按旧输入框状态推断；
-- SearchField 与 Input/Select 一样使用 Primary Border + 白色 Surface + 2px outside Primary at 15% Ring；不得重复叠加两圈；
+- SearchField 的 Default/Hover 使用共享主题双色标与高光；真正 Focus 使用 Default 渐变（无高光）+ Primary Border + 2px outside Primary 15% Ring；Has Value 不自动等于 Focus。普通 Input / Select 仍使用主题纯色 Surface，禁止误叠加 Search 渐变；
 - Selected Menu Item 主要使用 Check / selected state 表达，不能只依赖高饱和背景色；
 - Icon-only Action 必须有自身可见 focus-visible 反馈。
 
@@ -501,7 +504,7 @@ v2 发布前，仅提供 design-md Normative Markdown，至少生成并验收：
 ### 16B. GAP 2026-11-24 主题和高光增量
 
 - `基础token` 已含浅色/深色两个模式；Dark 颜色、应用 Semantic Alias 和 Theme 切换只由 `06-基础通用规范/06-主题适配/主题适配.md` 解释。
-- Button 主要状态继续使用纯蓝表面 + 高光；Secondary/Ghost/Icon 根据 Theme、状态选择两端低透明度渐变和高光。Figma Gradient Stop 目前部分未绑定变量，不得硬编码 Light Stop 到 Dark；Danger Pressed 的深色特殊值应保留 Spec Gap。
+- Button 主要状态继续使用纯蓝表面 + 高光；Secondary/Ghost/Icon、SearchField、Filter Trigger、Query Result Summary 按各自组件 Owner 的条件复用 `06-基础通用规范/07-交互表面/交互表面.md`。Button 13/15 个 Gradient Stop 未绑定变量，不得硬编码 Light Stop 到 Dark；Danger Pressed 深色特殊值保留 Spec Gap。
 - 三类 DetailDrawer 都复用 Figma `348:2217` 的 48px 头部，左侧 Context Label + 可选业务编号，右侧仅呈现真实授权动作和 Close。
 - 主题变更不影响 L1–L5、PageMode、业务数据或权限，实际页面需在 Light/Dark 下分别进行 A11y 与视觉回归。
 
@@ -509,7 +512,7 @@ v2 发布前，仅提供 design-md Normative Markdown，至少生成并验收：
 
 - [ ] 自身足以理解和生成；
 - [ ] 无外部 repository / commit / Catalog / source path 生成提示；
-- [ ] Light Foundation 值来自 `01-设计Token.md`；Dark resolved 值与应用语义别名来自唯一 Theme Owner；
+- [ ] Light Foundation 值来自 `01-设计Token.md`；Dark resolved 值与应用语义别名来自唯一 Theme Owner；共享渐变/高光只引用交互表面 Owner；
 - [ ] Owner-local Geometry 明确；
 - [ ] 使用当前五层模型；
 - [ ] 未指定外层时默认 `BASIC_BUSINESS_APP`，基础版固定装配只替换已登记内容；
@@ -530,3 +533,11 @@ v2 发布前，仅提供 design-md Normative Markdown，至少生成并验收：
 ### GAP Design Kit 2026-11-23 完整校准变更
 
 当前生成必须以对应 Owner 最新合同为准：Primary Application Identity 112×32px、Logo 24×24px、平台 Sidebar 折叠态 76px；Button 默认 Padding 10px / Icon Gap 2px；Input/Select/SearchField Focus 为 1px Primary Border + 2px outside Primary 15% Ring；Switch 60×32px、Thumb 26px；QueryToolbar 32/72/108px，Applied Filter Tag 28px；Table Header 44px，普通单行 16/20px、历史业务双行密度由业务合同选择；Pagination Footer 56px；Drawer Aside 360px / Media 240×160px，显式支持 `media-summary + main-aside`；电子发票只读/编辑两种视图由独立 Invoice Owner 约束。静态画板不证明保存、税务校验或真实权限；未登记业务操作仍须按 Spec Gap 处理。
+
+
+### GAP 2026-11-24 复检纠偏（120 Variables）
+
+- Figma 基础变量 57 个（Light/Dark），应用变量 63 个（仅 Light Mode + 引用）；新增 `容器色/5`/应用 `线条浅`、`中性色/白50`/应用 `文字白`，正确 Theme 语义由 Theme Owner 持有，`线条浅` 不自动映射到历史 `color.neutral.bg.4`。
+- 查询表面使用共享双端 Gradient 与高光：Search Default/Hover，Filter Trigger Default/Hover/Pressed/SelectedClosed，Query Result Summary 已登记示例；普通 Input/Select 不应用共享渐变。Filter Open = Primary 6% Solid + 上向 Chevron，Closed 为下向 Chevron。
+- Search `hasValue` 与 `focus` 解耦；Figma HasValue 示例带 Focus Ring 并不足以确定失焦态；业务实现不保留假焦点框。
+- Dark 小字 Primary、Danger 和三级文字在部分官方背景上的对比度不足 4.5:1，需经合法 Token 评审/实际视觉测试修复，不编造新的蓝红色值。

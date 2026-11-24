@@ -223,7 +223,7 @@ Surface = color.neutral.bg.1 (#FFFFFF)
 
 设计来源：Figma `PS4I3rCMCtVQzYouWtQtKP`。本节仅用于规范维护与覆盖审计；**生成时关键尺寸、状态、交互仍以对应唯一 Owner 文档为准**，不因本索引复制造型参数。
 
-已检查整个 Figma 文件的 10 个页面：**38 个 Component Sets、260 个 Component Nodes**（含变体，不代表 260 个独立业务组件）、116 个变量（基础 `浅色/深色` 两个 Mode；应用 `Mode 1`）、8 个 Effect Styles。91 个组件节点含原型交互，合计 124 条反应记录；完整视觉回归尚未自动执行。
+已检查整个 Figma 文件的 10 个页面：**38 个 Component Sets、260 个 Component Nodes**（含变体，不代表 260 个独立业务组件）、120 个变量（基础 57 个、`浅色/深色` 两个 Mode；应用 63 个、仅 `浅色` Mode）、8 个 Effect Styles。91 个组件节点含原型交互，合计 124 条反应记录；完整视觉回归尚未自动执行。
 
 | Figma 页面 | Component Sets / Nodes | 主要对应 Normative Owner / 处理结果 |
 | --- | ---: | --- |
@@ -231,8 +231,8 @@ Surface = color.neutral.bg.1 (#FFFFFF)
 | 数据更新、操作 | 2 / 9 | ApplicationPageHeader、SystemButton；局部上下/左右组织、12px 刷新图标已校准 |
 | 图标 | 2 / 56 | 全局 Icon & Asset Contract；同名异义隔离、尺寸/方向变换说明已补充 |
 | 标签 | 1 / 15 | Foundation Badge；3 尺寸 × 5 色调已校准 |
-| 按钮 | 1 / 21 | Foundation Button；32px 基准与视觉/交互色已校准 |
-| 搜索筛选 | 1 / 8 | SearchField、QueryToolbar、FilterMenu；28px Tag 与 108px 工具栏已校准 |
+| 按钮 | 1 / 21 | Foundation Button；32px 基准已校准；共享双色标与高光由跨组件交互表面 Owner 持有 |
+| 搜索筛选 | 1 / 8 | SearchField、QueryToolbar、FilterMenu：渐变 / 高光共享、Focus 有值双状态区分；28px Tag 与 108px 工具栏 |
 | 输入选择 | 10 / 51 | Input、Select、Combobox、Field、Checkbox、RadioGroup、Switch；Focus/菜单/状态/开关已校准 |
 | 列表 | 5 / 42 | Foundation Table、ApplicationRecordList、Pagination；单行/双行、分页结构已区分 |
 | 抽屉弹窗 | 4 / 17 | DetailDrawer、RecordDetailBody、Foundation Dialog；新增独立可复用 `348:2217 / 抽屉头部`，三种抽屉均实例化它 |
@@ -240,7 +240,7 @@ Surface = color.neutral.bg.1 (#FFFFFF)
 
 **已确认的限制 / 维护待办**：
 
-- Figma 基础变量集现含 `浅色` / `深色`，应用变量仍为单模式但存在 Alias；这证明已登记主题基础色，**不代表所有组件的 Dark 视觉态都已验收**。Theme 映射以 `06-基础通用规范/06-主题适配/主题适配.md` 为唯一 Owner。
+- Figma 基础变量集现含 `浅色` / `深色`，应用变量仅有 `浅色` 模式但存在 Alias；这证明已登记主题基础色，**不代表所有组件的 Dark 视觉态都已验收**。Theme 映射以 `06-基础通用规范/06-主题适配/主题适配.md` 为唯一 Owner。
 - Switch 两个变体的 `Mouse Enter` 原型连线具有空目标；其 `On Click` 双向切换目标正常。不可将空目标原型当成设计行为。
 - Figma 存在 `Property 1`、`Variant2`、`类型10` 等非语义化命名，后续可在原 Figma 文件逐步改名，但不影响本仓库使用稳定组件 ID。
 - Icon 需要官方 Lucide SVG 的实际几何核验与离线资产验证；本次只完成图标语义/尺寸/变换核对，不声称所有 SVG 已逐一与 Lucide 对应。
@@ -250,7 +250,15 @@ Surface = color.neutral.bg.1 (#FFFFFF)
 ### GAP Design Kit 2026-11-24 增量（Informative）
 
 - 相较 2026-11-23 盘点，组件从 259→260，新增 `348:2217 / 抽屉头部`；原三个 Drawer 实例已统一复用；组件集仍为 38、页面仍为 10。
-- 本地变量 110→116：六个新增 `按钮背景/*` 状态渐变端点；基础变量增设 Dark Mode；效果样式 7→8，新增 `按钮高光`。
-- Button 的渐变色标在部分 Figma 实例中仍是直接 RGBA，不是变量绑定；规范生成要按 Theme Owner + Button Owner 输出动态值。
+- 本地变量依次 **110→116→118→120**：六个 `按钮背景/*` 渐变端点；后新增 `容器色/5`、`主色中性色/线条浅`；再新增 `中性色/白50`、`主色中性色/文字白`。基础变量集目前 57 项，应用变量集 63 项；效果样式维持 8 项，包含 `按钮高光`。
+- 15 个 Button 渐变节点中仅 2 个已绑定新增 Gradient Stop 变量，13 个仍是直接 RGBA；搜索 5 个、筛选 4 个已检查的渐变根节点已绑定相同变量。共享色标/高光唯一 Owner 为 `06-基础通用规范/07-交互表面/交互表面.md`，Theme Owner 只负责主题色映射，各组件 Owner 负责如何使用。
 - 当前依然为 91 个有交互的组件节点、124 条原型反应；没有新增交互连线数量的证据。
 - 以上是已核实的结构与样式变化，不能据此断言文件其它非组件节点没有微调。
+
+
+### GAP 2026-11-24 二次深度检查（维护索引）
+
+- **跨组件表面**：Figma `24:2110` 的 Button、`39:2199` 的 Search、`39:2328` 的筛选 Trigger、`39:2304` 的 Query Result Summary 共用双色标及 `按钮高光`；新增唯一规范 `06-基础通用规范/07-交互表面/交互表面.md`，各 Owner 按自身状态采用。普通表单 Input/Select、Table、Badge 未升级为渐变。
+- **主题状态**：Figma 基础/应用变量总计 120；`线条浅` 指向 `容器色/5`，`文字白` 指向不透明 `中性色/白`，而非 `白50`。背景/前景配对不能靠相似命名推导。
+- **明确的设计缺口**：Button 13/15 个渐变节点没有绑定变量；搜索 `has-value` 画面有 Focus Ring，但失焦+有值组合尚未单独登记；常规小字 Primary/Danger/三级字在若干 Dark Surface 上不达 4.5:1。上述问题已记录规范门禁，**Figma 源文件未在本次修改**。
+- **组件命名治理**：筛选激活态上收起箭头，筛选已选但未展开为下拉箭头；Figma 的 Badge `Property 1` 和 Button `类型10/类型11` 仍需设计源语义化命名。
