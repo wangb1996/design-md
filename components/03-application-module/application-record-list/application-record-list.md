@@ -382,3 +382,32 @@ RecordList 本身不拥有 Page Mode 状态。
 - [ ] Table 自己承担横向滚动；
 - [ ] 1024×576 / 200% zoom 可访问；
 - [ ] 只凭本仓库即可还原列表行为。
+
+
+## 17. GAP Design Kit 2026-11-24 表格组合 / Table Assembly（Normative）
+
+Figma `375:2137 / 表格组合` 是新增的独立 **Component Set**，不是 Foundation Table 的基础 Cell，也不是新的 Page Mode；由本 ApplicationRecordList Owner 持有业务列表装配。存在 `状态=默认` (`123:7771`) 与 `状态=多选` (`375:2138`) 两个变体，具有真实可替换表体的 `Slot#375:0` 属性。Tab、Query Toolbar、Batch Selection 与列表数据仍由原有业务状态驱动。
+
+```text
+ApplicationRecordList / tableAssembly
+├─ selectionToolbar? (only selection mode; 48px reference)
+├─ headerRow / Foundation Table / 44px
+├─ body / content Slot (Figma reference 72px; rows/data dynamic)
+└─ pagination / ListTablePagination / 56px (when pageable)
+```
+
+| Figma Variant | 参考尺寸 | 结构说明 |
+| --- | --- | --- |
+| `123:7771 / 默认` | 983×172px | Header 44px + Body Slot 72px + Pagination 56px |
+| `375:2138 / 多选` | 983×220px | 顶部新增 Selection Bar 48px，之后相同 Header/Body/Pagination |
+
+Selection Bar 参考 `375:2265`：983×48px，Auto Layout Horizontal，Padding `8px`（上/下）与 `12px`（左右），Check 16px，内容为受控批量动作/数量 Slot。该 Bar 是否存在由当前多选模式与业务能力决定；不能因为 Figma `状态=多选` 就伪造一条已选记录，亦不能把多选工具区的 48px 当成所有列表固定首行。
+
+**边界**：Figma 中表体 Slot 当前展示 72px 参考高度，真实行数和密度由本 Owner 的单行 56px/双行紧凑 57px/辅助信息行等合同决定，不可给业务表体固定 72px。Figma 组合的 983px 是画板宽度，不是运行时列表固定宽度。分页行 56px 只在业务开启分页时渲染；无真实 Selection 能力时也不应显示选择列。该组合不能使 QueryToolbar 与 Table 被分拆成多个独立 Card。
+
+Figma 内多选工具条所用 Icon / Batch Actions 只是设计示例；真实的 selection count、Row Keys、Selection Clear 与操作权限继续从 ApplicationRecordList 和 `list-batch-action-bar` 的业务状态读取。
+
+验收：
+- [ ] Figma 新 `375:2137 / 表格组合` 的默认和多选两态被映射为受控的 `tableAssemblyVariant`，实际业务不出现第三种虚构 Figma 变体；
+- [ ] 44px Header、动态 Body Slot 与有条件的 56px Footer 组合在一个 List Surface 内，多选时才添加 48px Bar；
+- [ ] 1024×576 / 200% Zoom 下 Table 横向滚动、Selection、批量动作和分页可达，工具条不遮挡表头。

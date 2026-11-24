@@ -56,3 +56,8 @@ Table 的行高、列最小宽度、密度 Variant、sticky header / column 等�
 - `123:5624`：普通表头支持左、中、右、金额对齐；`239:1046`：多级表头具有对应四种对齐变体，组合行 `240:1110` 高 88px，仅真实多级列启用。
 - `123:5789`：选择、常规、金额、可编辑、标签、辅助内容、操作七种 Cell；`183:425` 可编辑 Cell 参考高 56px，包含 32px Input；`123:7599` 标签 Cell 复用 Badge Owner；`303:2672` 行内动作参考 16/20px，Default `#0071E3`、Hover `#157FEB`、Pressed `#006AD5`。
 - Table 不强制所有业务页面采用 16px 数据文字。原台账两行主标识的 14/20px + 12/16px 层级属于 ApplicationRecordList 的另一个已登记内容密度；不得用单行 Cell 例子覆盖该业务行。
+
+
+### GAP 2026-11-24 表格组合新增边界
+
+Figma 列表页已新增 `375:2137 / 表格组合`，含 `123:7771 / 默认` 与 `375:2138 / 多选`，通过 `Slot#375:0` 复用 Header/Body/Pagination。**Foundation Table 仍只拥有表头/行/单元格的基础语义与视觉**；完整多选 48px Bar、Body Slot 及分页的编排由 `ApplicationRecordList` 负责，不得因为出现复合组件而在 Foundation Table 中重复写数据、分页或多选状态。

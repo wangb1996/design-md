@@ -188,7 +188,7 @@ Row 1 只有存在 Business View Tabs 或真实 Header Actions 时渲染；没�
 - Detailed Filter 使用可见文案“详细筛选”，点击打开包含当前页面全部筛选项的弹窗。弹窗的尺寸、字段排序、Apply / Cancel / Clear 和回显规则必须由页面或弹窗 Owner 明确，不从这三张静态图推断；
 - 当前工具栏不生成额外快捷筛选展开按钮，也不持有展开状态；Detailed Filter 弹窗才是访问全部筛选项的入口；
 - 已生效条件必须通过 Trigger 或 Row 3 Feedback 可感知；
-- Filter / Select Trigger 的 32px 高度、12px 圆角由对应 Owner 持有；Filter Trigger 使用 10px 水平 Padding、Label 与 16px Chevron 间距 2px，关闭 `chevron-down`、打开 `chevron-up`；Default/Hover/Pressed 采用共享交互表面，Open 为 6% Primary Solid。普通表单 Select **不使用该渐变**；不使用浏览器原生箭头、字符或 CSS 三角形；
+- Inline Quick Filter Trigger 必须使用 `ApplicationFilterMenu / Figma 39:2328 快捷筛选`，**不是 Foundation Select**。Filter / Select Trigger 的 32px 高度、12px 圆角由对应 Owner 持有；Filter Trigger 使用 10px 水平 Padding、Label 与 16px Chevron 间距 2px，关闭 `chevron-down`、打开 `chevron-up`；Default/Hover/Pressed 采用共享交互表面，Open 为 6% Primary Solid。普通表单 Select **不使用该渐变**；不使用浏览器原生箭头、字符或 CSS 三角形；
 - Query Left 内相邻控件间距为 4px；Query Left 与 Right Actions 之间保持弹性空间，左右大组的最小间距为 12px。
 
 ---
@@ -413,3 +413,8 @@ Figma LIST `1979:2`、SPLIT `1973:17259`、CARD `1998:164` 与 BOARD `1998:1087`
 ### GAP 2026-11-24 交互表面组合审查
 
 本模块只决定 `Context Summary → Divider → Search → Sort → Quick Filter → Detailed Filter` 位置、条件行与查询数据。摘要可按 Figma `39:2304` 使用共享 Default 4/6% 渐变加高光；SearchField 负责自身渐变与 Focus Ring；ApplicationFilterMenu 负责 Quick Filter 的渐变、打开/选中、箭头；各子组件均读取 `06-基础通用规范/07-交互表面/交互表面.md` 的唯一渐变/高光合同。不得给完整 Toolbar Surface 添加一整层渐变，也不能把应用筛选触发器的背景强加给普通 Select。应用 Theme 切换时，摘要/搜索/筛选跟随动态色标变化，原查询参数及分页保持不变。
+
+
+### GAP 2026-11-24 快捷筛选组合强制分流
+
+Query Toolbar Body 的每个 Inline Quick Filter 都使用 `ApplicationFilterMenu`，装配 `39:2328 / 快捷筛选` Trigger 与按业务选择的 `89:3754 / 选项卡常规` 四种菜单形态。字段名来自真实字段 Schema，不能复制“筛选名称”。默认/移入/点击/激活/已选择的实际视觉状态由组件 Owner 定义；Open 向上、已选关闭向下。普通 Foundation Select **仅用于表单和分页等对应场景**。页面不可自行把快捷筛选重绘成普通白底 Select、空白 Outline Button 或自定义 Segment Control。

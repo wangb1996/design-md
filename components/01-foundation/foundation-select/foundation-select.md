@@ -35,7 +35,7 @@ spec_version: v2.0.0-draft
 
 | `size` | Height | 用途 |
 | --- | ---: | --- |
-| `default` | 32px | 常规表单与筛选 |
+| `default` | 32px | 常规表单 Select，不包括 QueryToolbar 的 Inline Quick Filter Trigger |
 | `sm` | 28px | 紧凑工具区 |
 
 共同规则：
@@ -98,7 +98,7 @@ Active / Open 与真正已选值分别受控；Focus Ring、选项键盘导航�
 
 - Select 不持有业务数据请求、权限、筛选提交或字段级业务规则；
 - 下拉 Panel 属于本组件 Overlay，不由页面重复实现；
-- FilterMenu / QueryToolbar 可组合 Select，但其菜单宽度、业务 Hover 与筛选提交由上层 Owner 持有；
+- 只有高级筛选弹窗**内部表单字段**可以复用普通 Select；QueryToolbar 直接展示的 Quick Filter Trigger 必须采用 `ApplicationFilterMenu`（Figma `39:2328 / 快捷筛选`），其渐变/高光/展开方向与本 Foundation Select 不同；
 - 页面不得覆盖第二套 Trigger Focus 视觉；
 - 组件规范只引用当前 Foundation Token，不依赖历史颜色别名。
 
@@ -118,3 +118,8 @@ Active / Open 与真正已选值分别受控；Focus Ring、选项键盘导航�
 ## GAP 2026-11-24 选择控件与筛选 Trigger 分界
 
 Figma `89:3587 / 表单-选择` 的 Default、Hover、Active 和 Disabled 仍使用普通主题内容 Surface 与 Border，没有采用 `按钮背景/*` 渐变；它的键盘 Focus Ring、菜单和受控选择行为继续由本 Foundation Owner 持有。Figma `39:2328 / 筛选-选择` 是 ApplicationFilterMenu 的专用 Trigger，采用共享渐变与高光，不应被误当作所有 Select 的新全局皮肤。Menu Item 的 Selected 6% Primary 轻底色由 Option/Combobox Owner 保持，不受 Trigger 渐变影响。
+
+
+### GAP 2026-11-24 入口选择规则
+
+`controlType=select` 使用本 Foundation Select；`dataControl=inline-quick-filter` 强制使用 `ApplicationFilterMenu / 快捷筛选`。本文件里历史“展开态箭头不变”的描述只适用于普通 Select，不能覆盖快捷筛选的 `Chevron Up`。通过 FilterMenu 的公共 API 组合正式菜单，不把普通 Select 的纯色 Trigger 替换成按钮渐变。
