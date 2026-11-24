@@ -65,7 +65,7 @@ default / secondary / destructive / ghost-primary / ghost / icon（以及经业�
 - `secondary`：仅绘制**可见的双色渐变层** + 高光，**不显示 1px 中性 Border**（Figma `stroke.visible=false`）；Figma 里额外存在的白色 SOLID 是 `visible=false`，不得当作不透明白色背景叠加。Default/Hover/Pressed 使用主题动态色标，随 Default / Hover / Pressed 增强；Hover / Pressed 使用 Primary 文字。旧版纯白无渐变/15% Primary 单色 Pressed 面已不是当前正式视觉。
 - `ghost-primary`：默认透明、Primary 文字；Hover / Pressed 使用当前主题的低透明度双端渐变与按钮高光，不再用单色 6%/15% Primary 底。
 - `ghost`：默认透明、主要文字；Hover / Pressed 使用同类主题渐变与按钮高光，不再用旧单色 6%/25% 中性底。
-- `destructive`：保持 Danger **文字语义**和危险动作确认，Default / Hover 的 Stroke 在 Figma 为隐藏（不生成红色/中性 Outline）；使用中性渐变 + 高光，Pressed 是独立危险色双色标，见 4.2。
+- `destructive`：保持 Danger **文字语义**和危险动作确认，Default/Hover/Pressed 的 Stroke 均隐藏，不生成红色或中性 Outline。三个状态目前都使用共享 Neutral Gradient 的 Default/Hover/Pressed 双色标与高光；危险动作本身的权限、提示与确认依旧独立。
 - `link`：Primary 文字，Hover 使用 underline。
 
 Hover / selected / expanded 的交互面属于组件交互语义，不通过新增 Foundation Primitive 表达。
@@ -88,11 +88,11 @@ Figma `24:2110` 具有 21 个 Button 组件节点、32px 默认高度、12px 圆
 | Secondary | 共享 `default` 渐变 + 高光，Stroke 隐藏 | 共享 `hover` 渐变 + 高光，Stroke 隐藏 | 共享 `pressed` 渐变 + 高光，Stroke 隐藏 | 保持可识别形态，不执行交互 |
 | Ghost / Ghost Primary | 透明且无高光 | 共享 `hover` 渐变 + 高光 | 共享 `pressed` 渐变 + 高光 | 不允许 Hover 或提交 |
 | Icon-only | 共享 `default` 渐变 + 高光 | 共享 `hover` 渐变 + 高光 | 共享 `pressed` 渐变 + 高光 | Disabled 不可操作 |
-| Destructive | 共享 `default` 渐变 + Danger 语义 | 共享 `hover` 渐变 + Danger 语义 | 独立危险渐变特例（下文） | 不响应操作 |
+| Destructive | 共享 `default` 渐变 + Danger 文字 | 共享 `hover` 渐变 + Danger 文字 | 共享 `pressed` 12%/16% 渐变 + Danger 文字 | 不响应操作 |
 
-**Danger Pressed 局部例外**：Figma `89:3206` 的 Light 样例为 `#672010` @ 8% → `#710C0C` @ 16%。它不等于共享交互表面的 `pressed` 渐变；Dark 专属 Stop 尚未登记，保留可访问 Danger 文字/边框回退与 Spec Gap，不允许猜测新色值。
+**Danger Pressed 已回归共享色标**：Figma `89:3206 / 危险, 点击` 现已绑定 `VariableID:349:2171` + `VariableID:349:2172`，Light 为 `#372916` @ 12% → `#7F6D4A` @ 16%；Dark 跟随同一双端变量模式，不再使用历史的独立危险渐变。Danger 色仍用于文字和危险操作语义。
 
-Figma 15 个渐变 Button 变体中 **13 个 Gradient Stop 未绑定最新变量**（参见共享 Owner 的 Node ID 清单）；规范生成仍按共享 Owner 的 Theme/State 动态解析。Figma `类型10 / 类型11` 等非语义化类型标签不被当作正式业务 `variant` 枚举。
+Figma 15 个可见渐变 Button 变体中 **11 个已完整绑定两端 Gradient Stop，4 个仍未绑定**（二级默认 `24:2109`、二级禁用 `33:1168`、危险默认 `33:1175`、危险 Hover `89:3071`）。四个节点虽有旧隐藏白色 Solid 的颜色 Alias，但不能将其计为 Gradient Stop 绑定；规范生成仍按共享 Owner 的 Theme/State 动态解析。Figma `类型10 / 类型11` 等非语义化类型标签不被当作正式业务 `variant` 枚举。
 
 ### 4.3 本地焦点与危险动作
 
@@ -115,7 +115,7 @@ Figma `24:2110 / Button` 的 21 个 Component 节点并非简单的 `Variant × 
 
 Figma `状态=默认` 与 `状态=Default` 都归一为 default；`状态=移入` 为 hover；`状态=点击` 为 pressed。未登记 Figma 节点的 Disabled 形态不能被声称已经过视觉校准，但交互上仍必须禁止操作。
 
-**图层渲染事实**：二级按钮 `24:2109 / 89:3049 / 89:3202` 以及危险和 Ghost 的渐变状态，Figma fills 包含不可见 `SOLID (visible=false)` + 可见 `GRADIENT_LINEAR`，并留有 **1px INSIDE Stroke 但 `visible=false`** 与 `按钮高光`。实际仅绘制可见渐变、高光与文本，**不绘制白色 Solid 或隐藏的 Stroke**；这是旧版生成结果“有边框/按钮颜色偏白”的修复关键。Primary 的可见 Surface 是纯蓝色，Ghost Default 无高光、接近透明；交互渐变 RGB 与 Alpha 的唯一值表由 `07-交互表面` 持有。
+**图层渲染事实**：当前 Figma `24:2109 / 二级默认`、`33:1168 / 二级禁用`、`33:1175 / 危险默认`、`89:3071 / 危险 Hover` 仍是隐藏白色 SOLID + 可见 GRADIENT_LINEAR；部分其它变体（例如 `89:3049 / 二级 Hover`、`89:3202 / 二级 Pressed`）**现在直接只有一个可见渐变 Fill**。两类实现都只绘制可见 Gradient，不绘制隐藏 Solid 或隐藏 Stroke；Gradient 使用共享高光与主题解析。Primary 的可见 Surface 是纯蓝色，Ghost Default 无高光、接近透明；交互渐变 RGB 与 Alpha 的唯一值表由 `07-交互表面` 持有。
 
 Figma `左边icon#33:0` 与 `右边icon#33:5` 两个布尔属性默认均为 true，两侧都是示例 `icon/下载`，且没有可复用的 Label Text Property。规范接口必须由业务显式提供 `label`、`leadingIcon?`、`trailingIcon?`，**默认不因为设计示例自动生成两个下载图标或“主要操作/次要操作”文字**。本仓库只做变体语义归一化，不直接修改 Figma 的类型命名。
 ## 5. States
@@ -151,7 +151,7 @@ default / hover / active / focus-visible / disabled / aria-expanded / aria-inval
 - [ ] Destructive 使用 `color.danger (#E11919)`；
 - [ ] Secondary / Ghost / Icon 的渐变 Default、Hover、Pressed 根据当前 Theme 解析，不复用旧纯色 Hover；
 - [ ] Primary 保持蓝色单色面 + Button Highlight；Ghost Default 保持透明且无高光；
-- [ ] Danger Pressed 的 8/16% 专例未被覆盖为普通 12/16% 中性渐变；
+- [ ] Danger Pressed `89:3206` 使用**最新 Figma 共享 12%/16% 渐变变量**，未误用历史 8%/16% 危险渐变；
 - [ ] Focus / Invalid 有明确 Ring；
 - [ ] 不存在历史颜色 Token 引用。
 
@@ -160,7 +160,12 @@ default / hover / active / focus-visible / disabled / aria-expanded / aria-inval
 
 - **Primary**：单色 `#0071E3` / Hover `#157FEB` / Pressed `#006AD5` + 精确共享高光；主按钮极低透明度的 Stroke 不能因设了 `strokeWeight=1` 就画成可见线。
 - **Secondary**：`24:2109` Default、`89:3049` Hover、`89:3202` Pressed 的 `strokes[0].visible=false`；只有双端半透明渐变 + 两道 `INNER_SHADOW` + `BACKGROUND_BLUR 12px`。**不得再加白底或中性 Outline**。Default 文本为主文字，Hover/Pressed 文本为 Primary。
-- **Danger**：`33:1175` Default、`89:3071` Hover、`89:3206` Pressed 同样没有可见 Stroke；危险语义由文字与实际操作承担，Pressed 使用局部 Danger 渐变专例。
+- **Danger**：`33:1175` Default、`89:3071` Hover、`89:3206` Pressed 同样没有可见 Stroke；危险语义由文字与实际操作承担，Pressed 已改为共享 12%/16% 渐变，两端颜色由当前 Theme 决定。
 - **Ghost**：Default 近似透明（Figma 的可见 Solid opacity ≈0.0001），无高光；Hover/Pressed 仅绘制可见渐变与高光。
 - **Disabled**：不激活，不把组件内演示下载图标复制到真实按钮；仍须有可辨识的文字/状态及业务权限。
 - **全尺寸**：按 32px Figma Root、12px Radius、10px 左右 Padding、2px 内容 Gap 实现，`box-sizing:border-box`，不能因错误 Border 增加 2px 外径。准确 Gradient RGBA、内阴影与 CSS `backdrop-filter` 的参考实现均在 `07-交互表面`，这里不得再次定义另一份色标。
+
+
+### 2026-11-24 Gradient Binding 最新检查
+
+`24:2110 / Button` 共 21 个 Variant、其中 15 个具有可见渐变：**11 个的两个 Stop 均已绑定，4 个未绑定**。没有绘制渐变的 Primary/Ghost Default 不参与此分母。危险 Pressed `89:3206` 已从早期的独立红棕渐变修订为公共 12%/16% Pressed；视觉不再存在专用 Danger 背景分支。4 个未绑定的节点正在依靠规范的共享 Gradient Token 运行时映射，Figma 源仍需把对应的**可见渐变 Stop**绑定完整；不能把白色隐藏层的 Alias 当作完成证据。
