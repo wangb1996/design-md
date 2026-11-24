@@ -504,7 +504,7 @@ v2 发布前，仅提供 design-md Normative Markdown，至少生成并验收：
 ### 16B. GAP 2026-11-24 主题和高光增量
 
 - `基础token` 已含浅色/深色两个模式；Dark 颜色、应用 Semantic Alias 和 Theme 切换只由 `06-基础通用规范/06-主题适配/主题适配.md` 解释。
-- Button 主要状态继续使用纯蓝表面 + 高光；Secondary/Ghost/Icon、SearchField、Filter Trigger、Query Result Summary 按各自组件 Owner 的条件复用 `06-基础通用规范/07-交互表面/交互表面.md`。Button **14/15 个可见渐变已完整绑定两个 Stop，1/15 尚未绑定**（仅 `89:3071 / 危险 Hover`，隐藏 Solid Alias 不计数），运行时不能硬编码 Light Stop 到 Dark。Danger Pressed `89:3206` 现已绑定共享 `pressed` 12%/16% 双端变量，**不再存在专用 Dark Danger 渐变缺口**。
+- Button 主要状态继续使用纯蓝表面 + 高光；Secondary/Ghost/Icon、SearchField、Filter Trigger、Query Result Summary 按各自组件 Owner 的条件复用 `06-基础通用规范/07-交互表面/交互表面.md`。Button **15/15 个可见渐变均已绑定两个对应状态的 Stop 变量**；最后的 `89:3071 / 危险 Hover` 已改为单个可见 Gradient Fill，绑定 `VariableID:349:2169 / 349:2170`（8%/10%），不存在待修 Gradient Stop。生成器依旧通过 Theme 解析双色标，不硬编码 Light RGBA。Danger Pressed `89:3206` 复用 `pressed` 12%/16% 双端变量；设计源绑定完成不等于 Dark、A11y 或页面视觉验收通过。
 - 三类 DetailDrawer 都复用 Figma `348:2217` 的 48px 头部，左侧 Context Label + 可选业务编号，右侧仅呈现真实授权动作和 Close。
 - 主题变更不影响 L1–L5、PageMode、业务数据或权限，实际页面需在 Light/Dark 下分别进行 A11y 与视觉回归。
 

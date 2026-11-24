@@ -142,11 +142,11 @@ test('GAP 2026-11-24 主题、交互表面、搜索筛选与抽屉 Header 规范
   assert.match(surface, /39:2198|39:2199/);
   assert.match(surface, /39:2328/);
   assert.match(surface, /39:2304/);
-  assert.match(surface, /14 个/);
-  assert.match(surface, /1 个/);
+  assert.match(surface, /15\/15/);
+  assert.match(surface, /全部/);
   assert.match(button, /89:3206/);
-  assert.match(button, /14 个/);
-  assert.match(button, /1 个/);
+  assert.match(button, /15\/15/);
+  assert.match(button, /89:3071/);
   assert.doesNotMatch(button, /#672010/);
   assert.match(button, /共享/);
   assert.doesNotMatch(button, /\| Light 0% Stop → 100% Stop/);
@@ -280,28 +280,28 @@ test('GAP 2026-11-24 Data Update/Actions 六个 PageHeader 变体与三态颜色
   assert.match(header,/10px 横向 Padding \/ 2px 内容 Gap/);
   assert.match(system,/\*\*10px\*\*/);
   assert.match(system,/\*\*2px\*\*/);
-  assert.match(gen,/14\/15/);
+  assert.match(gen,/15\/15/);
   assert.match(gen,/页面操作#207:11/);
   assert.match(framework,/contextLayout=stacked/);
-  assert.match(governance,/15 个中 14 个已绑定、1 个未绑定/);
+  assert.match(governance,/15\/15 个可见 Gradient/);
   assert.match(index,/2 Sets \/ 9 Nodes/);
-  assert.match(surface,/仅剩 1 个/);
+  assert.match(surface,/绑定缺口现已清零/);
 });
 
 
-test('Button 可见 Gradient 绑定按 14/15 核验，剩余仅 Danger Hover',async()=>{
+test('Button 可见 Gradient 已实现 15/15 双 Stop 变量绑定',async()=>{
   const [surface,button,index]=await Promise.all([
     '06-基础通用规范/07-交互表面/交互表面.md',
     'components/01-foundation/foundation-button/foundation-button.md',
     'components/README.md',
   ].map(p=>readFile(path.join(repoRoot,p),'utf8')));
-  assert.match(surface,/14\/15/);
-  assert.match(button,/14\/15/);
-  assert.match(index,/14 个已绑定两端 Gradient Stop/);
+  assert.match(surface,/15\/15/);
+  assert.match(button,/15\/15/);
+  assert.match(index,/15\/15 个可见 Gradient/);
   assert.match(surface,/89:3071/);
   assert.match(button,/89:3071/);
   assert.match(surface,/VariableID:349:2169/);
   assert.match(surface,/VariableID:349:2170/);
-  assert.match(surface,/visible=false/);
-  assert.doesNotMatch(button,/4 个仍未绑定/);
+  assert.match(surface,/缺口现已清零/);
+  assert.doesNotMatch(button,/仍未绑定/);
 });

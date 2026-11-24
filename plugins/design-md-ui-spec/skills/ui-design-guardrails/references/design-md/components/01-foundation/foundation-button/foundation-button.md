@@ -92,7 +92,7 @@ Figma `24:2110` 具有 21 个 Button 组件节点、32px 默认高度、12px 圆
 
 **Danger Pressed 已回归共享色标**：Figma `89:3206 / 危险, 点击` 现已绑定 `VariableID:349:2171` + `VariableID:349:2172`，Light 为 `#372916` @ 12% → `#7F6D4A` @ 16%；Dark 跟随同一双端变量模式，不再使用历史的独立危险渐变。Danger 色仍用于文字和危险操作语义。
 
-Figma 15 个可见渐变 Button 变体中 **14 个已完整绑定两端 Gradient Stop，仅 1 个未绑定**：`89:3071 / 危险 Hover`。二级默认 `24:2109`、二级禁用 `33:1168`、危险默认 `33:1175` 均已在可见渐变的两个 Stop 绑定变量；`89:3071` 仍只有隐藏白色 Solid 的颜色 Alias，其 Hover Gradient 实际未绑定。规范生成按共享 Owner 的 Theme/State 动态解析，Figma `类型10 / 类型11` 等非语义化标签不作为业务枚举。
+Figma **15/15 个可见渐变 Button 变体已全部完整绑定两个 Gradient Stop**。最后完成的 `89:3071 / 危险 Hover` 现在只有一个可见渐变 Fill，其两个 Stop 分别绑定 `VariableID:349:2169` 和 `VariableID:349:2170`；此前二级默认 `24:2109`、二级禁用 `33:1168`、危险默认 `33:1175` 也已完成。所有变体仍按共享 Owner 的 Theme/State 动态解析；Figma `类型10 / 类型11` 等非语义化标签不作为业务枚举。
 
 ### 4.3 本地焦点与危险动作
 
@@ -115,7 +115,7 @@ Figma `24:2110 / Button` 的 21 个 Component 节点并非简单的 `Variant × 
 
 Figma `状态=默认` 与 `状态=Default` 都归一为 default；`状态=移入` 为 hover；`状态=点击` 为 pressed。未登记 Figma 节点的 Disabled 形态不能被声称已经过视觉校准，但交互上仍必须禁止操作。
 
-**图层渲染事实**：最新 Figma `24:2109 / 二级默认`、`33:1168 / 二级禁用`、`33:1175 / 危险默认` 已改为**单个可见且两端已绑定变量的 Gradient Fill**；仅 `89:3071 / 危险 Hover` 还保留 `SOLID (visible=false)` 隐藏白底 + 可见未绑定 Gradient 的两层结构。其它渐变按钮按其实际 `visible=true` 图层呈现，绝不能叠加隐藏白底或 Stroke；所有颜色及高光仍读取 Shared Interaction Surface。
+**图层渲染事实**：当前 Figma `24:2109 / 二级默认`、`33:1168 / 二级禁用`、`33:1175 / 危险默认` 和 `89:3071 / 危险 Hover` **均只有一个可见且两个 Stop 正确绑定的 GRADIENT_LINEAR Fill**。历史隐藏白色 Solid + 另一个未绑定渐变的危险 Hover 情况已修正。渲染时始终只输出实际可见 Gradient、状态高光及文字，不得复原已废弃的白底、隐藏 Stroke 或独立 Danger Pressed 色标；颜色/Alpha/Light-Dark 均来自共享交互表面 Owner。
 
 Figma `左边icon#33:0` 与 `右边icon#33:5` 两个布尔属性默认均为 true，两侧都是示例 `icon/下载`，且没有可复用的 Label Text Property。规范接口必须由业务显式提供 `label`、`leadingIcon?`、`trailingIcon?`，**默认不因为设计示例自动生成两个下载图标或“主要操作/次要操作”文字**。本仓库只做变体语义归一化，不直接修改 Figma 的类型命名。
 ## 5. States
@@ -166,6 +166,6 @@ default / hover / active / focus-visible / disabled / aria-expanded / aria-inval
 - **全尺寸**：按 32px Figma Root、12px Radius、10px 左右 Padding、2px 内容 Gap 实现，`box-sizing:border-box`，不能因错误 Border 增加 2px 外径。准确 Gradient RGBA、内阴影与 CSS `backdrop-filter` 的参考实现均在 `07-交互表面`，这里不得再次定义另一份色标。
 
 
-### 2026-11-24 Gradient Binding 最新复核（14/15）
+### 2026-11-24 Gradient Binding 最新复核（15/15）
 
-`24:2110 / Button` 共有 21 个 Variant，15 个具有可见渐变；**14 个已完整绑定双 Stop、1 个未绑定**。唯一剩余 `89:3071 / 危险 Hover` 的隐藏 Solid 使用 `VariableID:11:91`，真正显示的 Hover Gradient 尚需绑定 `VariableID:349:2169 / 349:2170`，其当前 Stop 为 8%/10% RGBA。不存在单独的 Danger Pressed 色标，`89:3206` 已使用共享 Pressed 12%/16%。不支持把隐藏 Fill 的 Alias 当作 Gradient Stop 绑定证据。
+`24:2110 / Button` 共有 21 个 Variant，其中 **15 个具有可见 Gradient，且 15/15 两端 Stop 全部绑定正确状态变量**。Default 对应 `349:2167/2168`，Hover 对应 `349:2169/2170`，Pressed 对应 `349:2171/2172`。最后修正的 `89:3071 / 危险 Hover` 为单个可见 Gradient Fill，实际绑定 `VariableID:349:2169 / 349:2170`；原来隐藏 Solid 的 Alias 不能混入渲染，且当前该节点的隐藏 Solid 已不存在。危险 Pressed `89:3206` 使用共享 12%/16% Gradient。**设计源 Gradient Stop 绑定缺口现已清零，但视觉/A11y/实页回归仍未凭此项判定通过。**
