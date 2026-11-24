@@ -57,7 +57,7 @@ disabled
 | Muted / Chevron | `color.neutral.fg.2` | #696865 |
 | Trigger Surface | Shared `InteractionSurface` | Default 4/6%、Hover 8/10%、Pressed 12/16% 双端 Theme Gradient + Highlight |
 | Shared visual Owner | `06-基础通用规范/07-交互表面/交互表面.md` | 仅 Trigger；不覆盖 Menu Item / 普通 Select |
-| Trigger Border | `主色中性色/线条深` | Light `#DBD9CE` / Dark `#423F46`；Hover / Pressed 转 Primary |
+| Trigger Stroke Token（当前全部隐藏） | `主色中性色/线条深` / `Primary` | Figma 五态 `strokes[0].visible=false`，Token 色值仅为图层元数据，**无可见 Border** |
 | Active / Focus | `color.primary` | #0071E3 |
 | Active Surface | `color.primary` 6% mix | rgba(0, 113, 227, 0.06) |
 | Trigger radius | `radius.12` | 12px |
@@ -74,18 +74,18 @@ label ↔ chevron gap = 2px
 chevron iconId = chevron-down
 chevron box = 16 × 16px
 chevron path @ 16px = M4 6L8 10L12 6
-border = 1px
+stroke metadata = 1px INSIDE / visible=false (all five Figma states)
 ```
 
 Trigger / Menu 最终宽度由所在 Data Control 或调用方约束。
 
 ## 6. Focus / Active
 
-- Default：共享 4/6% 双端渐变 + 高光、主题深线条 Border、Chevron Down；
-- Hover：共享 8/10% 双端渐变 + 高光、Primary Border；Pressed：共享 12/16% 渐变 + 高光；
+- Default：共享 4/6% 双端渐变 + 高光、**Stroke 隐藏（无可见 Border）**、Chevron Down；
+- Hover：共享 8/10% 双端渐变 + 高光，Pressed：共享 12/16% 渐变 + 高光；两态即使 Stroke Color = Primary，`visible=false`，**不绘制蓝色 Border**；
 - Focus-visible：保持独立的可见键盘焦点反馈（不能用 Open/Active 的蓝色表面替代 `focus-visible`）；
-- Open / Active（Figma `39:2337`）：6% Primary 单色 Surface + 高光、Primary Border / 文字、**Chevron Up**，通过 `aria-expanded=true` 暴露展开；
-- 已选择但关闭（Figma `39:2349`）：恢复共享 Default 4/6% 渐变 + 高光、中性 Border、**Chevron Down**，用真实选中语义而非背景色表达已生效；
+- Open / Active（Figma `39:2337`）：6% Primary 单色 Surface + 高光、**无可见 Border**、Primary 文字与 **Chevron Up**，通过 `aria-expanded=true` 暴露展开；
+- 已选择但关闭（Figma `39:2349`）：恢复共享 Default 4/6% 渐变 + 高光、**无可见 Border**、Primary Label 与 **Chevron Down**，用真实选中语义而非背景色表达已生效；
 - Disabled：保留可识别结构但不可操作；
 - Focus、Active、Open 不得引发布局跳动。
 
@@ -134,7 +134,7 @@ Figma `2015:480 / 2015:562` 的默认画面中，“单据类型”在无 Feedba
 - [ ] Trigger Radius 12px；
 - [ ] Trigger 始终有 Chevron；
 - [ ] Chevron 为 16×16px：关闭 `chevron-down`、展开 `chevron-up`，Label gap = 2px；
-- [ ] Focus-visible 使用 Primary Border；
+- [ ] Focus-visible 使用清晰的**独立键盘 Focus Cue**；Figma 五个 Pointer 状态均不绘制可见 Border，不能误把 Focus Cue 当常驻边框；
 - [ ] Default/Hover/Pressed 分别复用共享 4/6%、8/10%、12/16% Theme Gradient + 高光；Open 为 6% Primary Solid + Up Chevron；
 - [ ] Selected Item 主要通过 Check + Primary 表达；
 - [ ] 多选不会每次点击都关闭 Menu；
@@ -152,14 +152,21 @@ Figma `39:2328 / 快捷筛选` 组件集只有 5 个 `状态` 变体，没有内
 
 | Figma ID | 变体 | 真实 Surface / Border / 文案 / Arrow |
 | --- | --- | --- |
-| `39:2322` | 默认 | Default 4/6% Gradient + Highlight；Neutral Border；中性文字；Chevron Down |
-| `39:2329` | 移入 | Hover 8/10% Gradient + Highlight；Primary Border；中性文字；Down |
-| `39:2333` | 点击 | Pressed 12/16% Gradient + Highlight；Primary Border；中性文字；Down |
-| `39:2337` | 激活 / Open | Primary 6% **Solid** + Highlight；Primary Border 与文字；**Chevron Up** |
-| `39:2349` | 已选择但关闭 | Default 4/6% Gradient + Highlight；Neutral Border；**Primary 文字**；Down |
+| `39:2322` | 默认 | Default 4/6% Gradient + Highlight；Stroke 隐藏；中性文字；Chevron Down |
+| `39:2329` | 移入 | Hover 8/10% Gradient + Highlight；Stroke 隐藏；中性文字；Down |
+| `39:2333` | 点击 | Pressed 12/16% Gradient + Highlight；Stroke 隐藏；中性文字；Down |
+| `39:2337` | 激活 / Open | Primary 6% **Solid** + Highlight；Stroke 隐藏，Primary 文字；**Chevron Up** |
+| `39:2349` | 已选择但关闭 | Default 4/6% Gradient + Highlight；Stroke 隐藏；**Primary 文字**；Down |
 
 `pressed` 是临时 Pointer Down 状态，不意味着菜单已经打开；`open=true` 对应激活；`selected=true, open=false` 对应“已选择”。`focus-visible` 是独立键盘焦点，不可和 Open 互换。
 
 菜单组件**不在 Trigger 内部**。当业务选用 Figma `89:3754 / 选项卡常规` 时，菜单可以为 `多选` (`123:3959`)、`单选` (`89:3753`)、`级联-多选` (`123:5155`)、`级联-单选` (`123:5420`)；有 `多选插槽#123:59` SLOT 和 `搜索#123:65`、`标题#123:68` 两个默认关闭的 Boolean。只有真实业务数据和层级需要时才开启级联、搜索或标题，不能从静态示例推断。触发器的 `aria-expanded`、选项状态、关闭回焦由本 Owner 组合管理，菜单内部项的样式由 Option Owner 持有。
 
 生成器遇到 QueryToolbar 的 Inline Quick Filter 必须选择本 `ApplicationFilterMenu`，**禁止退化成普通 `Foundation Select`**；高级筛选弹窗内部的表单字段才可使用 Foundation Select。不要以 `94px` Trigger 或 Figma `140×178px` 菜单画板尺寸限制真实业务控件。
+
+
+### 2026-11-24 快捷筛选可见性纠偏（Normative）
+
+Figma `39:2328 / 快捷筛选` 的五个 Trigger 状态 `39:2322 / 2329 / 2333 / 2337 / 2349`，**全部**具有元数据 `strokeWeight=1`、`strokeAlign=INSIDE`，但 **`strokes[0].visible=false`**。之前“默认中性 Border、Hover/Active Primary Border”的文字把图层 Token 色错误当成显示状态，导致生成器多画 1px Outline；本校准取消它。Figma 的立体边缘效果来自共享 `按钮高光` 的相向 0.5px 内阴影，而非 Stroke。
+
+组件仍保持 `94×32px` 参考（实际宽度随字段名）、10px 左右内边距、2px Gap、16px Chevron、12px Radius。Open 使用 Primary 6% **Solid + 高光 + 向上图标**，已选但收起则恢复默认 Gradient、Primary 文案与向下图标。没有真实键盘焦点时不要硬画 Focus Outline；真实 `focus-visible` 可独立绘制并保留无障碍要求。

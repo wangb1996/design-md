@@ -53,7 +53,7 @@ min-height            = 32px
 input height          = 32px
 search icon           = 16px
 clear action hit box  = 24px
-border                = 1px
+border                = DEFAULT / HOVER hidden; FOCUS / FIGMA HAS VALUE 1px INSIDE Primary
 focus ring            = 2px outside / #0071E3 at 15% opacity
 radius                = 12px
 transition            = 160ms color/background/shadow
@@ -61,7 +61,7 @@ transition            = 160ms color/background/shadow
 
 只保留一个紧凑工作栏形态，不提供 expandable / collapsed / large 等未登记 Variant。
 
-Figma `2015:386 / 2015:480 / 2015:562` 的台账工具栏使用 240×32px 作为桌面比例校准；新版 GAP Design Kit (`39:2199`) 外壳为 12px 圆角、1px `#DBD9CE`（Light / Theme Deep Line）Border 与共享 Default 4/6% 渐变 Surface，Search Icon 为 16px，内部内容间距为 4px。240px 不是跨页面固定宽度；运行时由 QueryToolbar 在可用宽度内 flex / wrap，但高度、圆角、图标与 Focus 合同不变。
+Figma `2015:386 / 2015:480 / 2015:562` 的台账工具栏使用 240×32px 作为桌面比例校准；新版 GAP Design Kit (`39:2199`) 外壳为 12px 圆角、1px INSIDE Stroke 元数据**默认 `visible=false`**、共享 Default 4/6% 渐变 Surface 与高光；Search Icon 为 16px，内部内容间距为 4px。240px 不是跨页面固定宽度；运行时由 QueryToolbar 在可用宽度内 flex / wrap，但高度、圆角、图标与 Focus 合同不变。
 
 旧 GAP 平台参照图中的图层名登记了完整搜索范围“平台编号、外部单号、往来对象或摘要”，可见 Placeholder 则为紧凑的“搜索编号、外部单号、对方…”。宿主必须将完整范围提供给 accessible name / description 或附近帮助文字，不把截断 Placeholder 当作唯一语义来源。
 
@@ -79,13 +79,13 @@ has-value
 
 ### Default
 
-- 外壳为 Theme-aware **Default 4/6% 双端渐变 + 按钮高光**，Light 为 1px `#DBD9CE` Border，Dark 用 Theme 对应深线条色 `#423F46`；Placeholder 使用对应主题弱文字色；
+- 外壳为 Theme-aware **Default 4/6% 双端渐变 + 按钮高光**，Figma `39:2198` 的 1px INSIDE Stroke **隐藏**（虽然 Token 记录了 Light `#DBD9CE` / Dark `#423F46`）；所以不绘制可见 Border；Placeholder 使用对应主题弱文字色；
 - 搜索图标 16px；可见输入文本的内边距由 SearchField 自己安排，不覆盖基础 Input；
 - 输入文字 14 / 20px。
 
 ### Hover
 
-- Surface 改为共享 **Hover 8/10% 渐变 + 按钮高光**，Border 改为 Primary `#0071E3`；
+- Surface 改为共享 **Hover 8/10% 渐变 + 按钮高光**，Figma `39:2200` 即使 Stroke Token 已指向 Primary `#0071E3`，其 `visible=false`，**不显示蓝色 Hover Border**；
 - 不改变布局、Radius 或控件高度。
 
 ### Focus-within
@@ -147,8 +147,8 @@ Figma `2015:386 / 2015:480 / 2015:562` 是静态视觉状态，未证明 Enter�
 - [ ] 台账桌面参考宽度 = 240px，运行时允许 flex / wrap；
 - [ ] Radius = 12px；
 - [ ] Body = 14 / 20px；
-- [ ] Default 为共享 Theme 渐变 4/6% + 高光 + 1px 主题深线条 Border，非固定白底；
-- [ ] Hover 为共享 8/10% 渐变 + 高光 + Primary Border；
+- [ ] Default 为共享 Theme 渐变 4/6% + 高光；Stroke 存在但 `visible=false`，**无可见 1px 中性 Border**；
+- [ ] Hover 为共享 8/10% 渐变 + 高光；`stroke.visible=false`，**无可见 Primary Border**；
 - [ ] 真正 Focus 为 4/6% 渐变（无高光） + 外侧 Primary Ring；有值不自动等于焦点；
 - [ ] Focus = Primary Border + Default 渐变（无高光） + 2px outside `#0071E3` at 15% Ring；
 - [ ] Input 不绘制第二个 outline / ring；
@@ -159,4 +159,16 @@ Figma `2015:386 / 2015:480 / 2015:562` 是静态视觉状态，未证明 Enter�
 
 ## GAP Design Kit 当前视觉来源（2026-11-23）
 
-2026-11-24 复核：`39:2199 / 搜索` 四态均为 240×32px、12px Radius。Default / Hover / Active / Has Value 都使用两端渐变 Token；Default 4/6%、Hover 8/10%、Active / Has Value 恢复 4/6%。Default 与 Hover 有 `按钮高光`，Active / Has Value 无高光而有独立 `2px OUTSIDE` Primary 15% Ring。Figma `2015:386` 旧参考只能保留业务文本/查询布局，不能覆盖当前组件颜色。真实状态轴不将 Has Value 和 Focus 混为一个 Boolean。
+2026-11-24 最新根节点复核：`39:2199 / 搜索` 四态均为 240×32px、12px Radius。Default `39:2198` 与 Hover `39:2200` 的 Stroke **隐藏**，二者使用共享双色标/高光；Active `39:2207` / Has Value `39:2218` 的 Stroke **可见、1px INSIDE Primary**，并带 2px OUTSIDE Primary 15% Ring、**无高光**。Root 的 Focus Ring 由内层 `Rectangle 1` 表示。Figma `2015:386` 旧参考只能保留业务文本/查询布局，不能覆盖当前组件颜色。真实状态轴不将 Has Value 和 Focus 混为一个 Boolean。
+
+
+### 2026-11-24 SearchField 精确可见层级（Normative）
+
+```text
+default (39:2198) : gradient(default) + highlight; stroke.hidden; no ring
+hover   (39:2200) : gradient(hover)   + highlight; stroke.hidden; no ring
+focused (39:2207) : gradient(default) + NO highlight; INSIDE 1px Primary stroke + OUTSIDE 2px Primary/15% ring
+hasValue(39:2218) : Figma picture = focused appearance; runtime hasValue&&!focused keeps text but removes focus-only stroke/ring
+```
+
+内部 Search Icon 容器参考 `24×28px`、Icon 为 `16px`，整框参考 `240×32px`、圆角 12px、内容 Gap 4px、正文 14/20px。**边框和渐变是两条独立绘制轴**，根节点的 `strokes[0].color` 不等于其 `visible=true`。Figma 已输入截图包含 Focus 装饰，但 `hasValue` 本身不是聚焦；真正失焦后的控件必须移除蓝色 Ring。页面宿主不得叠加自己的通用 Input Border/Shadow 产生双重轮廓。

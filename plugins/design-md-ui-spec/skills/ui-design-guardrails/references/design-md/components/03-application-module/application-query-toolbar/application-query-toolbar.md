@@ -172,7 +172,7 @@ Row 1 只有存在 Business View Tabs 或真实 Header Actions 时渲染；没�
 - 不默认逐字实时请求；
 - Clear 有明确重置行为；
 - Search 位于 Context Summary / Divider 之后、Sort 之前；
-- SearchField 的尺寸、12px 圆角、共享渐变/高光使用状态与 Primary Border + 低强度 Focus Ring 由 SearchField Owner 持有；QueryToolbar 不重画第二层渐变。
+- SearchField 的尺寸、12px 圆角、共享渐变/高光使用状态与**仅 Active/Focus 可见的 Primary Inside Stroke + 低强度 Focus Ring**由 SearchField Owner 持有；QueryToolbar 不重画第二层渐变。
 - 台账桌面校准宽度为 240px；Figma `2015:386 / 2015:480 / 2015:562` 中 Search 控件均高 32px、圆角 12px，运行时空间不足可弹性收缩或换行；不得复制第二套输入结构。
 - Figma 图层的完整搜索语义为“搜索平台编号、外部单号、往来对象或摘要”，可见紧凑 Placeholder 为“搜索编号、外部单号、对方…”。完整范围必须进入 accessible description / 搜索帮助，不只依赖被截断的 Placeholder。
 - 上述 Enter / Clear 是框架的默认 `inline-submit` 合同，不是这三个 Figma 静态节点已证明的原型连线。
@@ -418,3 +418,10 @@ Figma LIST `1979:2`、SPLIT `1973:17259`、CARD `1998:164` 与 BOARD `1998:1087`
 ### GAP 2026-11-24 快捷筛选组合强制分流
 
 Query Toolbar Body 的每个 Inline Quick Filter 都使用 `ApplicationFilterMenu`，装配 `39:2328 / 快捷筛选` Trigger 与按业务选择的 `89:3754 / 选项卡常规` 四种菜单形态。字段名来自真实字段 Schema，不能复制“筛选名称”。默认/移入/点击/激活/已选择的实际视觉状态由组件 Owner 定义；Open 向上、已选关闭向下。普通 Foundation Select **仅用于表单和分页等对应场景**。页面不可自行把快捷筛选重绘成普通白底 Select、空白 Outline Button 或自定义 Segment Control。
+
+
+### 2026-11-24 查询工具栏子组件样式禁止覆盖项
+
+`QueryToolbar` 自身的 List Surface 可使用 Theme 内容背景，但**不得将该 Surface 的 `#FFFFFF` / 中性 Border 层复制到 SearchField 或快捷筛选 Trigger 上**。SearchField 默认/Hover 仅双端渐变+高光、`stroke.visible=false`，Focus/有值画板为可见 Primary Inside Stroke + 2px outside 15% Ring（真正运行时按 Focus 决定）；快捷筛选五态 Stroke 全部隐藏。详细边框/背景顺序见 `07-交互表面`，具体状态语义见 SearchField 与 ApplicationFilterMenu 的 Owner。
+
+快捷筛选不能因为基础 Select 默认自带边框而套用 `Foundation Select`；组合层只提供字段名、查询值、菜单数据与应用状态。主题色映射与背景高光由共享 Owner 解析，模块不添加 `:hover { border-color: primary }` 之类的第二层视觉规则。
