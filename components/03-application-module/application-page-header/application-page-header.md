@@ -2,323 +2,124 @@
 component_id: application-page-header
 system_layer: application-module
 category: application-content-components
-spec_id: PAGE.UPDATE_ACTION
-repository_commit: 02395bdf18b3b14e39c51c2b6c33f4d04f94cbe1
+spec_version: v2.0.0-draft
 ---
 
-# 数据更新与操作 / ApplicationPageHeader
+# 页面上下文区 / ApplicationPageHeader
 
-## 1. 组件定位
+> Canvas Context Area 与 Data Update 栏目的唯一组件 Owner。通用数据更新状态以 Figma `1996:103`（有操作）、`1996:126`（无操作）、`1996:148`（刷新 Hover）为视觉校准来源；台账完整页面继续参考 LIST `1979:2` / Header `1979:4` 与 SPLIT `1973:17259` / Header `1973:17267`。本 MD 是生成时唯一文字合同，不依赖项目代码或 Figma 在线可用性。
 
-`ApplicationPageHeader` 是应用内容区顶部的页面级数据更新时间与操作模块。
+## 1. 职责与作用域
 
-项目 Catalog 当前明确登记它负责：
+承担页面标题、数据更新时间、刷新及状态、页面级主操作和次要操作。Data Update 是 Context Area 左侧 Leading 的固定组成，不是右侧 Page Actions，也不是独立 Card / Region。对于台账（`variant='ledger'`）必须呈现**页面标题 + 分隔符 + 更新时间/刷新入口**；页面动作只在真实存在且获授权时出现在右侧。
 
-- 数据更新时间；
-- 刷新；
-- 页面主要动作；
-- 更多页面级动作；
-- `compact` 缩略呈现与 `ledger` 标题/更新时间堆叠呈现；
-- 可选业务标题和受控更新时间位置。
+在默认 `BASIC_BUSINESS_APP` 中，数据型 Page Type 默认以本组件作为 Context Area。生成器只替换 Page Title、真实更新时间、刷新能力与获授权 Page Actions；不得改变 `Title → Divider → Data Update Trigger` 的 Leading 顺序、右侧 Actions 归属、52px 桌面节奏或状态样式。只有 Page Type Owner 明确登记为非数据页面或无 Context Area 时才可省略。
 
-搜索、筛选与正式列表查询控制不属于本组件，统一由 `ApplicationQueryToolbar` 持有。
+明确不承担 Business View Tabs、Search、Filters、Sort、Batch Actions、Record Actions、Presentation Settings 及 Page Mode Switch。根 Page Mode Switch 在普通 LIST/CARD/BOARD/CALENDAR 的 Data Control 右侧，在 SPLIT 左侧 Locator Search-Control Row 右侧；SPLIT 右侧 Data Presentation Switch 独立留在右侧。任何旧文档把 Page Mode Switch 固定在 Context Area 的描述都视作已废弃。
 
-## 2. 项目事实源
+## 2. Variants 与组件中心预设
 
-- Catalog：`apps/web/src/features/ui-component-center/data/productionComponentCatalog.js`
-- 源码：`apps/web/src/shared/ui/application/ApplicationPagePrimitives.jsx`
-- 样式：`apps/web/src/shared/ui/application/ApplicationPagePrimitives.module.css`
-- 应用 Token：`apps/web/index.css`
-- 合同测试：`apps/web/src/shared/ui/application/applicationPagePrimitivesContract.test.mjs`
-- Owner：`shared/ui/application`
-- 本次相关能力校准：`02395bdf18b3b14e39c51c2b6c33f4d04f94cbe1`，补充规范展示应用的 WORKBENCH / LEDGER 组合
+| variant | 内容 | 动作 |
+| --- | --- | --- |
+| `default` | 页面标题 + 12×12px Divider + Data Update Trigger | 有权限时支持主操作和 More；无动作时整组收起 |
+| `compact` / 缩略 | 与标准 Data Update Leading 相同；按窄空间安全换行 | 可选页面动作；不为缺失动作留空位 |
+| `ledger` / 台账 | **页面标题 + 12×12px Divider + Data Update Trigger** 横向同行 | 右侧主按钮与已登记的次操作；溢出时才收纳到 More |
 
-> 本文件记录用于文档生成与组件重建的稳定合同，不复制生产 CSS Module 类名或 React 实现细节。
+数据更新画板示例为：标题「页面名称」、更新时间「2026-07-28 10:00」、动作「主要操作 / 次要操作」；完整台账画板另示例「新增资产 / 导出」。这些都是演示数据，不是固定业务词条；生成器必须替换成当前业务对象、真实更新时间和真实动作。
 
-## 3. Ownership / 能力边界
+### Data Update 状态
 
-正式职责：
+| Figma node | 状态 | 结构要求 |
+| --- | --- | --- |
+| `1996:103` | `with-actions` / 有操作 | 左侧 Title + Data Update；右侧渲染已登记的 Primary 与 Secondary Actions |
+| `1996:126` | `without-actions` / 无操作 | 左侧结构不变；右侧 Actions 容器整体不渲染，不留宽度、占位或空按钮 |
+| `1996:148` | `refresh-hover` | 整个 Data Update Trigger 使用 `#EAE9E5` Hover 背景；尺寸、文字、图标与顺序不变 |
 
-```text
-ApplicationPageHeader
-├─ Update Context
-│  ├─ Updated Time
-│  ├─ Updated Meta(optional)
-│  └─ Refresh(optional)
-└─ Page Actions
-   ├─ Primary Action(optional)
-   └─ More Actions(optional)
-```
+`with-actions / without-actions` 是内容条件状态，不是两套 Header Variant；两者都保持同一 52px 高度、背景、Leading 结构和底部分割线。
 
-不属于本组件的正式职责：
+### 台账 anatomy
 
 ```text
-Search
-Filter
-Sort
-Query Summary
-Advanced Filter
-正式列表 View Control
+ApplicationPageHeader [variant=ledger]
+├─ Leading (inline context)
+│  ├─ Page Title
+│  ├─ Title / Update Divider (when title and update shown)
+│  └─ Data Update Trigger = Last successful update time + Refresh icon / state
+├─ Header Supplement (conditional; separate from Data Update and Page Actions)
+└─ Actions (conditional; remove container when empty)
+   ├─ Primary Action (conditional, at most one)
+   ├─ Secondary Action (conditional)
+   └─ More Actions Dropdown (conditional)
+Bottom Divider
 ```
 
-上述能力由 `ApplicationQueryToolbar` 等对应组件持有。
+Header Leading 必须横向排列为“标题 → 12×12px 分隔符 → 更新时间文字 → 刷新图标”。时间与刷新图标共同组成一个 32px 高 Trigger；不能拆成标题行和更新时间行，不能只让图标可点击，也不能把 Data Update 移到右侧 Actions。右侧只渲染存在并获授权的页面动作；Primary、Secondary 与 More 均属于同一 32px 动作行。没有动作时整个 Actions 容器收起，Leading 位置与宽度不因此改变。
 
-### 当前生产兼容能力
+## 3. API / 业务数据合同
 
-当前 `ApplicationPageHeader` JSX 仍保留：
+`title?`, `headerLead?`, `updatedAt`, `updatedAtMeta?`, `showUpdate?`, `showUpdateLabel?`, `variant?: 'default'|'compact'|'ledger'`, `refreshState?: 'idle'|'refreshing'|'success'|'error'`, `onRefresh?`, `primaryAction?`, `onPrimaryAction?`, `secondaryActions?`, `headerSupplement?`, `moreActions?`, `onMoreAction?`。
 
-- `headerLead`
-- `headerSupplement`
-- `viewModes / activeViewMode / onViewModeChange`
+`updatePlacement='actions'` 与 `showUpdateLabel=true` 仅作为历史兼容输入读取，不得用于新生成结果；新结果的 Data Update 固定在 Leading，也不额外显示“更新时间”标签或时钟装饰图标。`updatedAt` 表达当前数据最后一次成功更新的业务时间，不得用不断变化的客户端当前时钟冒充；显示格式、时区和未知值策略由页面数据合同明确。
 
-并会在 Actions 区渲染 `ApplicationViewModeMenu`。
+`viewModes/activeViewMode/onViewModeChange` 可作为历史组件兼容属性，但**台账页面不能依赖这些属性把 Page Mode Switch 放回 Header**。应用级展示设置和查询状态由对应 Toolbar Owner 管理。无 title 时可使用明确定义的 `headerLead`，不能凭空虚构业务标题。
 
-但项目 Catalog 对本组件的维护边界已经明确：“搜索、筛选与视图切换统一交给 `ApplicationQueryToolbar`”。因此 design-md 将 `View Mode Menu` 登记为 **current-production compatibility slot**，用于准确描述现有实现，不作为新页面的首选装配方式。
+## 4. Geometry / Foundation Mapping
 
-## 4. 当前生产输入合同
+- Data Update Context Area 桌面参考高度 52px，横向内边距 12px；32px 内容行垂直居中，底部分割线 1px。内容换行时允许自然增高，不能固定 52px 后裁切。
+- 标题为 16/28px；更新时间为 16/20px；标题与更新时间之间使用 12×12px 的竖向分隔元素，其右边界为 1px `#DBD9CE`，不用文字斜杠或额外标签代替。
+- Data Update Trigger 最小高度 32px、水平内边距 12px、内容间距 4px、圆角 12px；刷新图标 12×12px（当前 GAP Data Update 实测），位于时间文字之后。旧 Figma 示例 Trigger 宽 185px 由时间内容自然形成；新 Figma `300:2325` 的时间 + 12px 图标内容本体为 122×16px，不能误作完整点击热区，不是固定宽度；不渲染额外时钟 Icon。
+- Header Actions 高度 32px、圆角 12px、水平内边距 12px，按钮间距 4px；Primary 使用强调色，Secondary 使用白色 Surface 与 1px Border。
+- Data Update 默认背景透明；Hover 背景为 `color.neutral.bg.4 (#EAE9E5)`，不增加 Border、Shadow，不改变 32px 高度或内部 Padding。
+- Header 背景为 `color.neutral.bg.3 (#F5F5F3)`，不是白色悬浮卡片；下方直接衔接页面模式 Surface。
+- 应用色值来自 `01-设计Token.md`（背景 #FFFFFF、主字 #1F1E1A、二级 #696865、三级 #9A9994、分隔 #DBD9CE、强调 #0071E3）。交互 Button 复用系统 Button Owner，不创建私有按钮视觉。
+- 图标必须采用 Lucide 官方 SVG：`refresh-cw`、`loader-circle`、`check`、`more-horizontal` 等按状态使用，遵循全局 Icon Owner。
 
-### 4.1 Catalog 核心 Props
+## 5. Refresh / Action 交互
 
-- `updatedAt: string` — 数据更新时间；
-- `variant?: 'default' | 'compact' | 'ledger'`；
-- `updatedAtMeta?: string` — 可选业务日期或时间说明；
-- `primaryAction?: string` — 右侧主要业务动作；
-- `moreActions?: Action[]` — 更多页面级动作。
+- 整个 Data Update Trigger 有明确 `aria-label='刷新数据，最近更新时间 …'`；时间文字与刷新图标共享同一交互目标。仅在提供 `onRefresh` 时可触发刷新，没有回调时展示只读更新时间且不伪装为 Button。
+- 刷新经过 `idle → loading → success → idle` 可感知状态；加载期间避免重复点击。异常由业务页提供反馈，不将错误吞掉后误报成功。
+- 刷新成功后才更新 `updatedAt`；失败时保留上一次成功更新时间，并提供可感知错误反馈。
+- 刷新不清空 Business View、Search、Filters、Sort、Page Mode、当前 Locator、滚动与来源状态。
+- Primary Action 有且最多一个；「新建」按钮的后续操作载体使用全局规定的**水平、垂直居中 Dialog，680–1280px 宽、540px–80vh 高**，不可使用详情 Drawer 冒充新建窗。Dialog Header 未获明确业务输入时只显示 Title，不自动生成辅助信息。
+- 新建前必须先选择创建对象时，Primary Action 使用 `SystemCreateButton`：单个 32px、12px Radius 按钮打开右对齐选择菜单；选择后预填创建类型并打开上述真实新建 Dialog。它不是 split button，也不把 Form Dialog 内容放进菜单。
+- More 通过 Dropdown 展开，由调用方传入页面级动作。无动作时 More 入口整个隐藏；操作菜单具备聚焦、Escape 关闭及焦点恢复。
+- 内容分栏或无页面动作场景可隐藏整组 Actions，但**仍保留标题、Data Update 和底部 Divider**；不渲染空 Actions 容器，也不因隐藏动作而改变 Leading 的顺序。
 
-### 4.2 当前 JSX 扩展输入
+## 6. 响应式与状态
 
-生产实现还接收：
+- 1024×576 / 200% zoom 下 Leading 与 Actions 可安全换行，保留标题与 Data Update；有权限的主操作保持可达，次要操作可折入 More，禁止整页 scale。换行后仍保持 Title → Divider → Data Update 的阅读顺序。
+- 无时间显示 `--:--:--` 或业务明确的未知值；无权限不渲染相应动作，Disabled / Loading / Success / Error 不只用颜色表达。
+- Refresh、Primary、More 均有键盘可访问名称和 visible focus，Popovers 关闭恢复触发器焦点。
 
-- `title?: string` — 业务页面标题，有值时优先于 `headerLead`
-- `headerLead?: ReactNode`
-- `updatePlacement?: 'leading' | 'actions'` — 默认 leading；actions 时更新时间组位于右侧动作首位
-- `onRefresh?: () => void`
-- `onPrimaryAction?: () => void`
-- `viewModes?: ViewMode[]`
-- `activeViewMode?: string`
-- `onViewModeChange?: (value) => void`
-- `headerSupplement?: ReactNode`
-- `onMoreAction?: (action) => void`
-- `className?: string`
+### 6.1 GAP Design Kit 更新组件几何（2026-11-23）
 
-这些字段用于描述当前真实组件实现；其中 View Mode 相关能力遵循上一节的兼容边界。
+`300:2325` 包含默认/移入/点击三种视觉状态：时间 106×16px + 4px Gap + Refresh Icon 12×12px，内容合计 122×16px；整个刷新点击区仍须至少 32px 高。仅 Data Update 使用局部 12px Refresh，不修改其它工具按钮的 16px 图标。
 
-## 5. Anatomy / 稳定内部结构
+`24:1521` 的数据更新组件有六个 52px 变体：有操作/无操作/二级页面 × 布局左右/上下。上下/左右是 Context Area 的局部组织形式，非新 Shell / Page Mode；无动作时仍应彻底收起动作占位。
 
-```text
-ApplicationPageHeader
-├─ Leading
-│  ├─ Header Lead(optional)
-│  └─ Update Group
-│     ├─ Update Icon(default only)
-│     └─ Update Copy
-│        ├─ Label「数据更新时间」
-│        └─ Time Row
-│           ├─ Updated Time
-│           ├─ Updated Meta(default only, optional)
-│           └─ Refresh(optional)
-└─ Actions
-   ├─ Header Supplement(optional)
-   ├─ Primary Action(optional)
-   ├─ View Mode Menu(optional, compatibility)
-   └─ More Actions(optional)
-```
+## 7. 强制生成与验收
 
-顺序规则：
+生成前按本文件核对 Data Update Header，并可用 Figma `1996:103`、`1996:126`、`1996:148` 及完整台账画板做视觉复核。参考图仅用于校准，本 MD 是正式生成依据。
 
-1. `Leading` 永远在左，`Actions` 永远在右；
-2. `Header Lead` 如存在，位于更新时间组之前；
-3. `Update Icon` 只在 `default` 出现；
-4. 固定文案“数据更新时间”位于时间值上方；
-5. Refresh 与更新时间值处于同一 `Time Row`；
-6. Actions 的稳定顺序为 Supplement → Primary → Compatibility View Menu → More；
-7. 业务页面不得把搜索框或筛选字段塞入 Update Group。
+- [ ] Context Area 为标题 + 12×12px 分隔符 + Data Update，且保留浅色背景与底部分割线。
+- [ ] Data Update 是 32px 单一 Trigger：更新时间在前、12×12px 刷新图标在后；Hover 只使用 `#EAE9E5` 背景。
+- [ ] 有操作时右侧动作真实存在；无操作时 Actions 容器整体收起且不留占位。
+- [ ] 不存在 Query、Filters、Business View、批量操作、Page Mode Switch 或右侧视图切换进入 Header。
+- [ ] 刷新和主操作真实响应；空动作不留占位；Data Update Trigger 的加载/完成状态可见。
+- [ ] SPLIT 下 Header 不移动页面模式入口；标题与数据更新时间仍在页面上下文区。
+- [ ] 样式沿用 Token 与已有 Button/Icon 合同；1024×576 和 200% zoom 核心能力可访问。
+- [ ] 默认基础版数据页面只替换标题、更新时间与获授权动作，未改变 Context Area 固定装配。
 
-## 6. 文档生成 Reference DOM
+## 8. 校准来源（不作为运行时依赖）
 
-以下 `data-component-part` 是 design-md 的确定性生成标记，不要求生产仓库修改 DOM：
+- Figma `GAP平台 / 1979:2 / 内容区域-列表`，其中 Header 节点为 `1979:4`。
+- Figma `GAP平台 / 1973:17259 / 内容区域-分栏`，其中 Header 节点为 `1973:17267`。
+- Figma `GAP平台 / 1996:103 / 数据更新-有操作`。
+- Figma `GAP平台 / 1996:126 / 数据更新-无操作`。
+- Figma `GAP平台 / 1996:148 / 数据更新-刷新hover`。
+- 画板宽度 2186px 仅是设计校准尺寸，不是运行时固定宽度；实现必须在可用内容宽度内保持同一层级和动作归属。
 
-```html
-<header data-component-id="application-page-header" data-variant="default">
-  <div data-component-part="leading">
-    <div data-component-part="header-lead"></div>
-    <div data-component-part="update-group">
-      <span data-component-part="update-icon" aria-hidden="true"></span>
-      <span data-component-part="update-copy">
-        <small data-component-part="update-label">数据更新时间</small>
-        <span data-component-part="time-row">
-          <strong data-component-part="updated-time"></strong>
-          <small data-component-part="updated-meta"></small>
-          <button data-component-part="refresh" type="button" aria-label="刷新数据"></button>
-        </span>
-      </span>
-    </div>
-  </div>
-  <div data-component-part="actions">
-    <div data-component-part="header-supplement"></div>
-    <button data-component-part="primary-action" type="button"></button>
-    <div data-component-part="view-mode-compat"></div>
-    <button data-component-part="more-action" type="button" aria-label="更多操作"></button>
-  </div>
-</header>
-```
 
-Optional Part 没有业务输入时应直接省略，不使用空白占位撑结构。
+## GAP Design Kit 新版组件差异（2026-11-23）
 
-## 7. Geometry / 确定性几何
-
-当前项目 `main` 稳定几何：
-
-| Part | 合同 |
-| --- | --- |
-| Header 最小高度 | `--application-content-header-height` = 48px |
-| Header 布局 | Flex / center / space-between |
-| Header Gap | `--application-space-3` = 12px |
-| Header Bottom Padding | `--application-space-2` = 8px |
-| Header Divider | `1px solid --application-border` |
-| Leading Gap | `--application-space-4` = 16px |
-| Update Group Gap | `--application-space-2` = 8px |
-| Update Icon | 32 × 32px |
-| Update Icon Radius | `--ds-radius-16` |
-| Update Icon Glyph | 18 × 18px |
-| Update Copy Row Gap | 0 |
-| Time Row Gap | `--application-space-2` = 8px |
-| Updated Time | Title 字号，700，20px line-height |
-| Refresh Button | 20 × 20px |
-| Refresh Glyph | 14 × 14px |
-| Actions Gap | `--application-space-2` = 8px |
-
-## 8. Visual Contract
-
-### Update Icon
-
-- Background：`--application-warning` 12% 混入透明背景；
-- Foreground：`--application-warning`；
-- 使用圆形 32px 容器；
-- 当前生产 Icon 语义为 Clock。
-
-### Update Copy
-
-- `update-label`：Muted / Meta；
-- `updated-time`：Text / Title / 700；
-- `updated-meta`：Muted / Meta / nowrap；
-- Refresh 为 Icon Button，不显示第二个“刷新”文字标签。
-
-### Actions
-
-- `primary-action` 使用 Application Primary Button；
-- `more-action` 使用 Secondary Icon Button + DropdownMenu；
-- Header 自身不建立 Card Surface、Radius 或装饰性 Shadow；
-- Header 层级由底部分割线而不是卡片化表达。
-
-## 9. Variant
-
-### `default`
-
-```text
-Update Icon +
-数据更新时间
-Updated Time + Updated Meta(optional) + Refresh(optional)
-```
-
-- 显示 Update Icon；
-- `updatedAtMeta` 有值时可见；
-- Update Copy 使用纵向 Grid；
-- Actions 按正常右对齐结构渲染。
-
-### `compact`
-
-生产合同：
-
-- 隐藏 Update Icon；
-- 不显示 Updated Meta；
-- `Update Copy` 改为水平 Flex，`gap = --application-space-2`；
-- Header 使用 `margin-inline: calc(--application-space-3 * -1)`；
-- 同时补回 `padding-inline: --application-space-3`；
-- 目的：在共享窄内容区中让底部分割线拉通到当前导航内容宽度；
-- Header 的 Page Type / 业务职责不改变。
-
-### `ledger`
-
-- 左侧按“业务标题 → 更新时间/刷新”堆叠，不显示大号 Update Icon。
-- 右侧顺序为 Primary Action → Header Supplement（例如导出）→ More；台账不向 Header 的兼容 `viewModes` 插槽传入页面结构菜单。
-- 标题随当前真实业务上下文变化；取消“台账 Header 必须隐藏标题”的旧 Page Type 限制。
-- 普通台账 Header 跨越内容宽度；固定分类分栏可由 Page Type 将 Header 装配到右栏，组件本身不定义列布局。
-
-### WORKBENCH / compact 的更新时间右置
-
-- 使用 `compact + updatePlacement = actions`：左侧业务工作台名称，右侧先更新时间/刷新，再放 Global Quick Filter。
-- Global Quick Filter 仅为工作台已登记的范围入口，复用共享 `ApplicationFilterMenu`；不把完整记录搜索/筛选工具栏搬入 Header。
-- 标题、时间和动作的位置是本组件的组合参数，不新增 Page Layout。
-
-## 10. More Actions Overlay
-
-当前生产 `ApplicationPageHeader` 的 More Actions 复用共享 Application DropdownMenu：
-
-- Panel 宽度：220px；
-- Radius：`--ds-radius-16`；
-- Background：`--application-elevated`；
-- Padding：6px；
-- Menu Item 最小高度：34px；
-- Item Padding：7px 10px；
-- Overlay Shadow：生产实现为 12px / 32px 的中性透明阴影；
-- Overlay 的具体键盘与选择行为归 DropdownMenu Owner，本组件只提供动作内容与回调。
-
-## 11. State / Interaction
-
-稳定状态：
-
-```text
-default
-compact
-refresh-available
-primary-action-available
-more-actions-available
-```
-
-交互合同：
-
-- Refresh 通过 `onRefresh` 上报；
-- Primary Action 通过 `onPrimaryAction` 上报；
-- More Action 通过 `onMoreAction(action)` 上报；
-- View Mode 兼容插槽通过 `onViewModeChange` 上报；
-- 组件不自己加载数据、不修改 URL、不管理查询状态；
-- 当 `updatedAt` 缺失时，当前生产 JSX 有 `--:--:--` 显示兜底，但业务生成阶段仍应尽量提供真实更新时间；
-- Icon-only Refresh / More 必须保留可访问名称。
-
-## 12. 与 ApplicationQueryToolbar 的边界
-
-推荐新页面：
-
-```text
-ApplicationPageHeader
-  = 更新时间 + 页面动作
-
-ApplicationQueryToolbar
-  = Tabs + 查询摘要 + 排序 + 筛选 + 搜索 + 正式列表视图控制
-```
-
-如果为了还原已有生产页面必须消费 Header 的 `viewModes` 兼容能力，可以使用，但不得据此把 View Mode 永久归属重新定义回 PageHeader。
-
-## 13. Controlled Preview
-
-组件中心 Catalog 当前预览 Preset：
-
-- `default`：更新时间、刷新、新建与更多操作；
-- `compact`：去除更新时间图标并拉通底部分割线。
-
-“新建”等文字只属于当前组件预览示例，不自动成为所有业务页面的 Primary Action。
-
-## 14. 生成验收
-
-- [ ] 仅凭本 MD + CSS + Token 可以重建 Leading / Update Group / Actions；
-- [ ] Header 最小高度为 48px；
-- [ ] Update Icon 为 32px，Glyph 为 18px；
-- [ ] Refresh 为 20px Icon Button，Glyph 为 14px；
-- [ ] 更新时间标签与值的层级正确；
-- [ ] `compact` 隐藏 Icon 与 Meta，并拉通 Divider；
-- [ ] Header 不被错误卡片化；
-- [ ] 完整记录 Search / Filter 不进入本组件；WORKBENCH 的 Global Quick Filter 仅按已登记组合放入 Supplement；
-- [ ] WORKBENCH/compact 的标题与右置更新时间正确；LEDGER 的标题、时间与动作层级正确；
-- [ ] View Mode 被明确识别为当前生产兼容能力，而非新页面首选归属；
-- [ ] 所有业务动作仅通过回调上报。
+最新参考文件 `PS4I3rCMCtVQzYouWtQtKP` 的 `33:1059` 登记 `数据更新-二级页面 / 有操作 / 无操作` 三种类型，分别具有 `布局=左右`、`布局=上下` 两种物理组织变体，均为 52px 高；这些是 Context Area Owner-local 变体，不创建新的 Shell、Page Type 或 Page Mode。Figma `300:2325` 的 Data Update 时间内容区域为 122×16px，刷新图标为 **12×12px**，与旧文档的 16px 有明确差异。文字及刷新图标共同归属现有受控数据更新触发器，122px 是示例内容自然宽度，不是固定 Trigger 宽度；交互和 Loading/Error 仍按当前合同实现。该 12px 仅属于 Data Update 图标，不修改全局 `refresh-cw` 的其它组件尺寸。

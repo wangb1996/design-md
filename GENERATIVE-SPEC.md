@@ -1,0 +1,557 @@
+# design-md v2.0 生成执行合同 / GENERATIVE SPEC PACKAGE
+
+> 版本：v2.0.0-draft  
+> 状态：Normative / 生成期最高优先级合同  
+> 目标：**任何人或生成器只使用本仓库 Normative Markdown，即可生成结构、视觉、交互、图标资产与响应式行为确定的业务页面。**
+
+---
+
+## 1. 核心原则
+
+`design-md` v2.0 是独立的 Self-contained Generative UI Specification Package。
+
+正式生成时：
+
+- 本仓库 Normative Markdown 是唯一生成事实源；
+- 不要求访问外部源码、外部仓库、设计稿、Catalog、Registry 或测试文件；
+- 不允许通过 Ant Design / Material / Bootstrap / Tailwind / shadcn 或“常见后台经验”补齐缺口；图标统一按第 13 节从 Lucide 官方图标库获取；
+- CSS / HTML / React / Vue 是生成输出，不作为本规范包的并行事实源维护；
+- 外部项目只允许由规范维护者用于校准设计事实，不能成为页面生成器运行时依赖；
+- 规范无法回答生成必需问题时登记 Spec Gap，不猜测。
+
+---
+
+## 2. Normative Owner
+
+| 规范域 | Owner |
+| --- | --- |
+| 应用架构 / 五层模型 | `00-应用UI框架总纲.md` |
+| Foundation Token | `01-设计Token.md` |
+| Light / Dark Theme mapping | `06-基础通用规范/06-主题适配/主题适配.md` |
+| Shared interaction gradient/highlight | `06-基础通用规范/07-交互表面/交互表面.md` |
+| Shell | `02-应用外层框架/` |
+| Page Mode / 特殊结构 | `03-页面布局/` |
+| Integration | `04-集成模式/` |
+| Page Type | `05-页面类型/` |
+| Viewport / Intake / State / Governance / Asset | `06-基础通用规范/` |
+| Component | `components/` |
+
+同一事实只能有一个 Normative Owner。其它文档只能引用或增加自身作用域的更具体约束。
+
+### Token Owner Boundary
+
+`01-设计Token.md` 的 resolved 值是 Light 默认尺度，Dark 值由 Theme Owner 持有。Figma 应用级语义变量在单一 Mode 内引用多模式基础变量，不意味着生成时锁定 Light。跨组件双色标/高光由 Shared Interaction Surface Owner 持有；Button、SearchField、ApplicationFilterMenu、QueryToolbar 只持有各自使用条件。
+
+Foundation Token 只维护：
+
+```text
+Typography
+Spacing
+Radius
+Color Primitive
+```
+
+Shell 高度、Drawer/Dialog 几何、Control Size、Card/Table/Metrics、Page Mode Geometry、Responsive Behavior、Chart Palette、Icon Geometry 等由各自 Owner 持有。
+
+---
+
+## 3. 标准读取顺序
+
+```text
+GENERATIVE-SPEC.md
+        ↓
+00-应用UI框架总纲.md
+        ↓
+01-设计Token.md
+        ↓
+06-基础通用规范/06-主题适配/主题适配.md（按 Theme 解析）
+        ↓
+06-基础通用规范/07-交互表面/交互表面.md（共享双色标/高光，按组件使用条件）
+        ↓
+06-基础通用规范/
+        ↓
+02-应用外层框架/
+        ↓
+05-页面类型/<pageType>/
+        ↓
+03-页面布局/<pageMode 或 special structure>/
+        ↓
+所需 components/
+        ↓
+04-集成模式/（仅需要时）
+        ↓
+生成 + 验收
+```
+
+Page Type 先确定任务、允许的 Page Mode 和业务内容；Page Mode 决定 Surface 结构；Component 提供确定性 Anatomy / State / Geometry。
+
+仓库内不维护 CSS Mirror；Token、组件和布局的生成事实必须全部可以从上述 Markdown 读取链确定。
+
+---
+
+## 3A. 生成前视觉参考检查（强制）
+
+每次创建或改造页面、模块或完整应用时，**开始生成代码之前必须先仔细查阅**本仓库 `references/visual-assets/standards-showcase/` 目录。
+
+执行顺序：
+
+1. 枚举该目录下所有现有参考图片，确认适用于目标 Shell、Page Type、Page Mode、组件及交互状态的素材，不允许仅凭文件名假设图片内容。
+2. 逐张查看与任务有关的截图；对工作台、台账、列表、卡片、分栏、看板、日历、详情 Drawer、导航、全局面板等，至少查看对应的参考图。生成完整应用时还应查看跨模块共享的 Shell、导航及典型页面图片。
+3. 识别并记录导航层级、空间密度、留白、对齐、Surface/表格边距、控件组合、弹层层次、字体视觉节奏等；把相关截图作为**视觉校准样例**，在不违反 Normative Owner 的前提下最大程度还原。
+4. 按本规范和具体 Owner 生成，完成后以相同视口和状态对照截图验收。出现明显布局/间距/控件形态偏差时，应先修正再交付。
+5. 素材缺失、无法打开或与 Normative 冲突时，要明确记录缺口；不能宣称已完成视觉对齐，也不能凭空猜测。**Normative Markdown 优先于截图**；截图不能覆盖正式 Token、Geometry、交互和权限合同。
+6. 已明确废弃、被用户标记错误或与最新规范冲突的视觉片段，不可作为应当复刻的依据。
+
+此步骤是**生成前强制门禁及生成后验收项**，不是可选的视觉灵感参考；不得跳过。
+
+开始生成前必须从应用外层框架 Owner 的三种固定形态中确定且只选择一种：
+
+| 外层形态 | 固定结构 | 侧栏与额外顶部行 |
+| --- | --- | --- |
+| 基础版业务应用 | 应用一级导航 48px → 应用二级导航 48px → 内容区域 | 不生成 `GlobalSidebar`、集团信息栏或左侧占位 |
+| 集团版业务应用 | 集团信息栏 48px → 应用一级导航 48px → 应用二级导航 48px → 内容区域 | 不生成 `GlobalSidebar` 或其它额外行 |
+| 平台版 | 左侧 `GlobalSidebar` + 右侧应用一级导航 48px → 应用二级导航 48px → 内容区域 | 视口宽度 >1180px 时侧栏 260px，<=1180px 时 76px；不生成集团信息栏 |
+
+用户未明确指定外层形态时，默认 `applicationShell = BASIC_BUSINESS_APP`，不再把外层版本作为前置询问项。只有用户明确要求“集团版”或“平台版”时才分别使用 `GROUP_BUSINESS_APP` 或 `PLATFORM_APP`。不得根据页面复杂度、模块数量、业务名称、视觉偏好或响应式状态自动升级外层；不得使用其它外层名称替代上述三种形态，也不得组合出额外外层。`GlobalSidebar` 只属于平台版；集团信息栏只属于集团版。
+
+导航动作按画板固定归属：基础版用户菜单位于应用一级导航末尾；集团版应用切换与用户菜单位于集团信息栏右侧；平台版用户上下文位于 `GlobalSidebar`。三种形态的二级导航均为左侧 168px 模块槽、中间业务 Tab、右侧 32×32px Navigation Settings。Module Switcher 的 Trigger 为 16px 通用切换 Icon + Label + Chevron，打开 168px 左侧菜单列（菜单项仅 Label + conditional Check），不生成 320px Popover 或 Module Icon；Navigation Settings 打开 260px 右侧设置区，显隐与排序即时应用且不生成 Save / Apply Footer。应用动作和业务 Tab 只按目标参考与应用配置生成，不能按通用后台习惯推断、补充、迁移或重排。
+
+默认基础版使用固定装配模板：48px Application Primary Navigation → 48px Application Secondary Navigation → Content Canvas。一级导航的 Identity / Global Actions、二级导航的 Module Slot / Business Tabs / Navigation Settings，以及数据页面 Context Area 的 Title / Data Update / Page Actions 均按各自 Component Owner 原样装配。生成器只替换 Logo、Title、Module、Tab、真实更新时间、获授权动作与页面业务内容；不得改动行序、行高、槽位、控件几何、状态样式、动作归属或响应式规则。没有能力或权限的动作按 Owner 条件收起，但剩余动作不得重排到其它区域。
+
+页面类型、Page Mode、内部结构变体、默认展示方式和控制区位置必须按各自 Normative Owner 的默认值一次确定。文档中登记多个有效变体，不等于允许生成器自行混搭；缺少选择时使用 Owner 明确登记的默认项，不随机选择。若 Owner 没有默认项且不同选择会改变整体结构，应在生成前合并询问，不要先生成再靠补充组件修正。
+
+WORKBENCH 默认使用 `workbenchScene = overview`，按“52px Context Area → 6 项 Core Metrics 桌面槽位 → Main Grid”生成。Main Grid 为“左侧主列 + 右侧单列 Quick Actions Rail”；左侧主列先显示单一 Analysis Surface，再显示 Pending Surface，Quick Actions Rail 跨越两个区域的总高。不得生成“Pending / Quick Actions 约 60:40 + 底部 Analysis”，也不得把 Quick Actions 改成默认两列。
+
+“所有待办”切换到 `workbenchScene = all-pending`，渲染“Page Header 筛选 + 同口径 Metrics + 全宽 Pending List Surface”；不以 Dialog / Drawer / Popover 承载，不继续渲染 Quick Actions / Analysis。该 Surface 内只包含工作台 Pending Type Tabs 与 RecordList，不自动生成设计中没有的完整 QueryToolbar、Search、Sort 或 Pagination。不将两个场景误登记为新 Page Type、Business View 或 COMPOSITE Variant。结构校准参考 Figma [`2026:1267 / 工作台结构`](https://www.figma.com/design/M0LYoEPnwKuqzX268RT1Fr/GAP%E5%B9%B3%E5%8F%B0?node-id=2026-1267&m=dev) 与 [`2038:2548 / 全部待办`](https://www.figma.com/design/M0LYoEPnwKuqzX268RT1Fr/GAP%E5%B9%B3%E5%8F%B0?node-id=2038-2548&m=dev)；正式生成仍以 WORKBENCH Owner 的自包含文字合同为准。
+
+LEDGER 同时开放 LIST 与 SPLIT 时存在强制例外：即使 SPLIT 有默认物理 Variant，也不得默认猜测左侧 Locator 卡片维度。生成前必须询问“切换到分栏后，左侧卡片按什么业务维度展示”，并确认卡片 Title / Count / Meta / Sort 与右侧 Result Scope 映射；当前上下文已有明确答案时才可直接复用。未确认时不得把 SPLIT 加入可用切换项。
+
+---
+
+## 4. 五层运行时模型
+
+```text
+L1 pageType
+L2 pageMode
+L3 businessView
+L4 dataControl
+L5 dataPresentation
+```
+
+Page Type：
+
+```text
+WORKBENCH / MANAGEMENT / LEDGER / ANALYSIS / REPORT / DETAIL
+```
+
+Page Mode：
+
+```text
+LIST / CARD / SPLIT / BOARD / CALENDAR
+```
+
+禁止：
+
+```text
+pageLayout 作为 L2
+DETAIL / COMPOSITE 进入 pageMode
+contentPresentation 替代 dataPresentation
+splitState.pageMode
+```
+
+`structureVariant / layoutVariant` 只允许作为 Owner-local 物理结构元数据。
+
+### Context Area / Data Update
+
+页面 Context Area 的 Data Update 必须按 `ApplicationPageHeader` Owner 生成。Figma `1996:103`、`1996:126`、`1996:148` 固定以下合同：52px 桌面参考高度；Leading 为 Title → 12×12px Divider → 32px Data Update Trigger；Trigger 内为最近一次成功更新时间 → 12×12px Refresh Icon（Figma `300:2325`）；Hover 的历史 Light `#EAE9E5` 仅作旧图回溯，不为 Dark 伪造对应值。最终背景采用 PageHeader Owner 已登记的主题交互值或登记 Spec Gap。有真实 Page Actions 时在右侧渲染；无动作时整个 Actions 容器收起，不留空位。
+
+禁止把 Data Update 移到右侧 Actions、把刷新图标拆成独立按钮、用客户端当前时钟冒充数据更新时间，或因有/无动作改变 Header 高度和 Leading 顺序。
+
+---
+
+## 5. Page Mode Switch
+
+Page Mode Switch 修改：
+
+```text
+PageState.pageMode
+```
+
+当前标准位置：
+
+```text
+LIST / CARD / BOARD / CALENDAR
+→ Data Control / Query Toolbar / Right Actions
+
+SPLIT
+→ Left Sidebar / Locator Search-Control Row / Right Side
+```
+
+规则：
+
+- 当前 Page Type 开放两个及以上 Page Mode 时才渲染；
+- 单一模式不渲染、不留占位；
+- 同一页面最多一组；
+- Page Header 不承载 Page Mode Switch；
+- 普通模式下 Page Mode Switch 与 Query / Presentation Settings 同处 Data Control，但状态彼此独立；
+- SPLIT 下 Page Mode Switch 位于左侧 Locator Search-Control Row 右侧；
+- Responsive 不得把 Page Mode Switch 搬到错误作用域。
+- LIST 与 SPLIT 切换必须按目标 Page Mode Owner 完整替换 Surface；禁止为复用实现而混合 Sidebar、Toolbar 位置、Surface 层级、间距或局部几何。
+
+### SPLIT View Mode
+
+```text
+Right View Mode
+→ splitState.dataPresentation
+→ PageState.pageMode remains SPLIT
+```
+
+Right View Mode 保持在右侧 Content Control / QueryToolbar 范围内，只改变右侧内容呈现；它与左侧 Page Mode Switch 不得合并。
+
+---
+
+## 6. Data Control
+
+`ApplicationQueryToolbar` 标准：
+
+```text
+Row 1 / Header (conditional)
+├─ Business View Tabs
+└─ Local Header Actions
+
+Row 2 / Body
+├─ Left   Context Summary → Divider → Search → Sort → 全部已选 Quick Filters（最多 4 个）→ Custom Quick Filters → Detailed Filter
+└─ Right  Page Mode Switch (ordinary modes, optional) → Presentation-specific Settings / Local Display Actions
+
+Row 3 / Feedback (conditional)
+└─ Applied Filter Tags
+```
+
+Sort 后直接生成用户已选的全部 Quick Filter，最多 4 个。Sort 必须固定显示在 Search 后、Filters 前，不允许用户隐藏、移动或重排。Custom Quick Filters 是 32×32px Icon-only Action，Tooltip / Accessible Name 为“自定义筛选项”；Detailed Filter 使用可见文案“详细筛选”并打开包含全部筛选项的弹窗。不得生成额外快捷筛选展开按钮、隐藏已选项或维护展开状态。
+
+已校准关键值：
+
+```text
+Business View Tabs gap  = 16px
+Conditional row gap     = 8px
+Business / Query height = 32px / 32px
+Applied Feedback height = 28px
+SearchField radius       = 12px
+Filter / Select radius   = 12px
+Filter trigger height    = 32px
+Dropdown chevron         = 16px Lucide chevron-down
+```
+
+Search 默认 Enter 或明确 Search 提交。
+
+Figma `2015:386 / 2015:480 / 2015:562` 固化三种组合：`Tabs + Query + Feedback = 108px`、`Tabs + Query = 72px`、`Query only = 32px`。条件行之间为 8px；缺少 Tabs 或 Feedback 时对应 Row 与 Gap 同时收起。Dropdown Card 是 Overlay，不计入 Toolbar 高度。
+
+**类型区分**：普通 Foundation Select、NativeSelect 与 Page Mode Dropdown 默认使用正式 Lucide `chevron-down`（16×16px，16px 坐标路径 `M4 6L8 10L12 6`）；NativeSelect 保留原生语义但用 `appearance: none` + 惰性 Icon Overlay。**Inline Quick Filter** 必须使用 Figma `39:2328 / 快捷筛选` 的 `ApplicationFilterMenu`：关闭为 `chevron-down`，激活/展开为 `chevron-up`，且按其独立 Trigger State 取背景；禁止将普通 Select 的“展开箭头仍向下”规则套用于快捷筛选。所有控件均禁用浏览器默认箭头、字符、CSS 三角形或自绘近似。Figma Page Mode Dropdown Card = 136px current width / 170px current five-item height / 4px padding / 16px radius / 1px Border / 4px side offset；Item = 32px min-height / 6px 12px padding / 12px radius；当前项用 Check + selected 语义。
+
+---
+
+## 7. Presentation Settings
+
+```text
+DataTable      → 列设置
+CardList       → 卡片设置
+KanbanBoard    → 看板设置
+Calendar       → 日历设置
+Chart          → 图表设置
+Timeline       → 时间轴设置
+```
+
+没有真实配置项时不渲染、不占位；每种 Presentation 的设置状态独立保存。
+
+---
+
+## 8. LIST / SPLIT / CARD / BOARD Contract
+
+LEDGER / LIST 的标准装配以 Figma `1979:2` 校准后的文字合同为准：52px 全宽 Context Area 后进入 12px Padding 的浅色内容区；有真实汇总时先放 64px 无框 Ledger Summary，再以 12px 间距进入一张 20px Radius、12px 内边距的连续白色 List Surface。Business View、Query、DataTable 与 Footer / Pagination 必须同处该 Surface。普通 LIST 的 Page Mode 入口在 QueryToolbar 右侧，不生成 Locator 或 Split Sidebar；2186px 画板宽度不是运行时固定宽度。
+
+```text
+Context Area
+└─ Page Actions
+
+Split Surface
+├─ Left Sidebar
+│  ├─ Locator Title / Header (optional)
+│  ├─ Search-Control Row
+│  │  ├─ Directory Search (optional)
+│  │  └─ Page Mode Switch (optional)
+│  ├─ Locator / Directory
+│  └─ Directory Settings (optional)
+└─ Right Content
+   ├─ Query / Business View (optional)
+   ├─ View Mode Switch (optional)
+   ├─ Presentation Settings (optional)
+   └─ Data Display / Work Surface
+```
+
+- Locator Search 只筛选左侧 Locator / Directory；
+- Page Mode Switch 位于左侧 Search-Control Row 右侧；
+- Right View Mode 只改变 `splitState.dataPresentation`；
+- Right View Mode 不修改 `PageState.pageMode`；
+- 无 Tabs 时不创建空行 / Divider / gap / placeholder；
+- Standard Sidebar = 360px，Compact = 300px；
+- Right Content 使用 `minmax(0, 1fr)`。
+
+LEDGER / SPLIT 的规范装配以本仓库文字合同为准：全宽 Context Area 之后才进入 `360px + minmax(0,1fr)` 内容分栏；左侧是页面内部 Locator，不是 `GlobalSidebar` 或应用外层导航。右栏使用 12px Padding，按“64px 无框 Ledger Summary → 12px Gap → 单一白色 List Surface”排列。Figma `1973:17259` 的当前默认 List Surface 直接从一行 32px QueryToolbar 开始，再进入 DataTable → Footer / Pagination；Business View 只在业务合同真实要求时条件插入，不是固定首行，也不得为空行预留高度。Toolbar、Table 与 Footer 不得拆成卡片堆，台账统计不得混入 WORKBENCH 指标卡。左侧 Page Mode 与右侧 Data Presentation 必须是两个独立控件和状态。
+
+Figma `1973:17259` 的 2186px 宽度仅用于设计校准，不是运行时固定宽度。生成器必须使用弹性右栏、表格局部横向滚动和已登记响应式规则，禁止固定页面宽度、整体缩放或为了填满画板虚构指标、列和记录。
+
+当 `availablePageModes` 同时包含 LIST 与 SPLIT 时，必须先完成 SPLIT Locator Dimension Gate。LIST 始终使用自身全宽 List Content；SPLIT 始终使用全宽 Context Area 后的 360px Locator + 弹性右栏。模式切换只保留兼容状态，不保留上一模式的物理布局；任何“半个 LIST + 半个 SPLIT”的折中结构均不合规。
+
+LEDGER / CARD 以 Figma `1998:164` 校准：全宽 52px Context Area → 12px Padding 浅色 Card Content → 64px 无框 Ledger Summary（可选）→ 12px Gap → 单一白色 Card Surface（20px Radius / 12px Padding）。当前 Card Surface 有 32px Business View Row 与 32px QueryToolbar Row；其内部行距按 Figma `2015:480` 更新为 8px。业务没有真实 Tabs 时首行与 Gap 完全收起。Card Grid 使用 12px Gap，桌面校准为 5×418px；Record Card 为 12px Radius、12px Padding、1px Border、195px 参考高，并严格使用 Title + Status → Identifier → Meta → Footer Values → Record Actions 的 anatomy。
+
+LEDGER / BOARD 以 Figma `1998:1087` 校准：Context、Content、Ledger Summary 与外层 Surface 层级和 CARD 同级，但当前 Board Surface 只有一行 32px QueryToolbar，不默认生成 Business View。KanbanBoard 使用横向 Lane Track；Lane 桌面参考宽 418px，Lane Header 高 46px，Header 与 Record Card 均为白色、1px Border、12px Radius、12px Padding，纵向 Gap 12px；Lane 本身没有浅灰背景或 20px 外框。Record Card 必须复用 CARD anatomy。
+
+开放 BOARD 前必须完成 Lane Dimension Gate：明确 `laneDimension.id / label`、Lane Title 来源、顺序、空 Lane 策略与 Record → Lane 映射。未确认时不得从 Status、Filter、Card 字段或 Figma 示例“看板维度”推断。CARD 与 BOARD 切换必须完整替换 Card Grid / Lane Track，不能折中布局。
+
+Figma `1998:164` 与 `1998:1087` 的 2186px 画板、资产示例字段、数值和按钮文案都只用于结构校准，不是运行时宽度或业务默认值。
+
+---
+
+## 9. Component Calibration Baseline
+
+当前自包含基础组件合同至少包括：
+
+```text
+Button default height        = 32px
+Button sizes                 = 24 / 28 / 32 / 36px
+Button radius                = 12px
+Button horizontal padding    = 10px
+Button icon-label gap        = 2px
+SearchField radius           = 12px
+Input / Select / Textarea    = 12px radius
+Checkbox                     = 4px radius
+Content Background Surface  = 20px radius
+CARD/BOARD Record Card       = 12px radius
+Dialog / Popover / Bubble    = 20px radius
+Full-height side Drawer      = 0px radius
+Filter Trigger               = 32px height / 12px radius / 10px padding / 2px gap / up-down Chevron
+Tabs line                    = 0 padding / 16px gap / 2px active indicator
+Dropdown Chevron            = ordinary Select down / Quick Filter open up / no native arrow
+Dropdown Card               = 136px current width / 4px padding / 16px radius
+```
+
+Input / Selection 类控件：
+
+- 标准 Input / Select 的 Focus 使用 1px Primary Border + 2px outside Primary 15% Ring；Textarea 的焦点由自己的 Owner 单独登记，不得按旧输入框状态推断；
+- SearchField 的 Default/Hover 使用共享主题双色标与高光；真正 Focus 使用 Default 渐变（无高光）+ Primary Border + 2px outside Primary 15% Ring；Has Value 不自动等于 Focus。普通 Input / Select 仍使用主题纯色 Surface，禁止误叠加 Search 渐变；
+- Selected Menu Item 主要使用 Check / selected state 表达，不能只依赖高饱和背景色；
+- Icon-only Action 必须有自身可见 focus-visible 反馈。
+
+---
+
+## 9A. 全局新建操作载体 / Create Dialog Contract
+
+- 所有业务“新建 / 新增 / 创建”记录、对象、任务、合同等操作，统一以**视口水平和垂直居中的模态 Dialog**承载，不使用 Drawer、Popover 或独立新建页替代。
+- 标准目标宽度为 **680–1280px**，由字段复杂度与组件 Owner 确定具体值；标准目标高度为 **540px–80vh**；Dialog Shell 必须水平、垂直完全居中，不使用固定 Top Offset。
+- 为满足 1024×576 和 200% zoom，在可用视口不足时可缩小至安全可用区域，不强制最小宽高导致裁切；禁止整窗 CSS scale / zoom。
+- Header、Body、Footer 分区明确，Body 独立滚动，主要操作按钮持续可见；具备关闭、取消、提交、验证错误、加载、焦点陷阱与焦点回归。
+- Header 默认只显示 Title 与必要 Close；没有明确业务要求时禁止自动生成 Description、Subtitle、Summary、说明文案或状态辅助信息。
+- 必填字段名称后的 Required Indicator 必须使用 `color.danger (#E11919)`，并同时具备 `required / aria-required` 或框架等价语义。
+- 输入、选择及其它字段 Control 必须优先复用本仓库对应 Foundation / Atomic 组件规范；不得在新建 Dialog 内自定义第二套样式或交互。没有满足需求的正式组件时登记 Spec Gap。
+- 新建前需要先选择创建对象时使用 `SystemCreateButton`：按钮本体高 32px、`radius.12 (12px)`，菜单卡片宽 208px、8px Padding、`radius.16 (16px)`，菜单项高 32px、6px 12px Padding、`radius.12 (12px)`、间距 8px；选择后预填创建类型并打开真实新建 Dialog。禁止把按钮本体误写为 16px 圆角或实现为 split button。
+- 本条只约束**新建操作**；详情 Drawer、编辑流程以及非新建确认提示保持各自 Owner 的独立合同。
+- 具体实现以 `components/01-foundation/foundation-dialog/foundation-dialog.md` 和 `components/03-application-module/application-form-dialog/application-form-dialog.md` 为准。
+
+---
+
+## 10. Markdown 可生成合同
+
+每个可生成 Component / Shell / Layout / Page Type 文档，在自身作用域内至少回答：
+
+```text
+role / responsibility
+anatomy / structure
+content / data contract
+variants
+states
+interaction
+geometry
+Foundation Token mapping
+icon / asset mapping (when used)
+responsive behavior
+accessibility
+allowed composition
+forbidden behavior
+acceptance checklist
+```
+
+Page Type 还必须具备生成前专属 Questions 或明确 Spec Gap。
+
+基础数值表达：
+
+```text
+<Token ID> (<resolved value>)
+```
+
+Owner-local Geometry 直接登记最终值，不创建伪全局 Token。
+
+---
+
+## 11. 页面生成前 Intake
+
+读取：
+
+`06-基础通用规范/02-页面生成前置询问/页面生成前置询问.md`
+
+至少解析：
+
+```text
+Page Mission
+pageType
+role / permission
+availablePageModes + defaultPageMode
+specialStructureAsset (optional)
+Business View
+Data Control
+Data Presentation
+Page / Batch / Record Actions
+State Matrix
+outputFormat
+```
+
+页面交付信息至少覆盖：页面任务卡、页面结构图、默认态、状态矩阵、交互说明、字段与文案、验收清单。
+
+---
+
+## 12. Implementation Output Policy
+
+实现代码是生成结果，不是本规范包的事实源。
+
+- 仓库不维护与 Normative Markdown 一一对应的 CSS / HTML / React / Vue Mirror；
+- 生成器应直接把 Markdown 中的 Token、Geometry、State 与 Interaction 转译到目标技术栈；
+- 目标项目可以建立自己的实现变量、组件代码和样式文件，但不得反向覆盖本规范；
+- 如果某个实现事实无法从 Markdown 唯一确定，应回到对应 Owner 补规范，而不是在本仓库增加第二份实现镜像。
+
+---
+
+## 13. Icon / Asset
+
+- **唯一功能图标来源：** [Lucide 官方图标目录](https://lucide.dev/icons)。所有生成过程中用到的功能、导航、状态与动作 Icon 必须选择官方存在的图标并使用其官方 SVG 路径；禁止自行手绘另一套图标。
+- **统一样式：** `viewBox="0 0 24 24"`、`fill="none"`、`stroke="currentColor"`、`stroke-width="2"`、`stroke-linecap="round"`、`stroke-linejoin="round"`。实际渲染尺寸由 Component Owner 指定。
+- **离线可生成：** 从 Lucide 获取的图标应在生成结果中使用内联 SVG，或由仓库维护经过版本确认的官方 SVG 快照；不得依赖运行时在线 CDN。已缓存且确认为官方版本的 SVG 可离线复用。
+- 原 `06-基础通用规范/05-图标与视觉资产/图标与视觉资产.md` 中的手工 SVG Registry 仅作历史语义对照；若几何与 Lucide 官方冲突，以 Lucide 官方几何为准。
+- 官方目录没有对应图标时，登记 Spec Gap，不得使用 Emoji、字体字符、私造 SVG 或其它图标库替代。
+- Logo、业务照片及插画不是功能 Icon，按其资产 Owner 处理。
+
+---
+
+## 14. Accessibility / Responsive
+
+参考 1920×1080；最低支持 1024×576；必须验收 200% zoom。
+
+- 键盘顺序跟随任务顺序；
+- Icon-only 必须有可访问名称；
+- Selected / Error / Permission 不只靠颜色；
+- Reduced Motion 不能破坏结果、导航、关闭或焦点恢复；
+- 不通过整页 `scale()` / CSS `zoom` 适配；
+- Responsive 下 Page Mode Switch 仍必须留在当前模式对应的正确 Data Control / Locator Control 作用域。
+
+---
+
+## 15. Spec Gap
+
+以下属于 Spec Gap：
+
+- 关键尺寸、状态或交互没有 Owner；
+- 文档只有概念，没有足以生成的确定值；
+- 两个 Normative Owner 对同一事实冲突；
+- Icon / Asset 无本地 geometry / fallback；
+- 必须依赖外部 UI Framework 默认值才能看起来正确；
+- Page Type 缺少完成业务生成所需的字段、权限、动作或状态定义。
+
+Spec Gap 不允许由生成器永久猜测解决。
+
+---
+
+## 16. Isolation Test
+
+v2 发布前，仅提供 design-md Normative Markdown，至少生成并验收：
+
+1. LEDGER / LIST
+2. LEDGER / SPLIT
+3. LEDGER / CARD
+4. LEDGER / BOARD
+5. MANAGEMENT / BOARD
+6. REPORT / LIST
+7. WORKBENCH / COMPOSITE special structure
+8. DETAIL Drawer + Independent Detail
+
+通过条件：
+
+- 无外部仓库读取；
+- 无外部 UI Framework 默认样式猜测；
+- 无仓库内 Derived CSS / framework mirror 依赖；
+- Shell / Page Mode / View Mode / Settings 位置确定；
+- Component 可仅凭 Markdown 还原；
+- Icon / Asset 有 deterministic fallback；
+- 1024×576 / 200% zoom 行为可判断；
+- 不出现“去源码确认 / 以生产实现为准”；
+- 同一事实只有一个 Owner。
+
+---
+
+## 16A. GAP Design Kit 校准覆盖范围（2026-11-23）
+
+本次规范维护对照 Figma `PS4I3rCMCtVQzYouWtQtKP`，已确认并更新 Foundation Token、Button、Badge、Input、Select、Switch、SearchField、Table、Pagination、FilterMenu、PageHeader、RecordList、DetailDrawer、RecordDetailBody、Shell 与 Navigation 的对应 Owner，并新增业务发票视图 Owner。最新 Button 32px：Padding 10px / Gap 2px；Badge Small/Regular/Large：20/24/32px 与 Radius 20px；表头高 44px、表体标准示例 56px、选择列宽 48px；平台侧栏折叠外框 76px；Data Update 局部刷新图标 12px。以上事项以已更新的组件 Owner 为唯一最终尺寸来源，文档中尚未迁移的旧例子与旧绝对数值不得覆盖 Owner。
+
+该校准尚不代表整份设计库全部组件与业务图层已经过设计验收。未核对的组件、额外变体和跨组件视觉影响需要继续按照本规范的 Spec Gap / Isolation Test 处理；不要把新 Figma 的展示尺寸当作业务强制固定宽度。
+
+### 16B. GAP 2026-11-24 主题和高光增量
+
+- `基础token` 已含浅色/深色两个模式；Dark 颜色、应用 Semantic Alias 和 Theme 切换只由 `06-基础通用规范/06-主题适配/主题适配.md` 解释。
+- Button 主要状态继续使用纯蓝表面 + 高光；Secondary/Ghost/Icon、SearchField、Filter Trigger、Query Result Summary 按各自组件 Owner 的条件复用 `06-基础通用规范/07-交互表面/交互表面.md`。Button 13/15 个 Gradient Stop 未绑定变量，不得硬编码 Light Stop 到 Dark；Danger Pressed 深色特殊值保留 Spec Gap。
+- 三类 DetailDrawer 都复用 Figma `348:2217` 的 48px 头部，左侧 Context Label + 可选业务编号，右侧仅呈现真实授权动作和 Close。
+- 主题变更不影响 L1–L5、PageMode、业务数据或权限，实际页面需在 Light/Dark 下分别进行 A11y 与视觉回归。
+
+## 17. v2 Ready Gate
+
+- [ ] 自身足以理解和生成；
+- [ ] 无外部 repository / commit / Catalog / source path 生成提示；
+- [ ] Light Foundation 值来自 `01-设计Token.md`；Dark resolved 值与应用语义别名来自唯一 Theme Owner；共享渐变/高光只引用交互表面 Owner；
+- [ ] Owner-local Geometry 明确；
+- [ ] 使用当前五层模型；
+- [ ] 未指定外层时默认 `BASIC_BUSINESS_APP`，基础版固定装配只替换已登记内容；
+- [ ] Secondary Navigation 的 Module / Tabs / Settings 几何、状态、路由和偏好行为可确定；
+- [ ] Page Mode Switch 在普通模式的 Data Control 与 SPLIT 的左侧 Locator Control 中位置正确；
+- [ ] Right View Mode / Presentation Settings 作用域正确；
+- [ ] State / Responsive / A11y / Acceptance 完整；
+- [ ] 不依赖 Derived CSS / HTML / framework mirror；
+- [ ] 所有功能 Icon 均来自 Lucide 官方目录，风格统一且离线渲染可用；
+- [ ] 可通过 Isolation Test。
+
+
+## GAP Design Kit 财务组件 Owner（2026-11-23）
+
+`components/03-application-module/application-invoice-document/application-invoice-document.md` 持有电子发票 read/edit 视图唯一业务组件合同；`245:125` 的两种 Figma 变体为维护时证据。它不生成新 Page Type、不代替会计或税务流程。非发票内容不使用发票的红色文档表格皮肤，发票数据规则不允许从静态示例推断。
+
+
+### GAP Design Kit 2026-11-23 完整校准变更
+
+当前生成必须以对应 Owner 最新合同为准：Primary Application Identity 112×32px、Logo 24×24px、平台 Sidebar 折叠态 76px；Button 默认 Padding 10px / Icon Gap 2px；Input/Select/SearchField Focus 为 1px Primary Border + 2px outside Primary 15% Ring；Switch 60×32px、Thumb 26px；QueryToolbar 32/72/108px，Applied Filter Tag 28px；Table Header 44px，普通单行 16/20px、历史业务双行密度由业务合同选择；Pagination Footer 56px；Drawer Aside 360px / Media 240×160px，显式支持 `media-summary + main-aside`；电子发票只读/编辑两种视图由独立 Invoice Owner 约束。静态画板不证明保存、税务校验或真实权限；未登记业务操作仍须按 Spec Gap 处理。
+
+
+### GAP 2026-11-24 复检纠偏（120 Variables）
+
+- Figma 基础变量 57 个（Light/Dark），应用变量 63 个（仅 Light Mode + 引用）；新增 `容器色/5`/应用 `线条浅`、`中性色/白50`/应用 `文字白`，正确 Theme 语义由 Theme Owner 持有，`线条浅` 不自动映射到历史 `color.neutral.bg.4`。
+- 查询表面使用共享双端 Gradient 与高光：Search Default/Hover，Filter Trigger Default/Hover/Pressed/SelectedClosed，Query Result Summary 已登记示例；普通 Input/Select 不应用共享渐变。Filter Open = Primary 6% Solid + 上向 Chevron，Closed 为下向 Chevron。
+- Search `hasValue` 与 `focus` 解耦；Figma HasValue 示例带 Focus Ring 并不足以确定失焦态；业务实现不保留假焦点框。
+- Dark 小字 Primary、Danger 和三级文字在部分官方背景上的对比度不足 4.5:1，需经合法 Token 评审/实际视觉测试修复，不编造新的蓝红色值。
+
+
+### GAP 2026-11-24 可复用弹窗 Footer 补录
+
+Figma `354:2226 / 弹窗操作`（680×56px）是独立可复用组件，`188:685 / 默认`、`188:687 / 提示` 都引用其实例。其结构唯一规范为 `components/01-foundation/foundation-dialog/foundation-dialog.md`：Footer 四周 Padding 12px、右侧动作 Gap 4px、真实 `操作按钮#354:3` Slot、可选真实的左侧 Count/Position Context。不得把“共100条数据，当前第6条”等示例数据或两颗示例按钮强制带入真实业务；Loading/Cancel/Submit/Confirmation 仍由具体业务 Dialog Owner 决定。新建/编辑复用它但继续居中显示并保持 Body 独立滚动。
+
+
+### GAP 2026-11-24 最终组件校准与单主分支读取规则
+
+- 最新 Figma `PS4I3rCMCtVQzYouWtQtKP`：10 页 / 39 Component Sets / 263 Component Nodes，基础/应用变量 57+63=120，效果样式 8；此处覆盖本规范早期的 38/261 盘点记录。只有 `main` 是后续更新的规范来源，所有生成器必须从 `main` HEAD 读取相同 Owner，不得指向未合并的 agent/codex/Beta 历史分支。
+- **Button**：Figma `类型10` 为主要按钮的 Hover/Pressed，`类型11` 为二级按钮的 Hover/Pressed；以 Button Owner 的 ID 映射归一，Secondary 等有不可见 Solid + 可见渐变的节点只渲染可见 Fill。Figma 示例双下载图标和示意文字不作为默认业务 API。
+- **快捷筛选**：Figma `39:2328 / 快捷筛选` 具有专用 32px Trigger 的五态与真实独立菜单组合。QueryToolbar 的 Inline Quick Filter 只选 `ApplicationFilterMenu`，不得把它生成成普通 Foundation Select；`89:3754` 的单/多/级联菜单只有业务显式需要才出现。
+- **表格组合**：Figma 新增 `375:2137 / 表格组合`（Default + 多选），其可替换表体 Slot、44px 表头、48px 多选工具条、56px 条件分页由 `ApplicationRecordList` 持有；列表 Canvas 仍保持统一 Surface，不新增第七种 Page Type/Mode。
+- Page Type、Page Mode 与组件均保持已登记默认和布局约束。早期允许自由选择视觉方案的设计原则仅在 Owner **已经允许**的多个合法表达之间使用，不允许绕开确定性组件几何/行为。这是从历史 `Jnfuwfdh` 分支吸收的设计选择原则，不恢复旧 `pageLayout` 模型。

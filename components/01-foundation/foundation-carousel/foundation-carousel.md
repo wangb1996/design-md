@@ -2,54 +2,33 @@
 component_id: foundation-carousel
 system_layer: foundation
 category: data-content-layout
-repository_commit: e67d2387539a07c08766c493885d0ac52bd489c3
+spec_version: v2.0.0-draft
 ---
 
 # Carousel / 轮播
 
-## 1. 组件定位
+## 1. 定位
 
-- **类型**：基础组件（Foundation）
-- **仓库登记状态**：可用未接入
-- **目录分类**：数据、内容与布局
-- **用途**：轮播的 shadcn/ui 基础实现，作为原子组件与业务模块的可复用底座。
+基础横向/纵向内容轮播 Primitive，负责 Viewport、Track、Slide、Previous / Next 与键盘可访问性。内容数据、自动播放策略和业务跳转由上层 Owner 持有。
 
-## 2. 仓库来源
+## 2. Foundation Token 映射
 
-- 组件目录来源：`apps/web/src/features/ui-component-center/data/foundationComponentCatalog.js`
-- 组件源码：`apps/web/src/components/ui/carousel.tsx`
-- 生产样式来源：`apps/web/index.css`、`apps/web/styles/13-shadcn-adapter.css`
-- 同步提交：`e67d238`
+| 语义 | Foundation Token | Value |
+| --- | --- | --- |
+| Text | `color.neutral.fg.4` | #1F1E1A |
+| Secondary | `color.neutral.fg.2` | #696865 |
+| Control Surface | `color.neutral.bg.1` | #FFFFFF |
+| Border | `color.neutral.bg.5` | #DBD9CE |
+| Hover | `color.neutral.bg.3` | #F5F5F3 |
+| Focus | `color.primary` | #0071E3 |
+| Slide gap | `space.3` | 12px |
+| Control radius | `radius.16` | 16px |
 
-> 本地 `foundation-carousel.css` 是规范 CSS，不复制仓库 Tailwind/shadcn 实现；它只声明本组件允许消费的 Design Token。
+## 3. States / Boundary
 
-## 3. Design Token
+`idle / previous-disabled / next-disabled / focus-visible`
 
-- `--ds-color-surface`
-- `--ds-color-text`
-- `--ds-color-text-secondary`
-- `--ds-color-border`
-- `--ds-radius-16`
-
-规则：基础组件优先读取 `--ds-*` Foundation Token；业务页面不得在组件外重新定义其颜色、字体、间距或圆角。
-
-## 4. 组成与状态
-
-- 主导出：`Carousel`
-- 源模块：`carousel.tsx`
-- 常见状态：默认、hover/focus、active/open、disabled；具体状态以生产源码可用能力为准。
-
-## 5. 使用边界
-
-- 基础组件只提供通用 UI 能力，不持有业务权限、业务路由和业务数据口径。
-- 业务侧需要更稳定的产品语义时，应优先使用已登记的 `application-atomic` 组件，而不是在页面内重复封装。
-
-## 6. 交互规范
-
-- 内容和数据状态由父级驱动。
-- 纯展示组件不自行持有业务状态。
-
-## 7. 使用场景建议
-
-- 用于承载内容、组织布局或呈现数据。
-- 只有在上层没有对应 `application-atomic` 语义组件时，才直接组合 Foundation 组件。
+- Previous / Next 的 disabled 状态必须与真实边界同步；
+- 不默认自动播放；若业务启用自动播放，必须提供暂停能力；
+- Carousel 不持有业务内容、路由或推荐算法；
+- 禁止使用已删除的 `--ds-color-surface / text / text-secondary / border` 等旧 alias。

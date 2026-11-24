@@ -2,55 +2,40 @@
 component_id: foundation-command
 system_layer: foundation
 category: navigation-command
-repository_commit: e67d2387539a07c08766c493885d0ac52bd489c3
+spec_version: v2.0.0-draft
 ---
 
 # Command / 命令面板
 
-## 1. 组件定位
+## 1. 定位
 
-- **类型**：基础组件（Foundation）
-- **仓库登记状态**：可用未接入
-- **目录分类**：导航与命令
-- **用途**：命令面板的 shadcn/ui 基础实现，作为原子组件与业务模块的可复用底座。
+基础命令检索与选择 Primitive，负责输入、分组、候选项、高亮、键盘导航与空状态。真实命令、路由、权限和执行逻辑由上层 Owner 持有。
 
-## 2. 仓库来源
+## 2. Foundation Token 映射
 
-- 组件目录来源：`apps/web/src/features/ui-component-center/data/foundationComponentCatalog.js`
-- 组件源码：`apps/web/src/components/ui/command.tsx`
-- 生产样式来源：`apps/web/index.css`、`apps/web/styles/13-shadcn-adapter.css`
-- 同步提交：`e67d238`
+| 语义 | Foundation Token | Value |
+| --- | --- | --- |
+| Font / body | `font.family.default / font.size.14 / line.height.20` | default / 14 / 20px |
+| Surface | `color.neutral.bg.1` | #FFFFFF |
+| Text | `color.neutral.fg.4` | #1F1E1A |
+| Secondary / shortcut | `color.neutral.fg.2` | #696865 |
+| Border | `color.neutral.bg.5` | #DBD9CE |
+| Highlight | `color.neutral.bg.3` | #F5F5F3 |
+| Focus | `color.primary` | #0071E3 |
+| Panel radius | `radius.16` | 16px |
+| Item gap | `space.2` | 8px |
 
-> 本地 `foundation-command.css` 是规范 CSS，不复制仓库 Tailwind/shadcn 实现；它只声明本组件允许消费的 Design Token。
+## 3. States / A11y
 
-## 3. Design Token
+`idle / searching / highlighted / selected / disabled / empty / focus-visible`
 
-- `--ds-color-surface`
-- `--ds-color-text`
-- `--ds-color-text-secondary`
-- `--ds-color-border`
-- `--ds-color-hover-neutral`
-- `--ds-radius-16`
+- Highlighted 使用 bg.3；Focus 使用 blue.2；
+- 键盘上下键移动高亮，Enter 执行当前命令；
+- disabled 命令不得执行；
+- 空结果必须有明确 Empty 状态。
 
-规则：基础组件优先读取 `--ds-*` Foundation Token；业务页面不得在组件外重新定义其颜色、字体、间距或圆角。
+## 4. Boundary
 
-## 4. 组成与状态
-
-- 主导出：`Command`
-- 源模块：`command.tsx`
-- 常见状态：默认、hover/focus、active/open、disabled；具体状态以生产源码可用能力为准。
-
-## 5. 使用边界
-
-- 基础组件只提供通用 UI 能力，不持有业务权限、业务路由和业务数据口径。
-- 业务侧需要更稳定的产品语义时，应优先使用已登记的 `application-atomic` 组件，而不是在页面内重复封装。
-
-## 6. 交互规范
-
-- 支持键盘导航与可访问焦点管理。
-- 路由跳转或命令执行由业务层负责。
-
-## 7. 使用场景建议
-
-- 用于定位、切换页面/内容区域或提供命令入口。
-- 只有在上层没有对应 `application-atomic` 语义组件时，才直接组合 Foundation 组件。
+- Command 不持有真实命令权限、路由或业务执行；
+- 搜索匹配策略如需业务定制，由上层显式配置；
+- 禁止使用已删除的 `--ds-color-surface / text / text-secondary / border / hover-neutral / application-accent` 等旧 alias。

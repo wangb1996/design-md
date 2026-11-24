@@ -2,55 +2,77 @@
 component_id: foundation-popover
 system_layer: foundation
 category: feedback-overlay
-repository_commit: e67d2387539a07c08766c493885d0ac52bd489c3
+spec_version: v2.0.0-draft
 ---
 
 # Popover / 浮层
 
-## 1. 组件定位
+## 1. 定位
 
-- **类型**：基础组件（Foundation）
-- **仓库登记状态**：已接入
-- **目录分类**：反馈与浮层
-- **用途**：浮层的 shadcn/ui 基础实现，作为原子组件与业务模块的可复用底座。
+基础非模态交互 Overlay Primitive，用于承载与 Trigger 紧密相关的设置、选择或补充操作。Popover 负责 Trigger、Content、定位、碰撞处理、Escape / 外部点击关闭与焦点回归；业务内容和状态由上层 Owner 持有。
 
-## 2. 仓库来源
+## 2. Foundation Token 映射
 
-- 组件目录来源：`apps/web/src/features/ui-component-center/data/foundationComponentCatalog.js`
-- 组件源码：`apps/web/src/components/ui/popover.tsx`
-- 生产样式来源：`apps/web/index.css`、`apps/web/styles/13-shadcn-adapter.css`
-- 同步提交：`e67d238`
+| 语义 | Foundation Token | Value |
+| --- | --- | --- |
+| Surface | `color.neutral.bg.1` | #FFFFFF |
+| Text | `color.neutral.fg.4` | #1F1E1A |
+| Secondary | `color.neutral.fg.2` | #696865 |
+| Border | `color.neutral.bg.5` | #DBD9CE |
+| Focus | `color.primary` | #0071E3 |
+| Padding | `space.3` | 12px |
+| Internal gap | `space.2` | 8px |
+| Radius | `radius.20` | 20px |
 
-> 本地 `foundation-popover.css` 是规范 CSS，不复制仓库 Tailwind/shadcn 实现；它只声明本组件允许消费的 Design Token。
+Popover 使用 20px Radius。Dropdown / Context Menu 等菜单型 Overlay 由各自组件 Owner 决定自己的 Radius，不继承 Popover Radius。
 
-## 3. Design Token
+## 3. Local Geometry
 
-- `--ds-color-surface`
-- `--ds-color-text`
-- `--ds-color-border`
-- `--ds-color-overlay`
-- `--ds-color-danger`
-- `--ds-radius-20`
+```text
+default content width = 320px
+viewport edge clearance = 16px per side
+```
 
-规则：基础组件优先读取 `--ds-*` Foundation Token；业务页面不得在组件外重新定义其颜色、字体、间距或圆角。
+宽度、side、align、offset 属于本组件或调用方的局部合同，不提升为 Foundation Token。
 
-## 4. 组成与状态
+## 4. States & Interaction
 
-- 主导出：`Popover`
-- 源模块：`popover.tsx`
-- 常见状态：默认、hover/focus、active/open、disabled；具体状态以生产源码可用能力为准。
+至少覆盖：
 
-## 5. 使用边界
+```text
+closed
+open
+focus-within
+collision-adjusted
+```
 
-- 基础组件只提供通用 UI 能力，不持有业务权限、业务路由和业务数据口径。
-- 业务侧需要更稳定的产品语义时，应优先使用已登记的 `application-atomic` 组件，而不是在页面内重复封装。
+- Popover 不创建模态 scrim；
+- Trigger 必须暴露 open / closed 状态；
+- Escape 关闭并把焦点返回 Trigger；
+- 外部点击按调用合同关闭；
+- Content 中有交互控件时保持明确 Tab 顺序；
+- 发生 viewport 碰撞时允许 side / align 调整，但不得让 Content 溢出可视区。
 
-## 6. 交互规范
+## 5. Accessibility
 
-- 关闭、Escape 与焦点回归遵循浮层原生行为。
-- 危险动作的确认文案由业务层提供。
+- Trigger 有可访问名称和 `aria-expanded` 或等价 open 状态；
+- Content 与 Trigger 建立可识别关系；
+- 关闭后的焦点回到原 Trigger；
+- 不能只靠阴影或颜色说明 Popover 已打开；
+- 200% zoom 下 Content、关闭路径和内部控件仍可访问。
 
-## 7. 使用场景建议
+## 6. Boundary
 
-- 用于状态反馈、确认、提示及上下文浮层。
-- 只有在上层没有对应 `application-atomic` 语义组件时，才直接组合 Foundation 组件。
+- Popover 不持有业务数据、权限或保存策略；
+- 高风险确认使用 AlertDialog，不塞入普通 Popover；
+- Advanced Filter 等上层能力若需要独立宽度，应由对应 Application Owner 登记；
+- 禁止使用已删除的语义 alias 作为正式合同。
+
+## 7. 验收
+
+- [ ] Radius = 20px；
+- [ ] 默认宽度 320px，且不会突破 viewport 边界；
+- [ ] Escape / 外部关闭后焦点可恢复；
+- [ ] 无模态 scrim；
+- [ ] 200% zoom 可访问；
+- [ ] 不依赖外部实现才能确定视觉与行为。

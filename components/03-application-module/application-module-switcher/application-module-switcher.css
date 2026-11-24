@@ -1,7 +1,0 @@
-@import "../../../01-设计Token.css";
-
-:where([data-component-id="application-module-switcher"]) {
-  color: var(--application-text);
-  background: var(--application-canvas);
-  border-color: var(--application-border);
-}

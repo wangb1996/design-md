@@ -2,55 +2,79 @@
 component_id: foundation-pagination
 system_layer: foundation
 category: navigation-command
-repository_commit: e67d2387539a07c08766c493885d0ac52bd489c3
+spec_version: v2.0.0-draft
 ---
 
 # Pagination / 分页
 
-## 1. 组件定位
+## 1. 定位
 
-- **类型**：基础组件（Foundation）
-- **仓库登记状态**：可用未接入
-- **目录分类**：导航与命令
-- **用途**：分页的 shadcn/ui 基础实现，作为原子组件与业务模块的可复用底座。
+基础分页导航 Primitive，负责页码、上一页/下一页、省略项、current 与 disabled 状态。总数、pageSize、数据请求和业务分页策略由上层 Owner 持有。
 
-## 2. 仓库来源
+## 2. Foundation / Button 映射
 
-- 组件目录来源：`apps/web/src/features/ui-component-center/data/foundationComponentCatalog.js`
-- 组件源码：`apps/web/src/components/ui/pagination.tsx`
-- 生产样式来源：`apps/web/index.css`、`apps/web/styles/13-shadcn-adapter.css`
-- 同步提交：`e67d238`
+| 语义 | 当前合同 | Value |
+| --- | --- | --- |
+| Font / body | `font.family.default / font.size.14 / line.height.20` | default / 14 / 20px |
+| Surface | `color.neutral.bg.1` | #FFFFFF |
+| Text | `color.neutral.fg.4` | #1F1E1A |
+| Secondary / disabled | `color.neutral.fg.2` | #696865 |
+| Border | `color.neutral.bg.5` | #DBD9CE |
+| Current / focus | `color.primary` | #0071E3 |
+| Item radius | Foundation Button | 12px |
+| Content gap | local geometry | 4px |
 
-> 本地 `foundation-pagination.css` 是规范 CSS，不复制仓库 Tailwind/shadcn 实现；它只声明本组件允许消费的 Design Token。
+Pagination Link 直接复用 Foundation Button：
 
-## 3. Design Token
+```text
+inactive page -> 32×32px white / neutral outlined page control (Owner-local skin)
+current page  -> Primary 6% surface + 1px Primary border + Primary text
+previous/next -> 32×32px white / neutral outlined direction control
+```
 
-- `--ds-color-surface`
-- `--ds-color-text`
-- `--ds-color-text-secondary`
-- `--ds-color-border`
-- `--ds-color-hover-neutral`
-- `--ds-radius-16`
+Pagination 复用 Foundation Button 的交互与 Focus 基础，但以本 Owner 的 white / outlined 页面项视觉覆盖通用 Ghost 形态，不能把非当前页误渲染为透明无框。
 
-规则：基础组件优先读取 `--ds-*` Foundation Token；业务页面不得在组件外重新定义其颜色、字体、间距或圆角。
+## 3. Local Geometry
 
-## 4. 组成与状态
+```text
+page item / ellipsis = 32 × 32px
+content gap          = 4px
+previous / next      = 32 × 32px (icon-only reference, 16px icon)
+ellipsis icon        = 16px
+```
 
-- 主导出：`Pagination`
-- 源模块：`pagination.tsx`
-- 常见状态：默认、hover/focus、active/open、disabled；具体状态以生产源码可用能力为准。
+Previous / Next 在紧凑宽度下可以隐藏可见文字但保留方向 Icon 与 `aria-label`；在有空间时显示文字。
 
-## 5. 使用边界
+## 4. States / A11y
 
-- 基础组件只提供通用 UI 能力，不持有业务权限、业务路由和业务数据口径。
-- 业务侧需要更稳定的产品语义时，应优先使用已登记的 `application-atomic` 组件，而不是在页面内重复封装。
+`default / hover / current / focus-visible / disabled`
 
-## 6. 交互规范
+- Current 使用 `aria-current="page"`；
+- Figma `142:1535` 的数字/方向控件 Default 为白底 + 中性细边框；Hover 保留白底/中性框并强调文字；Pressed 为 Primary 6% 背景 + Primary Border；当前页由宿主额外标记 `aria-current=page`，不能把“点击”视觉本身当作持久数据状态；
+- Focus 继承 Foundation Button 可见焦点与键盘规则；Pagination 状态仍以本 Owner 的明确视觉区别 Hover/Pressed/Current；
+- 首页禁用 Previous，末页禁用 Next；
+- 省略项为不可操作的 32px 信息项，不伪装成可点击页码；
+- Pagination 容器使用 navigation 语义并有 accessible label。
 
-- 支持键盘导航与可访问焦点管理。
-- 路由跳转或命令执行由业务层负责。
+## 5. Boundary
 
-## 7. 使用场景建议
+- Pagination 不持有 total、pageSize、数据请求或 URL 同步策略；
+- `ListTablePagination` 可以在此基础上增加结果摘要与 pageSize 语义；
+- 不依赖已删除的历史颜色 Token ID；
+- Pagination 不覆盖 Foundation Button 的 Radius / Focus / Hover。
 
-- 用于定位、切换页面/内容区域或提供命令入口。
-- 只有在上层没有对应 `application-atomic` 语义组件时，才直接组合 Foundation 组件。
+## 6. 验收
+
+- [ ] Page Link = 32×32px；
+- [ ] Content gap = 4px；
+- [ ] Radius = 12px，继承 Button；
+- [ ] Current = 6% Primary Surface + Primary Border + `aria-current="page"`；
+- [ ] Inactive = white Surface + Neutral Border，而不是透明 Ghost；
+- [ ] Previous / Next 有明确 `aria-label`；
+- [ ] Ellipsis 不可点击；
+- [ ] 不存在历史颜色 Token 引用。
+
+
+## GAP Design Kit 完整页码变体（2026-11-23）
+
+`142:1535` 包含数字、上一/下一、第一页/最后一页的 Default、Hover、Pressed、Disabled 视觉，均采用 32×32px、12px Radius。方向 Icon 为 16×16px。设计中两个变体均标注 `类型=上一`，但 `142:1572` 实际放置水平省略号（`icon/更多`）；此项应按省略号（不可点击跳页）理解，不能按文字名称生成为第二个 Previous。业务不应在无真实能力时强制渲染 First/Last。

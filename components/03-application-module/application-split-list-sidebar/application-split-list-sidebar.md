@@ -2,55 +2,227 @@
 component_id: application-split-list-sidebar
 system_layer: application-module
 category: application-content-components
-repository_commit: 02395bdf18b3b14e39c51c2b6c33f4d04f94cbe1
+spec_version: v2.0.0-draft
 ---
 
-# 分栏分组导航 / ApplicationSplitListSidebar
+# 分栏定位导航 / ApplicationSplitListSidebar
 
-## 1. 组件定位
+## 1. 定位
 
-标准分栏内容中的左侧分组导航模块，提供标题、搜索/筛选入口、分组卡片与当前分组状态。
+SPLIT Left Sidebar 中的定位/目录模块，提供 Navigation Header、目录搜索、Locator / Directory、当前选择和可选目录设置。Figma `1973:17298` 是标准 360px 分类定位器校准：它属于页面内容分栏，不是平台 `GlobalSidebar`，两者不得混用。
 
-## 2. 项目来源
+本组件**不拥有页面根 `pageMode` 状态**，但在 Locator Search-Control Row 右侧提供受控模式入口位置。Page Type / SPLIT Owner 可以在此呈现唯一 Page Mode Switch。
 
-- Catalog：`apps/web/src/features/ui-component-center/data/productionComponentCatalog.js`
-- 源码：`apps/web/src/shared/ui/application/ApplicationSplitListSidebar.jsx`
-- 样式：`apps/web/src/shared/ui/application/ApplicationSplitListSidebar.module.css`
-- Owner：`shared/ui/application`
+---
 
-## 3. Props 合同
+## 2. 标准结构
 
-- `items: SplitSidebarItem[]`
-- `activeItemId?: string`
-- `onItemSelect(item)`
-- `title?: string`
-- `variant?: 'default' | 'filter'`
-- `searchValue / onSearchValueChange` 与搜索占位/可访问名称，由调用方受控
-- `searchAction?: ReactNode` — 默认搜索行右侧的独立动作插槽
-- `hideHeader?: boolean` — 隐藏标题与搜索/筛选行，直接显示导航项
-- 筛选变体的 `filterOptions / filterGroups / filterValue / onFilterValueChange` 由调用方传入
+```text
+ApplicationSplitListSidebar
+├─ Navigation Header (conditional)
+│  └─ Title / Summary
+├─ Search-Control Row (conditional)
+│  ├─ Directory Search (optional)
+│  └─ Page Mode Switch (optional)
+├─ Locator / Directory Items
+└─ Directory Settings (optional)
+```
 
-## 4. 交互合同
+### Search-Control Row
 
-- 分组选择只通过回调上报；
-- 默认搜索入口不自行持有页面查询状态；
-- 筛选变体只上报选中条件；
-- 页面级更新时间与主操作不进入该 Sidebar。
+允许组合：
 
-### 4.1 已确认装配变体
+```text
+Directory Search
+    只过滤左侧 Locator / Directory
 
-| 组件配置 | 显示结构 | 使用场景 |
+Page Mode Switch
+    仅当宿主 Page Type 开放两个及以上 Page Mode
+```
+
+Page Mode Switch 固定在 Search-Control Row 右端；Directory Search 缺失时仍靠右对齐，但不生成空搜索框。两者都缺失时整行不渲染。
+
+没有 Title / Summary 时不生成空 Header。
+
+---
+
+## 3. Props / Generation Contract
+
+至少支持等价能力：
+
+```text
+items: SplitSidebarItem[]
+activeItemId?: string
+onItemSelect(item)
+title?: string
+summary?: string
+locatorDimension: {
+  id
+  label
+  itemTitleField / labelSource
+  countScope
+  itemMetaRule
+  sortRule?
+  resultScopeMapping
+}
+searchValue?: string
+onSearchValueChange?(value)
+availablePageModes?: PageMode[]
+pageMode?: PageMode
+onPageModeChange?(mode)
+directorySettings?: optional action
+```
+
+具体框架 API 可以不同，但生成结果必须保留相同插槽职责。
+
+在 LIST + SPLIT 多模式台账中，`locatorDimension` 是进入 SPLIT 前必须确认的配置，不提供隐式默认值。生成阶段需要向用户确认左侧卡片按什么维度展示；组件不得读取 LIST 第一列、Filter、Business View 或 Figma 示例来猜测分组逻辑。运行时组件只消费已确认配置，不负责弹出设计询问。
+
+---
+
+## 4. Foundation Token 映射
+
+| 语义 | Foundation Token | Value |
 | --- | --- | --- |
-| `default` | 标题 → 搜索与可选动作 → 导航项 | 分类、项目、对象、工作域定位 |
-| `filter` | 标题 → 共享筛选 → 分组导航项 | 用稳定维度筛选导航范围 |
-| `hideHeader = true` | 仅导航项 | 固定档案组件的业务栏目导航 |
+| Font | `font.family.default` | PingFang SC / Microsoft YaHei / Arial / sans-serif |
+| Title | `font.size.20 / line.height.28` | 20 / 28px Semibold |
+| Body | `font.size.14 / line.height.20` | 14 / 20px |
+| Meta | `font.size.12 / line.height.16` | 12 / 16px |
+| Sidebar background | `color.neutral.bg.3` | #F5F5F3 |
+| Item surface | `color.neutral.bg.1` | #FFFFFF |
+| Hover | `color.neutral.bg.3` | #F5F5F3 |
+| Text | `color.neutral.fg.4` | #1F1E1A |
+| Secondary | `color.neutral.fg.3` | #9A9994 |
+| Muted | `color.neutral.fg.2` | #696865 |
+| Border / Divider | `color.neutral.bg.5` | #DBD9CE |
+| Active / Focus | `color.primary` | #0071E3 |
+| Item gap | `space.2` | 8px |
+| Section gap | `space.3` | 12px |
+| Sidebar padding | `space.3` | 12px |
+| Item padding | `space.3` | 12px |
+| Item radius | `radius.12` | 12px |
 
-- `searchAction` 位于搜索行右侧，不是标题区动作；LEDGER 在这里放页面结构菜单。
-- 组件不自行搜索业务记录；调用方过滤导航项并回传 `items`，导航项数量可显示当前查询范围下的计数。
-- 当前项通过 `activeItemId` 与可访问状态表达；切换只上报当前项。
-- 隐藏标题同时隐藏搜索行及其动作，不留下空高度；右侧 Header 与列/视图配置由 Page Type 负责。
-- 这些是组件配置，不新增 Page Layout 或第 8 种 SPLIT Variant。固定档案组件能力不代表当前占位业务 Tab 已挂载。
+Sidebar 360px / 300px 宽度由 SPLIT Layout Owner 持有，本组件不重复定义。
 
-## 5. 边界
+Sidebar 根容器右侧使用 1px Divider。Search-Control Row 使用 8px 间距并占满 Sidebar 宽度；Directory Search 弹性占据剩余空间。标准 360px Sidebar 下，画板参考为 Search 约 233px、Page Mode 入口约 94px；运行时以弹性布局为准，不能把 2186px 画板尺寸写成固定页面宽度。Page Mode 入口高 32px、圆角 12px，显示模式图标、当前模式文字和下拉指示。展开菜单只列出实际开放模式，当前项带勾选与 selected/current 语义；不得退化成只显示图标的无名称按钮。
 
-这是内容区 Module，不代表页面空间布局本身。调用方负责把它放入适当的分栏结构。
+### Locator Item
+
+```text
+Locator Item / 70px desktop reference
+├─ Row 1  Label (14/20 Semibold)                    Count (12/16 Semibold)
+└─ Row 2  Scope description / locating rule (12/16)
+```
+
+- Item 间距 8px，桌面参考高度 70px，内边距 12px，圆角 12px；内容增长时允许自然增高；
+- 默认 Item 为白色 Surface，无装饰性 Border；
+- Current Item 使用 `rgba(0,113,227,0.06)` 低强度背景与 1px Primary Border；
+- Count 位于首行末端，使用 Primary 文字，不用独立实底 Badge；
+- “全部”项的说明可表达“当前查询范围”，其它项说明应解释定位维度，不能复制无意义占位文案。
+
+---
+
+## 5. Navigation Header 与 Search-Control Row
+
+```text
+Title / Summary
+
+Directory Search               Page Mode Switch
+```
+
+规则：
+
+- Title 是当前 Locator / Directory 的身份，不是页面主标题的重复副本；
+- Navigation Header 只表达当前 Locator / Directory 身份，不承载 Page Mode；
+- Page Mode Switch 在 Search-Control Row 中必须显示当前模式；
+- Page Mode Switch 只修改调用方传入的页面根状态；
+- Search-Control Row 不允许放 SPLIT Right View Mode 或 Presentation Settings；
+- 没有 Page Mode 时右侧不留固定宽度。
+
+---
+
+## 6. Search / Directory
+
+- Directory Search 只过滤/定位左侧目录，不自动覆盖页面级 Search；
+- 搜索输入应紧邻 Directory 内容，但不与 Header Action 共用同一语义；
+- Item 选择通过回调上报；
+- 当前选择必须有可见和可访问的 Current 状态；
+- Count / Summary 属于目录元信息，不伪装为筛选条件。
+- Locator 类型必须由业务合同确定；可以是资产类别、组织、空间、资产组、层级或保存集合，不能固定生成“业务目录”，也不能无依据固定生成“资产类别”；
+- Locator Item 的 Label、Count、Meta、排序与右侧 Result Scope 必须全部来自同一份已确认的 `locatorDimension` 配置，不能在渲染层各自猜测；
+- 切换 Locator 只改变右侧 Result Scope，并联动重算右侧 Ledger Metrics、Result Summary 与结果集；不得隐式切换 Page Mode、Business View 或 Data Presentation。
+
+---
+
+## 7. 作用域
+
+Left Sidebar 可以持有：
+
+```text
+Navigation Header
+Search-Control Row / Directory Search / Page Mode physical slot (when assigned)
+Locator / Directory
+Directory Settings
+Current locator selection
+```
+
+不持有：
+
+```text
+SPLIT Right View Mode
+Right Presentation Settings
+Business View
+Page Search / Filters / Sort
+Page Actions
+```
+
+Page Mode 的**状态 Owner 仍是 PageState**，Sidebar 只提供物理挂载位。
+
+---
+
+## 8. 响应式
+
+组件填满 SPLIT 分配的 Sidebar 宽度；内容过长时本区域可以拥有受控纵向滚动。
+
+- Standard / Condensed 宽度由 SPLIT Owner 分配 360px；
+- Compact 由 SPLIT Owner 分配 300px；
+- Header Title 可截断；
+- 200% zoom 下 Search-Control Row 允许换行，但 Page Mode 不进入 Header 或右侧内容；
+- Directory Search 与 Page Mode 不能相互覆盖，搜索框优先弹性收缩且保持可输入宽度。
+
+---
+
+## 9. Accessibility
+
+- Sidebar 使用 `<aside>` 或等价 landmark，并有可访问名称；
+- Search-Control Row 的 Page Mode Switch 有独立 aria-label；
+- Current Item 使用 `aria-current` 或等价语义；
+- Search 有明确 label；
+- Item 可以完全通过键盘选择；
+- Search-Control Row 保持 Search → Page Mode → Locator Items 的可理解 Tab 顺序。
+
+---
+
+## 10. 禁止事项
+
+- 禁止在 Sidebar 内维护第二份 `pageMode`；
+- 禁止把 Page Mode Switch 放进 Navigation Header 或目录项；
+- 禁止把 Right View Mode / Presentation Settings 放进 Search-Control Row；
+- 禁止在 PageHeader、Search-Control Row 与其它区域重复 Page Mode Switch；
+- 禁止消费 `--application-* / --ui-*`；
+- 禁止本组件定义 SPLIT 根宽度；
+- 禁止依赖外部源码决定颜色/间距。
+- 禁止缺少 Locator Dimension 时退回“资产分类”示例或任意字段分组；
+
+---
+
+## 11. 验收
+
+- [ ] Navigation Header 只显示 Locator 身份；
+- [ ] LEDGER / SPLIT 可在 Search-Control Row 右侧呈现唯一 Page Mode Switch；
+- [ ] Sidebar 不拥有 Page Mode 状态副本；
+- [ ] Search 与 Page Mode 状态分离但物理同行；
+- [ ] LIST + SPLIT 多模式台账的 Locator Dimension 与 Item 展示逻辑已确认且同源；
+- [ ] 标准 Sidebar 为 360px、12px Padding、右侧 1px Divider；Locator Item 为 12px Padding / 12px Radius / 8px Gap；
+- [ ] Current Item 的背景、Border、Count 与说明文字均可辨识；
+- [ ] Right View Mode / Settings 不进入 Sidebar；
+- [ ] 360px / 300px 下内容可读且 200% zoom 可访问。

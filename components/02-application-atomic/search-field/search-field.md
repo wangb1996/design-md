@@ -2,58 +2,161 @@
 component_id: search-field
 system_layer: application-atomic
 category: entry-components
-repository_commit: 32c20377d947425c223b1da2c7c9c7efb9f935bc
+spec_version: v2.0.0-draft
 ---
 
 # 搜索框 / SearchField
 
-## 1. 组件定位
+## 1. 定位
 
-基于 InputGroup 的共享紧凑搜索入口，是普通文本检索输入外壳的 Application Atomic Owner。统一搜索图标、受控值、可访问名称、工作栏尺寸、圆角和 focus 视觉；上层 Module / Page 只负责业务查询语义和布局。
+SearchField 是普通文本检索的共享紧凑输入外壳，统一搜索图标、输入框、可访问名称、尺寸、圆角和 Focus 反馈。上层 Module / Page 只负责搜索作用域、提交时机和查询数据。
 
-## 2. 项目来源
+---
 
-- Catalog：`apps/web/src/features/ui-component-center/data/productionComponentCatalog.js`
-- 源码：`apps/web/src/shared/ui/common/SearchField.jsx`
-- 样式：`apps/web/src/shared/ui/common/SearchField.module.css`
-- 基础输入：`apps/web/src/components/ui/input-group.tsx`
-- 合同：`apps/web/src/shared/ui/common/searchFieldContract.test.mjs`
-- Owner：`shared/ui/common`
-- 同步提交：`32c20377`
+## 2. Anatomy
 
-## 3. Props 合同
+```text
+SearchField
+├─ Search Icon / InputGroup Addon
+├─ Input
+└─ Clear Action (conditional)
+```
 
-- `value?: string`
-- `onChange(event)` / 当前生产适配所需的受控查询回调
-- `placeholder?: string`
-- `ariaLabel: string`
-- `inputProps` 透传普通搜索输入属性
-- **不提供 `variant`**；当前 SearchField 只保留一个紧凑工作栏形态。
+`Clear Action` 仅在有值且产品允许清除时渲染；不存在时不留占位。
 
-## 4. 视觉合同
+---
 
-- 最小高度：32px。
-- 圆角：`--ds-radius-16`。
-- idle / hover 使用当前 application text 的低强度中性混合反馈。
-- focus-within 使用当前 `--application-surface`、`--application-accent` 边界与同源轻量 ring。
-- 输入 control 本身不再叠加第二个外部矩形 focus ring；focus 由 SearchField 外壳统一表达。
-- 颜色从当前 `--application-accent / surface / text / muted` 语义直接解析，不在页面建立私有色值或第二套主题回退链。
+## 3. Foundation Token 映射
 
-## 5. 交互合同
+| 语义 | Foundation Token | Value |
+| --- | --- | --- |
+| Font | `font.family.default` | PingFang SC / Microsoft YaHei / Arial / sans-serif |
+| Text | `color.neutral.fg.4` | #1F1E1A |
+| Placeholder | Figma Owner-local | #B9B8B6 |
+| Muted | `color.neutral.fg.2` | #696865 |
+| Focus / input content | Shared gradient Default 4/6% (Focus Ring separate) | Theme-aware surface |
+| Default / Hover surface and highlight | `06-基础通用规范/07-交互表面/交互表面.md` | Default 4/6% + highlight; Hover 8/10% + highlight |
+| Focus accent | `color.primary` | #0071E3 |
+| Body | `font.size.14 / line.height.20` | 14 / 20px |
+| Input/Icon layout | Owner-local arrangement | 24px icon area + flexible text field in 240px desktop reference |
+| Internal gap | `space.1` | 4px |
+| Radius | `radius.12` | 12px |
 
-- 支持受控与非受控输入；
-- 统一紧凑工作栏 hover 与 focus 状态；
-- 组件不持有业务过滤状态；
-- 查询提交策略由所属 Module / feature 决定；
-- 不提供 expandable / collapsed 等历史搜索变体。
+SearchField 已接入 **双端主题渐变**：Default 为共享 4/6% 渐变、Hover 为 8/10% 渐变；两态引用 Figma `按钮高光`。Focus / Has Value 在当前 Figma 中为 Default 渐变且没有高光，外侧 Focus Ring 独立绘制。**仅标准 Input / Select 继续使用纯色表面**，不能把 SearchField 的渐变推送给通用输入框。
 
-## 6. 使用边界
+---
 
-- 普通文本搜索统一复用 SearchField，不直接用原始 `input / Input` 复制搜索外壳。
-- `ApplicationSearchField` 只负责把 SearchField 放入应用工具栏，并可拥有宽度、flex 与高度等布局约束；不得覆盖 SearchField 的颜色、边框、圆角、背景或 focus 视觉。
-- `ApplicationQuerySearchControl` 只负责记录查询的提交、清除和按钮组合；不得复制 SearchField 输入外壳。
-- 页面可以决定搜索作用域、提交时机和查询数据，但不重新设计 SearchField。
+## 4. Local Geometry
 
-## 7. 当前使用场景
+```text
+min-height            = 32px
+input height          = 32px
+search icon           = 16px
+clear action hit box  = 24px
+border                = 1px
+focus ring            = 2px outside / #0071E3 at 15% opacity
+radius                = 12px
+transition            = 160ms color/background/shadow
+```
 
-项目当前合同覆盖消息、日程、人员与组织、文件、工具/工具市场等普通检索入口。新增同类入口应优先复用本组件。
+只保留一个紧凑工作栏形态，不提供 expandable / collapsed / large 等未登记 Variant。
+
+Figma `2015:386 / 2015:480 / 2015:562` 的台账工具栏使用 240×32px 作为桌面比例校准；新版 GAP Design Kit (`39:2199`) 外壳为 12px 圆角、1px `#DBD9CE`（Light / Theme Deep Line）Border 与共享 Default 4/6% 渐变 Surface，Search Icon 为 16px，内部内容间距为 4px。240px 不是跨页面固定宽度；运行时由 QueryToolbar 在可用宽度内 flex / wrap，但高度、圆角、图标与 Focus 合同不变。
+
+旧 GAP 平台参照图中的图层名登记了完整搜索范围“平台编号、外部单号、往来对象或摘要”，可见 Placeholder 则为紧凑的“搜索编号、外部单号、对方…”。宿主必须将完整范围提供给 accessible name / description 或附近帮助文字，不把截断 Placeholder 当作唯一语义来源。
+
+---
+
+## 5. States
+
+```text
+default
+hover
+focus-within
+disabled
+has-value
+```
+
+### Default
+
+- 外壳为 Theme-aware **Default 4/6% 双端渐变 + 按钮高光**，Light 为 1px `#DBD9CE` Border，Dark 用 Theme 对应深线条色 `#423F46`；Placeholder 使用对应主题弱文字色；
+- 搜索图标 16px；可见输入文本的内边距由 SearchField 自己安排，不覆盖基础 Input；
+- 输入文字 14 / 20px。
+
+### Hover
+
+- Surface 改为共享 **Hover 8/10% 渐变 + 按钮高光**，Border 改为 Primary `#0071E3`；
+- 不改变布局、Radius 或控件高度。
+
+### Focus-within
+
+- Border 切换为 `color.primary (#0071E3)`；
+- Background 使用共享 **Default 4/6% 双端渐变、无按钮高光**；Figma `39:2207` 聚焦节点确实有该渐变，但 `effectStyleId` 为空；
+- 增加 2px outside、15% 透明 `#0071E3` Ring（Figma `39:2207`），不再使用旧 3px Ring；
+- Input 本身清除浏览器/框架额外 outline 与 ring，避免双重焦点框。
+
+这取代旧的“Focus 只切换 Border、不允许 Ring”合同。
+
+### Disabled
+
+- 保留 SearchField 结构；
+- 不允许提交；
+- 文字/图标使用弱化中性色；
+- Disabled 仍必须可被辅助技术识别。
+
+---
+
+## 6. 交互合同
+
+- 支持受控或非受控 value；
+- 输入变化只更新输入值；
+- SearchField 不决定“实时搜索还是提交搜索”；
+- 页面标准查询默认由所属 Query Module 在 Enter 或明确搜索动作时提交；
+- Clear Action 只负责清空输入并向上层回传清除语义；
+- SearchField 不保存业务 Filter 状态。
+- `value/has-value` 与 `focused` 是两条独立状态轴，键盘焦点 Ring **只在真正 Focus** 时显示。Figma `39:2218 / 已输入` 示例保留了 Ring，不能据此推断失焦且有值时也应有 Ring；真实实现失焦后保留值与默认渐变，但移除焦点框。该设计缺失的 `has-value + blur` 组合登记为待补视觉样例；
+
+Figma `2015:386 / 2015:480 / 2015:562` 是静态视觉状态，未证明 Enter、逐字、失焦或搜索图标中的哪一种提交机制，也未展示 has-value / Clear 状态。这些交互继续由 Query Module / Page Owner 按上述合同明确，不标记为 Figma 已验证。
+
+---
+
+## 7. 使用边界
+
+- 普通文本搜索复用 SearchField，不复制第二套搜索输入外壳；
+- 上层 Module 可以控制宽度、flex 和摆放位置，但不得重新设计 SearchField 的 Surface、Border、Radius 或 Focus；
+- SearchField 不承载筛选、排序、Page Mode 或 Business View；
+- 上层可以通过正式语义 Token 映射 SearchField 的 accent / surface / text，但不得回写第二套 Geometry；
+- 不依赖已删除的历史颜色 Token ID；
+
+---
+
+## 8. 响应式与 A11y
+
+- Compact 下仍保持 32px 高度和 14px Body；
+- 宽度由父容器约束，Input 使用 `min-width: 0`；
+- 200% zoom 下输入、清除按钮和 Focus Ring 可识别；
+- 必须有可访问名称，可由可见 Label 或 `aria-label` 提供；
+- Search Icon 为装饰时使用 `aria-hidden="true"`；
+- 清除按钮必须保持自己的键盘 Focus 可见性。
+
+---
+
+## 9. 验收
+
+- [ ] min-height / input height = 32px；
+- [ ] 台账桌面参考宽度 = 240px，运行时允许 flex / wrap；
+- [ ] Radius = 12px；
+- [ ] Body = 14 / 20px；
+- [ ] Default 为共享 Theme 渐变 4/6% + 高光 + 1px 主题深线条 Border，非固定白底；
+- [ ] Hover 为共享 8/10% 渐变 + 高光 + Primary Border；
+- [ ] 真正 Focus 为 4/6% 渐变（无高光） + 外侧 Primary Ring；有值不自动等于焦点；
+- [ ] Focus = Primary Border + Default 渐变（无高光） + 2px outside `#0071E3` at 15% Ring；
+- [ ] Input 不绘制第二个 outline / ring；
+- [ ] Clear Action 有独立可访问名称与键盘焦点反馈；
+- [ ] 不存在历史颜色 Token 引用；
+- [ ] 不需要外部源码才能确定组件。
+
+
+## GAP Design Kit 当前视觉来源（2026-11-23）
+
+2026-11-24 复核：`39:2199 / 搜索` 四态均为 240×32px、12px Radius。Default / Hover / Active / Has Value 都使用两端渐变 Token；Default 4/6%、Hover 8/10%、Active / Has Value 恢复 4/6%。Default 与 Hover 有 `按钮高光`，Active / Has Value 无高光而有独立 `2px OUTSIDE` Primary 15% Ring。Figma `2015:386` 旧参考只能保留业务文本/查询布局，不能覆盖当前组件颜色。真实状态轴不将 Has Value 和 Focus 混为一个 Boolean。

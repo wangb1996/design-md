@@ -2,54 +2,42 @@
 component_id: foundation-chart
 system_layer: foundation
 category: data-content-layout
-repository_commit: e67d2387539a07c08766c493885d0ac52bd489c3
+spec_version: v2.0.0-draft
 ---
 
 # ChartContainer / 图表
 
-## 1. 组件定位
+## 1. 定位
 
-- **类型**：基础组件（Foundation）
-- **仓库登记状态**：已接入
-- **目录分类**：数据、内容与布局
-- **用途**：图表的 shadcn/ui 基础实现，作为原子组件与业务模块的可复用底座。
+基础图表容器 Primitive，负责 Chart Surface、Tooltip / Legend 的基础承载与可访问结构。指标、维度、Series、图表类型、业务调色和交互钻取由上层 Chart Owner 持有。
 
-## 2. 仓库来源
+## 2. Foundation Token 映射
 
-- 组件目录来源：`apps/web/src/features/ui-component-center/data/foundationComponentCatalog.js`
-- 组件源码：`apps/web/src/components/ui/chart.tsx`
-- 生产样式来源：`apps/web/index.css`、`apps/web/styles/13-shadcn-adapter.css`
-- 同步提交：`e67d238`
+| 语义 | Foundation Token | Value |
+| --- | --- | --- |
+| Font | `font.family.default` | default |
+| Body | `font.size.14 / line.height.20` | 14 / 20px |
+| Meta | `font.size.12 / line.height.16` | 12 / 16px |
+| Surface | `color.neutral.bg.1` | #FFFFFF |
+| Text | `color.neutral.fg.4` | #1F1E1A |
+| Secondary / axis | `color.neutral.fg.2` | #696865 |
+| Grid / border | `color.neutral.bg.5` | #DBD9CE |
+| Container radius | `radius.20` | 20px |
 
-> 本地 `foundation-chart.css` 是规范 CSS，不复制仓库 Tailwind/shadcn 实现；它只声明本组件允许消费的 Design Token。
+## 3. Chart Color Ownership
 
-## 3. Design Token
+`color.primary / color.info / color.success / color.warning / color.danger` 是 Chart Owner 可引用的正式基础色值，**不在 Foundation Token 层定义 Series 1/2/3、Success Series、Category Palette 等映射**。
 
-- `--ds-color-surface`
-- `--ds-color-text`
-- `--ds-color-text-secondary`
-- `--ds-color-border`
-- `--ds-radius-16`
+每个正式图表必须由所属组件 / 页面明确登记：
 
-规则：基础组件优先读取 `--ds-*` Foundation Token；业务页面不得在组件外重新定义其颜色、字体、间距或圆角。
+- Series → base color 的映射；
+- 状态色与普通分类色的区别；
+- 选中 / Hover / De-emphasis 行为；
+- 是否需要额外颜色；缺失时视为 Spec Gap，不能自动生成随机调色板。
 
-## 4. 组成与状态
+## 4. Boundary
 
-- 主导出：`ChartContainer`
-- 源模块：`chart.tsx`
-- 常见状态：默认、hover/focus、active/open、disabled；具体状态以生产源码可用能力为准。
-
-## 5. 使用边界
-
-- 基础组件只提供通用 UI 能力，不持有业务权限、业务路由和业务数据口径。
-- 业务侧需要更稳定的产品语义时，应优先使用已登记的 `application-atomic` 组件，而不是在页面内重复封装。
-
-## 6. 交互规范
-
-- 内容和数据状态由父级驱动。
-- 纯展示组件不自行持有业务状态。
-
-## 7. 使用场景建议
-
-- 用于承载内容、组织布局或呈现数据。
-- 只有在上层没有对应 `application-atomic` 语义组件时，才直接组合 Foundation 组件。
+- ChartContainer 不持有业务指标、聚合、钻取或筛选；
+- 图表高度、最小宽度、坐标轴密度属于具体 Chart Owner，不提升为 Foundation Token；
+- 禁止恢复 Chart 专用全局 Palette Token；
+- 禁止使用已删除的 `--ds-color-surface / text / text-secondary / border` 等旧 alias。

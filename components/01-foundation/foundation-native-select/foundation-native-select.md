@@ -2,56 +2,66 @@
 component_id: foundation-native-select
 system_layer: foundation
 category: input-selection
-repository_commit: e67d2387539a07c08766c493885d0ac52bd489c3
+spec_version: v2.0.0-draft
 ---
 
 # NativeSelect / 原生选择器
 
-## 1. 组件定位
+## 1. 定位
 
-- **类型**：基础组件（Foundation）
-- **仓库登记状态**：已接入
-- **目录分类**：输入与选择
-- **用途**：原生选择器的 shadcn/ui 基础实现，作为原子组件与业务模块的可复用底座。
+基础原生选择控件 Primitive，保留浏览器原生 select 交互与可访问语义，同时统一文本、边框、圆角与 focus 视觉。业务选项来源与提交逻辑由上层 Owner 持有。
 
-## 2. 仓库来源
+## 2. Foundation Token 映射
 
-- 组件目录来源：`apps/web/src/features/ui-component-center/data/foundationComponentCatalog.js`
-- 组件源码：`apps/web/src/components/ui/native-select.tsx`
-- 生产样式来源：`apps/web/index.css`、`apps/web/styles/13-shadcn-adapter.css`
-- 同步提交：`e67d238`
+| 语义 | Foundation Token | Value |
+| --- | --- | --- |
+| Font | `font.family.default` | PingFang SC / Microsoft YaHei / Arial / sans-serif |
+| Body | `font.size.14 / line.height.20` | 14 / 20px |
+| Surface | `color.neutral.bg.1` | #FFFFFF |
+| Text | `color.neutral.fg.4` | #1F1E1A |
+| Placeholder / disabled | `color.neutral.fg.2` | #696865 |
+| Border | `color.neutral.bg.5` | #DBD9CE |
+| Focus | `color.primary` | #0071E3 |
+| Invalid | `color.danger` | #E11919 |
+| Radius | `radius.12` | 12px |
 
-> 本地 `foundation-native-select.css` 是规范 CSS，不复制仓库 Tailwind/shadcn 实现；它只声明本组件允许消费的 Design Token。
+## 3. Geometry / Chevron
 
-## 3. Design Token
+NativeSelect 只保留原生 `<select>` 的交互和语义，不保留浏览器 / 操作系统的默认箭头皮肤：
 
-- `--ds-color-surface`
-- `--ds-color-text`
-- `--ds-color-text-placeholder`
-- `--ds-color-border`
-- `--ds-color-application-accent`
-- `--ds-color-danger`
-- `--ds-radius-12`
+```text
+height(default)       = 32px
+height(sm)            = 28px
+appearance            = none（含 WebKit 等价声明）
+chevron iconId        = chevron-down
+chevron box           = 16 × 16px
+chevron path @ 16px   = M4 6L8 10L12 6
+chevron inline-end    = 8px
+text safe area        = 至少 32px inline-end padding
+chevron interaction   = pointer-events: none / aria-hidden=true
+```
 
-规则：基础组件优先读取 `--ds-*` Foundation Token；业务页面不得在组件外重新定义其颜色、字体、间距或圆角。
+Chevron 使用正式 Lucide 资产作为惰性覆盖层；不得使用 Data URI 自绘箭头、字符、CSS 三角形或浏览器默认箭头。Figma `2015:386 / 2015:480 / 2015:562` 的 Select-like Trigger 以这一几何作为箭头校准。
 
-## 4. 组成与状态
+## 4. States
 
-- 主导出：`NativeSelect`
-- 源模块：`native-select.tsx`
-- 常见状态：默认、hover/focus、active/open、disabled；具体状态以生产源码可用能力为准。
+`default / focus-visible / disabled / invalid`
 
-## 5. 使用边界
+- 浏览器原生 option 展开层不由本组件伪造第二套菜单皮肤；
+- Focus 使用 `color.primary (#0071E3)`；
+- Invalid 使用 `color.danger (#E11919)`，并提供可访问错误说明。
 
-- 基础组件只提供通用 UI 能力，不持有业务权限、业务路由和业务数据口径。
-- 业务侧需要更稳定的产品语义时，应优先使用已登记的 `application-atomic` 组件，而不是在页面内重复封装。
+## 5. Boundary
 
-## 6. 交互规范
+- NativeSelect 不持有业务选项加载、权限、筛选或提交逻辑；
+- 需要完全受控的自定义展开层时使用 Foundation Select，而不是覆盖原生菜单；
+- 不依赖已删除的历史颜色 Token ID；
+- 禁止使用已删除的语义 alias。
 
-- 输入、选择与焦点状态遵循控件原生语义。
-- 校验和提交由业务表单或页面容器负责。
+## 6. 验收
 
-## 7. 使用场景建议
-
-- 用于采集、编辑、筛选和选择业务数据。
-- 只有在上层没有对应 `application-atomic` 语义组件时，才直接组合 Foundation 组件。
+- [ ] 原生交互与 `<select>` 语义保留；
+- [ ] `appearance: none` 移除系统默认箭头；
+- [ ] 16×16px Lucide `chevron-down` 位于 inline-end 8px 且不截断文字；
+- [ ] Default / Small 高度分别为 32 / 28px；
+- [ ] Disabled / Invalid / Focus-visible 状态不会使 Chevron 错位或重复。

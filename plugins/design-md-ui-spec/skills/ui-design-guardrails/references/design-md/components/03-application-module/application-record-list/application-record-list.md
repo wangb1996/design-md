@@ -1,0 +1,413 @@
+---
+component_id: application-record-list
+system_layer: application-module
+category: application-lists
+spec_version: v2.0.0-draft
+---
+
+# 业务记录列表 / ApplicationRecordList
+
+> 统一业务记录表 Module。负责列、记录、选择、Row Action、空状态、分页插槽与受控 Detail 行为。
+
+## 1. 定位
+
+ApplicationRecordList 是列表数据展示的共享 Owner，不负责 Search / Filter 本身。
+
+典型组合：
+
+```text
+ApplicationFilterList
+├─ ApplicationQueryToolbar
+└─ ApplicationRecordList
+   ├─ Batch Action Bar (conditional)
+   ├─ DataTable / Structured Rows
+   ├─ Row Actions (optional)
+   └─ Pagination (optional)
+```
+
+没有 Query 行为时，也可以直接使用 ApplicationRecordList 承载静态/受控记录列表。
+
+---
+
+## 2. Data Contract
+
+### List identity
+
+```text
+pageId
+pageName
+```
+
+用于标识列表实例、可访问名称或持久化上下文；不创建 Page Type / Page Mode。
+
+### Columns
+
+每列至少包含：
+
+```text
+key
+label
+kind = text | primary | status | owner-specific
+value / accessor
+meta (optional)
+tone (status only, optional)
+columnPriority (when responsive hiding is supported)
+```
+
+推荐通用 kind：
+
+- `primary`：主值 + 可选 Meta；
+- `status`：Status Badge / Dot Status；
+- `text`：普通文本。
+
+### Rows
+
+```text
+rows
+rowKey(row)
+```
+
+`rowKey` 必须稳定，不使用可变化的数组 index 作为持久业务标识。
+
+普通缺失值统一显示：
+
+```text
+—
+```
+
+`—` 表示缺失/未提供，不等于业务值 0 或“否”。
+
+---
+
+## 3. 标准 Anatomy
+
+```text
+ApplicationRecordList
+├─ Toolbar Slot (optional)
+├─ Batch Action Bar (selection > 0, optional)
+├─ Table Container
+│  ├─ Scroll Container
+│  │  └─ Table
+│  │     ├─ Header
+│  │     └─ Body / Row*
+│  └─ Pagination (optional)
+└─ Empty State (when rows = 0)
+```
+
+Toolbar、Table、Batch、Pagination 在视觉上属于同一个 List 工作区，不拆成彼此独立的装饰性卡片堆叠。
+
+---
+
+## 4. Foundation Token 映射
+
+| 语义 | Foundation Token | Value |
+| --- | --- | --- |
+| Font | `font.family.default` | PingFang SC / Microsoft YaHei / Arial / sans-serif |
+| Body | `font.size.14 / line.height.20` | 14 / 20px |
+| Meta | `font.size.12 / line.height.16` | 12 / 16px |
+| Surface | `color.neutral.bg.1` | #FFFFFF |
+| Table header | `color.neutral.bg.2` | #FAF9F7 |
+| Text | `color.neutral.fg.4` | #1F1E1A |
+| Secondary | `color.neutral.fg.3` | #9A9994 |
+| Label / tertiary | `color.neutral.fg.2` | #696865 |
+| Border / divider | `color.neutral.bg.5` | #DBD9CE |
+| Focus / action accent | `color.primary` | #0071E3 |
+| Cell compact spacing | `space.2` | 8px |
+| Header inline spacing | `space.3` | 12px |
+| Table container spacing | `space.3` | 12px |
+| Container radius | `radius.20` | 20px |
+| Table top radius | `radius.12` | 12px |
+| Selection radius | `radius.4` | 4px |
+
+---
+
+## 5. 当前标准密度 / Local Geometry
+
+当前共享列表密度已经收敛为：
+
+```text
+Table Container
+padding = 12px
+gap     = 12px
+radius  = 20px
+Toolbar-to-Table gap = 12px
+
+Table Header
+height             = 44px
+horizontal padding = 12px
+font               = 14 / 20px regular
+
+Body Cell / regular table reference
+height  = auto; single-line Figma Cell = 56px
+padding = 16px horizontal / 16px vertical for 16px single-line cell
+font    = 16 / 20px Regular
+
+Body Cell / ledger compact two-line content
+height  = auto; two-line reference = 57px including divider
+padding = 8px; primary 14/20px + meta 12/16px
+
+Two-line primary row reference
+height  = 57px including divider
+content = 20px primary + 4px gap + 16px meta + 8px vertical padding
+
+Selection Column
+width = 48px
+
+Compact Row Action Column reference
+width = 52px
+```
+
+**Body Cell 不再固定 68px 行高。** 当前完整 Table 单行采用 16/20px + 16px padding 作为 56px 参考；台账紧凑两行主标识则继续使用 14/20px + 12/16px、8px Padding 的已登记密度，不能混用；当主标识采用“主值 + 编码”两行结构时，Figma LIST `1979:99` 与 SPLIT `1973:17454` 的桌面参考行为均为 57px。业务不得为了保持旧视觉重新写死 68px，也不得把所有单行记录强制拉高到 57px。
+
+其它局部几何仍由 RecordList Owner 持有：
+
+```text
+tableMinWidth
+column width / min-width
+sticky action column
+fill-height behavior
+```
+
+业务页面可以提供 `tableMinWidth`，但必须基于真实字段密度。
+
+---
+
+### 5.1 GAP Design Kit 结构差异（2026-11-23）
+
+新组件库 `123:5483 / 列表` 的表头参考高度 44px；选择列的表头/表体宽度均为 48px；普通表体单元格预览为 56px，带辅助内容的组合行预览为 72px；Pagination Row 为 56px。旧 36px 表头、42px 选择列属于旧版规范，本次以 Figma 为准。现有两行记录内容仍可按真实内容自动增高，不应因为示例 72px 就把所有记录固定为该高度。表格组合的 16px 外层圆角是内部表格组件的结构，不取代连续 List Surface 的 20px 圆角。
+
+### 5.2 文字与行类型不得混用
+
+GAP Design Kit `123:5788` 普通表体与 `221:492` 金额表体是 16/20px Regular；`123:5897` 两行辅助内容 Cell 为 72px。旧业务 LIST `1979:99` 仍采用紧凑的双层主标识密度（14/20px + 12/16px），只适用于业务明确要求双行布局时。默认完整 Table 以当前组件库单行样式为准。表头 `123:5630` 是 14/20px Medium，不能误认为 16px。
+
+## 6. Table Surface / Scroll
+
+- 外层 List Surface：`border: none; box-shadow: none`；它是连续内容背景面，不是 Foundation Card；
+- Table Container 提供 20px 圆角内容背景面；
+- Table 自己承担横向滚动；
+- Table `min-width = max(100%, configured min-width)`；
+- 最后一列需要持续可访问时允许 sticky-right；
+- Sticky Action Column 使用明确分隔/阴影提示，但不新增独立卡片面。
+
+---
+
+### 6.1 行内操作与分页
+
+Figma `303:2672` 的列表操作使用 16/20px Regular，颜色随 Default/Hover/Pressed 分别为 `#0071E3` / `#157FEB` / `#006AD5`。Figma `143:1724` Footer 总高 56px，内部页码、导航与 Page Size 是 32px；完整 Footer 不应压成单行 32px 无上下 Padding。
+
+## 7. Cell Rendering
+
+### Primary Cell
+
+```text
+Primary Cell
+├─ Primary value — 14 / 20px regular
+└─ Secondary meta — 12 / 16px (optional)
+```
+
+主值与 Meta 间距使用 `space.1 (4px)`。
+
+### Status Cell
+
+使用明确 Status Badge / Dot Status，不只靠颜色表达。Dot Status 的可见圆点可以使用 8px Geometry；状态语义仍必须有文字/可访问名称。
+
+### Custom Cell
+
+业务可以覆盖某列内容，例如：
+
+```text
+Avatar + Person Name
+Primary + Secondary Stack
+Money + Unit
+Progress
+Related Object Summary
+```
+
+Custom Cell 只替换该业务单元格内容，不得重定义整个 Table 的 Header、Border、Pagination 或 Selection 视觉。
+
+---
+
+## 8. Row Detail / Row Actions
+
+如果提供明确 Detail 行为，Row 可以作为记录详情入口。
+
+规则：
+
+- 没有 Detail 行为时 Row 不使用 pointer / button-like 视觉；
+- Row Detail 必须基于稳定 `rowKey / rowDetailKey`；
+- 返回时恢复 Query / Pagination / Scroll；
+- Row 点击范围不能吞掉内部 Interactive Controls；
+- Row Actions 点击必须阻断 Row Detail；
+- Inline Row Action 使用透明背景和文本强调，不创建独立实底按钮皮肤；
+- 无权限动作的隐藏/disabled 策略由业务合同决定。
+
+---
+
+## 9. Selection / Batch
+
+Selection 只有业务真实支持时出现。
+
+```text
+isSelected(rowKey)
+toggle(rowKey, checked)
+selectAll / indeterminate when supported
+selectionLabel
+```
+
+- Checkbox 不触发行详情；
+- Selection Column 当前标准宽度 = 48px；
+- Select All 作用域必须明确；
+- Batch Bar 只在 selection > 0 时显示；
+- Query / Pagination 导致选择对象失效时显式更新；
+- Selection 不是视觉-only 状态。
+
+---
+
+## 10. Pagination
+
+Pagination 可选，由 `ListTablePagination` 或等价正式组件承载。
+
+```text
+page size
+current page
+total result
+page navigation
+```
+
+规则：
+
+- 当前 Pagination 文字规格 = 14 / 20px；
+- 默认 page size 必须是明确业务/产品配置；
+- Page Size options 只有真实支持时出现；
+- 分页只作用于当前 Result Set；
+- Query 改变通常回到第一页。
+
+标准 Footer 与 Table 保持在同一 List Surface 内，Table 与 Footer 间距 12px，Footer 桌面参考高度 56px（包含垂直 Padding 12px 与内部 32px 控件）：
+
+```text
+Footer
+├─ Left   显示范围 + 总记录数 / 14px text with 20px line-height
+└─ Right  Page Size → Previous → Current Page → Next / 4px gap
+```
+
+Page Size、Previous、Page Item、Next 均使用 32px 高度；页码与方向按钮最小 32×32px，当前页用 Primary Border 与 Primary Text 表达。没有真实分页时不显示虚假的上一页、下一页或页码。
+
+---
+
+## 11. Empty / Loading / Error
+
+### Empty
+
+- 明确“当前结果为空”；
+- 有 Query 时可以提示调整/清除筛选；
+- Empty 不等于 No Permission；
+- 不填充假记录。
+
+### Loading
+
+- 保持 Toolbar / Table 骨架稳定；
+- 不让表格宽度反复跳动。
+
+### Error
+
+- 提供 Retry；
+- 保留当前 Query / Page Context；
+- 不把 Error 当 Empty。
+
+---
+
+## 12. Toolbar Slot
+
+`toolbar` 可以承载 `ApplicationQueryToolbar`。
+
+LIST 页面可以通过 QueryToolbar Body Actions 挂载：
+
+```text
+Page Mode Switch + 列设置
+```
+
+RecordList 本身不拥有 Page Mode 状态。
+
+---
+
+## 13. 响应式
+
+- Table Scroll Container 自己承担横向滚动；
+- Canvas 不因 Table min-width 整体横向滚动；
+- 只有显式 `columnPriority` 时可以隐藏 optional 列；
+- Primary Identifier / Status / Key Actions 优先保留；
+- sticky Action Column 不应占用过多内容宽度；
+- 1024×576 / 200% zoom 下主标识、关键列、Selection、Row Action、Pagination 可访问；
+- 不通过恢复 68px 固定 Row Height 获得视觉整齐。
+
+---
+
+## 14. Accessibility
+
+- Table 使用正式 row / column header / cell 语义；
+- Selection Header / Cell 有具体可访问名称；
+- Row Detail 与 Row Actions 均可键盘访问；
+- Status 不只靠颜色；
+- Horizontal Scroll 不阻断键盘访问 sticky Action；
+- Empty / Error 状态可被辅助技术读取。
+
+---
+
+## 15. 禁止事项
+
+- 禁止页面复制第二套共享 Table 视觉；
+- 禁止把 Body Row 固定回 68px 作为当前标准；
+- 禁止用可变化的 index 作为稳定业务 row identity；
+- 禁止未登记 columnPriority 就响应式隐藏关键列；
+- 禁止 Row Action 冒泡触发行详情；
+- 禁止无 Selection 能力显示 Checkbox；
+- 禁止无真实分页能力显示 Pagination；
+- 禁止依赖历史颜色 Token alias；
+- 禁止外部源码成为生成依赖。
+
+---
+
+## 16. 验收
+
+- [ ] Header = 44px，高 44px / 14/20px Medium；
+- [ ] Body Cell = regular 16/20px + 16px padding（56px 单行参考）或已登记 ledger-compact 8px padding；
+- [ ] 两行 Primary Row 的桌面参考高度为 57px，但单行或多行内容仍按真实内容自适应；
+- [ ] 不存在固定 68px Body Row 标准；
+- [ ] Container = 20px radius + 12px padding/gap；
+- [ ] Selection Column = 48px；
+- [ ] Row Detail 与 Row Actions 不冲突；
+- [ ] Selection / Batch 作用域明确；
+- [ ] Pagination 与 Result Set 一致；
+- [ ] Footer 与 Table 同处一个 List Surface，间距 12px，分页控件高 32px；
+- [ ] Table 自己承担横向滚动；
+- [ ] 1024×576 / 200% zoom 可访问；
+- [ ] 只凭本仓库即可还原列表行为。
+
+
+## 17. GAP Design Kit 2026-11-24 表格组合 / Table Assembly（Normative）
+
+Figma `375:2137 / 表格组合` 是新增的独立 **Component Set**，不是 Foundation Table 的基础 Cell，也不是新的 Page Mode；由本 ApplicationRecordList Owner 持有业务列表装配。存在 `状态=默认` (`123:7771`) 与 `状态=多选` (`375:2138`) 两个变体，具有真实可替换表体的 `Slot#375:0` 属性。Tab、Query Toolbar、Batch Selection 与列表数据仍由原有业务状态驱动。
+
+```text
+ApplicationRecordList / tableAssembly
+├─ selectionToolbar? (only selection mode; 48px reference)
+├─ headerRow / Foundation Table / 44px
+├─ body / content Slot (Figma reference 72px; rows/data dynamic)
+└─ pagination / ListTablePagination / 56px (when pageable)
+```
+
+| Figma Variant | 参考尺寸 | 结构说明 |
+| --- | --- | --- |
+| `123:7771 / 默认` | 983×172px | Header 44px + Body Slot 72px + Pagination 56px |
+| `375:2138 / 多选` | 983×220px | 顶部新增 Selection Bar 48px，之后相同 Header/Body/Pagination |
+
+Selection Bar 参考 `375:2265`：983×48px，Auto Layout Horizontal，Padding `8px`（上/下）与 `12px`（左右），Check 16px，内容为受控批量动作/数量 Slot。该 Bar 是否存在由当前多选模式与业务能力决定；不能因为 Figma `状态=多选` 就伪造一条已选记录，亦不能把多选工具区的 48px 当成所有列表固定首行。
+
+**边界**：Figma 中表体 Slot 当前展示 72px 参考高度，真实行数和密度由本 Owner 的单行 56px/双行紧凑 57px/辅助信息行等合同决定，不可给业务表体固定 72px。Figma 组合的 983px 是画板宽度，不是运行时列表固定宽度。分页行 56px 只在业务开启分页时渲染；无真实 Selection 能力时也不应显示选择列。该组合不能使 QueryToolbar 与 Table 被分拆成多个独立 Card。
+
+Figma 内多选工具条所用 Icon / Batch Actions 只是设计示例；真实的 selection count、Row Keys、Selection Clear 与操作权限继续从 ApplicationRecordList 和 `list-batch-action-bar` 的业务状态读取。
+
+验收：
+- [ ] Figma 新 `375:2137 / 表格组合` 的默认和多选两态被映射为受控的 `tableAssemblyVariant`，实际业务不出现第三种虚构 Figma 变体；
+- [ ] 44px Header、动态 Body Slot 与有条件的 56px Footer 组合在一个 List Surface 内，多选时才添加 48px Bar；
+- [ ] 1024×576 / 200% Zoom 下 Table 横向滚动、Selection、批量动作和分页可达，工具条不遮挡表头。

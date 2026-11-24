@@ -2,54 +2,39 @@
 component_id: foundation-scroll-area
 system_layer: foundation
 category: data-content-layout
-repository_commit: e67d2387539a07c08766c493885d0ac52bd489c3
+spec_version: v2.0.0-draft
 ---
 
 # ScrollArea / 滚动区域
 
-## 1. 组件定位
+## 1. 定位
 
-- **类型**：基础组件（Foundation）
-- **仓库登记状态**：已接入
-- **目录分类**：数据、内容与布局
-- **用途**：滚动区域的 shadcn/ui 基础实现，作为原子组件与业务模块的可复用底座。
+基础局部滚动 Primitive，负责 Viewport、Scrollbar 与 Thumb 的可用滚动结构。滚动 Owner、内容高度、恢复位置与业务分页由上层组件或布局明确。
 
-## 2. 仓库来源
+## 2. Foundation Token 映射
 
-- 组件目录来源：`apps/web/src/features/ui-component-center/data/foundationComponentCatalog.js`
-- 组件源码：`apps/web/src/components/ui/scroll-area.tsx`
-- 生产样式来源：`apps/web/index.css`、`apps/web/styles/13-shadcn-adapter.css`
-- 同步提交：`e67d238`
+| 语义 | Foundation Token | Value |
+| --- | --- | --- |
+| Thumb | `color.neutral.bg.5` | #DBD9CE |
+| Thumb hover | `color.neutral.fg.1` | #B9B8B6 |
+| Track | `color.neutral.bg.2` | #FAF9F7 |
+| Focus | `color.primary` | #0071E3 |
+| Thumb radius | `radius.16` | 16px |
 
-> 本地 `foundation-scroll-area.css` 是规范 CSS，不复制仓库 Tailwind/shadcn 实现；它只声明本组件允许消费的 Design Token。
+## 3. Local Geometry / Scroll Contract
 
-## 3. Design Token
+```text
+scrollbar thickness = 8px
+```
 
-- `--ds-color-surface`
-- `--ds-color-text`
-- `--ds-color-text-secondary`
-- `--ds-color-border`
-- `--ds-radius-16`
+- 只有明确拥有局部溢出的区域才创建 ScrollArea；
+- ScrollArea 不自动改变页面主 Scroll Owner；
+- 横向与纵向滚动方向由内容需求显式决定；
+- Scrollbar 不得覆盖关键内容或操作入口。
 
-规则：基础组件优先读取 `--ds-*` Foundation Token；业务页面不得在组件外重新定义其颜色、字体、间距或圆角。
+## 4. Boundary
 
-## 4. 组成与状态
-
-- 主导出：`ScrollArea`
-- 源模块：`scroll-area.tsx`
-- 常见状态：默认、hover/focus、active/open、disabled；具体状态以生产源码可用能力为准。
-
-## 5. 使用边界
-
-- 基础组件只提供通用 UI 能力，不持有业务权限、业务路由和业务数据口径。
-- 业务侧需要更稳定的产品语义时，应优先使用已登记的 `application-atomic` 组件，而不是在页面内重复封装。
-
-## 6. 交互规范
-
-- 内容和数据状态由父级驱动。
-- 纯展示组件不自行持有业务状态。
-
-## 7. 使用场景建议
-
-- 用于承载内容、组织布局或呈现数据。
-- 只有在上层没有对应 `application-atomic` 语义组件时，才直接组合 Foundation 组件。
+- 页面 Canvas、SPLIT、Table 等谁拥有滚动由对应 Layout / Component Owner 决定；
+- 滚动恢复、无限加载、分页与数据请求不属于本组件；
+- Scrollbar thickness 属于组件 Owner，不提升为 Foundation Token；
+- 禁止使用已删除的 `--ds-color-surface / text / text-secondary / border` 等旧 alias。

@@ -1,0 +1,27 @@
+{
+  "name": "design-md-ui-spec",
+  "version": "1.1.0",
+  "description": "Self-contained design-md v2.0 UI specification skill synchronized from main for light/dark, button and quick-filter contracts.",
+  "author": {
+    "name": "design-md contributors",
+    "url": "https://github.com/wangb1996/design-md"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "design-md UI 规范",
+    "shortDescription": "为 PC 业务应用提供自包含、可实现的 UI 规范。",
+    "longDescription": "将 design-md v2.0 的权威 Markdown 打包为 Codex skill，用于设计、实现和验收 PC 业务应用 UI。",
+    "developerName": "design-md contributors",
+    "category": "Productivity",
+    "capabilities": [
+      "Design",
+      "Implementation",
+      "Review"
+    ],
+    "defaultPrompt": [
+      "设计一个台账列表页面，并严格遵循 design-md 规范。",
+      "根据 design-md v2.0 评审这个 PC 业务应用页面。",
+      "用 design-md 规范实现一个管理看板页面。"
+    ]
+  }
+}

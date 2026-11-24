@@ -3,34 +3,62 @@ component_id: application-metric-status
 system_layer: application-module
 category: application-statistics
 statistics_type: status
-repository_commit: 4578a991d960f226019c3c7fd08be2b8675b3cfa
+spec_version: v2.0.0-draft
 ---
 
 # 状态型指标卡 / StatusMetricCard
 
-## 1. 组件定位
+## 1. 定位
 
-展示带有明确状态属性的核心指标，适用于系统状态、合规状态等场景。
+展示带有明确状态属性的核心指标，适用于系统状态、合规状态等场景。默认只读。
 
-## 2. 项目来源
-
-- Catalog：`apps/web/src/features/ui-component-center/data/productionComponentCatalog.js`
-- 源码：`apps/web/src/features/ui-component-center/ui/DataStatisticsModulePreview.jsx`
-- 样式：`apps/web/src/features/ui-component-center/ui/DataStatisticsModulePreview.module.css`
-- Owner：`features/ui-component-center`
-
-## 3. Props 合同
+## 2. Props
 
 - `value: string | number`
 - `status: 'success' | 'warning' | 'danger' | 'info'`
 - `statusLabel: string`
 
-## 4. 交互合同
+## 3. Foundation Token 映射
 
-- 点击只回传模块选择语义；
-- 状态必须由文本、图标与语义色共同表达；
-- 业务状态规则和指标计算由调用方负责。
+| 语义 | Foundation Token | Value |
+| --- | --- | --- |
+| Metric value | `font.size.24 / line.height.32` | 24 / 32px |
+| Body | `font.size.14 / line.height.20` | 14 / 20px |
+| Meta | `font.size.12 / line.height.16` | 12 / 16px |
+| Surface | `color.neutral.bg.1` | #FFFFFF |
+| Border | `color.neutral.bg.5` | #DBD9CE |
+| Text | `color.neutral.fg.4` | #1F1E1A |
+| Muted | `color.neutral.fg.2` | #696865 |
+| Success | `color.success` | #0DBE73 |
+| Warning | `color.warning` | #FF7B00 |
+| Danger | `color.danger` | #E11919 |
+| Info | `color.info` | #0071E3 |
+| Padding | `space.4` | 16px |
+| Gap | `space.2` | 8px |
+| Radius | `radius.20` | 20px |
 
-## 5. 呈现
+Status 是本组件对基础色的局部语义映射，不创建 `--application-success/warning/danger/info` 全局 alias。
 
-支持 `default` 与 `cards` 两种呈现。
+## 4. 状态表达
+
+状态必须同时通过：
+
+```text
+Status Label + Icon/Marker + Tone
+```
+
+不得只靠颜色表达 Success / Warning / Danger / Info。
+
+## 5. 交互
+
+- 默认 `cursor: default`；
+- 只有业务明确登记选择/钻取语义时才允许可点击；
+- 业务状态规则和指标计算由调用方负责；
+- `default / cards` 保持相同信息层级。
+
+## 6. 禁止事项
+
+- 禁止消费 `--application-* / --ui-*`；
+- 禁止只靠语义色表达状态；
+- 禁止默认整卡可点击；
+- 禁止把局部状态映射提升为 Foundation Token。

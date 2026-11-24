@@ -1,109 +1,278 @@
-# Components 组件文档
+# Components / v2.0 Component Contracts
 
-本目录是正式组件规范层。`components/` 按项目组件中心的 **System Layer** 维护 Foundation、Application Atomic 与 Application Module；页面空间结构仍由 `03-页面布局/` 独立维护，组件分类不得替代 Page Layout。
+> 状态：Normative / v2.0.0-draft  
+> Foundation Token：`../01-设计Token.md`  
+> 全局生成合同：`../GENERATIVE-SPEC.md`
 
-## 目录
+---
+
+## 1. 定位
+
+`components/` 是可复用组件的正式规范层。
+
+组件规范必须做到：**只凭本仓库即可确定组件结构、视觉、状态、交互和响应式行为。**
+
+不得要求生成器访问外部源码、Catalog、Registry、测试文件或第三方 UI Framework 才能还原组件。
+
+---
+
+## 2. 目录层级
 
 ```text
 components/
-├─ 01-foundation/           # foundationComponentCatalog：58 个
-│  ├─ README.md             # 5 个 Foundation Category 与接入状态
-│  └─ <component-id>/
-│     ├─ <component-id>.md
-│     └─ <component-id>.css
-├─ 02-application-atomic/   # productionComponentCatalog：7 个原子组件
-│  ├─ README.md             # Atomic Category 与组件清单
-│  └─ <component-id>/
-│     ├─ <component-id>.md
-│     └─ <component-id>.css
-└─ 03-application-module/   # productionComponentCatalog：24 个模块组件
-   ├─ README.md             # Module Category 与组件清单
-   └─ <component-id>/
-      ├─ <component-id>.md
-      └─ <component-id>.css
+├─ 01-foundation/
+├─ 02-application-atomic/
+└─ 03-application-module/
 ```
-
-## 同步事实源
-
-- 项目仓库：`songluo-ctyl/SupervisionPlatform`
-- 本次组件增量复核基线：`32c20377d947425c223b1da2c7c9c7efb9f935bc`（`main`，2026-08-13）
-- 基础组件：`apps/web/src/features/ui-component-center/data/foundationComponentCatalog.js`
-- 产品组件：`apps/web/src/features/ui-component-center/data/productionComponentCatalog.js`
-- Foundation 合同测试：`foundationComponentCatalog.test.mjs`
-- Production 分层合同测试：`productionComponentCatalog.test.mjs`
-
-### 明确排除
-
-组件同步只读取**组件事实**。项目仓库中的 Page Type / 页面类型、Application Template、Content Architecture 等登记不参与组件分类与组件文档判断；这些数据不能反向改变本文件包中的组件层级。
-
-项目当前组件 Catalog 仍登记三层：
-
-```text
-foundation
-application-atomic
-application-module
-```
-
-其中 `application-module` 是由原子组件组合形成、具有稳定产品结构合同的组件层；它仍然是 Component，不等于页面空间布局。
-
-## 分类原则
 
 ### Foundation
 
-项目当前固定 5 个 Category：
+最基础的 UI Primitive，例如 Button、Card、Dialog、Input、Tabs 等。
 
-1. `actions` / 动作组件
-2. `input-selection` / 输入与选择
-3. `navigation-command` / 导航与命令
-4. `data-content-layout` / 数据、内容与布局
-5. `feedback-overlay` / 反馈与浮层
+### Application Atomic
 
-### Application Atomic / Module
+带有稳定应用语义但仍可独立复用的原子能力，例如 SearchField、FilterMenu、Selection Checkbox。
 
-两层共同读取 `productionComponentCategories`。Category 表达产品能力域，System Layer 表达复用粒度；同一 Category 可以同时包含 Atomic 和 Module。
+### Application Module
 
-当前 Production Category：
+由多个 Primitive / Atomic 能力组合出的稳定应用结构，例如 Page Header、Query Toolbar、Secondary Navigation、Metric、Detail Drawer。
 
-- `top-navigation`
-- `workbench-sidebar`
-- `entry-components`
-- `collaboration-workbench`
-- `application-primary-navigation`
-- `application-secondary-navigation`
-- `application-overlays`
-- `application-lists`
-- `application-statistics`
-- `application-content-components`
-- `button-color-system`
+组件层不创建 Page Type 或 Page Mode；页面空间结构由 `03-页面布局/` 持有。
 
-## CSS 文档规则
+---
 
-1. 每个正式组件文件夹只维护现有的独立 MD 与 CSS 规范合同，不为同步建立副本。
-2. CSS 首先导入根 `01-设计Token.css`；路径随 System Layer 文件夹深度保持一致。
-3. Foundation CSS 优先读取当前 `--ds-*` Foundation Token；新规范不再使用已退役的语义字号、Button 专属间距或重复颜色别名。
-4. Application Atomic / Module CSS 优先读取 `--application-*`，需要基础几何时直接读取 `--ds-space-*`、`--ds-radius-*` 等 Foundation Token。
-5. CSS 是规范合同，不复制仓库生产 CSS；真实 `sourcePath / stylePaths / testPaths / propsContract / interactionContract` 始终以项目仓库当前 Catalog 与生产合同为事实源。
-6. `application-module` 可以维护受控组件内部结构，但不得创建新的 Page Layout；页面结构仍归 `03-页面布局/`。
-7. 模板与内容架构不进入本目录，也不作为组件同步事实源。
-8. 所有组件共同继承 `../06-基础通用规范/01-视口适配/视口适配.md`；组件自己的响应行为由组件 Owner 持有，不在业务页面复制。
+## 3. v2.0 Token 规则
 
-## 当前数量
+组件 Normative MD 只使用 `01-设计Token.md` 的 Foundation Token：
 
-| System Layer | 数量 | 说明 |
+```text
+Typography
+Spacing
+Radius
+Color Primitive
+```
+
+统一写法：
+
+```text
+<Token ID> (<resolved value>)
+```
+
+例如：
+
+```text
+Body = font.size.14 (14px) / line.height.20 (20px)
+Gap = space.2 (8px)
+Radius = radius.12 (12px)
+Surface = color.neutral.bg.1 (#FFFFFF)
+Text = color.neutral.fg.4 (#1F1E1A)
+Focus = color.primary (#0071E3)
+```
+
+### 3.1 组件局部几何
+
+以下内容不写回 Foundation Token，而由组件自己登记：
+
+```text
+Control height
+Component width
+Icon size
+Indicator thickness
+Grid columns
+Drawer / Dialog width
+Table row height
+Component-specific breakpoint behavior
+```
+
+### 3.2 禁止历史 alias / 转发层
+
+Normative MD 与 Derived CSS 都不得重新建立隐藏的语义 Token 层。
+
+禁止：
+
+```text
+--application-*
+--ui-*
+--component-token-*
+application-default-*
+--ds-color-surface
+--ds-color-text
+--ds-color-text-secondary
+--ds-color-text-placeholder
+--ds-color-border
+--ds-color-hover-neutral
+--ds-color-application-accent
+--ds-color-overlay
+--ds-color-danger
+var(...) 作为 Normative MD 的唯一设计说明
+```
+
+语义需要在组件 MD 中直接映射到 Foundation Token ID + resolved value，例如：
+
+```text
+Surface = color.neutral.bg.1 (#FFFFFF)
+Text = color.neutral.fg.4 (#1F1E1A)
+Border = color.neutral.bg.5 (#DBD9CE)
+Focus = color.primary (#0071E3)
+```
+
+Derived CSS 只允许消费 `01-设计Token.css` 中当前真实存在的 `--ds-*` Foundation mirror，或者使用组件 Owner 已登记的局部字面值。
+
+---
+
+## 4. 组件 MD 最低合同
+
+每个 v2 Ready 组件至少回答：
+
+```text
+component_id
+role / responsibility
+anatomy
+reference DOM
+content / data contract
+variants
+states
+interaction
+foundation token mapping
+local geometry
+responsive behavior
+accessibility
+allowed composition
+forbidden behavior
+acceptance checklist
+```
+
+如果缺少其中一项且影响确定性生成，应标记 Spec Gap。
+
+---
+
+## 5. CSS 角色
+
+组件 CSS 是 **Derived / Non-normative Reference CSS**。
+
+规则：
+
+1. 只导入根 `01-设计Token.css`；
+2. 只使用当前实际存在的 `--ds-*` Foundation mirror；
+3. 组件局部几何可以使用 Owner MD 已登记的字面值；
+4. 不定义第二套全局 Token 或组件级 Token 转发层；
+5. 不通过外部 CSS Module 或第三方框架默认样式补齐缺口；
+6. CSS 与 MD 冲突时，修正 CSS，使其符合 Normative MD。
+
+---
+
+## 6. 状态色与语义色
+
+Foundation Token 只提供基础色值，不提供全局 `success / warning / danger / accent / surface / focus / overlay` alias。
+
+组件若需要语义映射，必须在自己的 MD 中明确登记，例如：
+
+```text
+Primary / Focus = color.primary (#0071E3)
+Success = color.success (#0DBE73)
+Warning = color.warning (#FF7B00)
+Danger = color.danger (#E11919)
+Surface = color.neutral.bg.1 (#FFFFFF)
+```
+
+不同 Owner 不得通过隐藏 alias 建立第二套不可见的全局语义层。
+
+如果组件需要 Foundation 未登记的新基础色值，先视为 Spec Gap；只有确认其已经具备跨组件、跨页面的 Foundation 价值后，才修改 `01-设计Token.md`。
+
+---
+
+## 7. 响应式
+
+所有组件继承：
+
+`../06-基础通用规范/01-视口适配/视口适配.md`
+
+组件只登记自身响应行为，例如：
+
+- 是否换行；
+- 哪些辅助信息可隐藏；
+- 自身局部宽度如何压缩；
+- 是否拥有横向滚动；
+- 200% zoom 下如何保持可访问。
+
+组件不得重新定义全局 viewport breakpoint。
+
+---
+
+### Finance Module 的新增 Owner
+
+`03-application-module/application-invoice-document/application-invoice-document.md` 负责当前 GAP Design Kit 电子发票的 read/edit 结构、局部几何和编辑响应；它是新增业务组件，不在 Foundation 建立第二套输入/表格，也不把 Figma 示例上升为税务、冲红或会计处理流程。
+
+## 8. v2 Ready 门禁
+
+- [ ] 不依赖外部仓库/源码/Catalog；
+- [ ] MD Token 全部来自 `01-设计Token.md`；
+- [ ] Normative Token 引用包含 resolved value；
+- [ ] 不再使用 `--application-* / --ui-* / --component-token-*`；
+- [ ] 不再使用已删除的 `--ds-color-surface / text / border / application-accent` 等旧 alias；
+- [ ] 局部几何由组件 Owner 明确登记；
+- [ ] CSS 只消费当前存在的 `--ds-*` Foundation mirror；
+- [ ] 状态、Responsive、A11y、验收完整；
+- [ ] 1024px 和 200% zoom 有确定行为；
+- [ ] 单独提供 design-md 即可还原组件。
+
+
+---
+
+## GAP Design Kit 全库盘点索引（Informative / 首次 2026-11-23，更新至 2026-11-24）
+
+设计来源：Figma `PS4I3rCMCtVQzYouWtQtKP`。本节仅用于规范维护与覆盖审计；**生成时关键尺寸、状态、交互仍以对应唯一 Owner 文档为准**，不因本索引复制造型参数。
+
+已检查整个 Figma 文件的 10 个页面：**39 个 Component Sets、263 个 Component Nodes**（含变体，不代表 263 个独立业务组件）、120 个变量（基础 57 个、`浅色/深色` 两个 Mode；应用 63 个、仅 `浅色` Mode）、8 个 Effect Styles。91 个组件节点含原型交互，合计 124 条反应记录；完整视觉回归尚未自动执行。
+
+| Figma 页面 | Component Sets / Nodes | 主要对应 Normative Owner / 处理结果 |
 | --- | ---: | --- |
-| Foundation | 58 | 41 个已接入、17 个可用未接入 |
-| Application Atomic | 7 | 可独立复用的产品级 UI 能力 |
-| Application Module | 24 | 由原子/基础组件组合形成的受控产品结构 |
-| **合计** | **89** | 正式组件目录 |
+| 框架结构 | 11 / 39 | `02-应用外层框架`、Primary/SecondaryNavigation、ModuleSwitcher、GlobalSidebar；身份区/平台侧栏已校准 |
+| 数据更新、操作 | 2 / 9 | ApplicationPageHeader、SystemButton；局部上下/左右组织、12px 刷新图标已校准 |
+| 图标 | 2 / 57 | 全局 Icon & Asset Contract；同名异义隔离、尺寸/方向变换说明已补充 |
+| 标签 | 1 / 15 | Foundation Badge；3 尺寸 × 5 色调已校准 |
+| 按钮 | 1 / 21 | Foundation Button；32px 基准已校准；共享双色标与高光由跨组件交互表面 Owner 持有 |
+| 搜索筛选 | 1 / 8 | SearchField、QueryToolbar、FilterMenu：渐变 / 高光共享、Focus 有值双状态区分；28px Tag 与 108px 工具栏 |
+| 输入选择 | 10 / 51 | Input、Select、Combobox、Field、Checkbox、RadioGroup、Switch；Focus/菜单/状态/开关已校准 |
+| 列表 | 6 / 43 | Foundation Table、ApplicationRecordList、Pagination；单行/双行、分页结构已区分 |
+| 抽屉弹窗 | 4 / 18 | DetailDrawer、RecordDetailBody、Foundation Dialog；独立 `348:2217 / 抽屉头部` 与 `354:2226 / 弹窗操作`，前者复用于三种抽屉、后者复用于普通/提示弹窗 |
+| 财务组件 | 1 / 2 | 新增 ApplicationInvoiceDocument Owner；只读/编辑两种发票视图 |
 
-按每个组件 `1 MD + 1 CSS` 计算，共 **178 份组件规范文件**，另含各层 README 索引文档。
+**已确认的限制 / 维护待办**：
 
-## 本次增量同步
+- Figma 基础变量集现含 `浅色` / `深色`，应用变量仅有 `浅色` 模式但存在 Alias；这证明已登记主题基础色，**不代表所有组件的 Dark 视觉态都已验收**。Theme 映射以 `06-基础通用规范/06-主题适配/主题适配.md` 为唯一 Owner。
+- Switch 两个变体的 `Mouse Enter` 原型连线具有空目标；其 `On Click` 双向切换目标正常。不可将空目标原型当成设计行为。
+- Figma 存在 `Property 1`、`Variant2`、`类型10` 等非语义化命名，后续可在原 Figma 文件逐步改名，但不影响本仓库使用稳定组件 ID。
+- Icon 需要官方 Lucide SVG 的实际几何核验与离线资产验证；本次只完成图标语义/尺寸/变换核对，不声称所有 SVG 已逐一与 Lucide 对应。
+- 某些旧 Foundation 中性色阶（例如仍有历史 Hover 色和数值重复项）缺乏最新 Figma 一一映射证据，不能凭猜测改成其它色值；合并前应人工评估保留或去重。
+- **本次已完成组件结构、Token、局部视觉属性与原型的批量对照及 Markdown 校准；尚无所有生成页面的自动化视觉截图对比、完整 A11y/Responsive 执行结果。**
 
-本次不重建目录、不删除组件、不建立副本，只在现有文件上更新已经被当前项目事实明确改变的合同：
+### GAP Design Kit 2026-11-24 增量（Informative）
 
-- `ButtonGroup` 从“可用未接入”更新为“已接入”；Foundation 接入统计因此变为 41 / 17。
-- `Button / ButtonGroup / SystemButton` 的文字与间距合同迁移到数值型排版 Token 与 `--ds-space-3 / --ds-space-1`，不再把已退役的 Button 专属间距别名作为正式合同。
-- `Card` 明确只有 `default / sm` 两档密度，分别使用 16px / 12px 间距节奏，统一 16px 圆角且默认无装饰性阴影。
-- `SearchField` 明确只保留紧凑工作栏形态，32px 高、16px 圆角，并作为普通文本检索视觉外壳的共享 Owner；上层 Application 组件只负责业务组合与布局。
-- Application 组件继续直接消费当前 `--application-*` 语义接口；不恢复已移除的 `application-default-*` 转发层。
+- 相较 2026-11-23 盘点，组件从 259→260→**261**：先新增 `348:2217 / 抽屉头部`，随后新增 `354:2226 / 弹窗操作`；三种 Drawer 统一复用 Header，普通/提示 Dialog 统一复用 Actions Footer。组件集仍为 38、页面仍为 10。
+- 本地变量依次 **110→116→118→120**：六个 `按钮背景/*` 渐变端点；后新增 `容器色/5`、`主色中性色/线条浅`；再新增 `中性色/白50`、`主色中性色/文字白`。基础变量集目前 57 项，应用变量集 63 项；效果样式维持 8 项，包含 `按钮高光`。
+- 15 个 Button 渐变节点中仅 2 个已绑定新增 Gradient Stop 变量，13 个仍是直接 RGBA；搜索 5 个、筛选 4 个已检查的渐变根节点已绑定相同变量。共享色标/高光唯一 Owner 为 `06-基础通用规范/07-交互表面/交互表面.md`，Theme Owner 只负责主题色映射，各组件 Owner 负责如何使用。
+- 当前依然为 91 个有交互的组件节点、124 条原型反应；没有新增交互连线数量的证据。
+- 以上是已核实的结构与样式变化，不能据此断言文件其它非组件节点没有微调。
+
+
+### GAP 2026-11-24 二次深度检查（维护索引）
+
+- **跨组件表面**：Figma `24:2110` 的 Button、`39:2199` 的 Search、`39:2328` 的筛选 Trigger、`39:2304` 的 Query Result Summary 共用双色标及 `按钮高光`；新增唯一规范 `06-基础通用规范/07-交互表面/交互表面.md`，各 Owner 按自身状态采用。普通表单 Input/Select、Table、Badge 未升级为渐变。
+- **主题状态**：Figma 基础/应用变量总计 120；`线条浅` 指向 `容器色/5`，`文字白` 指向不透明 `中性色/白`，而非 `白50`。背景/前景配对不能靠相似命名推导。
+- **明确的设计缺口**：Button 13/15 个渐变节点没有绑定变量；搜索 `has-value` 画面有 Focus Ring，但失焦+有值组合尚未单独登记；常规小字 Primary/Danger/三级字在若干 Dark Surface 上不达 4.5:1。上述问题已记录规范门禁，**Figma 源文件未在本次修改**。
+- **组件命名治理**：筛选激活态上收起箭头，筛选已选但未展开为下拉箭头；Figma 的 Badge `Property 1` 和 Button `类型10/类型11` 仍需设计源语义化命名。
+
+
+### GAP Design Kit 新增 Dialog Footer（2026-11-24 最终补录）
+
+Figma `354:2226 / 弹窗操作` 是独立 Component，尺寸 680×56px，四边 Padding 12px、按钮间 Gap 4px、背景主题导航 Surface，含可复用真实 `SLOT` 属性 `操作按钮#354:3`。它已经被 `188:685 / 默认` 和 `188:687 / 提示` 弹窗复用，规范由 `components/01-foundation/foundation-dialog/foundation-dialog.md` 持有，FormDialog 只消费。Figma 左侧的“共100条数据，当前第6条”是样例文案，不允许静态生成。当前文件合计 **261** 个 Component Nodes，不改变 38 个 Component Sets。
+
+
+### 2026-11-24 最新补查（39 Sets / 263 Nodes）
+
+- 本次 Figma 当前实际 10 页、39 组件集、263 组件节点，120 变量；图标页增至 57 个 Component Nodes，列表页新添 `375:2137 / 表格组合` 两态，列表页现在 6 Sets / 43 Nodes。早期表格数 5/42、库总数 38/261 已被本节替代。
+- Figma `39:2328 / 快捷筛选` **已改名**（原 `筛选/选择`），5 个状态变体（默认/移入/点击/激活/已选择），仍只有 Trigger 本体。菜单组合需使用 `89:3754 / 选项卡常规` 的 4 种单选/多选/级联选项，不可直接用普通表单 Select 冒充。
+- Figma Button 的 `类型10` / `类型11` 分别映射主要和二级的 Hover/Pressed；无可见白色底的渐变按钮须仅绘制 `visible=true` 的 Fill；双下载图标、字段名等演示内容不作为业务默认文案。
+- 新表格组合 `375:2137` 两种 Variant：默认 `123:7771`、多选 `375:2138`；真正 `Slot#375:0` 放表体，44px Header / 56px 条件 Footer，多选仅追加 48px Action Strip。Owner 为 `application-record-list`。
+- 图标页存在两个不同节点均叫 `icon/模块切换`（含新 `367:2189`），与此前 `icon/更多` 同名异义情况一致；生成必须按业务语义与实际组件/路径确定 Icon，不以同名自动替换。

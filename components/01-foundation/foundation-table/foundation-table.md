@@ -2,54 +2,62 @@
 component_id: foundation-table
 system_layer: foundation
 category: data-content-layout
-repository_commit: e67d2387539a07c08766c493885d0ac52bd489c3
+spec_version: v2.0.0-draft
 ---
 
 # Table / 表格
 
-## 1. 组件定位
+## 1. 定位
 
-- **类型**：基础组件（Foundation）
-- **仓库登记状态**：已接入
-- **目录分类**：数据、内容与布局
-- **用途**：表格的 shadcn/ui 基础实现，作为原子组件与业务模块的可复用底座。
+基础结构化数据表格 Primitive，负责 Table / Header / Body / Row / Cell / Caption 的通用视觉与语义。业务列定义、排序、筛选、选择、固定列、行操作与分页由上层列表 Owner 持有。
 
-## 2. 仓库来源
+## 2. Foundation Token 映射
 
-- 组件目录来源：`apps/web/src/features/ui-component-center/data/foundationComponentCatalog.js`
-- 组件源码：`apps/web/src/components/ui/table.tsx`
-- 生产样式来源：`apps/web/index.css`、`apps/web/styles/13-shadcn-adapter.css`
-- 同步提交：`e67d238`
+| 语义 | Foundation Token | Value |
+| --- | --- | --- |
+| Header text | `font.size.14 / line.height.20` | 14 / 20px Medium |
+| Body cell text | `font.size.16 / line.height.20` | 16 / 20px Regular |
+| Surface | `color.neutral.bg.1` | #FFFFFF |
+| Header Surface | `color.neutral.bg.2` | #FAF9F7 |
+| Text | `color.neutral.fg.4` | #1F1E1A |
+| Secondary / meta | `color.neutral.fg.2` | #696865 |
+| Border | `color.neutral.bg.5` | #DBD9CE |
+| Row hover | `color.neutral.bg.3` | #F5F5F3 |
+| Focus / selected cue | `color.primary` | #0071E3 |
+| Cell padding rhythm | `space.2 / space.3` | 8 / 12px |
 
-> 本地 `foundation-table.css` 是规范 CSS，不复制仓库 Tailwind/shadcn 实现；它只声明本组件允许消费的 Design Token。
+## 3. GAP Design Kit 表格原子结构校准（2026-11-23）
 
-## 3. Design Token
+Figma `123:5483 / 列表` 当前表头 Cell 高 44px、标题 14/20px Medium；普通 / 金额表体 Cell 为 **16/20px Regular**，单行 Cell 高 56px，左右 Padding 16px / 上下 Padding 16px；选择单元格 48×56px；辅助信息单元格为 72px；分页行高 56px。表头背景 `#FAF9F7`，表体背景 `#FFFFFF`。多级表头另有独立组件变体。
 
-- `--ds-color-surface`
-- `--ds-color-text`
-- `--ds-color-text-secondary`
-- `--ds-color-border`
-- `--ds-radius-16`
+56px 与 72px 是两种有依据的单元格参考高度；存在可编辑 Input（32px 高）、状态 Badge 或溢出换行时要按真实内容调整，不可因示例组合行包含额外文字而将所有表体行强制设为 72px。业务 RecordList 与可编辑单元格的字段、对齐和溢出仍由其 Owner 决定。
 
-规则：基础组件优先读取 `--ds-*` Foundation Token；业务页面不得在组件外重新定义其颜色、字体、间距或圆角。
+## 4. Local Geometry / States
 
-## 4. 组成与状态
+Table 的行高、列最小宽度、密度 Variant、sticky header / column 等属于 Table 或上层列表 Owner，不能提升为 Foundation Token。
 
-- 主导出：`Table`
-- 源模块：`table.tsx`
-- 常见状态：默认、hover/focus、active/open、disabled；具体状态以生产源码可用能力为准。
+状态：`default / hover-row / selected-row / focus-within / empty-body`。
 
-## 5. 使用边界
+- Hover 使用 bg.3；
+- Selected 必须有真实 selection 状态，不只依赖背景色；
+- Header 与 Data Cell 使用正确表格语义；
+- 横向空间不足时由明确的 Table/List 容器承担受控横向滚动。
 
-- 基础组件只提供通用 UI 能力，不持有业务权限、业务路由和业务数据口径。
-- 业务侧需要更稳定的产品语义时，应优先使用已登记的 `application-atomic` 组件，而不是在页面内重复封装。
+## 5. Boundary
 
-## 6. 交互规范
+- Foundation Table 不持有业务列、排序、筛选、选择、分页或数据请求；
+- `ApplicationRecordList` / `DataTable` 等上层组件负责完整业务列表合同；
+- 页面不得复制另一套表格基础 Surface / Border / Hover；
+- 禁止使用已删除的 `--ds-color-surface / text / text-secondary / border` 等旧 alias。
 
-- 内容和数据状态由父级驱动。
-- 纯展示组件不自行持有业务状态。
 
-## 7. 使用场景建议
+## 6. GAP Design Kit 表格结构补充
 
-- 用于承载内容、组织布局或呈现数据。
-- 只有在上层没有对应 `application-atomic` 语义组件时，才直接组合 Foundation 组件。
+- `123:5624`：普通表头支持左、中、右、金额对齐；`239:1046`：多级表头具有对应四种对齐变体，组合行 `240:1110` 高 88px，仅真实多级列启用。
+- `123:5789`：选择、常规、金额、可编辑、标签、辅助内容、操作七种 Cell；`183:425` 可编辑 Cell 参考高 56px，包含 32px Input；`123:7599` 标签 Cell 复用 Badge Owner；`303:2672` 行内动作参考 16/20px，Default `#0071E3`、Hover `#157FEB`、Pressed `#006AD5`。
+- Table 不强制所有业务页面采用 16px 数据文字。原台账两行主标识的 14/20px + 12/16px 层级属于 ApplicationRecordList 的另一个已登记内容密度；不得用单行 Cell 例子覆盖该业务行。
+
+
+### GAP 2026-11-24 表格组合新增边界
+
+Figma 列表页已新增 `375:2137 / 表格组合`，含 `123:7771 / 默认` 与 `375:2138 / 多选`，通过 `Slot#375:0` 复用 Header/Body/Pagination。**Foundation Table 仍只拥有表头/行/单元格的基础语义与视觉**；完整多选 48px Bar、Body Slot 及分页的编排由 `ApplicationRecordList` 负责，不得因为出现复合组件而在 Foundation Table 中重复写数据、分页或多选状态。

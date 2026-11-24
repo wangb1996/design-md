@@ -2,56 +2,59 @@
 component_id: foundation-switch
 system_layer: foundation
 category: input-selection
-repository_commit: e67d2387539a07c08766c493885d0ac52bd489c3
+spec_version: v2.0.0-draft
 ---
 
 # Switch / 开关
 
-## 1. 组件定位
+## 1. 定位
 
-- **类型**：基础组件（Foundation）
-- **仓库登记状态**：已接入
-- **目录分类**：输入与选择
-- **用途**：开关的 shadcn/ui 基础实现，作为原子组件与业务模块的可复用底座。
+基础二元开关 Primitive，用于表达即时启用/停用状态。它负责 checked、focus、disabled 等基础交互，不持有业务保存、权限或异步提交逻辑。
 
-## 2. 仓库来源
+## 2. Foundation Token 映射
 
-- 组件目录来源：`apps/web/src/features/ui-component-center/data/foundationComponentCatalog.js`
-- 组件源码：`apps/web/src/components/ui/switch.tsx`
-- 生产样式来源：`apps/web/index.css`、`apps/web/styles/13-shadcn-adapter.css`
-- 同步提交：`e67d238`
+| 语义 | Foundation Token | Value |
+| --- | --- | --- |
+| Off / On track | Owner-local | #1F1E1A at 6% opacity |
+| Off thumb | Owner-local | #B9B8B6 |
+| On thumb | Owner-local | #0DBE73 |
+| Focus cue | `color.primary` | #0071E3 |
+| Disabled | `color.neutral.fg.2` | #696865 |
+| Label text | `color.neutral.fg.4` | #1F1E1A |
+| Label gap | `space.2` | 8px |
 
-> 本地 `foundation-switch.css` 是规范 CSS，不复制仓库 Tailwind/shadcn 实现；它只声明本组件允许消费的 Design Token。
+## 3. Local Geometry
 
-## 3. Design Token
+```text
+track size = 60 × 32px
+track radius = 16px
+track padding = 2px
+thumb size = 26 × 26px
+thumb position = off x:3px/y:3px; on x:31px/y:3px
+```
 
-- `--ds-color-surface`
-- `--ds-color-text`
-- `--ds-color-text-placeholder`
-- `--ds-color-border`
-- `--ds-color-application-accent`
-- `--ds-color-danger`
-- `--ds-radius-12`
+这些尺寸属于 Switch Owner，不提升为 Foundation Token。
 
-规则：基础组件优先读取 `--ds-*` Foundation Token；业务页面不得在组件外重新定义其颜色、字体、间距或圆角。
+## 4. States / A11y
 
-## 4. 组成与状态
+`off / on / focus-visible / disabled`
 
-- 主导出：`Switch`
-- 源模块：`switch.tsx`
-- 常见状态：默认、hover/focus、active/open、disabled；具体状态以生产源码可用能力为准。
+- Figma `147:596` 的 On 与 Off 轨道均使用 `#1F1E1A` at 6% opacity；Off Thumb 使用 `#B9B8B6`、On Thumb 使用 `#0DBE73`，不再使用蓝色 On Track；
+- Focus-visible 保留独立的 Primary 可访问焦点反馈；Figma 本页只注册 Off/On 默认视觉，未注册 Focus/Disabled 变体，不得虚构为已验证的 Figma 外观；
+- checked 状态必须通过原生/ARIA switch 语义表达，不能只依赖颜色；
+- disabled 不触发状态变化。
+- Figma 点击切换原型使用 200ms Ease Out Smart Animate；在 prefers-reduced-motion 下直接变更。Mouse Enter 的空目标连线属于待修复原型问题，不实现为功能。
 
-## 5. 使用边界
+## 5. Boundary
 
-- 基础组件只提供通用 UI 能力，不持有业务权限、业务路由和业务数据口径。
-- 业务侧需要更稳定的产品语义时，应优先使用已登记的 `application-atomic` 组件，而不是在页面内重复封装。
+- Switch 不持有自动保存、失败回滚、权限或业务副作用；
+- 若切换会触发高风险动作，应由上层业务增加确认，而不是改变基础 Switch 语义；
+- 不依赖已删除的历史颜色 Token ID；
+- 禁止使用已删除的语义 alias。
 
-## 6. 交互规范
 
-- 输入、选择与焦点状态遵循控件原生语义。
-- 校验和提交由业务表单或页面容器负责。
+## GAP Design Kit 验收增量（2026-11-23）
 
-## 7. 使用场景建议
-
-- 用于采集、编辑、筛选和选择业务数据。
-- 只有在上层没有对应 `application-atomic` 语义组件时，才直接组合 Foundation 组件。
+- [ ] Track = 60×32px / Radius 16px；Thumb = 26×26px；On/Off Track 均为 Neutral 6%；
+- [ ] Thumb Off = `#B9B8B6`，On = `#0DBE73`；
+- [ ] 原型点击切换与真实业务保存分离，保留 Focus、Disabled 和减少动画偏好。

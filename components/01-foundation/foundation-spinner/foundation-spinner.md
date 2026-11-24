@@ -2,56 +2,37 @@
 component_id: foundation-spinner
 system_layer: foundation
 category: feedback-overlay
-repository_commit: e67d2387539a07c08766c493885d0ac52bd489c3
+spec_version: v2.0.0-draft
 ---
 
 # Spinner / 加载指示器
 
-## 1. 组件定位
+## 1. 定位
 
-- **类型**：基础组件（Foundation）
-- **仓库登记状态**：已接入
-- **目录分类**：反馈与浮层
-- **用途**：加载指示器的 shadcn/ui 基础实现，作为原子组件与业务模块的可复用底座。
+基础不定进度指示 Primitive，用于无法表达确定百分比的短时 Loading。Spinner 只负责视觉运动与基础加载语义；请求、超时、错误与重试由上层 Owner 持有。
 
-## 2. 仓库来源
+## 2. Foundation Token 映射
 
-- 组件目录来源：`apps/web/src/features/ui-component-center/data/foundationComponentCatalog.js`
-- 组件源码：`apps/web/src/components/ui/spinner.tsx`
-- 生产样式来源：`apps/web/index.css`、`apps/web/styles/13-shadcn-adapter.css`
-- 同步提交：`e67d238`
+| 语义 | Foundation Token | Value |
+| --- | --- | --- |
+| Primary indicator | `color.primary` | #0071E3 |
+| Neutral indicator | `color.neutral.fg.2` | #696865 |
+| Label text | `color.neutral.fg.3` | #9A9994 |
+| Label gap | `space.2` | 8px |
 
-> 本地 `foundation-spinner.css` 是规范 CSS，不复制仓库 Tailwind/shadcn 实现；它只声明本组件允许消费的 Design Token。
+## 3. Local Geometry / Motion
 
-## 3. Design Token
+```text
+default size = 16 × 16px
+large size   = 24 × 24px
+```
 
-- `--ds-color-surface`
-- `--ds-color-text`
-- `--ds-color-border`
-- `--ds-color-overlay`
-- `--ds-color-danger`
-- `--ds-radius-20`
-- `--ds-radius-8`
+- Size 属于 Spinner Owner，不提升为 Foundation Token；
+- Spinner 动效必须尊重 `prefers-reduced-motion`；
+- 单独出现且无法从上下文理解 Loading 对象时，应提供可访问名称或伴随 Loading 文案。
 
-规则：基础组件优先读取 `--ds-*` Foundation Token；业务页面不得在组件外重新定义其颜色、字体、间距或圆角。
+## 4. Boundary
 
-## 4. 组成与状态
-
-- 主导出：`Spinner`
-- 源模块：`spinner.tsx`
-- 常见状态：默认、hover/focus、active/open、disabled；具体状态以生产源码可用能力为准。
-
-## 5. 使用边界
-
-- 基础组件只提供通用 UI 能力，不持有业务权限、业务路由和业务数据口径。
-- 业务侧需要更稳定的产品语义时，应优先使用已登记的 `application-atomic` 组件，而不是在页面内重复封装。
-
-## 6. 交互规范
-
-- 关闭、Escape 与焦点回归遵循浮层原生行为。
-- 危险动作的确认文案由业务层提供。
-
-## 7. 使用场景建议
-
-- 用于状态反馈、确认、提示及上下文浮层。
-- 只有在上层没有对应 `application-atomic` 语义组件时，才直接组合 Foundation 组件。
+- Spinner 不持有请求状态、超时、错误、重试或进度计算；
+- 已知百分比时使用 Progress，而不是无限 Spinner；
+- 禁止使用已删除的 `--ds-color-surface / text / border / overlay / danger` 等旧 alias。

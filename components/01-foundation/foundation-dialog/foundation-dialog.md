@@ -2,55 +2,80 @@
 component_id: foundation-dialog
 system_layer: foundation
 category: feedback-overlay
-repository_commit: e67d2387539a07c08766c493885d0ac52bd489c3
+spec_version: v2.0.0-draft
 ---
 
 # Dialog / 弹窗
 
-## 1. 组件定位
+## 1. 定位
 
-- **类型**：基础组件（Foundation）
-- **仓库登记状态**：已接入
-- **目录分类**：反馈与浮层
-- **用途**：弹窗的 shadcn/ui 基础实现，作为原子组件与业务模块的可复用底座。
+基础模态 Overlay Primitive，负责 Overlay、Content、Header、Body、Footer、关闭入口、焦点陷阱与焦点回归。表单字段、业务动作、保存逻辑和尺寸 Variant 由上层 Dialog Owner 明确。所有**新建**业务操作必须采用视口居中的模态 Dialog，不能以 Drawer、独立页面或 Popover 替代。
 
-## 2. 仓库来源
+## 2. Foundation Token 映射
 
-- 组件目录来源：`apps/web/src/features/ui-component-center/data/foundationComponentCatalog.js`
-- 组件源码：`apps/web/src/components/ui/dialog.tsx`
-- 生产样式来源：`apps/web/index.css`、`apps/web/styles/13-shadcn-adapter.css`
-- 同步提交：`e67d238`
+| 语义 | Foundation Token | Value |
+| --- | --- | --- |
+| Surface | `color.neutral.bg.1` | #FFFFFF |
+| Text | `color.neutral.fg.4` | #1F1E1A |
+| Secondary | `color.neutral.fg.2` | #696865 |
+| Border | `color.neutral.bg.5` | #DBD9CE |
+| Focus | `color.primary` | #0071E3 |
+| Padding | `space.4` | 16px |
+| Section gap | `space.3` | 12px |
+| Radius | `radius.20` | 20px |
 
-> 本地 `foundation-dialog.css` 是规范 CSS，不复制仓库 Tailwind/shadcn 实现；它只声明本组件允许消费的 Design Token。
+Overlay scrim 由 `color.neutral.fg.4` 的透明混合派生，不建立 `overlay` Token。
 
-## 3. Design Token
+## 3. Local Geometry / A11y
 
-- `--ds-color-surface`
-- `--ds-color-text`
-- `--ds-color-border`
-- `--ds-color-overlay`
-- `--ds-color-danger`
-- `--ds-radius-20`
+```text
+generic dialog reference width = 680px (non-create default / notice)
+create dialog width = 680–1280px (design target)
+create dialog height = 540px–80vh (design target)
+create dialog placement = exact horizontal + vertical viewport center
+```
 
-规则：基础组件优先读取 `--ds-*` Foundation Token；业务页面不得在组件外重新定义其颜色、字体、间距或圆角。
+- 新建 Dialog 在可用视口允许时保持宽度 680–1280px、高度 540px 至视口高度 80%；Shell 必须相对有效 viewport 水平、垂直完全居中，不使用固定 Top Offset；
+- 小视口或 200% zoom 下以可用宽高为上限并保留安全边距；当 80vh 小于 540px 时允许低于设计下限，不强制撑出屏幕；
+- 新建 Dialog 的 Header / Body / Footer 分区稳定，正文单独滚动，主操作固定可见；
+- 打开后焦点进入 Dialog，关闭后回到触发元素；
+- Title 必须提供可访问名称；Dialog Header 默认不渲染 Description / Subtitle / Summary，只有上层业务明确提供时才按可访问关系关联；
+- Escape / 外部点击关闭策略由具体上层合同明确；
+- Content 溢出时建立明确内部滚动，不让固定操作区遮挡内容。
 
-## 4. 组成与状态
+### 3.1 GAP Design Kit Dialog（2026-11-23）
 
-- 主导出：`Dialog`
-- 源模块：`dialog.tsx`
-- 常见状态：默认、hover/focus、active/open、disabled；具体状态以生产源码可用能力为准。
+Figma `188:686 / 弹窗` 含普通 680×401px 和提示 680×240px 两种内容模板，Radius 20px、Header 高 48px、Footer 高 56px。上述高度是 Figma 展示样例，不是任何业务都固定的高度；尤其所有“新建”业务仍受 680–1280px 宽、540px–80vh 高的独立合同约束。高风险确认使用正式 AlertDialog 语义，不能仅凭“提示”字样跳过确认。当前两种弹窗的 Footer 均复用 Figma `354:2226 / 弹窗操作` 独立组件实例，其正式合同见 3.2。
 
-## 5. 使用边界
+### 3.2 GAP Design Kit 可复用弹窗操作 / Dialog Action Footer（2026-11-24）
 
-- 基础组件只提供通用 UI 能力，不持有业务权限、业务路由和业务数据口径。
-- 业务侧需要更稳定的产品语义时，应优先使用已登记的 `application-atomic` 组件，而不是在页面内重复封装。
+Figma 新增独立 `354:2226 / 弹窗操作`，示例尺寸 **680×56px**、Auto Layout Horizontal、四边 Padding **12px**、左右组间距 **4px**、背景为主题导航 Surface（Light `#FAF9F7`，Dark `#2F2D32`）。当前 Figma `188:685 / 默认` 与 `188:687 / 提示` 都实例化这一组件，故它是共用的 Footer 结构，而非独立的新 Dialog Variant 或新 Page Mode。
 
-## 6. 交互规范
+```text
+Dialog.ActionsFooter (Foundation Dialog internal shared slot)
+├─ ContextText? (optional, host-provided)
+│  └─ example-only: “共100条数据，当前第6条”
+└─ Actions Slot (right)
+   ├─ Secondary Action? (Foundation Button / 32px)
+   └─ Primary Action? (Foundation Button / 32px)
+```
 
-- 关闭、Escape 与焦点回归遵循浮层原生行为。
-- 危险动作的确认文案由业务层提供。
+- 该 Figma **确实具有组件属性** `操作按钮#354:3`，类型 `SLOT`，并在默认值中放置 1 个 Secondary Button 与 1 个 Primary Button（示例约 48×32px 与 50×32px）。与上一轮独立 DrawerHeader 的空 `componentPropertyDefinitions` 不同，不能错误地说它没有可配置属性。
+- `ContextText` 来源必须是真实记录总数、当前序号、批次等**明确业务状态**；没有真实数据或本弹窗不是在多记录操作流时，整个左侧说明文本必须隐藏，不允许复制画板示例句子，也不允许用假“第6条”填充。
+- Footer 的 680px 是 Figma 示例宽度；正式宽度由 Dialog Shell 的实际可用宽度决定，Context Text 弹性压缩/换行，操作按钮保持完整可见。不锁定左侧 550px / 右侧 102px 的示例比例。
+- 主次按钮样式和高光复用 Foundation Button。实际按钮名称、动作数、权限、取消/提交/确认、Loading、Error、Unsaved、Destructive Confirmation 由调用方提供，**Figma 2 个按钮实例不等于业务必须强制生成 2 个动作**。动作顺序不得由 Figma 示例文字反推。
+- 没有合法操作时，该 Footer 的可选性由具体 Dialog 业务 Owner 声明；不得生成带空 Slot 和假按钮的 Footer。需要关闭的非提交场景仍保留真实 Close/Cancel 能力。
+- 固定 Header、滚动 Body、Footer 三者职责独立，Footer 不参与 Body Scroll，不能在 1024×576 / 200% Zoom 下被窗口裁切。所有 Portal / Actions / 背景随同 Theme 切换。
 
-## 7. 使用场景建议
+### 3.3 验收增量
 
-- 用于状态反馈、确认、提示及上下文浮层。
-- 只有在上层没有对应 `application-atomic` 语义组件时，才直接组合 Foundation 组件。
+- [ ] 普通/提示 Dialog 的 56px Footer 复用 `354:2226`，四周 12px Padding、Actions 4px Gap；
+- [ ] Figma `操作按钮#354:3` 为真实 `SLOT`，渲染的 Button 来自合法业务动作与 Foundation Button；
+- [ ] 无真实记录上下文时不输出“共100条数据，当前第6条”，也不凭预览强制创建两个按钮；
+- [ ] Header / Body / Footer 结构、焦点、主题、滚动与响应式满足原 Dialog 合同。
+
+## 4. Boundary
+
+- Dialog 不持有业务表单、保存、权限或错误处理；
+- `ApplicationFormDialog` 等上层 Module 可在新建 Dialog 允许的 680–1280px 范围内选择业务宽度；此规则为新建动作专属，非新建确认/提示 Dialog 不受其约束；
+- 禁止使用已删除的 `--ds-color-surface / text / border / overlay / danger` 等旧 alias。

@@ -2,54 +2,28 @@
 component_id: foundation-aspect-ratio
 system_layer: foundation
 category: data-content-layout
-repository_commit: e67d2387539a07c08766c493885d0ac52bd489c3
+spec_version: v2.0.0-draft
 ---
 
 # AspectRatio / 宽高比容器
 
-## 1. 组件定位
+## 1. 定位
 
-- **类型**：基础组件（Foundation）
-- **仓库登记状态**：可用未接入
-- **目录分类**：数据、内容与布局
-- **用途**：宽高比容器的 shadcn/ui 基础实现，作为原子组件与业务模块的可复用底座。
+基础比例约束 Primitive，只负责保持子内容的宽高比。它本身不创建 Surface、Text、Border、Radius 或业务状态。
 
-## 2. 仓库来源
+## 2. Token / Geometry Ownership
 
-- 组件目录来源：`apps/web/src/features/ui-component-center/data/foundationComponentCatalog.js`
-- 组件源码：`apps/web/src/components/ui/aspect-ratio.tsx`
-- 生产样式来源：`apps/web/index.css`、`apps/web/styles/13-shadcn-adapter.css`
-- 同步提交：`e67d238`
+AspectRatio 当前**不需要消费 Foundation Color / Typography Token**。
 
-> 本地 `foundation-aspect-ratio.css` 是规范 CSS，不复制仓库 Tailwind/shadcn 实现；它只声明本组件允许消费的 Design Token。
+```text
+ratio = component prop / explicit owner value
+```
 
-## 3. Design Token
+常见 `1:1 / 4:3 / 16:9` 只是调用场景，不登记为 Foundation Token。具体比例由使用该容器的组件或内容 Owner 明确提供。
 
-- `--ds-color-surface`
-- `--ds-color-text`
-- `--ds-color-text-secondary`
-- `--ds-color-border`
-- `--ds-radius-16`
+## 3. Boundary
 
-规则：基础组件优先读取 `--ds-*` Foundation Token；业务页面不得在组件外重新定义其颜色、字体、间距或圆角。
-
-## 4. 组成与状态
-
-- 主导出：`AspectRatio`
-- 源模块：`aspect-ratio.tsx`
-- 常见状态：默认、hover/focus、active/open、disabled；具体状态以生产源码可用能力为准。
-
-## 5. 使用边界
-
-- 基础组件只提供通用 UI 能力，不持有业务权限、业务路由和业务数据口径。
-- 业务侧需要更稳定的产品语义时，应优先使用已登记的 `application-atomic` 组件，而不是在页面内重复封装。
-
-## 6. 交互规范
-
-- 内容和数据状态由父级驱动。
-- 纯展示组件不自行持有业务状态。
-
-## 7. 使用场景建议
-
-- 用于承载内容、组织布局或呈现数据。
-- 只有在上层没有对应 `application-atomic` 语义组件时，才直接组合 Foundation 组件。
+- 不负责图片、视频或图表的 object-fit / crop 业务策略，除非调用组件明确声明；
+- 不创建背景、边框、圆角或阴影；
+- 不持有 Loading / Error / Empty；
+- 禁止继续引用已删除的 `--ds-color-surface / text / text-secondary / border` 等旧 alias。

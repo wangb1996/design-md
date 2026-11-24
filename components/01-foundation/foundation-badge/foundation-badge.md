@@ -2,54 +2,54 @@
 component_id: foundation-badge
 system_layer: foundation
 category: data-content-layout
-repository_commit: e67d2387539a07c08766c493885d0ac52bd489c3
+spec_version: v2.0.0-draft
 ---
 
 # Badge / 徽标
 
-## 1. 组件定位
+## 1. 定位
 
-- **类型**：基础组件（Foundation）
-- **仓库登记状态**：已接入
-- **目录分类**：数据、内容与布局
-- **用途**：徽标的 shadcn/ui 基础实现，作为原子组件与业务模块的可复用底座。
+基础短标签 Primitive，用于状态、类别、计数或属性标记。Badge 负责紧凑排版与基础 tone，真实业务状态语义由上层 Owner 持有。
 
-## 2. 仓库来源
+## 2. Foundation Token 映射
 
-- 组件目录来源：`apps/web/src/features/ui-component-center/data/foundationComponentCatalog.js`
-- 组件源码：`apps/web/src/components/ui/badge.tsx`
-- 生产样式来源：`apps/web/index.css`、`apps/web/styles/13-shadcn-adapter.css`
-- 同步提交：`e67d238`
+| 语义 | Foundation Token | Value |
+| --- | --- | --- |
+| Font | `font.family.default` | default |
+| Text | `font.size.12 / line.height.16` | 12 / 16px |
+| Weight | `font.weight.medium` | 500 |
+| Neutral Surface | Owner-local | #1F1E1A at 6% opacity |
+| Neutral Text | Owner-local | #696865 |
+| Border | `color.neutral.bg.5` | #DBD9CE |
+| Info | Owner-local | #0066FF |
+| Success | `color.success` | #0DBE73 |
+| Warning | `color.warning` | #FF7B00 |
+| Danger | `color.danger` | #E11919 |
+| Padding | Owner-local by size | small 2px 6px / regular 4px 10px / large 6px 12px |
+| Radius | `radius.20` | 20px |
 
-> 本地 `foundation-badge.css` 是规范 CSS，不复制仓库 Tailwind/shadcn 实现；它只声明本组件允许消费的 Design Token。
+## 3. GAP Design Kit Size / Tone Contract（2026-11-23）
 
-## 3. Design Token
+Figma `123:7588 / 标签` 注册三个尺寸与五种视觉色调。高度由尺寸确定而非固定宽度；下列宽度仅是示例文案的实际预览，不是业务固定宽度。
 
-- `--ds-color-surface`
-- `--ds-color-text`
-- `--ds-color-text-secondary`
-- `--ds-color-border`
-- `--ds-radius-16`
+| Size | Height | Font / Line Height | Vertical / Horizontal Padding | Radius |
+| --- | ---: | --- | --- | ---: |
+| small | 20px | 12 / 16px | 2px / 6px | 20px |
+| regular | 24px | 12 / 16px | 4px / 10px | 20px |
+| large | 32px | 16 / 20px | 6px / 12px | 20px |
 
-规则：基础组件优先读取 `--ds-*` Foundation Token；业务页面不得在组件外重新定义其颜色、字体、间距或圆角。
+| Tone | Text Color | Surface |
+| --- | --- | --- |
+| green | `#0DBE73` | same color at 10% opacity |
+| orange | `#FF7B00` | same color at 10% opacity |
+| gray | `#696865` | `#1F1E1A` at 6% opacity |
+| red | `#E11919` | same color at 10% opacity |
+| blue | `#0066FF` | same color at 10% opacity |
 
-## 4. 组成与状态
+本文件约束基础 Badge 的视觉枚举，业务状态名和色调映射由上层业务 Owner 显式登记。普通使用场景的状态标签默认复用 regular；Record Card 20px Badge 使用 small；不可将旧版 16px 圆角强加于这三个尺寸。
 
-- 主导出：`Badge`
-- 源模块：`badge.tsx`
-- 常见状态：默认、hover/focus、active/open、disabled；具体状态以生产源码可用能力为准。
+## 4. Boundary
 
-## 5. 使用边界
-
-- 基础组件只提供通用 UI 能力，不持有业务权限、业务路由和业务数据口径。
-- 业务侧需要更稳定的产品语义时，应优先使用已登记的 `application-atomic` 组件，而不是在页面内重复封装。
-
-## 6. 交互规范
-
-- 内容和数据状态由父级驱动。
-- 纯展示组件不自行持有业务状态。
-
-## 7. 使用场景建议
-
-- 用于承载内容、组织布局或呈现数据。
-- 只有在上层没有对应 `application-atomic` 语义组件时，才直接组合 Foundation 组件。
+- Tone 的业务含义必须由调用方明确提供，不从颜色反推状态；
+- Badge 默认不是按钮；可点击能力需要上层组件明确交互与可访问语义；
+- 禁止使用已删除的 `--ds-color-surface / text / text-secondary / border` 等旧 alias。

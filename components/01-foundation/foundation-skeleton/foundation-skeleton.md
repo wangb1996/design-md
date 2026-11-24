@@ -2,55 +2,33 @@
 component_id: foundation-skeleton
 system_layer: foundation
 category: data-content-layout
-repository_commit: e67d2387539a07c08766c493885d0ac52bd489c3
+spec_version: v2.0.0-draft
 ---
 
 # Skeleton / 骨架屏
 
-## 1. 组件定位
+## 1. 定位
 
-- **类型**：基础组件（Foundation）
-- **仓库登记状态**：可用未接入
-- **目录分类**：数据、内容与布局
-- **用途**：骨架屏的 shadcn/ui 基础实现，作为原子组件与业务模块的可复用底座。
+基础加载占位 Primitive，用于在内容结构已知但数据尚未返回时表达稳定布局。Skeleton 只模拟形状与节奏，不显示虚假业务数据。
 
-## 2. 仓库来源
+## 2. Foundation Token 映射
 
-- 组件目录来源：`apps/web/src/features/ui-component-center/data/foundationComponentCatalog.js`
-- 组件源码：`apps/web/src/components/ui/skeleton.tsx`
-- 生产样式来源：`apps/web/index.css`、`apps/web/styles/13-shadcn-adapter.css`
-- 同步提交：`e67d238`
+| 语义 | Foundation Token | Value |
+| --- | --- | --- |
+| Base | `color.neutral.bg.3` | #F5F5F3 |
+| Highlight | `color.neutral.bg.4` | #EAE9E5 |
+| Default radius | `radius.8` | 8px |
+| Large block radius | `radius.16` | 16px |
+| Stack gap | `space.2 / space.3` | 8 / 12px |
 
-> 本地 `foundation-skeleton.css` 是规范 CSS，不复制仓库 Tailwind/shadcn 实现；它只声明本组件允许消费的 Design Token。
+## 3. States / Motion
 
-## 3. Design Token
+- Skeleton 只在 `loading` 状态显示；数据返回后被真实内容替换；
+- 动效如使用 shimmer / pulse，应保持低强度并尊重 `prefers-reduced-motion`；
+- Skeleton 的宽高应近似真实内容结构，避免加载完成时大幅跳动。
 
-- `--ds-color-surface`
-- `--ds-color-text`
-- `--ds-color-text-secondary`
-- `--ds-color-border`
-- `--ds-radius-16`
-- `--ds-radius-8`
+## 4. Boundary
 
-规则：基础组件优先读取 `--ds-*` Foundation Token；业务页面不得在组件外重新定义其颜色、字体、间距或圆角。
-
-## 4. 组成与状态
-
-- 主导出：`Skeleton`
-- 源模块：`skeleton.tsx`
-- 常见状态：默认、hover/focus、active/open、disabled；具体状态以生产源码可用能力为准。
-
-## 5. 使用边界
-
-- 基础组件只提供通用 UI 能力，不持有业务权限、业务路由和业务数据口径。
-- 业务侧需要更稳定的产品语义时，应优先使用已登记的 `application-atomic` 组件，而不是在页面内重复封装。
-
-## 6. 交互规范
-
-- 内容和数据状态由父级驱动。
-- 纯展示组件不自行持有业务状态。
-
-## 7. 使用场景建议
-
-- 用于承载内容、组织布局或呈现数据。
-- 只有在上层没有对应 `application-atomic` 语义组件时，才直接组合 Foundation 组件。
+- Skeleton 不持有请求、错误、重试或业务 Loading 判断；
+- 具体行数、块高和宽度由使用场景 Owner 持有，不提升为 Foundation Token；
+- 禁止使用已删除的 `--ds-color-surface / text / text-secondary / border` 等旧 alias。

@@ -2,55 +2,80 @@
 component_id: foundation-drawer
 system_layer: foundation
 category: feedback-overlay
-repository_commit: e67d2387539a07c08766c493885d0ac52bd489c3
+spec_version: v2.0.0-draft
 ---
 
 # Drawer / 抽屉
 
-## 1. 组件定位
+## 1. 定位
 
-- **类型**：基础组件（Foundation）
-- **仓库登记状态**：可用未接入
-- **目录分类**：反馈与浮层
-- **用途**：抽屉的 shadcn/ui 基础实现，作为原子组件与业务模块的可复用底座。
+基础边缘抽屉 Overlay Primitive，负责 Overlay、Content、Header / Body / Footer、关闭、焦点管理与边缘进入/退出。业务内容、方向、宽高和固定操作区由上层 Drawer Owner 明确。
 
-## 2. 仓库来源
+## 2. Foundation Token 映射
 
-- 组件目录来源：`apps/web/src/features/ui-component-center/data/foundationComponentCatalog.js`
-- 组件源码：`apps/web/src/components/ui/drawer.tsx`
-- 生产样式来源：`apps/web/index.css`、`apps/web/styles/13-shadcn-adapter.css`
-- 同步提交：`e67d238`
+| 语义 | Foundation Token | Value |
+| --- | --- | --- |
+| Surface | `color.neutral.bg.1` | #FFFFFF |
+| Text | `color.neutral.fg.4` | #1F1E1A |
+| Secondary | `color.neutral.fg.2` | #696865 |
+| Border | `color.neutral.bg.5` | #DBD9CE |
+| Focus | `color.primary` | #0071E3 |
+| Padding | `space.4` | 16px |
+| Section gap | `space.3` | 12px |
+| Full-height radius | `radius.0` | 0px |
 
-> 本地 `foundation-drawer.css` 是规范 CSS，不复制仓库 Tailwind/shadcn 实现；它只声明本组件允许消费的 Design Token。
+Overlay scrim 由 `color.neutral.fg.4` 的透明混合派生，不建立全局 `overlay` Token。
 
-## 3. Design Token
+## 3. Local Geometry
 
-- `--ds-color-surface`
-- `--ds-color-text`
-- `--ds-color-border`
-- `--ds-color-overlay`
-- `--ds-color-danger`
-- `--ds-radius-20`
+默认 Drawer 是贴合 viewport 边缘的 **full-height side drawer**：
 
-规则：基础组件优先读取 `--ds-*` Foundation Token；业务页面不得在组件外重新定义其颜色、字体、间距或圆角。
+```text
+height = 100%
+edge-attached = true
+border-radius = 0px
+```
 
-## 4. 组成与状态
+`side / width / max-size` 属于组件 Variant 或上层业务 Owner。Foundation 不登记统一业务宽度。
 
-- 主导出：`Drawer`
-- 源模块：`drawer.tsx`
-- 常见状态：默认、hover/focus、active/open、disabled；具体状态以生产源码可用能力为准。
+如果未来需要非 full-height 的 bottom sheet / floating sheet，必须注册独立 Variant 并明确其圆角和尺寸；不得反向改变 full-height Drawer 的 0px Radius。
 
-## 5. 使用边界
+## 4. Anatomy
 
-- 基础组件只提供通用 UI 能力，不持有业务权限、业务路由和业务数据口径。
-- 业务侧需要更稳定的产品语义时，应优先使用已登记的 `application-atomic` 组件，而不是在页面内重复封装。
+```text
+Drawer
+├─ Overlay
+└─ Content
+   ├─ Header (optional)
+   ├─ Body
+   └─ Footer (optional)
+```
 
-## 6. 交互规范
+未使用 Header / Footer 时不留空位。
 
-- 关闭、Escape 与焦点回归遵循浮层原生行为。
-- 危险动作的确认文案由业务层提供。
+## 5. Interaction & A11y
 
-## 7. 使用场景建议
+- 打开后焦点进入 Drawer；
+- 关闭后焦点返回触发元素；
+- Escape 关闭策略由具体上层合同明确；
+- Body 溢出时建立局部纵向滚动；
+- Header / Footer 固定与否由具体 Drawer Owner 明确；
+- Close Action 有明确可访问名称；
+- 200% zoom 下核心内容、Close 与 Footer Actions 仍可达。
 
-- 用于状态反馈、确认、提示及上下文浮层。
-- 只有在上层没有对应 `application-atomic` 语义组件时，才直接组合 Foundation 组件。
+## 6. Boundary
+
+- `ApplicationDetailDrawer` 的业务宽度范围由 Application Module Owner 持有，不属于 Foundation Token；Foundation 不复制具体数值；
+- Drawer 不持有业务详情、保存、权限或来源恢复；
+- Dialog / Popover 的 20px Radius 不适用于 full-height Drawer；
+- 禁止使用已删除的语义 alias 作为正式合同。
+
+## 7. 验收
+
+- [ ] 默认 side Drawer = full-height；
+- [ ] full-height Drawer Radius = 0px；
+- [ ] Width 由具体上层 Owner 登记；
+- [ ] Body 溢出有明确 Scroll Owner；
+- [ ] 焦点打开/关闭可恢复；
+- [ ] 200% zoom 可访问；
+- [ ] 不依赖外部实现才能生成。

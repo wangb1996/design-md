@@ -1,56 +1,107 @@
-# Application Atomic 应用原子组件索引
+# Application Atomic / v2.0
 
 > System Layer：`application-atomic`  
-> 项目仓库：`songluo-ctyl/SupervisionPlatform`  
-> Catalog：`apps/web/src/features/ui-component-center/data/productionComponentCatalog.js`  
-> 本次目录复核基线：`32c20377d947425c223b1da2c7c9c7efb9f935bc`
+> 状态：Normative / v2.0.0-draft  
+> Foundation Token：`../../01-设计Token.md`
 
-Application Atomic 表达可单独复用的产品级 UI 能力。当前项目 Catalog 正式登记 **7 个原子组件**，分层数量未发生变化。
+Application Atomic 表达可单独复用的应用级 UI 能力，不拥有完整页面任务结构。
 
-## 1. 当前组件
+## 当前组件
 
-### entry-components / 入口组件（3）
+### navigation / entry
+- `application-back-button`
+- `sidebar-rail-button`
+- `sidebar-app-link-button`
 
-- `sidebar-rail-button` — 工作台菜单栏按钮
-- `sidebar-app-link-button` — 应用快捷入口
-- `search-field` — 共享紧凑搜索框
+### query / content
+- `search-field`
+- `application-filter-menu`
 
-### application-content-components / 应用内容组件（1）
+### application-lists
+- `list-table-pagination`
+- `list-selection-checkbox`
 
-- `application-filter-menu` — 应用快捷筛选菜单
+### button-color-system
+- `system-button-application`
 
-### application-lists / 应用列表（2）
+组件中心“原子组件 → 语义按钮”必须使用真实 `SystemCreateButton` 提供以下预览，不得复制一套仅展示用的私有菜单：
 
-- `list-table-pagination` — 列表分页
-- `list-selection-checkbox` — 列表选择框
+- **新建选择 / 默认** — Figma `2077:302`，单个 32px Primary Button、12px Radius、向下箭头；
+- **新建选择 / 展开** — Figma `2077:303`，按钮仍为 12px Radius，向上箭头；右对齐菜单为 208px 宽、8px Padding、16px Radius，菜单项为 12px Radius。
 
-### button-color-system / 按钮与色彩（1）
-
-- `system-button-application` — 应用语义按钮
-
-## 2. Atomic 判定
+## Atomic 判定
 
 Atomic 必须满足：
 
-- 能作为独立产品语义能力被多个 Module / Page 复用；
-- 只持有自身受控交互，不拥有完整页面任务结构；
-- 不复制 Page Layout；
-- 业务数据、权限与跨模块路由由调用方负责，除非组件合同明确声明局部状态所有权。
+- 可被多个 Module / Page 复用；
+- 只持有自身受控交互；
+- 不创建 Page Type / Page Mode；
+- 业务数据、权限与跨模块路由由调用方负责，除非合同明确声明局部状态所有权。
 
-项目合同测试继续把上述 7 个组件保留在 `application-atomic`，完整任务结构归入 `application-module`。
+### 返回动作
 
-## 3. 当前增量变化
+`application-back-button` 是 Sub-page / Independent Detail 的统一返回动作：
 
-- `SearchField` 继续是普通文本检索的共享原子能力，并收敛为唯一的紧凑工作栏形态；上层模块不得复制其输入外壳、圆角、颜色或 focus 视觉。
-- `SystemButton` 继续是 Application 语义按钮适配器；文字与命令按钮的基础排版和间距来自 Foundation Button，使用 `--ds-font-size-14 / --ds-line-height-20 / --ds-space-3 / --ds-space-1`。
-- Application 语义 Token 直接回指 Foundation，不再经过 `application-default-*` 转发层。
+```text
+32px high
+16px chevron-left icon
+visible label
+quiet application action
+```
 
-## 4. 文件规则
+返回目标与 sourceContext 由调用方持有，组件不默认执行不可预测的 browser history。
+
+## v2 Token 规则
+
+Normative MD 统一使用 Foundation Token ID + resolved value：
+
+```text
+font.size.14 (14px)
+line.height.20 (20px)
+space.3 (12px)
+radius.16 (16px)
+color.neutral.bg.1 (#FFFFFF)
+color.neutral.fg.4 (#1F1E1A)
+color.primary (#0071E3)
+```
+
+组件高度、宽度、Icon 尺寸等由各 Atomic Owner 直接登记。
+
+Icon Geometry 优先读取：
+
+`../../06-基础通用规范/05-图标与视觉资产/图标与视觉资产.md`
+
+如果使用全局 Registry 未登记的专用 Icon，由 Atomic Owner 自己登记 deterministic SVG Geometry。
+
+禁止：
+
+```text
+--application-*
+--ui-*
+--component-token-*
+application-default-*
+外部项目/Catalog/源码作为生成事实源
+外部 Icon Library 作为唯一图标事实源
+```
+
+Derived CSS 只消费根 `01-设计Token.css` 的 `--ds-*` Foundation mirror，或者使用 Atomic Owner 已登记的局部几何。
+
+## 文件合同
 
 ```text
 <component-id>/
-├─ <component-id>.md
-└─ <component-id>.css
+├─ <component-id>.md      # Normative
+└─ <component-id>.css     # Derived / Non-normative（可选）
 ```
 
-每个组件只保留当前这一份 MD + CSS 合同。同步只在原文件上更新，不删除、不重建、不创建副本。MD 记录项目事实源、Props / Interaction / Token 与使用边界；CSS 只记录组件可消费的规范 Token 与稳定视觉合同，不复制生产 CSS。
+MD 至少登记 Anatomy、Interaction、Foundation Token mapping、Icon / Asset mapping、Local Geometry、Responsive、A11y 与 Acceptance。CSS 与 MD 冲突时修正 CSS。
+
+## v2 Ready
+
+- [ ] 不依赖外部源码/Catalog；
+- [ ] 基础值来自 `01-设计Token.md`；
+- [ ] Icon 可由本仓库解析；
+- [ ] 局部几何由自身 Owner 登记；
+- [ ] 不复制 Page Type / Page Mode 状态；
+- [ ] Responsive / A11y / Acceptance 明确；
+- [ ] 单独提供 design-md 可以生成。
