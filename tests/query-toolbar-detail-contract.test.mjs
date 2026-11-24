@@ -338,9 +338,9 @@ test('GAP 多选批量操作栏遵循真实选中数量和 Figma 48px 精确几�
   ].map(p=>readFile(path.join(repoRoot,p),'utf8')));
   assert.match(bar,/375:2265/);
   assert.match(bar,/48px/);
-  assert.match(bar,/8\/12\/8\/16px/);
+  assert.match(bar,/8px\/12px\/8px\/16px/);
   assert.match(bar,/Gap 4px/);
-  assert.match(bar,/12px Gap/);
+  assert.match(bar,/Gap 12px/);
   assert.match(bar,/selectedCount>0/);
   assert.match(bar,/21 条数据.*样例|21.*示例/);
   assert.match(bar,/Foundation Button/);
