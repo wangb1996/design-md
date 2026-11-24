@@ -163,7 +163,7 @@ splitState.pageMode
 
 ### Context Area / Data Update
 
-页面 Context Area 的 Data Update 必须按 `ApplicationPageHeader` Owner 生成。Figma `1996:103`、`1996:126`、`1996:148` 固定以下合同：52px 桌面参考高度；Leading 为 Title → 12×12px Divider → 32px Data Update Trigger；Trigger 内为最近一次成功更新时间 → 12×12px Refresh Icon（Figma `300:2325`）；Hover 的历史 Light `#EAE9E5` 仅作旧图回溯，不为 Dark 伪造对应值。最终背景采用 PageHeader Owner 已登记的主题交互值或登记 Spec Gap。有真实 Page Actions 时在右侧渲染；无动作时整个 Actions 容器收起，不留空位。
+页面 Context Area 的 Data Update 必须按 `ApplicationPageHeader` Owner 生成，以最新 Figma `24:1521`（六个类型/布局变体）和 `300:2325`（三个 Refresh 状态）为准：桌面高度 **52px**；默认 `contextLayout=inline` 为 Title → **1×12px Divider** → `122×16px` 时间+刷新内容，字体 `12/16px`、图标 `12px`；明确 `contextLayout=stacked` 时改为 **4×36px 蓝色渐变条 + Title/Date 双行**，不再生成中间 Divider。Refresh Default/Hover/Pressed 仅将时间与图标从 `#696865` → `#157FEB` → `#006AD5` 变色，Figma **没有可见 Fill/Stroke/Effect**；透明可访问热区与 Refresh Loading/Error 由业务 Owner 控制。右侧操作通过真实 `页面操作#207:11` SLOT 装配（Gap 4px），无授权动作时连 Slot 一并收起；旧 `1996:148` Hover 灰底/12×12 Divider 不能覆盖本合同。
 
 禁止把 Data Update 移到右侧 Actions、把刷新图标拆成独立按钮、用客户端当前时钟冒充数据更新时间，或因有/无动作改变 Header 高度和 Leading 顺序。
 
@@ -504,7 +504,7 @@ v2 发布前，仅提供 design-md Normative Markdown，至少生成并验收：
 ### 16B. GAP 2026-11-24 主题和高光增量
 
 - `基础token` 已含浅色/深色两个模式；Dark 颜色、应用 Semantic Alias 和 Theme 切换只由 `06-基础通用规范/06-主题适配/主题适配.md` 解释。
-- Button 主要状态继续使用纯蓝表面 + 高光；Secondary/Ghost/Icon、SearchField、Filter Trigger、Query Result Summary 按各自组件 Owner 的条件复用 `06-基础通用规范/07-交互表面/交互表面.md`。Button 13/15 个 Gradient Stop 未绑定变量，不得硬编码 Light Stop 到 Dark；Danger Pressed 深色特殊值保留 Spec Gap。
+- Button 主要状态继续使用纯蓝表面 + 高光；Secondary/Ghost/Icon、SearchField、Filter Trigger、Query Result Summary 按各自组件 Owner 的条件复用 `06-基础通用规范/07-交互表面/交互表面.md`。Button **11/15 个可见渐变已完整绑定两个 Stop，4/15 尚未绑定**；四项隐藏 Solid Alias 不计数，运行时不能硬编码 Light Stop 到 Dark。Danger Pressed `89:3206` 现已绑定共享 `pressed` 12%/16% 双端变量，**不再存在专用 Dark Danger 渐变缺口**。
 - 三类 DetailDrawer 都复用 Figma `348:2217` 的 48px 头部，左侧 Context Label + 可选业务编号，右侧仅呈现真实授权动作和 Close。
 - 主题变更不影响 L1–L5、PageMode、业务数据或权限，实际页面需在 Light/Dark 下分别进行 A11y 与视觉回归。
 
@@ -560,3 +560,8 @@ Figma `354:2226 / 弹窗操作`（680×56px）是独立可复用组件，`188:68
 ### GAP 2026-11-24 Figma 模块切换资产已固定
 
 原 `299:1888` 为旧版 `icon/模块切换旧`；现行 Figma `367:2189` 的导出 SVG 已存入 `references/visual-assets/icons/application-module-switch.svg`，并同步到 Codex 插件离线快照。禁止使用 Lucide `layers`、`repeat` 或原“网格分栏”图标模仿。该资源是 **仅限 ApplicationModuleSwitcher.Trigger** 的窄例外：所有其它业务 Tab、Filter、Search、Refresh、Close 继续使用标准 Lucide。需直接复制原始 SVG 资源而不是生成新 Path，强制离线可用。
+
+
+### GAP 2026-11-24 数据更新与页面操作 Figma 同步门禁
+
+`数据更新、操作` Figma 页 `33:1059` 仍为 **2 Component Sets / 9 Components**：`24:1521 / 数据更新操作` 为 6 个 Root Variant（3 类 × 2 布局），`300:2325 / 数据更新` 为 3 个 Pointer 状态；尚未登记单独 Loading/Error Figma 变体。旧 `1996` 参考只用于业务流程，不可改写本规范的精确视觉规则：左右 Title `16/32px` + 1×12 Divider + 12/16 Date；上下 Title `16/20px` + Date + 4×36 渐变条；Title/Date/右侧动作均不复制演示文案。数据更新仅自身文字/Icon 变色、透明视觉背景；有操作实例的 `页面操作#207:11` 是 Figma `SLOT`，使用 Foundation Button 的 10px Padding/2px Gap/最新渐变，高光和隐藏 Stroke 规则。所有入口仍由真实 `updatedAt`、`onRefresh`、`backAction` 与授权 Page Actions 驱动。

@@ -165,9 +165,9 @@ integrationMode   # only when required
 
 ### Context Area / Data Update
 
-页面 Context Area 统一复用 `ApplicationPageHeader`：52px 桌面参考高度、12px 横向内边距、浅色背景与 1px 底部分割线。Leading 顺序固定为 Title → 12×12px Divider → 32px Data Update Trigger；Trigger 内是最近一次成功更新时间 → 12×12px Refresh Icon（Figma `300:2325`），Hover 由 PageHeader Owner 的主题感知 Surface 决定；历史 Light `#EAE9E5` 不得硬编码到 Dark。
+页面 Context Area 统一复用 `ApplicationPageHeader`：52px 桌面参考高度、12px 横向内边距、`#F5F5F3` 主题背景及 Figma `分割线-下` 的 0.5px 底部 INNER_SHADOW。默认 `contextLayout=inline` 为 **Title(16/32) → 1×12px Divider → Data Update(12/16px 时间 + 12×12px Refresh Icon)**；仅明确配置 `contextLayout=stacked` 时使用 **4×36px 蓝色渐变条 + Title(16/20)/Date(12/16) 上下结构**，无中间 Divider。Data Update Figma `300:2325` 的视觉内容为 122×16px，三态**没有背景/边框/高光**，而是 Default `#696865`、Hover `#157FEB`、Pressed `#006AD5` 的文本及图标变色；运行时仅可加透明 ≥32px 热区，不得加历史 `#EAE9E5` Hover 色块。
 
-Figma `1996:103` 为有操作状态，右侧显示真实 Primary / Secondary Actions；`1996:126` 为无操作状态，整个 Actions 容器收起；`1996:148` 为 Refresh Hover。Data Update 不进入右侧 Actions，不拆成独立 Icon Button，也不使用客户端当前时钟冒充数据更新时间。
+最新 Figma `24:1521` 有 **二级页面/有操作/无操作 × 左右/上下** 六个真实变体；`页面操作#207:11` 为可替换的真实 SLOT（32px 高、Gap 4px），只展示获授权业务动作。二级页面才添加真实 68×32px Ghost 返回；无操作状态连 Slot 都没有，不得生成空白。Figma `300:2325` 仅有 Default/Hover/Pressed 三种颜色态，不能把旧 `1996:148` 的背景当作新视觉来源，也不能用客户端当前时钟伪造更新时间。
 
 ---
 
@@ -386,3 +386,8 @@ Figma `354:2226 / 弹窗操作` 新增独立 680×56px Footer Component，默认
 ### GAP 2026-11-24 专用模块切换 SVG 的离线处理
 
 在 `ApplicationModuleSwitcher.Trigger` 中，必须消费 `references/visual-assets/icons/application-module-switch.svg`（源 Figma `367:2189`，16px，固定双层彩色方块+循环箭头），这是**唯一批准的 Figma 自定义图标例外**。普通 Business Tabs 与全部其它功能图标仍只使用 Lucide 官方 SVG。禁止回退到 Figma 已标记“旧”的 `299:1888` 或使用 Emoji/相似 Lucide 临时替换。发布时将该资产同批复制到应用本地静态目录，缺失视为构建失败。
+
+
+### GAP 2026-11-24 Button 绑定及 PageHeader 最终复核
+
+Figma Button 的可见渐变共 15 个：**11 个绑定完整两端变量、4 个仍未绑定**（`24:2109`、`33:1168`、`33:1175`、`89:3071`，隐藏 Solid 绑定不等于可见渐变绑定）。危险 Pressed `89:3206` 已使用公共 12%/16% Gradient，不再使用旧特殊 Danger 色。数据更新三个状态无 Background/Border/Effect；PageHeader 六个结构变体和真实 `页面操作#207:11` Slot 由唯一 Owner 管理。未来生成仅从更新后的 `main` 读取，不得恢复历史 12×12px Divider、灰底 Refresh Hover 和二级按钮 Outline。
