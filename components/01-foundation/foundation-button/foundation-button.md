@@ -21,7 +21,7 @@ spec_version: v2.0.0-draft
 | Surface | `color.neutral.bg.1` | #FFFFFF |
 | Text | `color.neutral.fg.4` | #1F1E1A |
 | Muted / disabled | `color.neutral.fg.2` | #696865 |
-| Neutral hover | `color.neutral.fg.4` 6% mix | shared neutral interaction |
+| Neutral interaction gradient | Button-local state values + Theme Owner | Two-stop Default 4/6%, Hover 8/10%, Pressed 12/16% |
 | Border | `color.neutral.bg.5` | #DBD9CE |
 | Primary / Focus | `color.primary` | #0071E3 |
 | Danger | `color.danger` | #E11919 |
@@ -61,10 +61,11 @@ default / secondary / destructive / ghost-primary / ghost / icon（以及经业�
 ```
 
 - `default`：主要动作，使用 `#0071E3` 背景与白色文字；Hover `#157FEB`；Pressed `#006AD5`；Disabled 背景 `#569FE9`。
-- `outline`：边框 + 当前 Surface，Hover 使用中性 Hover 面；
-- `secondary`：白色背景、`#DBD9CE` 边框、主要文字；Hover 保持白色背景和边框、文字变为 `#0071E3`；Pressed 使用 15% Primary 背景与 `#157FEB` 边框。
-- `ghost-primary`：透明背景与边框、Primary 文字；Hover 使用 6% Primary 背景，Pressed 使用 15% Primary 背景。\n- `ghost`：透明背景与边框、主要文字；Hover 使用 6% 主要文字背景，Pressed 使用 25% 主要文字背景。
-- `destructive`：默认白色背景 + `#DBD9CE` 边框 + `#E11919` 文字；Hover 保留白色背景但边框变为 `#E11919`；Pressed 使用 10% Danger 背景与 Danger Border。
+- `outline`：仅为兼容 API，不是新版 Figma 单独登记的按钮 Variant；视觉复用已登记的 `secondary`，业务若需独立 Outline 必须另登记。
+- `secondary`：主题 Content Surface + 中性线条 Border + 两端低透明线性渐变，随 Default / Hover / Pressed 增强；Hover / Pressed 使用 Primary 文字。旧版纯白无渐变/15% Primary 单色 Pressed 面已不是当前正式视觉。
+- `ghost-primary`：默认透明、Primary 文字；Hover / Pressed 使用当前主题的低透明度双端渐变与按钮高光，不再用单色 6%/15% Primary 底。
+- `ghost`：默认透明、主要文字；Hover / Pressed 使用同类主题渐变与按钮高光，不再用旧单色 6%/25% 中性底。
+- `destructive`：保持 Danger 文字/边框语义和危险动作确认；Default / Hover 使用主题中性渐变 + 按钮高光；Pressed 使用独立的危险色双端渐变专例，见 4.2。
 - `link`：Primary 文字，Hover 使用 underline。
 
 Hover / selected / expanded 的交互面属于组件交互语义，不通过新增 Foundation Primitive 表达。
@@ -73,10 +74,41 @@ Hover / selected / expanded 的交互面属于组件交互语义，不通过新�
 
 Figma `24:2110 / Button` 的当前标准预览为 32px 高、12px Radius，常规按钮的左右内边距各 10px、内部 Icon / Label 间距 2px，Icon 16px。示例包含两侧 Icon 插槽；是否展示由具体用例确定，不得因示例同时有两个图标而强制生成双图标。
 
-Icon-only 使用 32×32px、12px Radius；Hover 使用主要文字 6% 背景，Pressed 使用主要文字 25% 背景。Figma 展示的“点击”是 Pressed 视觉状态，不自动等同持续 Selected。
+Icon-only 使用 32×32px、12px Radius；新 Figma 默认 / Hover / Pressed 均使用主题渐变 + 按钮高光。Figma 的“点击”是 Pressed 视觉状态，不自动等同持续 Selected。
 
 本文件声明的其它尺寸（24/28/36px）属兼容规范，尚未在本次 Figma Button 页面验证，应在后续设计校准中复核。
 
+### 4.2 GAP Design Kit 渐变与高光更新（2026-11-24）
+
+Figma `24:2110 / Button` 依然有 21 个组件节点；默认 32px 高、Radius 12px、水平 Padding 10px、Icon/Label Gap 2px 不变。此次变化是**表面/状态与效果**，不影响动作语义，也不把六个渐变色标升级为全局 Foundation Color Primitive。
+
+| 类型 | Default | Hover | Pressed |
+| --- | --- | --- | --- |
+| Primary | 纯蓝 `#0071E3` + Button Highlight | `#157FEB` + Highlight | `#006AD5` + Highlight |
+| Secondary | Theme Surface + 中性渐变 4/6% + Highlight | 8/10% + Highlight | 12/16% + Highlight |
+| Ghost / Ghost Primary | 透明底，无高光 | 8/10% 渐变 + Highlight | 12/16% 渐变 + Highlight |
+| Icon-only | 4/6% 渐变 + Highlight | 8/10% 渐变 + Highlight | 12/16% 渐变 + Highlight |
+| Destructive | 中性 4/6% 渐变 + Danger Text/Border | 中性 8/10% + Danger Text/Border | 危险色专用 8/16% 渐变，保留 Danger 语义 |
+
+六个新 Figma 变量：`按钮背景/按钮默认1/2`、`按钮背景/按钮hover1/2`、`按钮背景/按钮点击1/2`。**每个 Stop 的颜色和 Alpha 必须随当前 Theme 和状态切换**：
+
+| State | Light 0% Stop → 100% Stop | Dark 0% Stop → 100% Stop |
+| --- | --- | --- |
+| Default | `#372916` 4% → `#7F6D4A` 6% | `#CFC2D9` 4% → `#95599E` 6% |
+| Hover | `#372916` 8% → `#7F6D4A` 10% | `#CFC2D9` 8% → `#95599E` 10% |
+| Pressed | `#372916` 12% → `#7F6D4A` 16% | `#CFC2D9` 12% → `#95599E` 16% |
+
+Figma 线性渐变采用两个 Stop（0% / 100%）、`blendMode=NORMAL`、标准 Identity Transform；实现应保证可复现，不得混用 CSS 单色背景替代梯度。上述基准是 Button Owner-local，不影响 Table、Select、Tag 等组件的交互面。Disabled Ghost / Secondary 的展示节点仍可能保留 4/6% 低强度渐变与高光，但必须屏蔽激活事件与 Hover 状态。
+
+**Danger Pressed 特例**：Figma `89:3206` 使用 `#672010` 8% → `#710C0C` 16% 的危险色渐变，不是通用中性 12/16% Stop；Dark Mode 专属危险 Stop 尚未确认，不能编造色值。未完成深色标定前使用可读 Danger 文本/边框的保底形态，并登记 Spec Gap。
+
+### 4.3 按钮高光 / Button Highlight
+
+新增 Figma Effect Style `按钮高光`，由两道约 0.5px 内阴影（横向位移 +0.5px / -0.5px，其中一侧线条色引用应用 Border Alias）以及 12px `BACKGROUND_BLUR` 组成。不是外部 Drop Shadow，不改变按钮宽高或点击区域；在不支持模糊或用户选择减少透明度时应保留可读表面、轮廓和 Focus。
+
+在本次核对的 Figma 21 个节点中：Primary、Secondary、Danger、Icon-only 的有表面状态使用该效果；Ghost / Ghost Primary 的纯透明 Default 不使用高光，Hover 与 Pressed 使用。Figma 展示中部分 Secondary / Ghost 的渐变 Stop **仍为直接 RGBA，未绑定新增的六个变量**，这是设计源的绑定缺口；规范生成必须按 Theme Owner 的 Light/Dark 映射正确解析 Stop，不能硬编码只支持 Light 的 RGBA。
+
+Theme 切换、两端色标和缺失 Dark Danger 视觉值的处理参见 `06-基础通用规范/06-主题适配/主题适配.md`。当前 Figma 的 `类型10` / `类型11` 等命名仍需在设计源治理，不能误当成业务公开 Variant。
 ## 5. States
 
 ```text
@@ -108,6 +140,8 @@ default / hover / active / focus-visible / disabled / aria-expanded / aria-inval
 - [ ] Default padding = 10px，Icon/Label gap = 2px；
 - [ ] Primary / Focus 使用 `color.primary (#0071E3)`；
 - [ ] Destructive 使用 `color.danger (#E11919)`；
-- [ ] Neutral Hover 不依赖旧 bg.3 固定色块；
+- [ ] Secondary / Ghost / Icon 的渐变 Default、Hover、Pressed 根据当前 Theme 解析，不复用旧纯色 Hover；
+- [ ] Primary 保持蓝色单色面 + Button Highlight；Ghost Default 保持透明且无高光；
+- [ ] Danger Pressed 的 8/16% 专例未被覆盖为普通 12/16% 中性渐变；
 - [ ] Focus / Invalid 有明确 Ring；
 - [ ] 不存在历史颜色 Token 引用。
