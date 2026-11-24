@@ -398,10 +398,10 @@ ApplicationRecordList / tableAssembly
 
 | Figma Variant | 参考尺寸 | 结构说明 |
 | --- | --- | --- |
-| `123:7771 / 默认` | 983×172px | Header 44px + Body Slot 72px + Pagination 56px |
-| `375:2138 / 多选` | 983×220px | 顶部新增 Selection Bar 48px，之后相同 Header/Body/Pagination |
+| `123:7771 / 默认` | 981×172px | Header 44px + Body Slot 72px + Pagination 56px |
+| `375:2138 / 多选` | 981×220px | 顶部新增 Selection Bar 48px，之后相同 Header/Body/Pagination |
 
-Selection Bar 参考 `375:2265`：983×48px，Auto Layout Horizontal，Padding `8px`（上/下）与 `12px`（左右），Check 16px，内容为受控批量动作/数量 Slot。该 Bar 是否存在由当前多选模式与业务能力决定；不能因为 Figma `状态=多选` 就伪造一条已选记录，亦不能把多选工具区的 48px 当成所有列表固定首行。
+Selection Bar 参考 `375:2265`：**981×48px**，Auto Layout Horizontal，Padding 上下 **8px** / 左 **16px** / 右 **12px**，Root Gap 10px、`SPACE_BETWEEN`，无独立 Border；左侧 16px Checkbox + 12px Gap + 14/20px 摘要，数字是 Primary 14/20px Semibold；右侧为 Gap 4px 的 Secondary Buttons（3×76×32px 仅是 Figma 示例）。**精确绘制、交互与权限由 `list-batch-action-bar` 唯一 Owner 持有。** 仅 `selectedCount > 0` 时显示，不能因为支持 Selection 就永久显示，更不能把示例“已选择 21 条数据”及三个按钮当默认业务值。
 
 **边界**：Figma 中表体 Slot 当前展示 72px 参考高度，真实行数和密度由本 Owner 的单行 56px/双行紧凑 57px/辅助信息行等合同决定，不可给业务表体固定 72px。Figma 组合的 983px 是画板宽度，不是运行时列表固定宽度。分页行 56px 只在业务开启分页时渲染；无真实 Selection 能力时也不应显示选择列。该组合不能使 QueryToolbar 与 Table 被分拆成多个独立 Card。
 
@@ -411,3 +411,29 @@ Figma 内多选工具条所用 Icon / Batch Actions 只是设计示例；真实�
 - [ ] Figma 新 `375:2137 / 表格组合` 的默认和多选两态被映射为受控的 `tableAssemblyVariant`，实际业务不出现第三种虚构 Figma 变体；
 - [ ] 44px Header、动态 Body Slot 与有条件的 56px Footer 组合在一个 List Surface 内，多选时才添加 48px Bar；
 - [ ] 1024×576 / 200% Zoom 下 Table 横向滚动、Selection、批量动作和分页可达，工具条不遮挡表头。
+
+
+## 18. 事项分级背景色 / Matter-Level Row Surface（2026-11-24 Normative）
+
+Figma 新增 `375:2350 / 表体行` Component Set，具备四个 `Property 1` Variant、真实 `Slot2#375:1` 内容插槽，以及 `加载#375:2` Boolean（默认 `false`）。生成器将 Figma 的非语义化 `Property 1` 映射为可选 `matterLevel`，仅在记录含有真实事项分级时设置该属性。事项分级是**单行的数据属性**，批量多选则属于整个结果集的 Selection，二者不得共用状态 Boolean。
+
+| `matterLevel` | Figma 变体/节点 | 所使用的 Mode-aware Token | 语义 |
+| --- | --- | --- | --- |
+| `default`（没有明确分级） | `默认` / `123:7644` | `主色中性色/内容卡片` | 无等级信息，不能直接推断成“一般” |
+| `urgent` | `紧急` / `375:2351` | `辅助色/危险不透明10` / `VariableID:375:2391` | 紧急事项，淡红色整行背景 |
+| `medium` | `中等` / `375:2393` | `辅助色/黄色不透明10` / `VariableID:375:2389` | 中等事项，淡橙色整行背景 |
+| `general` | `一般` / `375:2425` | `辅助色/蓝色透不明10` / `VariableID:375:2387` | 一般事项，淡蓝色整行背景 |
+
+四个状态的**精确 Light/Dark 色值唯一来源**：`06-基础通用规范/06-主题适配/主题适配.md`。Figma 同时新增绿色辅助色变量，但没有“绿色/成功/已完成”的行 Variant，不允许推断一个第五等级。新背景是已经 Mode 解析的**不透明颜色**，不允许用 Danger/Warning/Primary 的 10% Alpha 混色实现。
+
+**真实结构**：每个行组件的 Figma Root 参考 746×72px，包含 48px Selection Cell 和真实的业务单元格 `Slot2#375:1`（画板示例 Slot 700×72px）。Row Root 自己没有 Solid Fill，**每个 Cell（含选择列、普通数据列、标签列、Sticky/操作列）都要继承相同的等级背景**；只给透明 Row 父容器加色、Cell 仍保留白底，会完全盖掉分级色。真实宽度、列数和 56/72px 高度仍按当前业务密度决定，不能把 746px 画板宽复制到全部业务表。
+
+**加载与等级颜色分离**：`加载#375:2` 只控制每种行内 `Rectangle 3.visible`，默认 `false`；隐藏层为 x=-200 的 200×72px 蓝色→透明 Gradient（`#52A8FF` 31% → `#FFFFFF` 0%），它**不是等级色、不是 Hover/Selected**，因此默认不得渲染。Figma 此处没有证明动画时序或 Dark 专用加载 Gradient；若业务确需启用加载效果，先明确 Loading 业务状态与 Dark 视觉方案，禁止生成器凭该隐藏 Rectangle 自动添加 Shimmer 动画。
+
+**交互独立**：选中记录不改变 `matterLevel`，必须保留 Checkbox、选中统计与可访问的 Focus；没有 Figma 分级 Hover 变体时，不臆造一套“红色 Hover/蓝色 Selected”新背景，也不能让通用灰色 Hover 覆盖整行分级的唯一视觉提示。行级操作不能冒泡触发详情，批量操作栏不因为有紧急记录便自动出现。优先级信息不能只凭背景色传达，须配合实际字段文字或有效的业务标记。
+
+验收：
+- [ ] 没有明确等级的记录为默认卡片背景；明确 `general` 才渲染蓝底，`urgent/medium` 按真实业务等级取色；
+- [ ] 行内所有 Cell、选择列、Sticky 列均按同一个等级背景 Token 随 Light/Dark 解析；
+- [ ] `加载#375:2` 默认关闭，200px 隐藏渐变不污染事项分级；
+- [ ] 行分级状态、Selection、Row Action、Focus 各自独立，且 1024×576 / 200% Zoom 下真实可访问。

@@ -61,3 +61,8 @@ Checkbox 复用 Foundation Checkbox 的 16×16px Control Size；Selection Column
 - [ ] Border 使用 `color.neutral.bg.5 (#DBD9CE)`；
 - [ ] Checkbox 操作不触发行详情；
 - [ ] 不依赖外部源码或历史 Token alias。
+
+
+### GAP 2026-11-24 表格批量操作栏的 Checkbox 适配
+
+Figma `375:2265` 批量栏左侧为 16×16px 多选 Checkbox，当前示例使用 `Property 1=部分选中`。**正式生成不能永远显示半选**：依据 `selectedRowKeys`、总数和真实 Select All 作用域，分别呈现 unchecked/checked/indeterminate。它属于本组件的原子状态，48px 批量条的布局、14/20px 计数和 4px Button Gap 由 `ListBatchActionBar` 持有，整行事项分级颜色与 Selection 是独立状态轴，由 `ApplicationRecordList` 持有。
