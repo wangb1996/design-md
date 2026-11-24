@@ -236,7 +236,7 @@ Dropdown Chevron        = 16px Lucide chevron-down
 
 Search 默认 Enter 或明确 Search 提交，不采用逐字请求。
 
-Figma `2015:386 / 2015:480 / 2015:562` 分别登记 `Tabs + Query + Feedback = 108px`、`Tabs + Query = 72px` 与 `Query only = 32px`。条件行间距统一为 8px；没有 Tabs / Feedback 时 Row 与 Gap 同时收起。Select-like Trigger 统一使用 16×16px Lucide `chevron-down`，禁止浏览器默认箭头、字符与 CSS 三角形；NativeSelect 使用 `appearance: none` + 惰性 Icon Overlay。Page Mode Dropdown Card 当前为 `136×170px`、4px 内边距、16px 圆角，Item 高 32px；当前项使用 Check + selected 语义。
+Figma `2015:386 / 2015:480 / 2015:562` 分别登记 `Tabs + Query + Feedback = 108px`、`Tabs + Query = 72px` 与 `Query only = 32px`。条件行间距统一为 8px；没有 Tabs / Feedback 时 Row 与 Gap 同时收起。普通 Select、NativeSelect、Page Mode Dropdown 默认使用 16×16px Lucide `chevron-down`；**Inline Quick Filter（Figma `39:2328 / 快捷筛选`）关闭向下、打开必须使用 `chevron-up`**，不可套用普通 Select 的规则。所有入口禁用浏览器默认箭头、字符与 CSS 三角形；NativeSelect 使用 `appearance: none` + 惰性 Icon Overlay。Page Mode Dropdown Card 当前为 `136×170px`、4px 内边距、16px 圆角，Item 高 32px；当前项使用 Check + selected 语义。
 
 ---
 
