@@ -550,7 +550,7 @@ Figma `354:2226 / 弹窗操作`（680×56px）是独立可复用组件，`188:68
 
 ### GAP 2026-11-24 最终组件校准与单主分支读取规则
 
-- 最新 Figma `PS4I3rCMCtVQzYouWtQtKP`：**10 页 / 41 Component Sets / 268 Component Nodes，基础/应用变量 61+63=124**，效果样式 8；此处覆盖本规范早期的 38/261 盘点记录。只有 `main` 是后续更新的规范来源，所有生成器必须从 `main` HEAD 读取相同 Owner，不得指向未合并的 agent/codex/Beta 历史分支。
+- 最新 Figma `PS4I3rCMCtVQzYouWtQtKP`：**10 页 / 42 Component Sets / 273 Component Nodes，基础/应用变量 61+63=124**，效果样式 8；此处覆盖本规范早期的 38/261 盘点记录。只有 `main` 是后续更新的规范来源，所有生成器必须从 `main` HEAD 读取相同 Owner，不得指向未合并的 agent/codex/Beta 历史分支。
 - **Button**：Figma `类型10` 为主要按钮的 Hover/Pressed，`类型11` 为二级按钮的 Hover/Pressed；以 Button Owner 的 ID 映射归一，Secondary 等有不可见 Solid + 可见渐变的节点只渲染可见 Fill。Figma 示例双下载图标和示意文字不作为默认业务 API。
 - **快捷筛选**：Figma `39:2328 / 快捷筛选` 具有专用 32px Trigger 的五态与真实独立菜单组合。QueryToolbar 的 Inline Quick Filter 只选 `ApplicationFilterMenu`，不得把它生成成普通 Foundation Select；`89:3754` 的单/多/级联菜单只有业务显式需要才出现。
 - **表格组合**：Figma 新增 `375:2137 / 表格组合`（Default + 多选），其可替换表体 Slot、44px 表头、48px 多选工具条、56px 条件分页由 `ApplicationRecordList` 持有；列表 Canvas 仍保持统一 Surface，不新增第七种 Page Type/Mode。
@@ -573,3 +573,12 @@ Figma `354:2226 / 弹窗操作`（680×56px）是独立可复用组件，`188:68
 - **仅当真实 Selection 非空**：在 `375:2137 / 表格组合` 的表头上方显示 `ListBatchActionBar` 48px Bar（`375:2265`）。Light 白底，Padding 上/右/下/左 = 8/12/8/16px，左侧 16px Checkbox + 12px Gap + 实际 selectedCount，右侧动作组 Gap 4px。Figma 3 个 Secondary 按钮、数字 21 均为样例；只渲染业务授权动作，Button 视觉仍由 Foundation Button Owner 持有，普通灰色 Bar 或独立 16px Radius Card 均是旧样式。
 - **加载开关不改变等级**：Figma `加载#375:2` 默认 false，200×72px、x=-200 的 Rectangle Gradients 默认为不可见；没有证据允许常显 Shimmer，也没有 Dark 加载动效样例。不要把 Loading、Hover、Row Selection 或 Danger Badge 颜色误当成事项分级。
 - 新增基础背景变量共有四个（危险/黄/蓝/绿），但当前只存在红/黄/蓝三个分级 Row 变体；绿色 Token 不得自动推断新业务等级。未完成的 Figma BatchBar 颜色 Alias 与 Dark 截图仍作为 Source Gap，而不是宣称已完成所有视觉回归。
+
+
+### GAP 2026-11-24 分页最新 Figma 状态的生成硬约束
+
+- `142:1535 / 分页元素` **20 个正式 Variant**，数字页码为 Default/Hover/Pressed/Selected/Disabled，其他方向只实现组件集内登记的类型和状态。数字页码 Current 唯一来源 `394:2759 / 选中`：**15% Primary Solid + 1px INSIDE Primary Stroke**，`aria-current="page"`；旧 `142:1544 / 点击` 只是 12%/16% 渐变的暂态 Pressed，**绝不能永久充当 Current**。历史四个方向“选中”节点不在现行组件集，不能当作正式 Variant 使用。
+- Default 4%/6%、Hover 8%/10%、Pressed 12%/16% 复用 `07-交互表面` 的双色标；Default/Hover/Disabled 有准确的 `按钮高光`，Pressed/Selected 无高光，**非 Selected 均没有可见 Stroke**。Table Header/Cell 不因为分页按钮复用渐变而统一改成渐变。
+- `143:1724 / 分页行` 宽度弹性，高 **56px**、四边 Padding 12px、Gap 4px；左侧 Summary 优先 `每页 {pageSize} 条，共 {totalRecords} 条数据`（14/20px），Page Size Trigger 采用 `39:2322` / `39:2328` 的 QuickFilter **外观而非业务筛选语义**，跳页采用 `89:3614` 的 **64×32px** Form Input；选项、跳转和总页数均须真实可计算。
+- Figma Table Assembly `375:2137` 内 **Header → Body → Footer 无多余 12px Gap**；无真实分页能力时整段不生成。上一/下一在源组件集没有单独 Disabled 变体，真实边界仍须语义禁用；不得擅自补造 Figma 状态或复制画板“20 条/1094 条”的值。
+- 最新 Figma 10 页、42 Component Sets、273 Component Nodes（基础/应用变量 61+63=124）。输入选择页新添 `394:2748 / 日期元素` 四态只登记清单，不等于该组件已在本次通过设计验收。

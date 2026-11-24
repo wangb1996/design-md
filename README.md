@@ -367,7 +367,7 @@ outputFormat
 
 ## GAP Design Kit 2026-11-24 更新
 
-- 基础 Token 已新增 Dark 模式；当前 Figma 是 **10 页、41 个组件集、268 个组件节点、124 个变量（基础 61 / 应用 63）**和 8 个效果样式。
+- 基础 Token 已新增 Dark 模式；当前 Figma 是 **10 页、42 个组件集、273 个组件节点、124 个变量（基础 61 / 应用 63）**和 8 个效果样式。
 - `06-基础通用规范/06-主题适配/主题适配.md` 解析 Light/Dark；Foundation 文件保留 Light 默认基础值。
 - 双色渐变/高光的唯一共享视觉 Owner 是 `06-基础通用规范/07-交互表面/交互表面.md`，Button、SearchField、Filter Trigger 与查询摘要仅负责各自状态/布局；不为普通 Input/Select 添加渐变。
 - 新独立 Figma `348:2217 / 抽屉头部` 是三种抽屉的共用结构，其生成合同仍由 `ApplicationDetailDrawer` 持有。
@@ -380,7 +380,7 @@ Figma `354:2226 / 弹窗操作` 新增独立 680×56px Footer Component，默认
 
 ## 2026-11-24 统一 main 分支及最新 Figma
 
-所有生成与规范维护统一以 `main` HEAD 的 Normative Markdown 为准，不再以 Beta/agent/codex 分支作为运行时规范来源。Figma 最新校准 **10 页、41 组件集、268 个组件节点、124 个变量**。按钮 `类型10/11`、快捷筛选 Trigger/Menu 分离、表格组合默认/多选状态及其真正 Slot 已通过各 Owner 登记；历史 Figma 导出图片只做非权威对照。仓库中 Codex 插件快照属于自动从 `main` Root Markdown 复制的**发布产物**，不能成为另一个规范事实源。
+所有生成与规范维护统一以 `main` HEAD 的 Normative Markdown 为准，不再以 Beta/agent/codex 分支作为运行时规范来源。Figma 最新校准 **10 页、42 组件集、273 个组件节点、124 个变量**。按钮 `类型10/11`、快捷筛选 Trigger/Menu 分离、表格组合默认/多选状态及其真正 Slot 已通过各 Owner 登记；历史 Figma 导出图片只做非权威对照。仓库中 Codex 插件快照属于自动从 `main` Root Markdown 复制的**发布产物**，不能成为另一个规范事实源。
 
 
 ### GAP 2026-11-24 专用模块切换 SVG 的离线处理
@@ -398,3 +398,12 @@ Figma Button **15/15 个可见 Gradient 的两端 Stop 已全部绑定**；最�
 Figma 新增 `375:2350 / 表体行`，有默认、紧急、中等、一般四种背景状态；未提供分级时使用内容卡片默认背景。紧急/中等/一般的透明度不是 10% RGBA，而是 Light/Dark 分别解析的**不透明基础变量**，准确值由 `06-主题适配` 持有，语义装配由 `ApplicationRecordList` 持有；所有 Cell（含选择/Sticky 列）同色。`加载#375:2` 是默认隐藏的独立层。
 
 `375:2137 / 表格组合` 多选时，在 Table Header 上方插入 48px、主题内容卡片底色的 `ListBatchActionBar`；其 Padding 8/12/8/16px（上右下左）、左侧 16px Checkbox 与 12px Gap、摘要内部 4px Gap、右侧二级操作按钮 Gap 4px，均由 `list-batch-action-bar` Owner 持有。示例“已选择 21 条数据”/三个按钮不能直接生成；没有 Selection 时整栏不存在，表体等级色与 Selection 状态互不替代。完整视觉测试和 Dark BatchBar 背景 Figma 绑定仍待检查。
+
+
+### GAP 2026-11-24 分页组件 Figma 更新与生成规则
+
+`142:1535 / 分页元素` 最新有 **20 个正式变体**，新增数字页码 Selected `394:2759`。当前页不再使用 Pressed 的 12%/16% Gradient，而是 **15% Primary Solid + 1px INSIDE Primary Stroke**；Default/Hover/Pressed 才使用共享 4/6、8/10、12/16 双端 Gradient 与对应高光。普通页码不画可见中性 Border。
+
+`143:1724 / 分页行` 高 56px、四边 Padding 12px、内部 Gap 4px，Page Size 视觉来自 `39:2322` 的渐变 Trigger，页码 Jump 是 `89:3614` 的 64×32px Form Input。Figma 页面展示的“每页 20 条、共 1094 条”只是示例。Table Assembly 的 Header、Body、Footer 连续排列，不在 Table/Footer 之间额外插入旧 12px Gap。**一切细节以 `ListTablePagination` Owner 为准**。
+
+最新 Figma 全库清单已调整为 **42 Sets / 273 Nodes**；输入选择页额外新增的日期元素尚未完成独立规范审查。发布给 Codex 插件的镜像只能从此 `main` Root Markdown 同步，不得保留旧 Current 6% 规则。
