@@ -251,7 +251,7 @@ Surface = color.neutral.bg.1 (#FFFFFF)
 
 - 相较 2026-11-23 盘点，组件从 259→260→**261**：先新增 `348:2217 / 抽屉头部`，随后新增 `354:2226 / 弹窗操作`；三种 Drawer 统一复用 Header，普通/提示 Dialog 统一复用 Actions Footer。组件集仍为 38、页面仍为 10。
 - 本地变量依次 **110→116→118→120**：六个 `按钮背景/*` 渐变端点；后新增 `容器色/5`、`主色中性色/线条浅`；再新增 `中性色/白50`、`主色中性色/文字白`。基础变量集目前 57 项，应用变量集 63 项；效果样式维持 8 项，包含 `按钮高光`。
-- Button 当前 15 个可见渐变节点中 **11 个已绑定两端 Gradient Stop**，仍有 4 个直接 RGBA（`24:2109`、`33:1168`、`33:1175`、`89:3071`）；早先 2/15 为旧盘点结果。搜索 5 个、筛选 4 个已检查的渐变根节点已绑定相同变量。共享色标/高光唯一 Owner 为 `06-基础通用规范/07-交互表面/交互表面.md`，Theme Owner 只负责主题色映射，各组件 Owner 负责如何使用。
+- Button 当前 15 个可见 Gradient 节点中 **14 个已绑定两端 Gradient Stop**，**1 个未绑定**（`89:3071 / 危险 Hover`）；二级默认 `24:2109`、二级禁用 `33:1168`、危险默认 `33:1175` 已完成。此前 2/15 和 11/15 属历史盘点结果。搜索 5 个、快捷筛选 4 个已核验的渐变根节点依照同一共享色标。
 - 当前依然为 91 个有交互的组件节点、124 条原型反应；没有新增交互连线数量的证据。
 - 以上是已核实的结构与样式变化，不能据此断言文件其它非组件节点没有微调。
 
@@ -260,7 +260,7 @@ Surface = color.neutral.bg.1 (#FFFFFF)
 
 - **跨组件表面**：Figma `24:2110` 的 Button、`39:2199` 的 Search、`39:2328` 的筛选 Trigger、`39:2304` 的 Query Result Summary 共用双色标及 `按钮高光`；新增唯一规范 `06-基础通用规范/07-交互表面/交互表面.md`，各 Owner 按自身状态采用。普通表单 Input/Select、Table、Badge 未升级为渐变。
 - **主题状态**：Figma 基础/应用变量总计 120；`线条浅` 指向 `容器色/5`，`文字白` 指向不透明 `中性色/白`，而非 `白50`。背景/前景配对不能靠相似命名推导。
-- **明确的设计缺口**：Button **4/15 个可见渐变**仍没有两端变量绑定（隐藏 Solid Alias 不计数）；搜索 `has-value` 画面有 Focus Ring，但失焦+有值组合尚未单独登记；常规小字 Primary/Danger/三级字在若干 Dark Surface 上不达 4.5:1。上述问题已记录规范门禁，**Figma 源文件未在本次修改**。
+- **明确的设计缺口**：Button **1/15 个可见渐变**仍没有两端变量绑定（`89:3071 / 危险 Hover`）（隐藏 Solid Alias 不计数）；搜索 `has-value` 画面有 Focus Ring，但失焦+有值组合尚未单独登记；常规小字 Primary/Danger/三级字在若干 Dark Surface 上不达 4.5:1。上述问题已记录规范门禁，**Figma 源文件未在本次修改**。
 - **组件命名治理**：筛选激活态上收起箭头，筛选已选但未展开为下拉箭头；Figma 的 Badge `Property 1` 和 Button `类型10/类型11` 仍需设计源语义化命名。
 
 
@@ -285,7 +285,7 @@ Figma 二级导航 Module Switcher 实际使用 `367:2189` 的特制 `icon/模�
 
 ### GAP 2026-11-24 数据更新操作与 Button 色标最终复查
 
-- Button 目前 `15` 个可见 Gradient Variant 中 `11` 个完整绑定两端 Gradient Variable，尚有 `4` 个只有隐藏白色 Fill 绑定而可见渐变 Stop 未绑定；危险 Pressed `89:3206` 已绑定共享 12%/16% 色标，不再存在早期的独立红棕色例外。
+- Button 当前 `15` 个可见 Gradient Variant 中 `14` 个完整绑定，尚有 `1` 个可见 Hover Gradient 未绑定（`89:3071 / 危险 Hover`；隐藏 Solid Alias 不计数）。危险 Pressed `89:3206` 已绑定共享 12%/16% 色标。
 - `33:1059 / 数据更新、操作` 页仍为 `2 Sets / 9 Nodes`。Figma `24:1521` 的 `6` 个 Header 变体（3 类型×2 布局）由 `ApplicationPageHeader` 持有；`300:2325` 三态 `Default / Hover / Pressed` 的 122×16px 时间+图标均无背景/描边，文字 12/16px，Refresh Icon 12px。
 - `上下` Header 使用 4×36px `#005BB7→#56AAFF` Gradient Bar + 标题/日期双行；`左右` Header 使用 1×12px Divider。右侧 `页面操作#207:11` 是真正 SLOT（Gap 4px），不能当固定两颗示例按钮。底部 `分割线-下` 使用 0.5px `INNER_SHADOW`；系统应用操作需继承 Foundation Button 10px Padding、2px Icon Gap、Hidden Stroke / 高光规则。
 - 旧 `1996:148` 灰底 Refresh Hover、`12×12 Divider`、日期字体 16/20px、以及 Button Gradient 的 13/15 未绑定结论，均已被本次复核替代。视觉渲染、Dark Theme、响应式与无障碍仍须在生成页面中实测，不能仅因文档对齐而判定通过。

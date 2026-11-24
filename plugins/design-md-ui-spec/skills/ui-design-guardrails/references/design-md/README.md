@@ -390,4 +390,4 @@ Figma `354:2226 / 弹窗操作` 新增独立 680×56px Footer Component，默认
 
 ### GAP 2026-11-24 Button 绑定及 PageHeader 最终复核
 
-Figma Button 的可见渐变共 15 个：**11 个绑定完整两端变量、4 个仍未绑定**（`24:2109`、`33:1168`、`33:1175`、`89:3071`，隐藏 Solid 绑定不等于可见渐变绑定）。危险 Pressed `89:3206` 已使用公共 12%/16% Gradient，不再使用旧特殊 Danger 色。数据更新三个状态无 Background/Border/Effect；PageHeader 六个结构变体和真实 `页面操作#207:11` Slot 由唯一 Owner 管理。未来生成仅从更新后的 `main` 读取，不得恢复历史 12×12px Divider、灰底 Refresh Hover 和二级按钮 Outline。
+Figma Button 可见渐变共 15 个：**14 个绑定完整两端变量、1 个未绑定**（`89:3071 / 危险 Hover` 仍只有隐藏 Solid Alias，真正的可见 Hover Gradient 仍为直接 RGBA）。二级默认 `24:2109`、二级禁用 `33:1168`、危险默认 `33:1175` 本轮确认已绑定。危险 Pressed `89:3206` 已使用共享 12%/16% Gradient。数据更新三个状态无 Background/Border/Effect，PageHeader 六个变体和操作 Slot 继续以原 Owner 为准。后续只读取 `main`。
