@@ -22,6 +22,8 @@ ApplicationFormDialog 默认使用“Title only” Header。只有业务需求�
 - `values? / onValueChange?`
 - `columns?: 2 | 3`
 - `onSubmit`
+- `footerContext?`：仅在业务真实提供记录序号 / 总数 / 批次等上下文时显示
+- `footerActions?`：授权且受控的 Primary/Secondary/Cancel/Submit Action Slots
 - `children`
 
 ## 3. Foundation Token 映射
@@ -41,7 +43,7 @@ ApplicationFormDialog 默认使用“Title only” Header。只有业务需求�
 | Primary / Focus | `color.primary` | #0071E3 |
 | Content padding | `space.4` | 16px |
 | Field gap | `space.3` | 12px |
-| Action gap | `space.2` | 8px |
+| Action gap (shared Dialog Footer) | Foundation Dialog Owner-local | 4px |
 | Dialog radius | `radius.20` | 20px |
 | Field radius baseline | `radius.12` | 12px |
 
@@ -96,6 +98,10 @@ Field 负责 Label / Control / Description / Error Message 关系；各 Control 
 
 普通 Form Field 组合为 Label 20px + Gap 6px + Control 32px。Input/Select 的 Focus 采用 Primary Border + 2px outside 15% Ring，表单容器不得吞掉外侧焦点指示；错误提示时提供文本。此数值由 Foundation Field 与具体 Control Owner 持有，ApplicationFormDialog 只消费，不复制私有控件。
 
+### 5.2 底部操作复用（2026-11-24）
+
+`ApplicationFormDialog` 的 Actions Footer 复用 Foundation Dialog Owner 的 `354:2226 / 弹窗操作` 合同：Footer 高 56px、Padding 12px、Action 间距 4px，内部使用 Figma 已登记的 `操作按钮#354:3` Slot 结构。新建/编辑等真正业务表单须有合法 Cancel/Submit 或同等完成操作，但**不需要生成“当前第6条”**等示意上下文；只有跨记录批量编辑或明确提供 `footerContext` 时才显示真实状态。Button 不在本 Module 复制私有状态和高光，FormDialog 只持有校验、草稿、提交及 Cancel/Loading 的业务装配。Footer 固定于滚动 Body 之外，响应式适配时优先保证动作可达。
+
 ## 6. 交互
 
 - Cancel / Close 统一通过 `onOpenChange`；
@@ -129,3 +135,4 @@ Field 负责 Label / Control / Description / Error Message 关系；各 Control 
 - [ ] 每个必填字段名称后都有 `color.danger (#E11919)` Required Indicator，并有等价 required 语义；
 - [ ] Input / Select / Combobox / Textarea 等复用对应 Owner，未创建私有替代样式或交互；
 - [ ] 小视口与 200% zoom 下通过重排、限宽高和 Body 滚动保持完整可访问。
+- [ ] Footer 复用 `354:2226` 的 56px/12px Padding/4px Action Gap，所有按钮来自业务动作，不生成示意总数或第6条假数据。

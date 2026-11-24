@@ -541,3 +541,8 @@ v2 发布前，仅提供 design-md Normative Markdown，至少生成并验收：
 - 查询表面使用共享双端 Gradient 与高光：Search Default/Hover，Filter Trigger Default/Hover/Pressed/SelectedClosed，Query Result Summary 已登记示例；普通 Input/Select 不应用共享渐变。Filter Open = Primary 6% Solid + 上向 Chevron，Closed 为下向 Chevron。
 - Search `hasValue` 与 `focus` 解耦；Figma HasValue 示例带 Focus Ring 并不足以确定失焦态；业务实现不保留假焦点框。
 - Dark 小字 Primary、Danger 和三级文字在部分官方背景上的对比度不足 4.5:1，需经合法 Token 评审/实际视觉测试修复，不编造新的蓝红色值。
+
+
+### GAP 2026-11-24 可复用弹窗 Footer 补录
+
+Figma `354:2226 / 弹窗操作`（680×56px）是独立可复用组件，`188:685 / 默认`、`188:687 / 提示` 都引用其实例。其结构唯一规范为 `components/01-foundation/foundation-dialog/foundation-dialog.md`：Footer 四周 Padding 12px、右侧动作 Gap 4px、真实 `操作按钮#354:3` Slot、可选真实的左侧 Count/Position Context。不得把“共100条数据，当前第6条”等示例数据或两颗示例按钮强制带入真实业务；Loading/Cancel/Submit/Confirmation 仍由具体业务 Dialog Owner 决定。新建/编辑复用它但继续居中显示并保持 Body 独立滚动。

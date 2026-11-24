@@ -367,7 +367,12 @@ outputFormat
 
 ## GAP Design Kit 2026-11-24 更新
 
-- 基础 Token 已新增 Dark 模式；当前 Figma 是 10 页、38 个组件集、260 个组件节点、**120 个变量（基础 57 / 应用 63）**和 8 个效果样式。
+- 基础 Token 已新增 Dark 模式；当前 Figma 是 10 页、38 个组件集、261 个组件节点、**120 个变量（基础 57 / 应用 63）**和 8 个效果样式。
 - `06-基础通用规范/06-主题适配/主题适配.md` 解析 Light/Dark；Foundation 文件保留 Light 默认基础值。
 - 双色渐变/高光的唯一共享视觉 Owner 是 `06-基础通用规范/07-交互表面/交互表面.md`，Button、SearchField、Filter Trigger 与查询摘要仅负责各自状态/布局；不为普通 Input/Select 添加渐变。
 - 新独立 Figma `348:2217 / 抽屉头部` 是三种抽屉的共用结构，其生成合同仍由 `ApplicationDetailDrawer` 持有。
+
+
+### GAP 2026-11-24 弹窗 Footer 复用补录
+
+Figma `354:2226 / 弹窗操作` 新增独立 680×56px Footer Component，默认/提示弹窗已实例化它；其 Padding 12px / Action Gap 4px / Button Slot 属于 Foundation Dialog Owner，ApplicationFormDialog 只消费。此节点不构成第 39 个组件集，Figma Component Nodes 由 260 更新为 **261**。左侧总数与当前第几条必须来自真实业务上下文，不从设计示例生成假数据。

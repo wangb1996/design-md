@@ -156,8 +156,27 @@ test('GAP 2026-11-24 主题、交互表面、搜索筛选与抽屉 Header 规范
   assert.match(toolbar, /07-交互表面/);
   assert.match(drawer, /348:2217/);
   assert.match(drawer, /Record Identifier/);
-  assert.match(index, /260 个 Component Nodes/);
+  assert.match(index, /261 个 Component Nodes/);
   assert.match(index, /120 个变量/);
   assert.match(foundation, /Light \/ Dark/);
   assert.match(gen, /07-交互表面\/交互表面\.md/);
+});
+
+
+test('GAP Dialog Action Footer 使用可复用 SLOT 并拒绝 Figma 假示例数据', async () => {
+  const [foundation, form, index] = await Promise.all([
+    'components/01-foundation/foundation-dialog/foundation-dialog.md',
+    'components/03-application-module/application-form-dialog/application-form-dialog.md',
+    'components/README.md',
+  ].map((file) => readFile(path.join(repoRoot, file), 'utf8')));
+
+  assert.match(foundation, /354:2226/);
+  assert.match(foundation, /操作按钮#354:3/);
+  assert.match(foundation, /680×56px/);
+  assert.match(foundation, /Padding \*\*12px\*\*/);
+  assert.match(foundation, /间距 \*\*4px\*\*/);
+  assert.match(form, /5\.2 底部操作复用/);
+  assert.match(form, /示意上下文/);
+  assert.match(index, /4 \/ 18/);
+  assert.match(index, /261 个 Component Nodes/);
 });
