@@ -113,3 +113,8 @@ Active / Open 与真正已选值分别受控；Focus Ring、选项键盘导航�
 - [ ] Selected Option = 6% Primary Surface + Check/Checkbox/Cascade Indicator；
 - [ ] Escape 后焦点恢复；
 - [ ] 不依赖外部实现。
+
+
+## GAP 2026-11-24 选择控件与筛选 Trigger 分界
+
+Figma `89:3587 / 表单-选择` 的 Default、Hover、Active 和 Disabled 仍使用普通主题内容 Surface 与 Border，没有采用 `按钮背景/*` 渐变；它的键盘 Focus Ring、菜单和受控选择行为继续由本 Foundation Owner 持有。Figma `39:2328 / 筛选-选择` 是 ApplicationFilterMenu 的专用 Trigger，采用共享渐变与高光，不应被误当作所有 Select 的新全局皮肤。Menu Item 的 Selected 6% Primary 轻底色由 Option/Combobox Owner 保持，不受 Trigger 渐变影响。

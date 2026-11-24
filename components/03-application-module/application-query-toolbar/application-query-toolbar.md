@@ -164,13 +164,15 @@ Row 1 只有存在 Business View Tabs 或真实 Header Actions 时渲染；没�
 
 表达宿主明确登记的列表上下文，只保留核心结果数量、范围以及“已选 N 张”等业务计数。Figma 参考中的“已选 0 张”必须连接 Selection State，不随 Filter Tag 数量变化；不得在 Result Summary 混入金额精度、存储方式或实现说明。Summary 与 Search 同时存在时插入 `1×20px` Divider；Summary 缺失时 Divider 不渲染。
 
+新版 Figma `39:2304 / 查询结果摘要` 展示一种 **220×32px 的紧凑摘要胶囊视觉示例**：12px 水平 Padding、12px Radius、共享 Default 4/6% Theme Gradient 与 `按钮高光`（跨组件规则由 `06-基础通用规范/07-交互表面/交互表面.md` 持有）。它并非 `Selection Summary` 或 `Result Summary` 的唯一强制形态；只有宿主明确选择该展示模式且提供真实摘要数据时使用，宽度随文案自适应，**不强制固定 220px，不把它变成可点击 Button**。
+
 ### Search
 
 - 默认使用 `inline-submit`：可输入搜索框通过 Enter 或明确 Search 动作提交；
 - 不默认逐字实时请求；
 - Clear 有明确重置行为；
 - Search 位于 Context Summary / Divider 之后、Sort 之前；
-- SearchField 的尺寸、12px 圆角及 Primary Border + 低强度 Focus Ring 由 SearchField Owner 持有。
+- SearchField 的尺寸、12px 圆角、共享渐变/高光使用状态与 Primary Border + 低强度 Focus Ring 由 SearchField Owner 持有；QueryToolbar 不重画第二层渐变。
 - 台账桌面校准宽度为 240px；Figma `2015:386 / 2015:480 / 2015:562` 中 Search 控件均高 32px、圆角 12px，运行时空间不足可弹性收缩或换行；不得复制第二套输入结构。
 - Figma 图层的完整搜索语义为“搜索平台编号、外部单号、往来对象或摘要”，可见紧凑 Placeholder 为“搜索编号、外部单号、对方…”。完整范围必须进入 accessible description / 搜索帮助，不只依赖被截断的 Placeholder。
 - 上述 Enter / Clear 是框架的默认 `inline-submit` 合同，不是这三个 Figma 静态节点已证明的原型连线。
@@ -186,7 +188,7 @@ Row 1 只有存在 Business View Tabs 或真实 Header Actions 时渲染；没�
 - Detailed Filter 使用可见文案“详细筛选”，点击打开包含当前页面全部筛选项的弹窗。弹窗的尺寸、字段排序、Apply / Cancel / Clear 和回显规则必须由页面或弹窗 Owner 明确，不从这三张静态图推断；
 - 当前工具栏不生成额外快捷筛选展开按钮，也不持有展开状态；Detailed Filter 弹窗才是访问全部筛选项的入口；
 - 已生效条件必须通过 Trigger 或 Row 3 Feedback 可感知；
-- Filter / Select Trigger 的 32px 高度、12px 圆角等由对应组件 Owner 持有；Filter Trigger 使用 10px 水平内边距、Label 与 16px Lucide `chevron-down` 间距 2px，不使用浏览器原生箭头、字符或 CSS 三角形；
+- Filter / Select Trigger 的 32px 高度、12px 圆角由对应 Owner 持有；Filter Trigger 使用 10px 水平 Padding、Label 与 16px Chevron 间距 2px，关闭 `chevron-down`、打开 `chevron-up`；Default/Hover/Pressed 采用共享交互表面，Open 为 6% Primary Solid。普通表单 Select **不使用该渐变**；不使用浏览器原生箭头、字符或 CSS 三角形；
 - Query Left 内相邻控件间距为 4px；Query Left 与 Right Actions 之间保持弹性空间，左右大组的最小间距为 12px。
 
 ---
@@ -406,3 +408,8 @@ Figma LIST `1979:2`、SPLIT `1973:17259`、CARD `1998:164` 与 BOARD `1998:1087`
 - `references/visual-assets/standards-showcase/query-toolbar-default.png`、`query-toolbar-without-tabs.png`、`query-toolbar-selected-filters-dropdown.png` 分别对应当前三个 Figma 状态，可用于离线几何校准。
 - `references/visual-assets/standards-showcase/query-toolbar-more-filters.png` 只保留旧版搜索入口、Dropdown、筛选反馈与两行间距的几何参考；其中旧版快捷筛选展开动作、Sort 可隐藏等内容不再作为当前事实。当前顺序、最多 4 个全部直显、Custom Tooltip 和 Detailed Filter 以本 Owner 最新文字合同为准。
 
+
+
+### GAP 2026-11-24 交互表面组合审查
+
+本模块只决定 `Context Summary → Divider → Search → Sort → Quick Filter → Detailed Filter` 位置、条件行与查询数据。摘要可按 Figma `39:2304` 使用共享 Default 4/6% 渐变加高光；SearchField 负责自身渐变与 Focus Ring；ApplicationFilterMenu 负责 Quick Filter 的渐变、打开/选中、箭头；各子组件均读取 `06-基础通用规范/07-交互表面/交互表面.md` 的唯一渐变/高光合同。不得给完整 Toolbar Surface 添加一整层渐变，也不能把应用筛选触发器的背景强加给普通 Select。应用 Theme 切换时，摘要/搜索/筛选跟随动态色标变化，原查询参数及分页保持不变。

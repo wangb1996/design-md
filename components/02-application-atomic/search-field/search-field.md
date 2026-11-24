@@ -34,15 +34,15 @@ SearchField
 | Text | `color.neutral.fg.4` | #1F1E1A |
 | Placeholder | Figma Owner-local | #B9B8B6 |
 | Muted | `color.neutral.fg.2` | #696865 |
-| Focus surface | `color.neutral.bg.1` | #FFFFFF |
-| Neutral interaction | `color.neutral.fg.4` 6% mix | shared neutral interaction |
+| Focus / input content | Shared gradient Default 4/6% (Focus Ring separate) | Theme-aware surface |
+| Default / Hover surface and highlight | `06-基础通用规范/07-交互表面/交互表面.md` | Default 4/6% + highlight; Hover 8/10% + highlight |
 | Focus accent | `color.primary` | #0071E3 |
 | Body | `font.size.14 / line.height.20` | 14 / 20px |
 | Input/Icon layout | Owner-local arrangement | 24px icon area + flexible text field in 240px desktop reference |
 | Internal gap | `space.1` | 4px |
 | Radius | `radius.12` | 12px |
 
-SearchField 当前使用白色 Surface，Hover 用 Primary Border；Neutral 6% 是其它组件的 Hover 而不是 SearchField 默认背景。
+SearchField 已接入 **双端主题渐变**：Default 为共享 4/6% 渐变、Hover 为 8/10% 渐变；两态引用 Figma `按钮高光`。Focus / Has Value 在当前 Figma 中为 Default 渐变且没有高光，外侧 Focus Ring 独立绘制。**仅标准 Input / Select 继续使用纯色表面**，不能把 SearchField 的渐变推送给通用输入框。
 
 ---
 
@@ -61,7 +61,7 @@ transition            = 160ms color/background/shadow
 
 只保留一个紧凑工作栏形态，不提供 expandable / collapsed / large 等未登记 Variant。
 
-Figma `2015:386 / 2015:480 / 2015:562` 的台账工具栏使用 240×32px 作为桌面比例校准；新版 GAP Design Kit (`39:2199`) 外壳为 12px 圆角、1px `#DBD9CE` Border 与 `#FFFFFF` Surface，Search Icon 为 16px，内部内容间距为 4px。240px 不是跨页面固定宽度；运行时由 QueryToolbar 在可用宽度内 flex / wrap，但高度、圆角、图标与 Focus 合同不变。
+Figma `2015:386 / 2015:480 / 2015:562` 的台账工具栏使用 240×32px 作为桌面比例校准；新版 GAP Design Kit (`39:2199`) 外壳为 12px 圆角、1px `#DBD9CE`（Light / Theme Deep Line）Border 与共享 Default 4/6% 渐变 Surface，Search Icon 为 16px，内部内容间距为 4px。240px 不是跨页面固定宽度；运行时由 QueryToolbar 在可用宽度内 flex / wrap，但高度、圆角、图标与 Focus 合同不变。
 
 旧 GAP 平台参照图中的图层名登记了完整搜索范围“平台编号、外部单号、往来对象或摘要”，可见 Placeholder 则为紧凑的“搜索编号、外部单号、对方…”。宿主必须将完整范围提供给 accessible name / description 或附近帮助文字，不把截断 Placeholder 当作唯一语义来源。
 
@@ -79,19 +79,19 @@ has-value
 
 ### Default
 
-- 外壳为白色 `#FFFFFF` Surface + 1px `#DBD9CE` Border，Placeholder 使用 `#B9B8B6`；
+- 外壳为 Theme-aware **Default 4/6% 双端渐变 + 按钮高光**，Light 为 1px `#DBD9CE` Border，Dark 用 Theme 对应深线条色 `#423F46`；Placeholder 使用对应主题弱文字色；
 - 搜索图标 16px；可见输入文本的内边距由 SearchField 自己安排，不覆盖基础 Input；
 - 输入文字 14 / 20px。
 
 ### Hover
 
-- Surface 保持白色 `#FFFFFF`，Border 改为 Primary `#0071E3`；
+- Surface 改为共享 **Hover 8/10% 渐变 + 按钮高光**，Border 改为 Primary `#0071E3`；
 - 不改变布局、Radius 或控件高度。
 
 ### Focus-within
 
 - Border 切换为 `color.primary (#0071E3)`；
-- Background 切回 `color.neutral.bg.1 (#FFFFFF)`；
+- Background 使用共享 **Default 4/6% 双端渐变、无按钮高光**；Figma `39:2207` 聚焦节点确实有该渐变，但 `effectStyleId` 为空；
 - 增加 2px outside、15% 透明 `#0071E3` Ring（Figma `39:2207`），不再使用旧 3px Ring；
 - Input 本身清除浏览器/框架额外 outline 与 ring，避免双重焦点框。
 
@@ -114,6 +114,7 @@ has-value
 - 页面标准查询默认由所属 Query Module 在 Enter 或明确搜索动作时提交；
 - Clear Action 只负责清空输入并向上层回传清除语义；
 - SearchField 不保存业务 Filter 状态。
+- `value/has-value` 与 `focused` 是两条独立状态轴，键盘焦点 Ring **只在真正 Focus** 时显示。Figma `39:2218 / 已输入` 示例保留了 Ring，不能据此推断失焦且有值时也应有 Ring；真实实现失焦后保留值与默认渐变，但移除焦点框。该设计缺失的 `has-value + blur` 组合登记为待补视觉样例；
 
 Figma `2015:386 / 2015:480 / 2015:562` 是静态视觉状态，未证明 Enter、逐字、失焦或搜索图标中的哪一种提交机制，也未展示 has-value / Clear 状态。这些交互继续由 Query Module / Page Owner 按上述合同明确，不标记为 Figma 已验证。
 
@@ -146,8 +147,10 @@ Figma `2015:386 / 2015:480 / 2015:562` 是静态视觉状态，未证明 Enter�
 - [ ] 台账桌面参考宽度 = 240px，运行时允许 flex / wrap；
 - [ ] Radius = 12px；
 - [ ] Body = 14 / 20px；
-- [ ] Default 为 `#FFFFFF` 白底 + 1px `#DBD9CE` Border；
-- [ ] Focus = Primary Border + 白色 Surface + 2px outside `#0071E3` at 15% Ring；
+- [ ] Default 为共享 Theme 渐变 4/6% + 高光 + 1px 主题深线条 Border，非固定白底；
+- [ ] Hover 为共享 8/10% 渐变 + 高光 + Primary Border；
+- [ ] 真正 Focus 为 4/6% 渐变（无高光） + 外侧 Primary Ring；有值不自动等于焦点；
+- [ ] Focus = Primary Border + Default 渐变（无高光） + 2px outside `#0071E3` at 15% Ring；
 - [ ] Input 不绘制第二个 outline / ring；
 - [ ] Clear Action 有独立可访问名称与键盘焦点反馈；
 - [ ] 不存在历史颜色 Token 引用；
@@ -156,4 +159,4 @@ Figma `2015:386 / 2015:480 / 2015:562` 是静态视觉状态，未证明 Enter�
 
 ## GAP Design Kit 当前视觉来源（2026-11-23）
 
-新版 `39:2199 / 搜索` 的 Default / Hover / Active / Has Value 实测为 240×32px、12px Radius。Default 1px Neutral Border；Hover 1px Primary Border；Active / Has Value 在 Primary Border 之外另有 2px outside Primary 15% Ring（独立 Rectangle）。Figma `2015:386` 等旧图仅用于查询语义与布局参考，不覆盖此组件最新 Geometry / State。
+2026-11-24 复核：`39:2199 / 搜索` 四态均为 240×32px、12px Radius。Default / Hover / Active / Has Value 都使用两端渐变 Token；Default 4/6%、Hover 8/10%、Active / Has Value 恢复 4/6%。Default 与 Hover 有 `按钮高光`，Active / Has Value 无高光而有独立 `2px OUTSIDE` Primary 15% Ring。Figma `2015:386` 旧参考只能保留业务文本/查询布局，不能覆盖当前组件颜色。真实状态轴不将 Has Value 和 Focus 混为一个 Boolean。

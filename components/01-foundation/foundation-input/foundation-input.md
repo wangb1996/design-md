@@ -77,3 +77,8 @@ Pressed 为指针按下态而不是提交后长期状态；Error 文本必须进
 ## GAP Design Kit 交互证据（2026-11-23）
 
 Figma `89:3623` 的激活态有独立 `Rectangle 1` 焦点框：`strokeWeight=2px`、`strokeAlign=OUTSIDE`、`#0071E3` 15% opacity，叠加 1px Primary 边框。Disabled 使用 `#FAF9F7` Surface 和 `#696865` 文本；Error 必须保留红框与可访问错误信息。旧版“Focus 只改 Border、不加 Ring”已被本校准取代。
+
+
+## GAP 2026-11-24 纯色输入合同保留
+
+新版 Figma `89:3613 / 表单-输入` 的 Default、Hover、Focus、Selected 等采用主题感知的普通单色表面与对应 Border，没有接入 `按钮背景/*` 渐变或 `按钮高光`。仅搜索类 Application Atomic SearchField 使用共享交互表面，本 Foundation Input 的默认/激活/错误表面不得被批量改为按钮式渐变；Dark 由 Theme Alias 解析，Focus 的 2px 外环继续按本 Owner 绘制。

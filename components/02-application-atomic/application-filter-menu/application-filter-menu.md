@@ -55,22 +55,22 @@ disabled
 | Body | `font.size.14 / line.height.20` | 14 / 20px |
 | Text | `color.neutral.fg.4` | #1F1E1A |
 | Muted / Chevron | `color.neutral.fg.2` | #696865 |
-| Surface | `color.neutral.bg.1` | #FFFFFF |
-| Neutral interaction | `color.neutral.fg.4` 6% mix | shared neutral interaction |
-| Trigger Border | `color.neutral.fg.4` 6% mix | rgba(31, 30, 26, 0.06) |
+| Trigger Surface | Shared `InteractionSurface` | Default 4/6%、Hover 8/10%、Pressed 12/16% 双端 Theme Gradient + Highlight |
+| Shared visual Owner | `06-基础通用规范/07-交互表面/交互表面.md` | 仅 Trigger；不覆盖 Menu Item / 普通 Select |
+| Trigger Border | `主色中性色/线条深` | Light `#DBD9CE` / Dark `#423F46`；Hover / Pressed 转 Primary |
 | Active / Focus | `color.primary` | #0071E3 |
 | Active Surface | `color.primary` 6% mix | rgba(0, 113, 227, 0.06) |
 | Trigger radius | `radius.12` | 12px |
 | Menu radius | `radius.16` | 16px |
-| Option gap | `space.2` | 8px |
-| Menu padding | `space.2` | 8px |
+| Option item gap | `89:3754` Owner-local | 2px（Select / Combo option menu） |
+| Menu padding | `89:3754` Owner-local | 4px；Radius 16px |
 
 ## 5. Local Geometry
 
 ```text
 trigger height = 32px
 trigger horizontal padding = 10px
-label ↔ chevron gap = 4px
+label ↔ chevron gap = 2px
 chevron iconId = chevron-down
 chevron box = 16 × 16px
 chevron path @ 16px = M4 6L8 10L12 6
@@ -81,14 +81,15 @@ Trigger / Menu 最终宽度由所在 Data Control 或调用方约束。
 
 ## 6. Focus / Active
 
-- Default：中性 Border；
-- Hover：使用统一中性交互面；
-- Focus-visible：现有 Trigger Border 切换为 `color.primary (#0071E3)`；
-- Open / Active / Emphasized 可使用 Primary 文字 / Chevron + 6% Primary Surface，现有 Border 不增粗；三种语义必须由结构状态、`aria-expanded`、已应用 Tag 或其它非颜色反馈区分；
+- Default：共享 4/6% 双端渐变 + 高光、主题深线条 Border、Chevron Down；
+- Hover：共享 8/10% 双端渐变 + 高光、Primary Border；Pressed：共享 12/16% 渐变 + 高光；
+- Focus-visible：保持独立的可见键盘焦点反馈（不能用 Open/Active 的蓝色表面替代 `focus-visible`）；
+- Open / Active（Figma `39:2337`）：6% Primary 单色 Surface + 高光、Primary Border / 文字、**Chevron Up**，通过 `aria-expanded=true` 暴露展开；
+- 已选择但关闭（Figma `39:2349`）：恢复共享 Default 4/6% 渐变 + 高光、中性 Border、**Chevron Down**，用真实选中语义而非背景色表达已生效；
 - Disabled：保留可识别结构但不可操作；
 - Focus、Active、Open 不得引发布局跳动。
 
-Chevron 必须使用正式 Lucide `chevron-down`，不得使用原生 Select 箭头、字符或 CSS 三角形；open 时保持向下，展开状态由 Menu 与 `aria-expanded` 表达。
+Chevron 必须使用正式 Lucide `chevron-down`（关闭）/ `chevron-up`（打开），不得使用原生 Select 箭头、字符或 CSS 三角形；箭头切换与 `aria-expanded` 的真实 Open 状态保持一致。
 
 Figma `2015:480 / 2015:562` 的默认画面中，“单据类型”在无 Feedback Row 时已使用 Primary + 6% Primary Surface。设计没有说明这是 open、active、focus 还是常驻 emphasis；因此不得把该颜色组合无条件等同于“筛选已生效”。
 
@@ -97,7 +98,7 @@ Figma `2015:480 / 2015:562` 的默认画面中，“单据类型”在无 Feedba
 - 默认值时 Trigger 不高亮；非默认值或显式 `active` 才表达已生效状态；
 - 单选和多选都使用 Check Indicator 表达选择；
 - Hover / keyboard-highlight 使用中性交互面；
-- Selected Item 默认保持透明/中性背景，主要通过 Check Indicator + Primary 表达，不使用高饱和整行选中底色；
+- 已登记的 Select/Combobox 选项菜单复用 Figma `89:3754`：Popup 4px 内边距、Item Gap 2px、选项高度 32px；Selected 为 6% Primary 轻底色 + Check/Checkbox + Primary Text，并具有可访问 checked 语义，**不得当作高饱和实心蓝底**。当业务使用不同高级筛选 Overlay 时，局部几何由该 Overlay Owner 持有；
 - 多选切换后菜单保持打开；
 - Escape 关闭并把焦点返回 Trigger；
 - Trigger 必须显示当前字段名称，已选数量/摘要可作为辅助信息，但不得让字段身份消失。
@@ -132,9 +133,9 @@ Figma `2015:480 / 2015:562` 的默认画面中，“单据类型”在无 Feedba
 - [ ] Trigger 高度 32px；
 - [ ] Trigger Radius 12px；
 - [ ] Trigger 始终有 Chevron；
-- [ ] Chevron = 16×16px Lucide `chevron-down`，Label gap = 4px；
+- [ ] Chevron 为 16×16px：关闭 `chevron-down`、展开 `chevron-up`，Label gap = 2px；
 - [ ] Focus-visible 使用 Primary Border；
-- [ ] Hover 使用中性交互面；
+- [ ] Default/Hover/Pressed 分别复用共享 4/6%、8/10%、12/16% Theme Gradient + 高光；Open 为 6% Primary Solid + Up Chevron；
 - [ ] Selected Item 主要通过 Check + Primary 表达；
 - [ ] 多选不会每次点击都关闭 Menu；
 - [ ] Escape 返回 Trigger；
@@ -143,4 +144,4 @@ Figma `2015:480 / 2015:562` 的默认画面中，“单据类型”在无 Feedba
 
 ## GAP Design Kit 筛选触发器校准（2026-11-23）
 
-Figma `39:2328 / 筛选-选择` 实测高 32px、水平 Padding 10px、图标间距 2px、Radius 12px、Chevron 16px；默认白底 + `#DBD9CE` Border；Hover 使用 Primary Border；Pressed 使用 `#FAF9F7` 背景与 Primary Border；Active 为 Primary 6% 背景、Primary Border 与文字；已选择但关闭的状态恢复白底与中性 Border，Label 使用 Primary 文字。不能凭蓝色文字推断 Popover 已展开。Figma 仅确认 Trigger 视觉与上述状态；选择结果、提交、键盘和高级筛选依然按既有业务合同。
+2026-11-24 复核：Figma `39:2328 / 筛选-选择` 五态均为 32px 高、Padding 10px、Gap 2px、Radius 12px、Chevron 16px。默认、移入、点击、已选择（关闭）四态的两端渐变已绑定 `VariableID:349:2167..2172`；打开/激活是 6% Primary 单色背景 + 高光与向上 Chevron。旧的“白底/Pressed #FAF9F7 / 展开仍向下”描述已被此校准取代。选项菜单复用 `89:3754` 时按 4px Popup Padding / 2px Item Gap；上层业务选择结果、提交和权限不由静态变体代替。
