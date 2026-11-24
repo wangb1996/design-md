@@ -265,35 +265,25 @@ selectionLabel
 
 ## 10. Pagination
 
-Pagination 可选，由 `ListTablePagination` 或等价正式组件承载。
+分页只在真实 Result Set 支持时通过 `ListTablePagination` Owner 渲染。Figma 最新 `142:1535 / 分页元素` 为 **20 个正式 Variant**，其中新增数字「选中」`394:2759`；`143:1724 / 分页行` 为 **56px**，四边 Padding **12px**，内部 Gap **4px**、数字与方向控件 **32×32px**。
+
+当前页是 **15% Primary Solid + 1px INSIDE Primary Stroke**（`aria-current="page"`），不是旧 `142:1544 / 点击` 的 Pressed 12%/16% Gradient。默认/移入/点击则复用共享交互表面的 4%/6%、8%/10%、12%/16% 双端渐变与对应高光，普通未选页码**没有**可见中性 Border。
 
 ```text
-page size
-current page
-total result
-page navigation
+Footer (within same Table/List Surface)
+├─ 每页 {pageSize} 条，共 {totalRecords} 条数据 (14/20px)
+├─ Page Size Trigger (Figma 39:2322 / 97×32px reference)
+├─ First / Previous / Number + Ellipsis / Next / Last (32×32px)
+└─ optional 第 + Jump Input 64×32px + 页
 ```
 
-规则：
+分页 Trigger 复用 `39:2328 / 快捷筛选` 的**外观**，但状态属于 `pageSize`，不能混到 `QueryToolbar` 的业务 Filter；Jump Input 复用 Figma `89:3614 / 表单/输入`，只能在真实支持跳转且有合法校验时出现。Figma 示例 `20 条 / 1094 条`、选中数字 1、候选页码都不得固定生成。
 
-- 当前 Pagination 文字规格 = 14 / 20px；
-- 默认 page size 必须是明确业务/产品配置；
-- Page Size options 只有真实支持时出现；
-- 分页只作用于当前 Result Set；
-- Query 改变通常回到第一页。
+在 Figma `375:2137 / 表格组合` 中 **Header → Body Slot → Footer 连续装配，`itemSpacing = 0`**；所以此结构**不增加旧版“Table 与 Footer 12px Gap”**。56px 是 Footer 自身高度，包含上/下各 12px 的 Padding。更外层 List Surface 的 12px 工作区 Padding 不得误用为 Table 与 Pagination 之间的缝隙。
 
-标准 Footer 与 Table 保持在同一 List Surface 内，Table 与 Footer 间距 12px，Footer 桌面参考高度 56px（包含垂直 Padding 12px 与内部 32px 控件）：
-
-```text
-Footer
-├─ Left   显示范围 + 总记录数 / 14px text with 20px line-height
-└─ Right  Page Size → Previous → Current Page → Next / 4px gap
-```
-
-Page Size、Previous、Page Item、Next 均使用 32px 高度；页码与方向按钮最小 32×32px，当前页用 Primary Border 与 Primary Text 表达。没有真实分页时不显示虚假的上一页、下一页或页码。
+分页依赖当前 Result Set；查询、筛选、页尺寸变更由上层决定是否回第一页并清理无效 Selection，不能由分页控件内部私自请求数据。第一/末页禁用相关按钮，Figma 仅给 First/Last 明确禁用 Variant，Previous/Next 的禁用需要业务语义，不应伪造其已登记 Figma 图片。200% Zoom 下保证 Summary、前后翻页、当前页、必要 Page Size 入口及键盘焦点可达。
 
 ---
-
 ## 11. Empty / Loading / Error
 
 ### Empty
