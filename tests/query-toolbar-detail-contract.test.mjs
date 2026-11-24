@@ -160,7 +160,7 @@ test('GAP 2026-11-24 主题、交互表面、搜索筛选与抽屉 Header 规范
   assert.match(toolbar, /07-交互表面/);
   assert.match(drawer, /348:2217/);
   assert.match(drawer, /Record Identifier/);
-  assert.match(index, /268 个 Component Nodes/);
+  assert.match(index, /273 个 Component Nodes/);
   assert.match(index, /124 个变量/);
   assert.match(foundation, /Light \/ Dark/);
   assert.match(gen, /07-交互表面\/交互表面\.md/);
@@ -182,7 +182,7 @@ test('GAP Dialog Action Footer 使用可复用 SLOT 并拒绝 Figma 假示例数
   assert.match(form, /5\.2 底部操作复用/);
   assert.match(form, /示意上下文/);
   assert.match(index, /5 \/ 20/);
-  assert.match(index, /268 个 Component Nodes/);
+  assert.match(index, /273 个 Component Nodes/);
 });
 
 test('GAP 最新 Button、快捷筛选和表格组合采用确定性映射，不被通用 Select 覆盖', async () => {
@@ -205,7 +205,7 @@ test('GAP 最新 Button、快捷筛选和表格组合采用确定性映射，不
   assert.match(list, /375:2137/);
   assert.match(list, /Slot#375:0/);
   assert.match(spec, /Quick Filter.*chevron-up|打开.*chevron-up/);
-  assert.match(index, /41 个 Component Sets、268 个 Component Nodes/);
+  assert.match(index, /42 个 Component Sets、273 个 Component Nodes/);
 });
 
 
@@ -347,6 +347,59 @@ test('GAP 多选批量操作栏遵循真实选中数量和 Figma 48px 精确几�
   assert.match(record,/selectedCount > 0/);
   assert.match(checkbox,/部分选中/);
   assert.match(gen,/事项分级行和批量操作统一生成入口/);
-  assert.match(index,/41 个 Component Sets、268 个 Component Nodes/);
+  assert.match(index,/42 个 Component Sets、273 个 Component Nodes/);
   assert.match(index,/124 个变量/);
+});
+
+
+test('GAP Pagination 最新 20 态区分 Selected 15% 与 Pressed 共享渐变',async()=>{
+  const [pagination,record,surface,theme,index,spec]=await Promise.all([
+    'components/02-application-atomic/list-table-pagination/list-table-pagination.md',
+    'components/03-application-module/application-record-list/application-record-list.md',
+    '06-基础通用规范/07-交互表面/交互表面.md',
+    '06-基础通用规范/06-主题适配/主题适配.md',
+    'components/README.md',
+    'GENERATIVE-SPEC.md',
+  ].map(p=>readFile(path.join(repoRoot,p),'utf8')));
+  assert.match(pagination,/20 个正式 Component Variant/);
+  for(const nodeId of ['142:1535','142:1534','142:1536','142:1544','394:2759','142:1550','142:1572','142:1552','142:1556','142:1638','142:1623','142:1656','142:1660'])
+    assert.ok(pagination.includes(nodeId),'missing Pagination variant '+nodeId);
+  assert.match(pagination,/15% Primary Solid|15% Solid/);
+  assert.match(pagination,/1px INSIDE Primary Stroke/);
+  assert.match(pagination,/VariableID:89:3325/);
+  assert.match(pagination,/aria-current="page"/);
+  assert.match(pagination,/VariableID:349:2167\/2168/);
+  assert.match(pagination,/VariableID:349:2169\/2170/);
+  assert.match(pagination,/VariableID:349:2171\/2172/);
+  assert.match(pagination,/高光/);
+  assert.match(surface,/ListTablePagination\.Item/);
+  assert.match(theme,/Pagination Elements/);
+  assert.match(record,/394:2759/);
+  assert.match(spec,/数字页码 Current 唯一来源/);
+  assert.match(index,/42 个 Component Sets、273 个 Component Nodes/);
+});
+
+test('GAP Pagination Footer Summary Page Size Jump 与 Table Assembly 真实装配',async()=>{
+  const [pagination,record,gen,gov,index]=await Promise.all([
+    'components/02-application-atomic/list-table-pagination/list-table-pagination.md',
+    'components/03-application-module/application-record-list/application-record-list.md',
+    'GENERATIVE-SPEC.md',
+    '06-基础通用规范/04-验收与治理/验收与治理.md',
+    'components/README.md',
+  ].map(p=>readFile(path.join(repoRoot,p),'utf8')));
+  assert.match(pagination,/143:1724/);
+  assert.match(pagination,/862×56px/);
+  assert.match(pagination,/四边 Padding/);
+  assert.match(pagination,/Gap \*\*4px\*\*/);
+  assert.match(pagination,/39:2322/);
+  assert.match(pagination,/39:2328/);
+  assert.match(pagination,/89:3614/);
+  assert.match(pagination,/64×32px/);
+  assert.match(pagination,/每页 \{pageSize\} 条，共 \{totalRecords\} 条数据/);
+  assert.match(record,/itemSpacing = 0/);
+  assert.match(gen,/Header → Body → Footer 无多余 12px Gap/);
+  assert.match(gov,/394:2759/);
+  assert.match(index,/7 \/ 47/);
+  assert.match(index,/11 \/ 55/);
+  assert.match(index,/394:2748/);
 });
