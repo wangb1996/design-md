@@ -325,7 +325,7 @@ test('GAP 表体行事项分级四态及 Light Dark 基础背景色严格按 Fig
   assert.match(record,/每个 Cell/);
   assert.match(record,/Rectangle 3.visible/);
   assert.match(table,/375:2350/);
-  assert.match(index,/7 \/ 46/);
+  assert.match(index,/\| 列表 \| \*\*7 \/ 47\*\* \|/);
 });
 
 test('GAP 多选批量操作栏遵循真实选中数量和 Figma 48px 精确几何',async()=>{
