@@ -367,7 +367,7 @@ outputFormat
 
 ## GAP Design Kit 2026-11-24 更新
 
-- 基础 Token 已新增 Dark 模式；当前 Figma 是 10 页、39 个组件集、263 个组件节点、**120 个变量（基础 57 / 应用 63）**和 8 个效果样式。
+- 基础 Token 已新增 Dark 模式；当前 Figma 是 **10 页、41 个组件集、268 个组件节点、124 个变量（基础 61 / 应用 63）**和 8 个效果样式。
 - `06-基础通用规范/06-主题适配/主题适配.md` 解析 Light/Dark；Foundation 文件保留 Light 默认基础值。
 - 双色渐变/高光的唯一共享视觉 Owner 是 `06-基础通用规范/07-交互表面/交互表面.md`，Button、SearchField、Filter Trigger 与查询摘要仅负责各自状态/布局；不为普通 Input/Select 添加渐变。
 - 新独立 Figma `348:2217 / 抽屉头部` 是三种抽屉的共用结构，其生成合同仍由 `ApplicationDetailDrawer` 持有。
@@ -380,7 +380,7 @@ Figma `354:2226 / 弹窗操作` 新增独立 680×56px Footer Component，默认
 
 ## 2026-11-24 统一 main 分支及最新 Figma
 
-所有生成与规范维护统一以 `main` HEAD 的 Normative Markdown 为准，不再以 Beta/agent/codex 分支作为运行时规范来源。Figma 最新校准 10 页、39 组件集、263 个组件节点、120 个变量。按钮 `类型10/11`、快捷筛选 Trigger/Menu 分离、表格组合默认/多选状态及其真正 Slot 已通过各 Owner 登记；历史 Figma 导出图片只做非权威对照。仓库中 Codex 插件快照属于自动从 `main` Root Markdown 复制的**发布产物**，不能成为另一个规范事实源。
+所有生成与规范维护统一以 `main` HEAD 的 Normative Markdown 为准，不再以 Beta/agent/codex 分支作为运行时规范来源。Figma 最新校准 **10 页、41 组件集、268 个组件节点、124 个变量**。按钮 `类型10/11`、快捷筛选 Trigger/Menu 分离、表格组合默认/多选状态及其真正 Slot 已通过各 Owner 登记；历史 Figma 导出图片只做非权威对照。仓库中 Codex 插件快照属于自动从 `main` Root Markdown 复制的**发布产物**，不能成为另一个规范事实源。
 
 
 ### GAP 2026-11-24 专用模块切换 SVG 的离线处理
@@ -391,3 +391,10 @@ Figma `354:2226 / 弹窗操作` 新增独立 680×56px Footer Component，默认
 ### GAP 2026-11-24 Button 绑定及 PageHeader 最终复核
 
 Figma Button **15/15 个可见 Gradient 的两端 Stop 已全部绑定**；最新核对的 `89:3071 / 危险 Hover` 为单一可见渐变，绑定 `VariableID:349:2169 / 349:2170`（Hover 8%/10%）。危险 Pressed `89:3206` 继续共享 12%/16% Gradient。数据更新三个状态无 Background/Border/Effect，PageHeader 六种布局/操作变体及 `页面操作#207:11` Slot 仍以各自 Owner 为准。**此结果仅代表设计源绑定完成，页面视觉回归与 A11y 仍需独立验收。**
+
+
+### GAP 2026-11-24 表格事项分级及批量操作样式更新
+
+Figma 新增 `375:2350 / 表体行`，有默认、紧急、中等、一般四种背景状态；未提供分级时使用内容卡片默认背景。紧急/中等/一般的透明度不是 10% RGBA，而是 Light/Dark 分别解析的**不透明基础变量**，准确值由 `06-主题适配` 持有，语义装配由 `ApplicationRecordList` 持有；所有 Cell（含选择/Sticky 列）同色。`加载#375:2` 是默认隐藏的独立层。
+
+`375:2137 / 表格组合` 多选时，在 Table Header 上方插入 48px、主题内容卡片底色的 `ListBatchActionBar`；其 Padding 8/12/8/16px（上右下左）、左侧 16px Checkbox 与 12px Gap、摘要内部 4px Gap、右侧二级操作按钮 Gap 4px，均由 `list-batch-action-bar` Owner 持有。示例“已选择 21 条数据”/三个按钮不能直接生成；没有 Selection 时整栏不存在，表体等级色与 Selection 状态互不替代。完整视觉测试和 Dark BatchBar 背景 Figma 绑定仍待检查。

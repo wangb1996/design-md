@@ -535,9 +535,9 @@ v2 发布前，仅提供 design-md Normative Markdown，至少生成并验收：
 当前生成必须以对应 Owner 最新合同为准：Primary Application Identity 112×32px、Logo 24×24px、平台 Sidebar 折叠态 76px；Button 默认 Padding 10px / Icon Gap 2px；Input/Select/SearchField Focus 为 1px Primary Border + 2px outside Primary 15% Ring；Switch 60×32px、Thumb 26px；QueryToolbar 32/72/108px，Applied Filter Tag 28px；Table Header 44px，普通单行 16/20px、历史业务双行密度由业务合同选择；Pagination Footer 56px；Drawer Aside 360px / Media 240×160px，显式支持 `media-summary + main-aside`；电子发票只读/编辑两种视图由独立 Invoice Owner 约束。静态画板不证明保存、税务校验或真实权限；未登记业务操作仍须按 Spec Gap 处理。
 
 
-### GAP 2026-11-24 复检纠偏（120 Variables）
+### GAP 2026-11-24 主题复检（历史 120 Variables；现行 124）
 
-- Figma 基础变量 57 个（Light/Dark），应用变量 63 个（仅 Light Mode + 引用）；新增 `容器色/5`/应用 `线条浅`、`中性色/白50`/应用 `文字白`，正确 Theme 语义由 Theme Owner 持有，`线条浅` 不自动映射到历史 `color.neutral.bg.4`。
+- Figma 基础变量现 **61 个**（Light/Dark），应用变量仍 **63 个**（仅 Light Mode + 引用）；新增 `容器色/5`/应用 `线条浅`、`中性色/白50`/应用 `文字白`，正确 Theme 语义由 Theme Owner 持有，`线条浅` 不自动映射到历史 `color.neutral.bg.4`。
 - 查询表面使用共享双端 Gradient 与高光：Search Default/Hover，Filter Trigger Default/Hover/Pressed/SelectedClosed，Query Result Summary 已登记示例；普通 Input/Select 不应用共享渐变。Filter Open = Primary 6% Solid + 上向 Chevron，Closed 为下向 Chevron。
 - Search `hasValue` 与 `focus` 解耦；Figma HasValue 示例带 Focus Ring 并不足以确定失焦态；业务实现不保留假焦点框。
 - Dark 小字 Primary、Danger 和三级文字在部分官方背景上的对比度不足 4.5:1，需经合法 Token 评审/实际视觉测试修复，不编造新的蓝红色值。
@@ -550,7 +550,7 @@ Figma `354:2226 / 弹窗操作`（680×56px）是独立可复用组件，`188:68
 
 ### GAP 2026-11-24 最终组件校准与单主分支读取规则
 
-- 最新 Figma `PS4I3rCMCtVQzYouWtQtKP`：10 页 / 39 Component Sets / 263 Component Nodes，基础/应用变量 57+63=120，效果样式 8；此处覆盖本规范早期的 38/261 盘点记录。只有 `main` 是后续更新的规范来源，所有生成器必须从 `main` HEAD 读取相同 Owner，不得指向未合并的 agent/codex/Beta 历史分支。
+- 最新 Figma `PS4I3rCMCtVQzYouWtQtKP`：**10 页 / 41 Component Sets / 268 Component Nodes，基础/应用变量 61+63=124**，效果样式 8；此处覆盖本规范早期的 38/261 盘点记录。只有 `main` 是后续更新的规范来源，所有生成器必须从 `main` HEAD 读取相同 Owner，不得指向未合并的 agent/codex/Beta 历史分支。
 - **Button**：Figma `类型10` 为主要按钮的 Hover/Pressed，`类型11` 为二级按钮的 Hover/Pressed；以 Button Owner 的 ID 映射归一，Secondary 等有不可见 Solid + 可见渐变的节点只渲染可见 Fill。Figma 示例双下载图标和示意文字不作为默认业务 API。
 - **快捷筛选**：Figma `39:2328 / 快捷筛选` 具有专用 32px Trigger 的五态与真实独立菜单组合。QueryToolbar 的 Inline Quick Filter 只选 `ApplicationFilterMenu`，不得把它生成成普通 Foundation Select；`89:3754` 的单/多/级联菜单只有业务显式需要才出现。
 - **表格组合**：Figma 新增 `375:2137 / 表格组合`（Default + 多选），其可替换表体 Slot、44px 表头、48px 多选工具条、56px 条件分页由 `ApplicationRecordList` 持有；列表 Canvas 仍保持统一 Surface，不新增第七种 Page Type/Mode。
@@ -565,3 +565,11 @@ Figma `354:2226 / 弹窗操作`（680×56px）是独立可复用组件，`188:68
 ### GAP 2026-11-24 数据更新与页面操作 Figma 同步门禁
 
 `数据更新、操作` Figma 页 `33:1059` 仍为 **2 Component Sets / 9 Components**：`24:1521 / 数据更新操作` 为 6 个 Root Variant（3 类 × 2 布局），`300:2325 / 数据更新` 为 3 个 Pointer 状态；尚未登记单独 Loading/Error Figma 变体。旧 `1996` 参考只用于业务流程，不可改写本规范的精确视觉规则：左右 Title `16/32px` + 1×12 Divider + 12/16 Date；上下 Title `16/20px` + Date + 4×36 渐变条；Title/Date/右侧动作均不复制演示文案。数据更新仅自身文字/Icon 变色、透明视觉背景；有操作实例的 `页面操作#207:11` 是 Figma `SLOT`，使用 Foundation Button 的 10px Padding/2px Gap/最新渐变，高光和隐藏 Stroke 规则。所有入口仍由真实 `updatedAt`、`onRefresh`、`backAction` 与授权 Page Actions 驱动。
+
+
+### GAP 2026-11-24 事项分级行和批量操作统一生成入口（Normative）
+
+- **当业务明确有事项分级字段时**：使用 `ApplicationRecordList` 的 `matterLevel = default|urgent|medium|general`，Figma `375:2350 / 表体行` 的 4 个真实 Variant，分级的 Light/Dark 色值按 `06-基础通用规范/06-主题适配/主题适配.md` 解析。Row Root 为透明，**每个 Cell/选择列/固定操作列**应继承分级背景变量，而不是父级涂色后被白色 Cell 遮住。未明确等级时为默认内容卡片色，不得自动映射到蓝色“一般”。
+- **仅当真实 Selection 非空**：在 `375:2137 / 表格组合` 的表头上方显示 `ListBatchActionBar` 48px Bar（`375:2265`）。Light 白底，Padding 上/右/下/左 = 8/12/8/16px，左侧 16px Checkbox + 12px Gap + 实际 selectedCount，右侧动作组 Gap 4px。Figma 3 个 Secondary 按钮、数字 21 均为样例；只渲染业务授权动作，Button 视觉仍由 Foundation Button Owner 持有，普通灰色 Bar 或独立 16px Radius Card 均是旧样式。
+- **加载开关不改变等级**：Figma `加载#375:2` 默认 false，200×72px、x=-200 的 Rectangle Gradients 默认为不可见；没有证据允许常显 Shimmer，也没有 Dark 加载动效样例。不要把 Loading、Hover、Row Selection 或 Danger Badge 颜色误当成事项分级。
+- 新增基础背景变量共有四个（危险/黄/蓝/绿），但当前只存在红/黄/蓝三个分级 Row 变体；绿色 Token 不得自动推断新业务等级。未完成的 Figma BatchBar 颜色 Alias 与 Dark 截图仍作为 Source Gap，而不是宣称已完成所有视觉回归。
