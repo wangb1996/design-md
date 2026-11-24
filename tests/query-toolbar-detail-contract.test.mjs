@@ -226,3 +226,27 @@ test('GAP 模块切换图标固定 Figma 367:2189 的原始离线 SVG（含滤�
   assert.match(icons, /唯一批准/);
   assert.match(gen, /application-module-switch\.svg/);
 });
+
+
+test('GAP Button Search Quick Filter 只绘制 Figma 可见 Stroke，精确复用双内阴影和背景模糊',async()=>{
+  const [surface,button,search,filter]=await Promise.all([
+    '06-基础通用规范/07-交互表面/交互表面.md',
+    'components/01-foundation/foundation-button/foundation-button.md',
+    'components/02-application-atomic/search-field/search-field.md',
+    'components/02-application-atomic/application-filter-menu/application-filter-menu.md',
+  ].map(file=>readFile(path.join(repoRoot,file),'utf8')));
+  assert.match(surface,/gradientTransform/);
+  assert.match(surface,/background-color: transparent/);
+  assert.match(surface,/rgba\(31, 30, 26, \.06\)/);
+  assert.match(surface,/backdrop-filter: blur\(12px\)/);
+  assert.match(surface,/box-shadow:[\s\S]*inset \.5px/);
+  assert.match(surface,/39:2304/);
+  assert.match(surface,/Quick Filter[\s\S]*五态均/);
+  assert.match(button,/24:2109[\s\S]*stroke\.visible=false/);
+  assert.doesNotMatch(button,/\+ 高光 \+ Neutral Border/);
+  assert.match(search,/39:2198[\s\S]*39:2200[\s\S]*Stroke/);
+  assert.match(search,/39:2207[\s\S]*39:2218/);
+  assert.match(filter,/strokes\[0\]\.visible=false/);
+  assert.match(filter,/39:2337/);
+  assert.match(filter,/无可见 Border/);
+});

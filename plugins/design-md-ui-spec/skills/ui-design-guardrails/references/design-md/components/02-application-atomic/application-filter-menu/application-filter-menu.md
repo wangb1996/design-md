@@ -148,7 +148,7 @@ Figma `2015:480 / 2015:562` 的默认画面中，“单据类型”在无 Feedba
 
 ### GAP 2026-11-24 快捷筛选 Trigger / Menu 的确定性组合合同（Normative）
 
-Figma `39:2328 / 快捷筛选` 组件集只有 5 个 `状态` 变体，没有内置菜单、业务字段属性或 Label Text Property；`筛选名称` 是示例字样，绝不可照搬成所有字段名。Trigger 实测 `32px` 高、`10px` 左右 Padding、`2px` 文案/箭头 Gap、`12px` Radius、`1px INSIDE` Border、14/20px 文字与 16px Chevron；`94px` 只是 Figma 示例自然宽，不是固定业务宽。
+Figma `39:2328 / 快捷筛选` 组件集只有 5 个 `状态` 变体，没有内置菜单、业务字段属性或 Label Text Property；`筛选名称` 是示例字样，绝不可照搬成所有字段名。Trigger 实测 `32px` 高、`10px` 左右 Padding、`2px` 文案/箭头 Gap、`12px` Radius、**1px INSIDE Stroke 元数据但 `visible=false`（不绘制可见 Border）**、14/20px 文字与 16px Chevron；`94px` 只是 Figma 示例自然宽，不是固定业务宽。
 
 | Figma ID | 变体 | 真实 Surface / Border / 文案 / Arrow |
 | --- | --- | --- |

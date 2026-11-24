@@ -14,7 +14,7 @@
 
 - 本仓库 Normative Markdown 是唯一生成事实源；
 - 不要求访问外部源码、外部仓库、设计稿、Catalog、Registry 或测试文件；
-- 不允许通过 Ant Design / Material / Bootstrap / Tailwind / shadcn 或“常见后台经验”补齐缺口；图标统一按第 13 节从 Lucide 官方图标库获取；
+- 不允许通过 Ant Design / Material / Bootstrap / Tailwind / shadcn 或“常见后台经验”补齐缺口；**图标按第 13 节的 Lucide 默认规则及唯一固定 SVG 例外**使用，不得在生成时改画专用模块切换图标；
 - CSS / HTML / React / Vue 是生成输出，不作为本规范包的并行事实源维护；
 - 外部项目只允许由规范维护者用于校准设计事实，不能成为页面生成器运行时依赖；
 - 规范无法回答生成必需问题时登记 Spec Gap，不猜测。
