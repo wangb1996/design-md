@@ -64,3 +64,12 @@ Figma 节点链接用于规范维护和人工校准，不是页面生成时的�
 ## GAP 2026-11-24 最新组件视觉优先级（Informative）
 
 旧 `M0LYoEPnwKuqzX268RT1Fr` 截图只用于业务工具栏结构与历史场景对照；当前 **Button / 快捷筛选 / 表格组合** 外观应读取最新 Figma `PS4I3rCMCtVQzYouWtQtKP`，但交付生成仍以 Owner 自包含文档为 Normative。具体节点：`24:2110 / Button`、`39:2328 / 快捷筛选`、`89:3754 / 选项卡常规`、`375:2137 / 表格组合`。最新 Feedback Tag 28px、Toolbar 流内高 32/72/108px。禁止因旧图片的 104px/24px 数值覆盖新规范。
+
+
+## GAP Design Kit 2026-11-24 固定 SVG 图标索引
+
+| Asset | Figma source | Owner | Rule |
+| --- | --- | --- | --- |
+| [`application-module-switch.svg`](visual-assets/icons/application-module-switch.svg) | `367:2189 / icon/模块切换` | `ApplicationModuleSwitcher.Trigger` | 16×16px，Figma 源导出彩色 SVG；仅此功能图标允许独立于 Lucide，不能回退 `299:1888 / icon/模块切换旧` |
+
+文件原始包含 `#A79C96` / `#5D4138` 两层圆角方块、半透明模糊层和白色循环箭头；所有颜色/路径/滤镜以仓库内 SVG 为准，不要求生成器运行时访问 Figma。

@@ -431,11 +431,11 @@ outputFormat
 
 ## 13. Icon / Asset
 
-- **唯一功能图标来源：** [Lucide 官方图标目录](https://lucide.dev/icons)。所有生成过程中用到的功能、导航、状态与动作 Icon 必须选择官方存在的图标并使用其官方 SVG 路径；禁止自行手绘另一套图标。
-- **统一样式：** `viewBox="0 0 24 24"`、`fill="none"`、`stroke="currentColor"`、`stroke-width="2"`、`stroke-linecap="round"`、`stroke-linejoin="round"`。实际渲染尺寸由 Component Owner 指定。
+- **默认功能图标来源：** [Lucide 官方图标目录](https://lucide.dev/icons)，所有普通功能/导航/状态/动作 Icon 必须用官方 SVG 路径。**唯一例外**：Figma 专用 `ApplicationModuleSwitcher.Trigger` 的模块切换 Icon 由本仓库固定 SVG `references/visual-assets/icons/application-module-switch.svg` 提供（来源 `367:2189`）；不允许任何第二个例外或自行手绘近似资源。
+- **统一线性 Icon 样式（Lucide）：** `viewBox="0 0 24 24"`、`fill="none"`、`stroke="currentColor"`、`stroke-width="2"`、round cap/join。**Figma 专用模块切换资源保留原始 `viewBox="0 0 16 16"`、彩色 Fill、滤镜和小号白色 Path**，不能套用 Lucide 线条合同。
 - **离线可生成：** 从 Lucide 获取的图标应在生成结果中使用内联 SVG，或由仓库维护经过版本确认的官方 SVG 快照；不得依赖运行时在线 CDN。已缓存且确认为官方版本的 SVG 可离线复用。
 - 原 `06-基础通用规范/05-图标与视觉资产/图标与视觉资产.md` 中的手工 SVG Registry 仅作历史语义对照；若几何与 Lucide 官方冲突，以 Lucide 官方几何为准。
-- 官方目录没有对应图标时，登记 Spec Gap，不得使用 Emoji、字体字符、私造 SVG 或其它图标库替代。
+- 官方目录没有对应图标时，登记 Spec Gap，不得用 Emoji、字体字符、私造 SVG 或其它库替代；**`application-module-switch.svg` 已作为经过 Figma 源核验且随仓库打包的唯一明确例外，不属于未定义 Spec Gap**。
 - Logo、业务照片及插画不是功能 Icon，按其资产 Owner 处理。
 
 ---
@@ -521,7 +521,7 @@ v2 发布前，仅提供 design-md Normative Markdown，至少生成并验收：
 - [ ] Right View Mode / Presentation Settings 作用域正确；
 - [ ] State / Responsive / A11y / Acceptance 完整；
 - [ ] 不依赖 Derived CSS / HTML / framework mirror；
-- [ ] 所有功能 Icon 均来自 Lucide 官方目录，风格统一且离线渲染可用；
+- [ ] 所有普通功能 Icon 均来自 Lucide 官方目录；唯一 Figma 专用 Module Switcher Icon 必须从 `references/visual-assets/icons/application-module-switch.svg` 离线读取、16×16px 无变形显示；
 - [ ] 可通过 Isolation Test。
 
 
@@ -555,3 +555,8 @@ Figma `354:2226 / 弹窗操作`（680×56px）是独立可复用组件，`188:68
 - **快捷筛选**：Figma `39:2328 / 快捷筛选` 具有专用 32px Trigger 的五态与真实独立菜单组合。QueryToolbar 的 Inline Quick Filter 只选 `ApplicationFilterMenu`，不得把它生成成普通 Foundation Select；`89:3754` 的单/多/级联菜单只有业务显式需要才出现。
 - **表格组合**：Figma 新增 `375:2137 / 表格组合`（Default + 多选），其可替换表体 Slot、44px 表头、48px 多选工具条、56px 条件分页由 `ApplicationRecordList` 持有；列表 Canvas 仍保持统一 Surface，不新增第七种 Page Type/Mode。
 - Page Type、Page Mode 与组件均保持已登记默认和布局约束。早期允许自由选择视觉方案的设计原则仅在 Owner **已经允许**的多个合法表达之间使用，不允许绕开确定性组件几何/行为。这是从历史 `Jnfuwfdh` 分支吸收的设计选择原则，不恢复旧 `pageLayout` 模型。
+
+
+### GAP 2026-11-24 Figma 模块切换资产已固定
+
+原 `299:1888` 为旧版 `icon/模块切换旧`；现行 Figma `367:2189` 的导出 SVG 已存入 `references/visual-assets/icons/application-module-switch.svg`，并同步到 Codex 插件离线快照。禁止使用 Lucide `layers`、`repeat` 或原“网格分栏”图标模仿。该资源是 **仅限 ApplicationModuleSwitcher.Trigger** 的窄例外：所有其它业务 Tab、Filter、Search、Refresh、Close 继续使用标准 Lucide。需直接复制原始 SVG 资源而不是生成新 Path，强制离线可用。

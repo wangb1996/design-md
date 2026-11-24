@@ -315,3 +315,8 @@ Navigation Settings 固定在二级导航最右侧，不得省略、复制或进
 
 - Figma `2010:4643`（“模块切换、tab设置”）：Business Tab 行、260px 右侧设置区、36px Header、4px List Gap、40px Item 与 Foundation Switch。
 - `references/visual-assets/standards-showcase/module-switcher-menu.png`：模块菜单、业务 Tab 与二级导航设置同时展开的视觉校准。
+
+
+### GAP 2026-11-24 Secondary Navigation Module Switch SVG（Normative）
+
+左侧 `ApplicationModuleSwitcher` Trigger 的 16px Icon 不属于 Business Tabs 的“通用线性 Lucide 图标”范围。Figma `24:83` 三个 Trigger 状态现在均实例化 `367:2189 / icon/模块切换`（旧 `299:1888` 已废弃）。**必须固定读取本仓库 `references/visual-assets/icons/application-module-switch.svg`**，原 SVG 颜色/滤镜和 Path 均不得擅自近似重绘；该图标仅表达“切换模块”操作，不是业务 Module 私有 Logo。业务 Tab 的 Icon 则继续按自身官方 Lucide Geometry 生成。资源缺失应报 Spec Gap / 构建错误，不自动退回旧图标。

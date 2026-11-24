@@ -276,3 +276,8 @@ Figma `354:2226 / 弹窗操作` 是独立 Component，尺寸 680×56px，四边 
 - Figma Button 的 `类型10` / `类型11` 分别映射主要和二级的 Hover/Pressed；无可见白色底的渐变按钮须仅绘制 `visible=true` 的 Fill；双下载图标、字段名等演示内容不作为业务默认文案。
 - 新表格组合 `375:2137` 两种 Variant：默认 `123:7771`、多选 `375:2138`；真正 `Slot#375:0` 放表体，44px Header / 56px 条件 Footer，多选仅追加 48px Action Strip。Owner 为 `application-record-list`。
 - 图标页存在两个不同节点均叫 `icon/模块切换`（含新 `367:2189`），与此前 `icon/更多` 同名异义情况一致；生成必须按业务语义与实际组件/路径确定 Icon，不以同名自动替换。
+
+
+### GAP 2026-11-24 Module Switcher 自包含资产
+
+Figma 二级导航 Module Switcher 实际使用 `367:2189` 的特制 `icon/模块切换`，不再使用旧 `299:1888`。唯一源图 `references/visual-assets/icons/application-module-switch.svg`（16×16px）已纳入仓库和离线插件快照。它是图标规范特别登记的**单一特例**，不能用 Lucide 近似符号替代；其余功能 Icon 保持官方 Lucide 规则。生成器不依赖 Figma 在线导出。

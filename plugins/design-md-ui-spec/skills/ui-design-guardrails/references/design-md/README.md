@@ -381,3 +381,8 @@ Figma `354:2226 / 弹窗操作` 新增独立 680×56px Footer Component，默认
 ## 2026-11-24 统一 main 分支及最新 Figma
 
 所有生成与规范维护统一以 `main` HEAD 的 Normative Markdown 为准，不再以 Beta/agent/codex 分支作为运行时规范来源。Figma 最新校准 10 页、39 组件集、263 个组件节点、120 个变量。按钮 `类型10/11`、快捷筛选 Trigger/Menu 分离、表格组合默认/多选状态及其真正 Slot 已通过各 Owner 登记；历史 Figma 导出图片只做非权威对照。仓库中 Codex 插件快照属于自动从 `main` Root Markdown 复制的**发布产物**，不能成为另一个规范事实源。
+
+
+### GAP 2026-11-24 专用模块切换 SVG 的离线处理
+
+在 `ApplicationModuleSwitcher.Trigger` 中，必须消费 `references/visual-assets/icons/application-module-switch.svg`（源 Figma `367:2189`，16px，固定双层彩色方块+循环箭头），这是**唯一批准的 Figma 自定义图标例外**。普通 Business Tabs 与全部其它功能图标仍只使用 Lucide 官方 SVG。禁止回退到 Figma 已标记“旧”的 `299:1888` 或使用 Emoji/相似 Lucide 临时替换。发布时将该资产同批复制到应用本地静态目录，缺失视为构建失败。

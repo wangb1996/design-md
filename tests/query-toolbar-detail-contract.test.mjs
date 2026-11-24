@@ -203,3 +203,26 @@ test('GAP 最新 Button、快捷筛选和表格组合采用确定性映射，不
   assert.match(spec, /Quick Filter.*chevron-up|打开.*chevron-up/);
   assert.match(index, /39 个 Component Sets、263 个 Component Nodes/);
 });
+
+
+test('GAP 模块切换图标固定 Figma 367:2189 的原始离线 SVG（含滤镜）', async () => {
+  const asset='references/visual-assets/icons/application-module-switch.svg';
+  const [svg,module,icons,gen,mirror] = await Promise.all([
+    readFile(path.join(repoRoot,asset),'utf8'),
+    readFile(path.join(repoRoot,'components/03-application-module/application-module-switcher/application-module-switcher.md'),'utf8'),
+    readFile(path.join(repoRoot,'06-基础通用规范/05-图标与视觉资产/图标与视觉资产.md'),'utf8'),
+    readFile(path.join(repoRoot,'GENERATIVE-SPEC.md'),'utf8'),
+    readFile(path.join(repoRoot,'plugins/design-md-ui-spec/skills/ui-design-guardrails/references/design-md',asset),'utf8'),
+  ]);
+  assert.match(svg, /<svg width="16" height="16" viewBox="0 0 16 16"/);
+  assert.match(svg, /#A79C96/);
+  assert.match(svg, /#5D4138/);
+  assert.match(svg, /<feGaussianBlur stdDeviation="2"/);
+  assert.match(svg, /clip0_367_2189/);
+  assert.match(svg, /stroke="white"/);
+  assert.equal(mirror,svg,'发布插件必须包含与 main 相同的 Figma 导出 SVG');
+  assert.match(module, /367:2189/);
+  assert.match(module, /application-module-switch\.svg/);
+  assert.match(icons, /唯一批准/);
+  assert.match(gen, /application-module-switch\.svg/);
+});

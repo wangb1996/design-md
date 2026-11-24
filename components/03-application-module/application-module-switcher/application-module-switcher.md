@@ -25,7 +25,7 @@ spec_version: v2.0.0-draft
 ```text
 ApplicationModuleSwitcher
 ├─ Trigger
-│  ├─ Generic Module Switch Icon / 16px
+│  ├─ Frozen Figma Module Switch SVG / 16px
 │  ├─ Current Module Label
 │  └─ Chevron Down
 └─ Module Menu Region（open；固定 168px 左列）
@@ -78,7 +78,7 @@ Module Switcher 所在导航槽在基础版、集团版和平台版均固定为 
 
 Menu Region 默认位于 Trigger 正下方、与 Module Slot 左边缘对齐，宽 168px，高度为从 Secondary Row Bottom 到可用视口底部。其背景为 `#FAF9F7`、Padding 4px、Row Gap 2px、右边界 1px、Radius 0；Module Items 超出可用高度时只由 Menu Region 自身纵向滚动。
 
-Trigger 内容顺序固定为通用 `icon/模块切换`（16px）→ Label → Chevron；Label 占据剩余宽度并使用 ellipsis，Chevron 不随文字长度漂移。Module Item 高 40px，使用 8px 12px Padding、8px Gap、12px Radius；Selected 使用 Primary Label + 16px Check，Hover 使用低强度 Surface，二者不得混淆，也不显示 Module Icon。
+Trigger 内容顺序固定为仓库资源 `references/visual-assets/icons/application-module-switch.svg`（16px）→ Label → Chevron；Label 占据剩余宽度并使用 ellipsis，Chevron 不随文字长度漂移。Module Item 高 40px，使用 8px 12px Padding、8px Gap、12px Radius；Selected 使用 Primary Label + 16px Check，Hover 使用低强度 Surface，二者不得混淆，也不显示 Module Icon。
 
 ## 6. States / Interaction
 
@@ -122,7 +122,7 @@ menu:    closed / open / scrolling
 - 禁止依赖外部源码决定尺寸；
 - 禁止当前模块点击产生无意义重复路由。
 - 禁止把 Module Menu 恢复成 320px Popover 或 20px 圆角浮层；
-- 禁止在 Menu Item 中添加业务模块 Icon；Trigger 仅允许已登记的通用 `icon/模块切换`；
+- 禁止在 Menu Item 中添加业务模块 Icon；Trigger 仅允许仓库内固定的 Figma SVG `application-module-switch.svg`，不得使用旧版 299:1888 或相似 Lucide；
 - 禁止单模块时显示无内容 Chevron 或空 Menu Region；
 - 禁止切换 Module 后继续显示上一 Module 的 Business Tabs；
 - 禁止通过只改 Label、不更新 Route 与 Tabs 的方式伪造 Module 切换。
@@ -139,9 +139,16 @@ menu:    closed / open / scrolling
 
 ### 9.1 GAP Design Kit Trigger 结构（2026-11-23）
 
-Figma `24:83 / 应用二级模块切换` 组件宽 168px、高 48px，明确包含通用模块切换图标 `299:1888`（16px）+ 当前模块名称 + Chevron。图标只是模块选择能力，不是当前模块 Logo。展开列表项仍为 Label + conditional Check，禁止机械把 Trigger 的图标复制到所有菜单项。
+Figma `24:83 / 应用二级模块切换` 组件宽 168px、高 48px；现行 Default/Hover/Open 的 Trigger 均引用 **`367:2189 / icon/模块切换`（16px）** + 当前模块名称 + Chevron。旧 `299:1888` 已被命名为 `icon/模块切换旧`，不允许继续使用。固定资产：`references/visual-assets/icons/application-module-switch.svg`。图标只是模块选择能力，不是当前模块 Logo。展开列表项仍为 Label + conditional Check，禁止机械把 Trigger 的图标复制到所有菜单项。
 
 ## 10. 校准来源（不作为运行时依赖）
 
 - Figma `2010:4643`（“模块切换、tab设置”）：168px 模块菜单列、40px Module Item、Label + Selected Check 与菜单状态。
 - `references/visual-assets/standards-showcase/module-switcher-menu.png`：Shell 内模块菜单与 Navigation Settings 同时展开的视觉校准。
+
+
+### 2026-11-24 Module Switch Icon 固定资源门禁
+
+`moduleSwitchIcon = "references/visual-assets/icons/application-module-switch.svg"` 为当前唯一可用来源；它是 Figma `367:2189` 源导出的**固定 16×16 彩色 SVG**，含 `#A79C96` / `#5D4138` 双层方块、白色循环箭头和 Gaussian Blur 细节。必须作为真正静态资源随应用打包，不得引用 Figma 运行时 URL、在线 Lucide 或用旧 `299:1888` “网格线”图标替换。二级导航中各模块共享此通用切换能力图标，不因模块名称改变图形。只有 Menu 的每个选项不显示该图标。
+
+此资源是 `05-图标与视觉资产` 已批准的**唯一 Figma 专用功能 Icon 例外**，其它业务 Tab/操作图标继续按 Lucide。当前资源在 Light/Dark 使用相同导出颜色，若需真正分主题版本，应先获得 Figma 可验证的另一个资产，禁止生成器自行改色。
