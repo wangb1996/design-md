@@ -21,7 +21,7 @@ spec_version: v2.0.0-draft
 | Surface | `color.neutral.bg.1` | #FFFFFF |
 | Text | `color.neutral.fg.4` | #1F1E1A |
 | Muted / disabled | `color.neutral.fg.2` | #696865 |
-| Neutral interaction gradient | Button-local state values + Theme Owner | Two-stop Default 4/6%, Hover 8/10%, Pressed 12/16% |
+| Shared interaction surface | `06-基础通用规范/07-交互表面/交互表面.md` | Default / Hover / Pressed 两端渐变，高光由共享 Owner 持有 |
 | Border | `color.neutral.bg.5` | #DBD9CE |
 | Primary / Focus | `color.primary` | #0071E3 |
 | Danger | `color.danger` | #E11919 |
@@ -78,37 +78,28 @@ Icon-only 使用 32×32px、12px Radius；新 Figma 默认 / Hover / Pressed 均
 
 本文件声明的其它尺寸（24/28/36px）属兼容规范，尚未在本次 Figma Button 页面验证，应在后续设计校准中复核。
 
-### 4.2 GAP Design Kit 渐变与高光更新（2026-11-24）
+### 4.2 GAP Design Kit 状态及共享交互表面适配（2026-11-24 校准）
 
-Figma `24:2110 / Button` 依然有 21 个组件节点；默认 32px 高、Radius 12px、水平 Padding 10px、Icon/Label Gap 2px 不变。此次变化是**表面/状态与效果**，不影响动作语义，也不把六个渐变色标升级为全局 Foundation Color Primitive。
+Figma `24:2110` 具有 21 个 Button 组件节点、32px 默认高度、12px 圆角、10px 水平 Padding、2px Icon/Label Gap。基础状态/尺寸由本 Owner 持有；**共享双色标与高光值**必须读取 `06-基础通用规范/07-交互表面/交互表面.md`，不要在本文件复制 Gradient Stop RGB 表或效果参数。
 
-| 类型 | Default | Hover | Pressed |
-| --- | --- | --- | --- |
-| Primary | 纯蓝 `#0071E3` + Button Highlight | `#157FEB` + Highlight | `#006AD5` + Highlight |
-| Secondary | Theme Surface + 中性渐变 4/6% + Highlight | 8/10% + Highlight | 12/16% + Highlight |
-| Ghost / Ghost Primary | 透明底，无高光 | 8/10% 渐变 + Highlight | 12/16% 渐变 + Highlight |
-| Icon-only | 4/6% 渐变 + Highlight | 8/10% 渐变 + Highlight | 12/16% 渐变 + Highlight |
-| Destructive | 中性 4/6% 渐变 + Danger Text/Border | 中性 8/10% + Danger Text/Border | 危险色专用 8/16% 渐变，保留 Danger 语义 |
+| Button Variant | Default | Hover | Pressed | Disabled |
+| --- | --- | --- | --- | --- |
+| Primary | `#0071E3` + 共享高光 | `#157FEB` + 高光 | `#006AD5` + 高光 | 主色弱化；不可激活 |
+| Secondary | 共享 `default` 渐变 + 高光 + Neutral Border | 共享 `hover` 渐变 + 高光 | 共享 `pressed` 渐变 + 高光 | 保持可识别形态，不执行交互 |
+| Ghost / Ghost Primary | 透明且无高光 | 共享 `hover` 渐变 + 高光 | 共享 `pressed` 渐变 + 高光 | 不允许 Hover 或提交 |
+| Icon-only | 共享 `default` 渐变 + 高光 | 共享 `hover` 渐变 + 高光 | 共享 `pressed` 渐变 + 高光 | Disabled 不可操作 |
+| Destructive | 共享 `default` 渐变 + Danger 语义 | 共享 `hover` 渐变 + Danger 语义 | 独立危险渐变特例（下文） | 不响应操作 |
 
-六个新 Figma 变量：`按钮背景/按钮默认1/2`、`按钮背景/按钮hover1/2`、`按钮背景/按钮点击1/2`。**每个 Stop 的颜色和 Alpha 必须随当前 Theme 和状态切换**：
+**Danger Pressed 局部例外**：Figma `89:3206` 的 Light 样例为 `#672010` @ 8% → `#710C0C` @ 16%。它不等于共享交互表面的 `pressed` 渐变；Dark 专属 Stop 尚未登记，保留可访问 Danger 文字/边框回退与 Spec Gap，不允许猜测新色值。
 
-| State | Light 0% Stop → 100% Stop | Dark 0% Stop → 100% Stop |
-| --- | --- | --- |
-| Default | `#372916` 4% → `#7F6D4A` 6% | `#CFC2D9` 4% → `#95599E` 6% |
-| Hover | `#372916` 8% → `#7F6D4A` 10% | `#CFC2D9` 8% → `#95599E` 10% |
-| Pressed | `#372916` 12% → `#7F6D4A` 16% | `#CFC2D9` 12% → `#95599E` 16% |
+Figma 15 个渐变 Button 变体中 **13 个 Gradient Stop 未绑定最新变量**（参见共享 Owner 的 Node ID 清单）；规范生成仍按共享 Owner 的 Theme/State 动态解析。Figma `类型10 / 类型11` 等非语义化类型标签不被当作正式业务 `variant` 枚举。
 
-Figma 线性渐变采用两个 Stop（0% / 100%）、`blendMode=NORMAL`、标准 Identity Transform；实现应保证可复现，不得混用 CSS 单色背景替代梯度。上述基准是 Button Owner-local，不影响 Table、Select、Tag 等组件的交互面。Disabled Ghost / Secondary 的展示节点仍可能保留 4/6% 低强度渐变与高光，但必须屏蔽激活事件与 Hover 状态。
+### 4.3 本地焦点与危险动作
 
-**Danger Pressed 特例**：Figma `89:3206` 使用 `#672010` 8% → `#710C0C` 16% 的危险色渐变，不是通用中性 12/16% Stop；Dark Mode 专属危险 Stop 尚未确认，不能编造色值。未完成深色标定前使用可读 Danger 文本/边框的保底形态，并登记 Spec Gap。
+- `focus-visible`、`aria-invalid`、Disabled 和确认流程仍按 Button Owner 自己的 A11y/Action Contract 实现；Figma 本页没有覆盖全部键盘状态，不能声称已验收。
+- `按钮高光` 的参数只从共享交互表面 Owner 读取。无 `backdrop-filter` / Reduced Transparency 时保留边框、真实聚焦指示与可读文字，不用视觉效果承担权限或结果状态。
+- Dark Mode 的 Primary / Danger 文本小字有已知低对比度风险，须按照 Theme Owner 的对比度门禁验收，而不是因为 Button 本体用了高光就默认通过。
 
-### 4.3 按钮高光 / Button Highlight
-
-新增 Figma Effect Style `按钮高光`，由两道约 0.5px 内阴影（横向位移 +0.5px / -0.5px，其中一侧线条色引用应用 Border Alias）以及 12px `BACKGROUND_BLUR` 组成。不是外部 Drop Shadow，不改变按钮宽高或点击区域；在不支持模糊或用户选择减少透明度时应保留可读表面、轮廓和 Focus。
-
-在本次核对的 Figma 21 个节点中：Primary、Secondary、Danger、Icon-only 的有表面状态使用该效果；Ghost / Ghost Primary 的纯透明 Default 不使用高光，Hover 与 Pressed 使用。Figma 展示中部分 Secondary / Ghost 的 Gradient Stop **仍为直接 RGBA，未绑定新增的六个变量**，这是设计源的绑定缺口；规范生成必须按 Theme Owner 的 Light/Dark 映射正确解析 Stop，不能硬编码只支持 Light 的 RGBA。
-
-Theme 切换、两端色标和缺失 Dark Danger 视觉值的处理参见 `06-基础通用规范/06-主题适配/主题适配.md`。当前 Figma 的 `类型10` / `类型11` 等命名仍需在设计源治理，不能误当成业务公开 Variant。
 ## 5. States
 
 ```text
