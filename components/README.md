@@ -219,7 +219,7 @@ Surface = color.neutral.bg.1 (#FFFFFF)
 
 ---
 
-## GAP Design Kit 全库盘点索引（Informative / 2026-11-23）
+## GAP Design Kit 全库盘点索引（Informative / 首次 2026-11-23，更新至 2026-11-24）
 
 设计来源：Figma `PS4I3rCMCtVQzYouWtQtKP`。本节仅用于规范维护与覆盖审计；**生成时关键尺寸、状态、交互仍以对应唯一 Owner 文档为准**，不因本索引复制造型参数。
 

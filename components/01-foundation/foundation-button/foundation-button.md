@@ -106,7 +106,7 @@ Figma 线性渐变采用两个 Stop（0% / 100%）、`blendMode=NORMAL`、标准
 
 新增 Figma Effect Style `按钮高光`，由两道约 0.5px 内阴影（横向位移 +0.5px / -0.5px，其中一侧线条色引用应用 Border Alias）以及 12px `BACKGROUND_BLUR` 组成。不是外部 Drop Shadow，不改变按钮宽高或点击区域；在不支持模糊或用户选择减少透明度时应保留可读表面、轮廓和 Focus。
 
-在本次核对的 Figma 21 个节点中：Primary、Secondary、Danger、Icon-only 的有表面状态使用该效果；Ghost / Ghost Primary 的纯透明 Default 不使用高光，Hover 与 Pressed 使用。Figma 展示中部分 Secondary / Ghost 的渐变 Stop **仍为直接 RGBA，未绑定新增的六个变量**，这是设计源的绑定缺口；规范生成必须按 Theme Owner 的 Light/Dark 映射正确解析 Stop，不能硬编码只支持 Light 的 RGBA。
+在本次核对的 Figma 21 个节点中：Primary、Secondary、Danger、Icon-only 的有表面状态使用该效果；Ghost / Ghost Primary 的纯透明 Default 不使用高光，Hover 与 Pressed 使用。Figma 展示中部分 Secondary / Ghost 的 Gradient Stop **仍为直接 RGBA，未绑定新增的六个变量**，这是设计源的绑定缺口；规范生成必须按 Theme Owner 的 Light/Dark 映射正确解析 Stop，不能硬编码只支持 Light 的 RGBA。
 
 Theme 切换、两端色标和缺失 Dark Danger 视觉值的处理参见 `06-基础通用规范/06-主题适配/主题适配.md`。当前 Figma 的 `类型10` / `类型11` 等命名仍需在设计源治理，不能误当成业务公开 Variant。
 ## 5. States
