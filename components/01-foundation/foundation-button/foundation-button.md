@@ -62,7 +62,7 @@ default / secondary / destructive / ghost-primary / ghost / icon（以及经业�
 
 - `default`：主要动作，使用 `#0071E3` 背景与白色文字；Hover `#157FEB`；Pressed `#006AD5`；Disabled 背景 `#569FE9`。
 - `outline`：仅为兼容 API，不是新版 Figma 单独登记的按钮 Variant；视觉复用已登记的 `secondary`，业务若需独立 Outline 必须另登记。
-- `secondary`：主题 Content Surface + 中性线条 Border + 两端低透明线性渐变，随 Default / Hover / Pressed 增强；Hover / Pressed 使用 Primary 文字。旧版纯白无渐变/15% Primary 单色 Pressed 面已不是当前正式视觉。
+- `secondary`：仅绘制**可见的双色渐变层** + 中性 1px Border；Figma 里额外存在的白色 SOLID 是 `visible=false`，不得当作不透明白色背景叠加。Default/Hover/Pressed 使用主题动态色标，随 Default / Hover / Pressed 增强；Hover / Pressed 使用 Primary 文字。旧版纯白无渐变/15% Primary 单色 Pressed 面已不是当前正式视觉。
 - `ghost-primary`：默认透明、Primary 文字；Hover / Pressed 使用当前主题的低透明度双端渐变与按钮高光，不再用单色 6%/15% Primary 底。
 - `ghost`：默认透明、主要文字；Hover / Pressed 使用同类主题渐变与按钮高光，不再用旧单色 6%/25% 中性底。
 - `destructive`：保持 Danger 文字/边框语义和危险动作确认；Default / Hover 使用主题中性渐变 + 按钮高光；Pressed 使用独立的危险色双端渐变专例，见 4.2。
@@ -100,6 +100,24 @@ Figma 15 个渐变 Button 变体中 **13 个 Gradient Stop 未绑定最新变量
 - `按钮高光` 的参数只从共享交互表面 Owner 读取。无 `backdrop-filter` / Reduced Transparency 时保留边框、真实聚焦指示与可读文字，不用视觉效果承担权限或结果状态。
 - Dark Mode 的 Primary / Danger 文本小字有已知低对比度风险，须按照 Theme Owner 的对比度门禁验收，而不是因为 Button 本体用了高光就默认通过。
 
+### 4.4 GAP Button 变体归一化及可见图层（2026-11-24，Normative）
+
+Figma `24:2110 / Button` 的 21 个 Component 节点并非简单的 `Variant × State` 正交枚举；必须按**原节点 ID**进行规范化，不能把 Figma `类型10`、`类型11` 作为真实按钮种类。
+
+| 规范按钮 | Default ID | Hover ID | Pressed ID | Disabled ID |
+| --- | --- | --- | --- | --- |
+| `default` 主要 | `24:2108` | `89:3038 / 类型10` | `89:3198 / 类型10` | `33:1220` |
+| `secondary` 二级 | `24:2109` | `89:3049 / 类型11` | `89:3202 / 类型11` | `33:1168` |
+| `destructive` 危险 | `33:1175` | `89:3071` | `89:3206` | Figma 未单独登记 |
+| `ghost-primary` | `33:1385` | `89:3091` | `89:3210` | Figma 未单独登记 |
+| `ghost` | `33:1363` | `89:3111` | `89:3214` | `33:1374` |
+| `icon` | `33:1396` | `89:3126` | `89:3142` | Figma 未单独登记 |
+
+Figma `状态=默认` 与 `状态=Default` 都归一为 default；`状态=移入` 为 hover；`状态=点击` 为 pressed。未登记 Figma 节点的 Disabled 形态不能被声称已经过视觉校准，但交互上仍必须禁止操作。
+
+**图层渲染事实**：二级按钮 `24:2109 / 89:3049 / 89:3202` 以及危险和 Ghost 的渐变状态，Figma fills 包含不可见 `SOLID (visible=false)` + 可见 `GRADIENT_LINEAR`，还有 1px Stroke 与 `按钮高光`。实际只绘制可见渐变，绝不能额外叠加一个不透明白色 Solid 背景。Primary 的可见 Surface 是纯蓝色，Ghost Default 无高光、接近透明；交互渐变 RGB 与 Alpha 的唯一值表由 `07-交互表面` 持有。
+
+Figma `左边icon#33:0` 与 `右边icon#33:5` 两个布尔属性默认均为 true，两侧都是示例 `icon/下载`，且没有可复用的 Label Text Property。规范接口必须由业务显式提供 `label`、`leadingIcon?`、`trailingIcon?`，**默认不因为设计示例自动生成两个下载图标或“主要操作/次要操作”文字**。本仓库只做变体语义归一化，不直接修改 Figma 的类型命名。
 ## 5. States
 
 ```text

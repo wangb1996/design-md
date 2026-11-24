@@ -5,11 +5,11 @@ category: application-content-components
 spec_version: v2.0.0-draft
 ---
 
-# 筛选菜单 / ApplicationFilterMenu
+# 快捷筛选 / ApplicationFilterMenu
 
 ## 1. 定位
 
-应用快捷筛选的共享原子组件。字段 Trigger 固定显示筛选名称；单选/多选通过下拉勾选表达，不以已选值替换字段名。
+应用快捷筛选的共享原子组件，当前 Figma 正式名称为 `39:2328 / 快捷筛选`（旧名“筛选/选择”）。其触发器是**专用组件**而非普通 `Foundation Select`；字段 Trigger 固定展示字段名，单选/多选通过组合 Overlay 表达，不以已选值替换字段名。
 
 ## 2. Anatomy
 
@@ -144,4 +144,22 @@ Figma `2015:480 / 2015:562` 的默认画面中，“单据类型”在无 Feedba
 
 ## GAP Design Kit 筛选触发器校准（2026-11-23）
 
-2026-11-24 复核：Figma `39:2328 / 筛选-选择` 五态均为 32px 高、Padding 10px、Gap 2px、Radius 12px、Chevron 16px。默认、移入、点击、已选择（关闭）四态的两端渐变已绑定 `VariableID:349:2167..2172`；打开/激活是 6% Primary 单色背景 + 高光与向上 Chevron。旧的“白底/Pressed #FAF9F7 / 展开仍向下”描述已被此校准取代。选项菜单复用 `89:3754` 时按 4px Popup Padding / 2px Item Gap；上层业务选择结果、提交和权限不由静态变体代替。
+2026-11-24 复核：Figma `39:2328 / 快捷筛选`（原“筛选-选择”）五态均为 32px 高、Padding 10px、Gap 2px、Radius 12px、Chevron 16px。默认、移入、点击、已选择（关闭）四态的两端渐变已绑定 `VariableID:349:2167..2172`；打开/激活是 6% Primary 单色背景 + 高光与向上 Chevron。旧的“白底/Pressed #FAF9F7 / 展开仍向下”描述已被此校准取代。选项菜单复用 `89:3754` 时按 4px Popup Padding / 2px Item Gap；上层业务选择结果、提交和权限不由静态变体代替。
+
+### GAP 2026-11-24 快捷筛选 Trigger / Menu 的确定性组合合同（Normative）
+
+Figma `39:2328 / 快捷筛选` 组件集只有 5 个 `状态` 变体，没有内置菜单、业务字段属性或 Label Text Property；`筛选名称` 是示例字样，绝不可照搬成所有字段名。Trigger 实测 `32px` 高、`10px` 左右 Padding、`2px` 文案/箭头 Gap、`12px` Radius、`1px INSIDE` Border、14/20px 文字与 16px Chevron；`94px` 只是 Figma 示例自然宽，不是固定业务宽。
+
+| Figma ID | 变体 | 真实 Surface / Border / 文案 / Arrow |
+| --- | --- | --- |
+| `39:2322` | 默认 | Default 4/6% Gradient + Highlight；Neutral Border；中性文字；Chevron Down |
+| `39:2329` | 移入 | Hover 8/10% Gradient + Highlight；Primary Border；中性文字；Down |
+| `39:2333` | 点击 | Pressed 12/16% Gradient + Highlight；Primary Border；中性文字；Down |
+| `39:2337` | 激活 / Open | Primary 6% **Solid** + Highlight；Primary Border 与文字；**Chevron Up** |
+| `39:2349` | 已选择但关闭 | Default 4/6% Gradient + Highlight；Neutral Border；**Primary 文字**；Down |
+
+`pressed` 是临时 Pointer Down 状态，不意味着菜单已经打开；`open=true` 对应激活；`selected=true, open=false` 对应“已选择”。`focus-visible` 是独立键盘焦点，不可和 Open 互换。
+
+菜单组件**不在 Trigger 内部**。当业务选用 Figma `89:3754 / 选项卡常规` 时，菜单可以为 `多选` (`123:3959`)、`单选` (`89:3753`)、`级联-多选` (`123:5155`)、`级联-单选` (`123:5420`)；有 `多选插槽#123:59` SLOT 和 `搜索#123:65`、`标题#123:68` 两个默认关闭的 Boolean。只有真实业务数据和层级需要时才开启级联、搜索或标题，不能从静态示例推断。触发器的 `aria-expanded`、选项状态、关闭回焦由本 Owner 组合管理，菜单内部项的样式由 Option Owner 持有。
+
+生成器遇到 QueryToolbar 的 Inline Quick Filter 必须选择本 `ApplicationFilterMenu`，**禁止退化成普通 `Foundation Select`**；高级筛选弹窗内部的表单字段才可使用 Foundation Select。不要以 `94px` Trigger 或 Figma `140×178px` 菜单画板尺寸限制真实业务控件。
