@@ -235,7 +235,7 @@ Sort 后直接生成用户已选的全部 Quick Filter，最多 4 个。Sort 必
 Business View Tabs gap  = 16px
 Conditional row gap     = 8px
 Business / Query height = 32px / 32px
-Applied Feedback height = 24px
+Applied Feedback height = 28px
 SearchField radius       = 12px
 Filter / Select radius   = 12px
 Filter trigger height    = 32px
@@ -246,7 +246,7 @@ Search 默认 Enter 或明确 Search 提交。
 
 Figma `2015:386 / 2015:480 / 2015:562` 固化三种组合：`Tabs + Query + Feedback = 108px`、`Tabs + Query = 72px`、`Query only = 32px`。条件行之间为 8px；缺少 Tabs 或 Feedback 时对应 Row 与 Gap 同时收起。Dropdown Card 是 Overlay，不计入 Toolbar 高度。
 
-Select-like Trigger 一律使用正式 Lucide `chevron-down`：16×16px，16px 坐标路径 `M4 6L8 10L12 6`。禁止浏览器默认箭头、字符、CSS 三角形或自绘近似。NativeSelect 保留原生语义，但必须 `appearance: none` 并用惰性 Lucide Overlay；展开态箭头仍向下。Figma Page Mode Dropdown Card = 136px current width / 170px current five-item height / 4px padding / 16px radius / 1px Border / 4px side offset；Item = 32px min-height / 6px 12px padding / 12px radius；当前项用 Check + selected 语义。
+**类型区分**：普通 Foundation Select、NativeSelect 与 Page Mode Dropdown 默认使用正式 Lucide `chevron-down`（16×16px，16px 坐标路径 `M4 6L8 10L12 6`）；NativeSelect 保留原生语义但用 `appearance: none` + 惰性 Icon Overlay。**Inline Quick Filter** 必须使用 Figma `39:2328 / 快捷筛选` 的 `ApplicationFilterMenu`：关闭为 `chevron-down`，激活/展开为 `chevron-up`，且按其独立 Trigger State 取背景；禁止将普通 Select 的“展开箭头仍向下”规则套用于快捷筛选。所有控件均禁用浏览器默认箭头、字符、CSS 三角形或自绘近似。Figma Page Mode Dropdown Card = 136px current width / 170px current five-item height / 4px padding / 16px radius / 1px Border / 4px side offset；Item = 32px min-height / 6px 12px padding / 12px radius；当前项用 Check + selected 语义。
 
 ---
 
@@ -329,9 +329,9 @@ Content Background Surface  = 20px radius
 CARD/BOARD Record Card       = 12px radius
 Dialog / Popover / Bubble    = 20px radius
 Full-height side Drawer      = 0px radius
-Filter Trigger               = 32px height / 12px radius / Chevron
+Filter Trigger               = 32px height / 12px radius / 10px padding / 2px gap / up-down Chevron
 Tabs line                    = 0 padding / 16px gap / 2px active indicator
-Dropdown Chevron            = 16px Lucide chevron-down / no native arrow
+Dropdown Chevron            = ordinary Select down / Quick Filter open up / no native arrow
 Dropdown Card               = 136px current width / 4px padding / 16px radius
 ```
 
@@ -546,3 +546,12 @@ v2 发布前，仅提供 design-md Normative Markdown，至少生成并验收：
 ### GAP 2026-11-24 可复用弹窗 Footer 补录
 
 Figma `354:2226 / 弹窗操作`（680×56px）是独立可复用组件，`188:685 / 默认`、`188:687 / 提示` 都引用其实例。其结构唯一规范为 `components/01-foundation/foundation-dialog/foundation-dialog.md`：Footer 四周 Padding 12px、右侧动作 Gap 4px、真实 `操作按钮#354:3` Slot、可选真实的左侧 Count/Position Context。不得把“共100条数据，当前第6条”等示例数据或两颗示例按钮强制带入真实业务；Loading/Cancel/Submit/Confirmation 仍由具体业务 Dialog Owner 决定。新建/编辑复用它但继续居中显示并保持 Body 独立滚动。
+
+
+### GAP 2026-11-24 最终组件校准与单主分支读取规则
+
+- 最新 Figma `PS4I3rCMCtVQzYouWtQtKP`：10 页 / 39 Component Sets / 263 Component Nodes，基础/应用变量 57+63=120，效果样式 8；此处覆盖本规范早期的 38/261 盘点记录。只有 `main` 是后续更新的规范来源，所有生成器必须从 `main` HEAD 读取相同 Owner，不得指向未合并的 agent/codex/Beta 历史分支。
+- **Button**：Figma `类型10` 为主要按钮的 Hover/Pressed，`类型11` 为二级按钮的 Hover/Pressed；以 Button Owner 的 ID 映射归一，Secondary 等有不可见 Solid + 可见渐变的节点只渲染可见 Fill。Figma 示例双下载图标和示意文字不作为默认业务 API。
+- **快捷筛选**：Figma `39:2328 / 快捷筛选` 具有专用 32px Trigger 的五态与真实独立菜单组合。QueryToolbar 的 Inline Quick Filter 只选 `ApplicationFilterMenu`，不得把它生成成普通 Foundation Select；`89:3754` 的单/多/级联菜单只有业务显式需要才出现。
+- **表格组合**：Figma 新增 `375:2137 / 表格组合`（Default + 多选），其可替换表体 Slot、44px 表头、48px 多选工具条、56px 条件分页由 `ApplicationRecordList` 持有；列表 Canvas 仍保持统一 Surface，不新增第七种 Page Type/Mode。
+- Page Type、Page Mode 与组件均保持已登记默认和布局约束。早期允许自由选择视觉方案的设计原则仅在 Owner **已经允许**的多个合法表达之间使用，不允许绕开确定性组件几何/行为。这是从历史 `Jnfuwfdh` 分支吸收的设计选择原则，不恢复旧 `pageLayout` 模型。

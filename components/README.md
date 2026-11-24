@@ -223,18 +223,18 @@ Surface = color.neutral.bg.1 (#FFFFFF)
 
 设计来源：Figma `PS4I3rCMCtVQzYouWtQtKP`。本节仅用于规范维护与覆盖审计；**生成时关键尺寸、状态、交互仍以对应唯一 Owner 文档为准**，不因本索引复制造型参数。
 
-已检查整个 Figma 文件的 10 个页面：**38 个 Component Sets、261 个 Component Nodes**（含变体，不代表 260 个独立业务组件）、120 个变量（基础 57 个、`浅色/深色` 两个 Mode；应用 63 个、仅 `浅色` Mode）、8 个 Effect Styles。91 个组件节点含原型交互，合计 124 条反应记录；完整视觉回归尚未自动执行。
+已检查整个 Figma 文件的 10 个页面：**39 个 Component Sets、263 个 Component Nodes**（含变体，不代表 263 个独立业务组件）、120 个变量（基础 57 个、`浅色/深色` 两个 Mode；应用 63 个、仅 `浅色` Mode）、8 个 Effect Styles。91 个组件节点含原型交互，合计 124 条反应记录；完整视觉回归尚未自动执行。
 
 | Figma 页面 | Component Sets / Nodes | 主要对应 Normative Owner / 处理结果 |
 | --- | ---: | --- |
 | 框架结构 | 11 / 39 | `02-应用外层框架`、Primary/SecondaryNavigation、ModuleSwitcher、GlobalSidebar；身份区/平台侧栏已校准 |
 | 数据更新、操作 | 2 / 9 | ApplicationPageHeader、SystemButton；局部上下/左右组织、12px 刷新图标已校准 |
-| 图标 | 2 / 56 | 全局 Icon & Asset Contract；同名异义隔离、尺寸/方向变换说明已补充 |
+| 图标 | 2 / 57 | 全局 Icon & Asset Contract；同名异义隔离、尺寸/方向变换说明已补充 |
 | 标签 | 1 / 15 | Foundation Badge；3 尺寸 × 5 色调已校准 |
 | 按钮 | 1 / 21 | Foundation Button；32px 基准已校准；共享双色标与高光由跨组件交互表面 Owner 持有 |
 | 搜索筛选 | 1 / 8 | SearchField、QueryToolbar、FilterMenu：渐变 / 高光共享、Focus 有值双状态区分；28px Tag 与 108px 工具栏 |
 | 输入选择 | 10 / 51 | Input、Select、Combobox、Field、Checkbox、RadioGroup、Switch；Focus/菜单/状态/开关已校准 |
-| 列表 | 5 / 42 | Foundation Table、ApplicationRecordList、Pagination；单行/双行、分页结构已区分 |
+| 列表 | 6 / 43 | Foundation Table、ApplicationRecordList、Pagination；单行/双行、分页结构已区分 |
 | 抽屉弹窗 | 4 / 18 | DetailDrawer、RecordDetailBody、Foundation Dialog；独立 `348:2217 / 抽屉头部` 与 `354:2226 / 弹窗操作`，前者复用于三种抽屉、后者复用于普通/提示弹窗 |
 | 财务组件 | 1 / 2 | 新增 ApplicationInvoiceDocument Owner；只读/编辑两种发票视图 |
 
@@ -266,4 +266,13 @@ Surface = color.neutral.bg.1 (#FFFFFF)
 
 ### GAP Design Kit 新增 Dialog Footer（2026-11-24 最终补录）
 
-Figma `354:2226 / 弹窗操作` 是新的独立 Component，尺寸 680×56px，四边 Padding 12px、按钮间 Gap 4px、背景主题导航 Surface，含可复用真实 `SLOT` 属性 `操作按钮#354:3`。它已经被 `188:685 / 默认` 和 `188:687 / 提示` 弹窗复用，规范由 `components/01-foundation/foundation-dialog/foundation-dialog.md` 持有，FormDialog 只消费。Figma 左侧的“共100条数据，当前第6条”是样例文案，不允许静态生成。当前文件合计 **261** 个 Component Nodes，不改变 38 个 Component Sets。
+Figma `354:2226 / 弹窗操作` 是独立 Component，尺寸 680×56px，四边 Padding 12px、按钮间 Gap 4px、背景主题导航 Surface，含可复用真实 `SLOT` 属性 `操作按钮#354:3`。它已经被 `188:685 / 默认` 和 `188:687 / 提示` 弹窗复用，规范由 `components/01-foundation/foundation-dialog/foundation-dialog.md` 持有，FormDialog 只消费。Figma 左侧的“共100条数据，当前第6条”是样例文案，不允许静态生成。当前文件合计 **261** 个 Component Nodes，不改变 38 个 Component Sets。
+
+
+### 2026-11-24 最新补查（39 Sets / 263 Nodes）
+
+- 本次 Figma 当前实际 10 页、39 组件集、263 组件节点，120 变量；图标页增至 57 个 Component Nodes，列表页新添 `375:2137 / 表格组合` 两态，列表页现在 6 Sets / 43 Nodes。早期表格数 5/42、库总数 38/261 已被本节替代。
+- Figma `39:2328 / 快捷筛选` **已改名**（原 `筛选/选择`），5 个状态变体（默认/移入/点击/激活/已选择），仍只有 Trigger 本体。菜单组合需使用 `89:3754 / 选项卡常规` 的 4 种单选/多选/级联选项，不可直接用普通表单 Select 冒充。
+- Figma Button 的 `类型10` / `类型11` 分别映射主要和二级的 Hover/Pressed；无可见白色底的渐变按钮须仅绘制 `visible=true` 的 Fill；双下载图标、字段名等演示内容不作为业务默认文案。
+- 新表格组合 `375:2137` 两种 Variant：默认 `123:7771`、多选 `375:2138`；真正 `Slot#375:0` 放表体，44px Header / 56px 条件 Footer，多选仅追加 48px Action Strip。Owner 为 `application-record-list`。
+- 图标页存在两个不同节点均叫 `icon/模块切换`（含新 `367:2189`），与此前 `icon/更多` 同名异义情况一致；生成必须按业务语义与实际组件/路径确定 Icon，不以同名自动替换。

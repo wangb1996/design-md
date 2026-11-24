@@ -156,7 +156,7 @@ test('GAP 2026-11-24 主题、交互表面、搜索筛选与抽屉 Header 规范
   assert.match(toolbar, /07-交互表面/);
   assert.match(drawer, /348:2217/);
   assert.match(drawer, /Record Identifier/);
-  assert.match(index, /261 个 Component Nodes/);
+  assert.match(index, /263 个 Component Nodes/);
   assert.match(index, /120 个变量/);
   assert.match(foundation, /Light \/ Dark/);
   assert.match(gen, /07-交互表面\/交互表面\.md/);
@@ -178,5 +178,28 @@ test('GAP Dialog Action Footer 使用可复用 SLOT 并拒绝 Figma 假示例数
   assert.match(form, /5\.2 底部操作复用/);
   assert.match(form, /示意上下文/);
   assert.match(index, /4 \/ 18/);
-  assert.match(index, /261 个 Component Nodes/);
+  assert.match(index, /263 个 Component Nodes/);
+});
+
+test('GAP 最新 Button、快捷筛选和表格组合采用确定性映射，不被通用 Select 覆盖', async () => {
+  const files = await Promise.all([
+    'components/01-foundation/foundation-button/foundation-button.md',
+    'components/02-application-atomic/application-filter-menu/application-filter-menu.md',
+    'components/01-foundation/foundation-select/foundation-select.md',
+    'components/03-application-module/application-record-list/application-record-list.md',
+    'GENERATIVE-SPEC.md',
+    'components/README.md',
+  ].map(file => readFile(path.join(repoRoot,file),'utf8')));
+  const [button, filter, select, list, spec, index] = files;
+  assert.match(button, /类型10/);
+  assert.match(button, /类型11/);
+  assert.match(button, /visible=false/);
+  assert.match(filter, /39:2328 \/ 快捷筛选/);
+  assert.match(filter, /89:3754/);
+  assert.match(filter, /chevron-up/);
+  assert.match(select, /不包括 QueryToolbar/);
+  assert.match(list, /375:2137/);
+  assert.match(list, /Slot#375:0/);
+  assert.match(spec, /Quick Filter.*chevron-up|打开.*chevron-up/);
+  assert.match(index, /39 个 Component Sets、263 个 Component Nodes/);
 });
