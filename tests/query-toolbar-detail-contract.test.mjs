@@ -142,8 +142,11 @@ test('GAP 2026-11-24 主题、交互表面、搜索筛选与抽屉 Header 规范
   assert.match(surface, /39:2198|39:2199/);
   assert.match(surface, /39:2328/);
   assert.match(surface, /39:2304/);
-  assert.match(surface, /13 个/);
-  assert.match(button, /#672010/);
+  assert.match(surface, /4 个/);
+  assert.match(button, /89:3206/);
+  assert.match(button, /11 个/);
+  assert.match(button, /4 个/);
+  assert.doesNotMatch(button, /#672010/);
   assert.match(button, /共享/);
   assert.doesNotMatch(button, /\| Light 0% Stop → 100% Stop/);
   assert.match(search, /Has Value/);
@@ -249,4 +252,37 @@ test('GAP Button Search Quick Filter 只绘制 Figma 可见 Stroke，精确复�
   assert.match(filter,/strokes\[0\]\.visible=false/);
   assert.match(filter,/39:2337/);
   assert.match(filter,/无可见 Border/);
+});
+
+
+test('GAP 2026-11-24 Data Update/Actions 六个 PageHeader 变体与三态颜色完全对齐',async()=>{
+  const [header,system,gen,framework,governance,index,surface]=await Promise.all([
+    'components/03-application-module/application-page-header/application-page-header.md',
+    'components/02-application-atomic/system-button-application/system-button-application.md',
+    'GENERATIVE-SPEC.md',
+    '00-应用UI框架总纲.md',
+    '06-基础通用规范/04-验收与治理/验收与治理.md',
+    'components/README.md',
+    '06-基础通用规范/07-交互表面/交互表面.md',
+  ].map(f=>readFile(path.join(repoRoot,f),'utf8')));
+  for(const id of ['24:1517','24:1520','24:1519','281:222','281:233','281:242','300:2324','300:2326','300:2333'])
+    assert.ok(header.includes(id),'Missing Figma component variant '+id);
+  assert.match(header,/页面操作#207:11/);
+  assert.match(header,/4×36px/);
+  assert.match(header,/1×12px/);
+  assert.match(header,/12\/16px/);
+  assert.match(header,/#696865/);
+  assert.match(header,/#157FEB/);
+  assert.match(header,/#006AD5/);
+  assert.match(header,/分割线-下/);
+  assert.match(header,/无（透明）/);
+  assert.match(header,/10px 横向 Padding \/ 2px 内容 Gap/);
+  assert.match(system,/\*\*10px\*\*/);
+  assert.match(system,/\*\*2px\*\*/);
+  assert.match(gen,/11\/15/);
+  assert.match(gen,/页面操作#207:11/);
+  assert.match(framework,/contextLayout=stacked/);
+  assert.match(governance,/15 个中 11 个已绑定、4 个未绑定/);
+  assert.match(index,/2 Sets \/ 9 Nodes/);
+  assert.match(surface,/剩余 \*\*4 个\*\*/);
 });
