@@ -125,7 +125,7 @@ test('GAP 2026-11-24 主题、交互表面、搜索筛选与抽屉 Header 规范
   ].map((file) => readFile(path.join(repoRoot, file), 'utf8')));
 
   assert.match(theme, /theme = light \| dark/);
-  assert.match(theme, /57 个变量/);
+  assert.match(theme, /61 个变量/);
   assert.match(theme, /63 个变量/);
   assert.match(theme, /#29272D/);
   assert.match(theme, /#D7D5D8/);
@@ -160,8 +160,8 @@ test('GAP 2026-11-24 主题、交互表面、搜索筛选与抽屉 Header 规范
   assert.match(toolbar, /07-交互表面/);
   assert.match(drawer, /348:2217/);
   assert.match(drawer, /Record Identifier/);
-  assert.match(index, /263 个 Component Nodes/);
-  assert.match(index, /120 个变量/);
+  assert.match(index, /268 个 Component Nodes/);
+  assert.match(index, /124 个变量/);
   assert.match(foundation, /Light \/ Dark/);
   assert.match(gen, /07-交互表面\/交互表面\.md/);
 });
@@ -181,8 +181,8 @@ test('GAP Dialog Action Footer 使用可复用 SLOT 并拒绝 Figma 假示例数
   assert.match(foundation, /间距 \*\*4px\*\*/);
   assert.match(form, /5\.2 底部操作复用/);
   assert.match(form, /示意上下文/);
-  assert.match(index, /4 \/ 18/);
-  assert.match(index, /263 个 Component Nodes/);
+  assert.match(index, /5 \/ 20/);
+  assert.match(index, /268 个 Component Nodes/);
 });
 
 test('GAP 最新 Button、快捷筛选和表格组合采用确定性映射，不被通用 Select 覆盖', async () => {
@@ -205,7 +205,7 @@ test('GAP 最新 Button、快捷筛选和表格组合采用确定性映射，不
   assert.match(list, /375:2137/);
   assert.match(list, /Slot#375:0/);
   assert.match(spec, /Quick Filter.*chevron-up|打开.*chevron-up/);
-  assert.match(index, /39 个 Component Sets、263 个 Component Nodes/);
+  assert.match(index, /41 个 Component Sets、268 个 Component Nodes/);
 });
 
 
@@ -304,4 +304,49 @@ test('Button 可见 Gradient 已实现 15/15 双 Stop 变量绑定',async()=>{
   assert.match(surface,/VariableID:349:2170/);
   assert.match(surface,/缺口现已清零/);
   assert.doesNotMatch(button,/仍未绑定/);
+});
+
+test('GAP 表体行事项分级四态及 Light Dark 基础背景色严格按 Figma Token 映射',async()=>{
+  const [theme,record,table,index]=await Promise.all([
+    '06-基础通用规范/06-主题适配/主题适配.md',
+    'components/03-application-module/application-record-list/application-record-list.md',
+    'components/01-foundation/foundation-table/foundation-table.md',
+    'components/README.md',
+  ].map(p=>readFile(path.join(repoRoot,p),'utf8')));
+  for (const hex of ['#FDF1F1','#442F34','#FFF7EF','#42332D','#EFF6FF','#2F384F'])
+    assert.ok(theme.includes(hex),'Missing theme color '+hex);
+  for (const id of ['375:2350','123:7644','375:2351','375:2393','375:2425','Slot2#375:1','加载#375:2'])
+    assert.ok(record.includes(id),'Missing row component '+id);
+  for (const id of ['VariableID:375:2391','VariableID:375:2389','VariableID:375:2387'])
+    assert.ok(record.includes(id),'Missing priority binding '+id);
+  assert.match(theme,/绿色不透明10/);
+  assert.match(record,/没有.*分级.*默认|默认.*分级/);
+  assert.match(record,/48px Selection Cell/);
+  assert.match(record,/每个 Cell/);
+  assert.match(record,/Rectangle 3.visible/);
+  assert.match(table,/375:2350/);
+  assert.match(index,/7 \/ 46/);
+});
+
+test('GAP 多选批量操作栏遵循真实选中数量和 Figma 48px 精确几何',async()=>{
+  const [bar,record,checkbox,gen,index]=await Promise.all([
+    'components/03-application-module/list-batch-action-bar/list-batch-action-bar.md',
+    'components/03-application-module/application-record-list/application-record-list.md',
+    'components/02-application-atomic/list-selection-checkbox/list-selection-checkbox.md',
+    'GENERATIVE-SPEC.md',
+    'components/README.md',
+  ].map(p=>readFile(path.join(repoRoot,p),'utf8')));
+  assert.match(bar,/375:2265/);
+  assert.match(bar,/48px/);
+  assert.match(bar,/8\/12\/8\/16px/);
+  assert.match(bar,/Gap 4px/);
+  assert.match(bar,/12px Gap/);
+  assert.match(bar,/selectedCount>0/);
+  assert.match(bar,/21 条数据.*样例|21.*示例/);
+  assert.match(bar,/Foundation Button/);
+  assert.match(record,/selectedCount > 0/);
+  assert.match(checkbox,/部分选中/);
+  assert.match(gen,/事项分级行和批量操作统一生成入口/);
+  assert.match(index,/41 个 Component Sets、268 个 Component Nodes/);
+  assert.match(index,/124 个变量/);
 });
