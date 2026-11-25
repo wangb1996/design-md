@@ -96,3 +96,10 @@ onClearDraft / onApply(draftFilters)
 - [ ] Draft 与 Applied 分离；取消/关闭丢弃 Draft，弹窗清空只改 Draft，筛选成功才更新 Query/Feedback/Pagination；失败保留 Draft。
 - [ ] 旧内容容器 `435:2339` 已删除、4px 高度冲突已修复；直接 Grid `435:2340` 不是正式 SLOT，Click→Open 连线和 Overlay 位置仍未定义，Root paddingBottom56 不重复累加。
 - [ ] 1024×576 / 200% Zoom、键盘、焦点回归、Light/Dark 和错误状态在真实生成页面中单独验收。
+
+
+## 视觉参考资源（Informative / 2026-11-25）
+
+- [Figma 源 PNG：application-module/application-more-filters-dialog](../../../references/visual-assets/application-module/application-more-filters-dialog/source.png)
+
+生成及验收时按视觉参考索引选择匹配状态、主题和宿主背景；图片不覆盖本 Owner 的 Normative 数值、结构与运行时交互。页面源只用于未冲突的空间及结构校准。

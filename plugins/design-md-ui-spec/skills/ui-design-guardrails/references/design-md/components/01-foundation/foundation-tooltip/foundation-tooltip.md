@@ -66,3 +66,10 @@ FoundationTooltip / Bubble body
 - [ ] Body R12、10px 四边 Padding、14/20px 文字、单行 40px；宽度 HUG，不固定 52/84px。
 - [ ] 12%/16% 双端渐变绑定 Body 与 Arrow；Body 保留精确高光/12px Backdrop Blur、Arrow 无独立高光；无可见 Stroke。
 - [ ] Theme / Portal / Hover / Focus / Escape / 视口碰撞与 200% Zoom 实际验证；交互型 Popover 仍为独立 R20 Owner。
+
+
+## 视觉参考资源（Informative / 2026-11-25）
+
+- [Figma 源 PNG：foundation/tooltip](../../../references/visual-assets/foundation/tooltip/source.png)
+
+生成及验收时按视觉参考索引选择匹配状态、主题和宿主背景；图片不覆盖本 Owner 的 Normative 数值、结构与运行时交互。源组件集编辑器边界不属于运行时描边。

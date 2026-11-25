@@ -169,3 +169,10 @@ default / hover / active / focus-visible / disabled / aria-expanded / aria-inval
 ### 2026-11-24 Gradient Binding 最新复核（15/15）
 
 `24:2110 / Button` 共有 21 个 Variant，其中 **15 个具有可见 Gradient，且 15/15 两端 Stop 全部绑定正确状态变量**。Default 对应 `349:2167/2168`，Hover 对应 `349:2169/2170`，Pressed 对应 `349:2171/2172`。最后修正的 `89:3071 / 危险 Hover` 为单个可见 Gradient Fill，实际绑定 `VariableID:349:2169 / 349:2170`；原来隐藏 Solid 的 Alias 不能混入渲染，且当前该节点的隐藏 Solid 已不存在。危险 Pressed `89:3206` 使用共享 12%/16% Gradient。**设计源 Gradient Stop 绑定缺口现已清零，但视觉/A11y/实页回归仍未凭此项判定通过。**
+
+
+## 视觉参考资源（Informative / 2026-11-25）
+
+- [Figma 源 PNG：foundation/button](../../../references/visual-assets/foundation/button/source.png)
+
+生成及验收时按视觉参考索引选择匹配状态、主题和宿主背景；图片不覆盖本 Owner 的 Normative 数值、结构与运行时交互。源组件集编辑器边界不属于运行时描边。

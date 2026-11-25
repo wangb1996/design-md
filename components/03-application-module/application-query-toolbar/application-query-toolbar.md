@@ -456,3 +456,10 @@ Query Toolbar Body 的每个 Inline Quick Filter 都使用 `ApplicationFilterMen
 ### 2026-11-25 新版数据筛选搜索样式不可被历史记录覆盖
 
 历史 `2015:*` 的 **72/108px、16px Query Tab Gap、2px Query Tab Indicator、8px Tag Gap、无底「重置」文本、32px 宽 Icon-only 自定义按钮、默认固定「详细筛选」文字**若与现行 Figma `84:2803` 相冲突，以 14.1/14.2 和 Row 3 最新 Owner 为准。SearchField 四态、快捷筛选五态和共享交互表面的 Theme 渐变/Focus Ring 不受本次组合结构变更影响；禁止在完整 Toolbar 上增加独立白底 Border 或第二份 Search/Filter 外观。
+
+
+## 视觉参考资源（Informative / 2026-11-25）
+
+- [Figma 源 PNG：application-module/application-query-toolbar](../../../references/visual-assets/application-module/application-query-toolbar/source.png)
+
+生成及验收时按视觉参考索引选择匹配状态、主题和宿主背景；图片不覆盖本 Owner 的 Normative 数值、结构与运行时交互。页面源只用于未冲突的空间及结构校准。

@@ -263,3 +263,12 @@ Drawer 本身不得修改来源页 Page Mode、Query 或 Data Presentation。
 - [ ] `regular + main-aside` 有真实指标时在分栏前使用对象 Core Metrics；Main Tabs 只控制 Main；
 - [ ] `regular + single` 的 Common Field Grid / File List 已复用 Body Owner，并按真实数据条件渲染；
 - [ ] 未生成虚构媒体、指标、标签或操作。
+
+
+## 视觉参考资源（Informative / 2026-11-25）
+
+- [Figma 源 PNG：standards-showcase/figma/drawer-regular](../../../references/visual-assets/standards-showcase/figma/drawer-regular/source.png)
+- [Figma 源 PNG：standards-showcase/figma/drawer-main-aside](../../../references/visual-assets/standards-showcase/figma/drawer-main-aside/source.png)
+- [Figma 源 PNG：standards-showcase/figma/drawer-media-summary](../../../references/visual-assets/standards-showcase/figma/drawer-media-summary/source.png)
+
+生成及验收时按视觉参考索引选择匹配状态、主题和宿主背景；图片不覆盖本 Owner 的 Normative 数值、结构与运行时交互。页面源只用于未冲突的空间及结构校准。

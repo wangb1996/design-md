@@ -145,3 +145,11 @@ Bottom Divider
 ### GAP 2026-11-24 复核结论（优先于历史记录）
 
 Figma `24:1521` 的六个组件变体、`300:2325` 的三态及 Header `分割线-下` 效果已经完整对齐上述 Contract；历史校准记录里出现的「Hover 背景 `#EAE9E5`」「数据更新时间 16/20」「12×12px Divider」「上下布局仍强制 Title/Divider/Date 同行」「12px 操作按钮水平 Padding / 4px Icon Gap / 白底 1px Border」都是已废弃值，**不允许生成器回退使用**。未在 Figma 证实的 Loading / Error / 网络刷新反馈继续由业务状态合同承担。
+
+
+## 视觉参考资源（Informative / 2026-11-25）
+
+- [Figma 源 PNG：application-module/application-page-header](../../../references/visual-assets/application-module/application-page-header/source.png)
+- [Figma 源 PNG：application-module/data-update](../../../references/visual-assets/application-module/data-update/source.png)
+
+生成及验收时按视觉参考索引选择匹配状态、主题和宿主背景；图片不覆盖本 Owner 的 Normative 数值、结构与运行时交互。页面源只用于未冲突的空间及结构校准。

@@ -96,3 +96,10 @@ Pressed 结束后应按真实 `currentPage` 重新计算最终显示（若请求
 - [ ] Footer **56px / 四边 Padding 12px / Gap 4px**；正文 14/20px、Item 32×32px/R12、方向 Icon 16px；
 - [ ] Page Size 使用 `39:2328` Trigger 的状态皮肤并与 Query Filter 语义隔离；Jump 使用 64×32px 正式 Form Input 与有效页码校验；
 - [ ] 数据、分页、业务权限真实受控；无真实分页时不生成假的 Page Items；Disabled、Keyboard、Dark Theme、1024×576/200% Zoom 均可操作。
+
+
+## 视觉参考资源（Informative / 2026-11-25）
+
+- [Figma 源 PNG：application-atomic/list-table-pagination](../../../references/visual-assets/application-atomic/list-table-pagination/source.png)
+
+生成及验收时按视觉参考索引选择匹配状态、主题和宿主背景；图片不覆盖本 Owner 的 Normative 数值、结构与运行时交互。源组件集编辑器边界不属于运行时描边。

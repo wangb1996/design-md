@@ -170,3 +170,10 @@ Figma `39:2328 / 快捷筛选` 组件集只有 5 个 `状态` 变体，没有内
 Figma `39:2328 / 快捷筛选` 的五个 Trigger 状态 `39:2322 / 2329 / 2333 / 2337 / 2349`，**全部**具有元数据 `strokeWeight=1`、`strokeAlign=INSIDE`，但 **`strokes[0].visible=false`**。之前“默认中性 Border、Hover/Active Primary Border”的文字把图层 Token 色错误当成显示状态，导致生成器多画 1px Outline；本校准取消它。Figma 的立体边缘效果来自共享 `按钮高光` 的相向 0.5px 内阴影，而非 Stroke。
 
 组件仍保持 `94×32px` 参考（实际宽度随字段名）、10px 左右内边距、2px Gap、16px Chevron、12px Radius。Open 使用 Primary 6% **Solid + 高光 + 向上图标**，已选但收起则恢复默认 Gradient、Primary 文案与向下图标。没有真实键盘焦点时不要硬画 Focus Outline；真实 `focus-visible` 可独立绘制并保留无障碍要求。
+
+
+## 视觉参考资源（Informative / 2026-11-25）
+
+- [Figma 源 PNG：application-atomic/application-filter-menu](../../../references/visual-assets/application-atomic/application-filter-menu/source.png)
+
+生成及验收时按视觉参考索引选择匹配状态、主题和宿主背景；图片不覆盖本 Owner 的 Normative 数值、结构与运行时交互。源组件集编辑器边界不属于运行时描边。

@@ -123,3 +123,10 @@ Figma `89:3587 / 表单-选择` 的 Default、Hover、Active 和 Disabled 仍使
 ### GAP 2026-11-24 入口选择规则
 
 `controlType=select` 使用本 Foundation Select；`dataControl=inline-quick-filter` 强制使用 `ApplicationFilterMenu / 快捷筛选`。本文件里历史“展开态箭头不变”的描述只适用于普通 Select，不能覆盖快捷筛选的 `Chevron Up`。通过 FilterMenu 的公共 API 组合正式菜单，不把普通 Select 的纯色 Trigger 替换成按钮渐变。
+
+
+## 视觉参考资源（Informative / 2026-11-25）
+
+- [Figma 源 PNG：foundation/select-options](../../../references/visual-assets/foundation/select-options/source.png)
+
+生成及验收时按视觉参考索引选择匹配状态、主题和宿主背景；图片不覆盖本 Owner 的 Normative 数值、结构与运行时交互。源组件集编辑器边界不属于运行时描边。

@@ -172,3 +172,10 @@ hasValue(39:2218) : Figma picture = focused appearance; runtime hasValue&&!focus
 ```
 
 内部 Search Icon 容器参考 `24×28px`、Icon 为 `16px`，整框参考 `240×32px`、圆角 12px、内容 Gap 4px、正文 14/20px。**边框和渐变是两条独立绘制轴**，根节点的 `strokes[0].color` 不等于其 `visible=true`。Figma 已输入截图包含 Focus 装饰，但 `hasValue` 本身不是聚焦；真正失焦后的控件必须移除蓝色 Ring。页面宿主不得叠加自己的通用 Input Border/Shadow 产生双重轮廓。
+
+
+## 视觉参考资源（Informative / 2026-11-25）
+
+- [Figma 源 PNG：application-atomic/search-field](../../../references/visual-assets/application-atomic/search-field/source.png)
+
+生成及验收时按视觉参考索引选择匹配状态、主题和宿主背景；图片不覆盖本 Owner 的 Normative 数值、结构与运行时交互。源组件集编辑器边界不属于运行时描边。

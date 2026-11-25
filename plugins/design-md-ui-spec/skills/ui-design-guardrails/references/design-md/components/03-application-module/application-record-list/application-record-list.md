@@ -427,3 +427,11 @@ Figma 新增 `375:2350 / 表体行` Component Set，具备四个 `Property 1` Va
 - [ ] 行内所有 Cell、选择列、Sticky 列均按同一个等级背景 Token 随 Light/Dark 解析；
 - [ ] `加载#375:2` 默认关闭，200px 隐藏渐变不污染事项分级；
 - [ ] 行分级状态、Selection、Row Action、Focus 各自独立，且 1024×576 / 200% Zoom 下真实可访问。
+
+
+## 视觉参考资源（Informative / 2026-11-25）
+
+- [Figma 源 PNG：application-module/application-record-list](../../../references/visual-assets/application-module/application-record-list/source.png)
+- [Figma 源 PNG：application-module/matter-level-rows](../../../references/visual-assets/application-module/matter-level-rows/source.png)
+
+生成及验收时按视觉参考索引选择匹配状态、主题和宿主背景；图片不覆盖本 Owner 的 Normative 数值、结构与运行时交互。页面源只用于未冲突的空间及结构校准。
