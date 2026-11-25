@@ -220,7 +220,7 @@ Row 3 / Feedback (conditional)
 └─ 唯一「清空」胶囊（真实筛选非空才显示）
 ```
 
-最多 4 个已选 Quick Filter 仍直接显示在 Sort 后，Sort 不可隐藏；`39:2626 / 更多` 是独立 **66×32px** Trigger，业务启用后打开新增 `435:2401 / 更多筛选` 的 **400×240px** 筛选弹窗（独立 Owner：`application-more-filters-dialog`），不再仅停留于“菜单或弹窗待定”。`39:2414 / 自定义筛选` 是单独的 36×32px Icon-only 设置入口。Figma 入口 Click→Open 连线仍未补齐，但运行时草稿/应用合同已在新 Owner 中定义；不能把弹窗当成收起的第 5 个快捷筛选。
+最多 4 个已选 Quick Filter 仍直接显示在 Sort 后，Sort 不可隐藏；`39:2626 / 更多` 是独立 **66×32px** Trigger，业务启用后打开新增 `435:2401 / 更多筛选` 的 **400×244px** 筛选弹窗（独立 Owner：`application-more-filters-dialog`），不再仅停留于“菜单或弹窗待定”。`39:2414 / 自定义筛选` 是单独的 36×32px Icon-only 设置入口。Figma 入口 Click→Open 连线仍未补齐，但运行时草稿/应用合同已在新 Owner 中定义；不能把弹窗当成收起的第 5 个快捷筛选。
 
 关键校准：
 
@@ -419,8 +419,8 @@ Figma 定义六个可见性 Boolean：`tab开关`、`标签开关`、`更多筛�
 
 ### GAP 2026-11-25 `435:2401 / 更多筛选` 现行新增
 
-入口为 `39:2626 / 更多`（`更多筛选#248:0` 控制显隐），打开**独立** `435:2401 / 更多筛选`，不是把内联快捷字段从 4 个折叠为更多。弹窗源画板 **400×240px / R20**，三段为 Header **48px**（标题/32px Close）、Body **136px**（12px Padding、两列 183×32px Trigger/Grid Gap 10px）与共享 Footer **56px**（`354:2226 / 弹窗操作`，真实 Actions SLOT，按钮示例「取消」「清空」「筛选」）。真实 Filter Schema 可包含 0..N 个获授权字段，不复制画板六条「筛选名称」。
+入口为 `39:2626 / 更多`（`更多筛选#248:0` 控制显隐），打开**独立** `435:2401 / 更多筛选`，不是把内联快捷字段从 4 个折叠为更多。弹窗源画板 **400×244px / R20**，三段为 Header **48px**（标题/32px Close）、Body **140px**（12px Padding、两列 183×32px Trigger/Grid Gap 10px）与共享 Footer **56px**（`354:2226 / 弹窗操作`，真实 Actions SLOT，按钮示例「取消」「清空」「筛选」）。真实 Filter Schema 可包含 0..N 个获授权字段，不复制画板六条「筛选名称」。
 
-规范运行时分离 **`draftFilters` 与 `appliedFilters`**：取消/关闭丢弃草稿、弹窗「清空」清空草稿且保持打开，点「筛选」并成功提交后才联动结果/Tag/分页；工具栏 Tag 的「清空」则是列表已应用条件级别的动作。新增唯一 Owner：`components/03-application-module/application-more-filters-dialog/application-more-filters-dialog.md`。Figma 的「内容插槽」仍是 FRAME、Click→Open 线未建、Body 12px+116px+12px 比实际 136px 多 4px，均是仍待修改/验证的设计源缺口。
+规范运行时分离 **`draftFilters` 与 `appliedFilters`**：取消/关闭丢弃草稿、弹窗「清空」清空草稿且保持打开，点「筛选」并成功提交后才联动结果/Tag/分页；工具栏 Tag 的「清空」则是列表已应用条件级别的动作。新增唯一 Owner：`components/03-application-module/application-more-filters-dialog/application-more-filters-dialog.md`。旧 `435:2339` 已删除，直接 Grid `435:2340` 横向 FILL、纵向 HUG、无独立 Fill，Root 绑定导航背景；`12+116+12=140px`，4px 冲突已解决。内容仍无正式 SLOT，Click→Open/Overlay 未定义，Root paddingBottom56 不重复计入布局。
 
 最新 Figma 清单为 **42 Component Sets / 279 Component Nodes / 124 Variables**，其中 Search/Filter 页 1/9；输入选择页 11/60（另新增五个未单独审查的节点）。以上文档更新已对齐 `main` 与 Codex 插件镜像，不代表实际生成页面已完成 Dark、Responsive 或 A11y 回归。
