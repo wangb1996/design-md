@@ -160,7 +160,7 @@ test('GAP 2026-11-24 主题、交互表面、搜索筛选与抽屉 Header 规范
   assert.match(toolbar, /07-交互表面/);
   assert.match(drawer, /348:2217/);
   assert.match(drawer, /Record Identifier/);
-  assert.match(index, /279 个 Component Nodes/);
+  assert.match(index, /283 个 Component Nodes/);
   assert.match(index, /124 个变量/);
   assert.match(foundation, /Light \/ Dark/);
   assert.match(gen, /07-交互表面\/交互表面\.md/);
@@ -182,7 +182,7 @@ test('GAP Dialog Action Footer 使用可复用 SLOT 并拒绝 Figma 假示例数
   assert.match(form, /5\.2 底部操作复用/);
   assert.match(form, /示意上下文/);
   assert.match(index, /5 \/ 20/);
-  assert.match(index, /279 个 Component Nodes/);
+  assert.match(index, /283 个 Component Nodes/);
 });
 
 test('GAP 最新 Button、快捷筛选和表格组合采用确定性映射，不被通用 Select 覆盖', async () => {
@@ -205,7 +205,7 @@ test('GAP 最新 Button、快捷筛选和表格组合采用确定性映射，不
   assert.match(list, /375:2137/);
   assert.match(list, /Slot#375:0/);
   assert.match(spec, /Quick Filter.*chevron-up|打开.*chevron-up/);
-  assert.match(index, /42 个 Component Sets、279 个 Component Nodes/);
+  assert.match(index, /43 个 Component Sets、283 个 Component Nodes/);
 });
 
 
@@ -347,7 +347,7 @@ test('GAP 多选批量操作栏遵循真实选中数量和 Figma 48px 精确几�
   assert.match(record,/selectedCount > 0/);
   assert.match(checkbox,/部分选中/);
   assert.match(gen,/事项分级行和批量操作统一生成入口/);
-  assert.match(index,/42 个 Component Sets、279 个 Component Nodes/);
+  assert.match(index,/43 个 Component Sets、283 个 Component Nodes/);
   assert.match(index,/124 个变量/);
 });
 
@@ -376,7 +376,7 @@ test('GAP Pagination 最新 20 态区分 Selected 15% 与 Pressed 共享渐变',
   assert.match(theme,/Pagination Elements/);
   assert.match(record,/394:2759/);
   assert.match(spec,/数字页码 Current 唯一来源/);
-  assert.match(index,/42 个 Component Sets、279 个 Component Nodes/);
+  assert.match(index,/43 个 Component Sets、283 个 Component Nodes/);
 });
 
 test('GAP Foundation Pagination 20 态与 ListTablePagination 共用同一 Figma Current/Pressed 语义', async () => {
@@ -509,8 +509,34 @@ test('GAP More Filters controls Draft/Applied and links query toolbar while reco
   assert.match(toolbar,/application-more-filters-dialog/);
   assert.match(module,/application-more-filters-dialog/);
   assert.match(gen,/draftFilters/);
-  assert.match(index,/42 个 Component Sets、279 个 Component Nodes/);
+  assert.match(index,/43 个 Component Sets、283 个 Component Nodes/);
   assert.match(index,/搜索筛选 \| \*\*1 \/ 9\*\* \|/);
   assert.match(index,/输入选择 \| \*\*11 \/ 60\*\* \|/);
   assert.match(index,/124 个变量/);
+});
+
+
+test('GAP Foundation Tooltip uses 445:2514 four-direction R12 Bubble and shared fixed surface', async () => {
+  const base='components/01-foundation/foundation-tooltip/foundation-tooltip.md';
+  const [tooltip,mirror,popover,gen,root,index,governance,surface,theme]=await Promise.all([
+    base, 'plugins/design-md-ui-spec/skills/ui-design-guardrails/references/design-md/'+base,
+    'components/01-foundation/foundation-popover/foundation-popover.md',
+    'GENERATIVE-SPEC.md','README.md','components/README.md',
+    '06-基础通用规范/04-验收与治理/验收与治理.md',
+    '06-基础通用规范/07-交互表面/交互表面.md',
+    '06-基础通用规范/06-主题适配/主题适配.md',
+  ].map(p=>readFile(path.join(repoRoot,p),'utf8')));
+  assert.equal(tooltip,mirror);
+  for(const id of ['445:2514','445:2513','445:2515','445:2518','445:2521','445:2511','445:2517','445:2520','445:2523','VariableID:349:2171','349:2172','VariableID:15:185'])
+    assert.ok(tooltip.includes(id),'missing source '+id);
+  for(const value of ['12×12px','14/20px','10px','40px','12%/16%','12px BACKGROUND_BLUR','aria-describedby','role="tooltip"','clipsContent = false'])
+    assert.ok(tooltip.includes(value),'missing contract '+value);
+  assert.match(tooltip,/方向是\*\*箭头所在边与指向\*\*/);
+  assert.match(tooltip,/不是按钮 Pressed 状态/);
+  assert.match(tooltip,/无 Prototype Reaction/);
+  for(const doc of [gen,root,governance,surface,theme,index]) assert.match(doc,/445:2514/);
+  for(const doc of [gen,root,governance]) assert.doesNotMatch(doc,/Dialog \/ Popover \/ Bubble/);
+  assert.match(popover,/20px Radius/);
+  assert.match(index,/43 个 Component Sets、283 个 Component Nodes/);
+  assert.match(index,/图标 \| 3 \/ 61/);
 });
