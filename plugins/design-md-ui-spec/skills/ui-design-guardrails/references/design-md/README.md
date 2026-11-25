@@ -84,7 +84,8 @@ Input / Select radius       = 12px
 Checkbox radius             = 4px
 Content Background / outer Surface radius = 20px
 LEDGER CARD/BOARD Record Card radius = 12px (Owner-local)
-Dialog / Popover / Bubble   = 20px
+Dialog / Popover   = 20px radius
+Tooltip / Bubble          = 12px radius
 Full-height side Drawer     = 0px radius
 Filter trigger height       = 32px
 ```
@@ -303,7 +304,7 @@ LEDGER / BOARD 来自 Figma `1998:1087`：外层层级与 CARD 同级，但当�
 
 ## 10. Overlay
 
-- Dialog / Popover / Bubble：20px Radius；
+- Dialog / Popover：20px Radius；Tooltip / Bubble：12px Radius；
 - full-height side Drawer：0px Radius；
 - ApplicationDetailDrawer 的业务宽度由自己的 Owner 登记；
 - Drawer / Independent Detail 默认复用同一业务详情内容；
@@ -368,7 +369,7 @@ outputFormat
 
 ## GAP Design Kit 2026-11-24 更新
 
-- 基础 Token 已新增 Dark 模式；当前 Figma 是 **10 页、42 个组件集、279 个组件节点、124 个变量（基础 61 / 应用 63）**和 8 个效果样式。
+- 基础 Token 已新增 Dark 模式；当前 Figma 是 **10 页、43 个组件集、283 个组件节点、124 个变量（基础 61 / 应用 63）**和 8 个效果样式。
 - `06-基础通用规范/06-主题适配/主题适配.md` 解析 Light/Dark；Foundation 文件保留 Light 默认基础值。
 - 双色渐变/高光的唯一共享视觉 Owner 是 `06-基础通用规范/07-交互表面/交互表面.md`，Button、SearchField、Filter Trigger 与查询摘要仅负责各自状态/布局；不为普通 Input/Select 添加渐变。
 - 新独立 Figma `348:2217 / 抽屉头部` 是三种抽屉的共用结构，其生成合同仍由 `ApplicationDetailDrawer` 持有。
@@ -381,7 +382,7 @@ Figma `354:2226 / 弹窗操作` 新增独立 680×56px Footer Component，默认
 
 ## 2026-11-24 统一 main 分支及最新 Figma
 
-所有生成与规范维护统一以 `main` HEAD 的 Normative Markdown 为准，不再以 Beta/agent/codex 分支作为运行时规范来源。Figma 最新校准 **10 页、42 组件集、279 个组件节点、124 个变量**。按钮 `类型10/11`、快捷筛选 Trigger/Menu 分离、表格组合默认/多选状态及其真正 Slot 已通过各 Owner 登记；历史 Figma 导出图片只做非权威对照。仓库中 Codex 插件快照属于自动从 `main` Root Markdown 复制的**发布产物**，不能成为另一个规范事实源。
+所有生成与规范维护统一以 `main` HEAD 的 Normative Markdown 为准，不再以 Beta/agent/codex 分支作为运行时规范来源。Figma 最新校准 **10 页、43 组件集、283 个组件节点、124 个变量**。按钮 `类型10/11`、快捷筛选 Trigger/Menu 分离、表格组合默认/多选状态及其真正 Slot 已通过各 Owner 登记；历史 Figma 导出图片只做非权威对照。仓库中 Codex 插件快照属于自动从 `main` Root Markdown 复制的**发布产物**，不能成为另一个规范事实源。
 
 
 ### GAP 2026-11-24 专用模块切换 SVG 的离线处理
@@ -407,7 +408,7 @@ Figma 新增 `375:2350 / 表体行`，有默认、紧急、中等、一般四种
 
 `143:1724 / 分页行` 高 56px、四边 Padding 12px、内部 Gap 4px，Page Size 视觉来自 `39:2322` 的渐变 Trigger，页码 Jump 是 `89:3614` 的 64×32px Form Input。Figma 页面展示的“每页 20 条、共 1094 条”只是示例。Table Assembly 的 Header、Body、Footer 连续排列，不在 Table/Footer 之间额外插入旧 12px Gap。**一切细节以 `ListTablePagination` Owner 为准**。
 
-最新 Figma 全库清单已调整为 **42 Sets / 279 Nodes**；输入选择页额外新增的日期元素尚未完成独立规范审查。发布给 Codex 插件的镜像只能从此 `main` Root Markdown 同步，不得保留旧 Current 6% 规则。
+最新 Figma 全库清单已调整为 **43 Sets / 283 Nodes**；输入选择页额外新增的日期元素尚未完成独立规范审查。发布给 Codex 插件的镜像只能从此 `main` Root Markdown 同步，不得保留旧 Current 6% 规则。
 
 
 ### GAP 2026-11-25 最新「数据筛选搜索」组合
@@ -423,4 +424,11 @@ Figma 定义六个可见性 Boolean：`tab开关`、`标签开关`、`更多筛�
 
 规范运行时分离 **`draftFilters` 与 `appliedFilters`**：取消/关闭丢弃草稿、弹窗「清空」清空草稿且保持打开，点「筛选」并成功提交后才联动结果/Tag/分页；工具栏 Tag 的「清空」则是列表已应用条件级别的动作。新增唯一 Owner：`components/03-application-module/application-more-filters-dialog/application-more-filters-dialog.md`。旧 `435:2339` 已删除，直接 Grid `435:2340` 横向 FILL、纵向 HUG、无独立 Fill，Root 绑定导航背景；`12+116+12=140px`，4px 冲突已解决。内容仍无正式 SLOT，Click→Open/Overlay 未定义，Root paddingBottom56 不重复计入布局。
 
-最新 Figma 清单为 **42 Component Sets / 279 Component Nodes / 124 Variables**，其中 Search/Filter 页 1/9；输入选择页 11/60（另新增五个未单独审查的节点）。以上文档更新已对齐 `main` 与 Codex 插件镜像，不代表实际生成页面已完成 Dark、Responsive 或 A11y 回归。
+最新 Figma 清单为 **43 Component Sets / 283 Component Nodes / 124 Variables**，其中 Search/Filter 页 1/9；输入选择页 11/60（另新增五个未单独审查的节点）。以上文档更新已对齐 `main` 与 Codex 插件镜像，不代表实际生成页面已完成 Dark、Responsive 或 A11y 回归。
+
+
+### GAP 2026-11-25 气泡组件（Foundation Tooltip）
+
+Figma `445:2514 / 气泡` 是 Foundation Tooltip 的正式视觉 Owner（`components/01-foundation/foundation-tooltip/foundation-tooltip.md`）：四个箭头方向 `下/上/左/右`（默认下），Body R12、四边 Padding 10px、14/20px 文字、单行 40px，宽度 HUG；12×12px 三角 Vector 绝对定位，箭头方向与气泡所在 side 相反。Body 与 Arrow 固定复用 12%/16% 双端渐变，Body 有共享高光及 12px Background Blur，Arrow 无独立高光；主文字与渐变随主题。不得继续生成旧黑底白字 R8 Tooltip 或将气泡套用 Dialog/Popover 的 R20。Tooltip 由真实 Hover/Focus 触发、无必须操作控件；交互型 Popover 保持独立 Owner。
+
+本次按已核对图标页从 2 Sets / 57 Nodes 变为 3 Sets / 61 Nodes 的增量更新盘点至 43 Sets / 283 Nodes，沿用此前变量与效果样式基线，未宣称全库变量、原型或视觉回归重验。
