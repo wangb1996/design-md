@@ -34,7 +34,7 @@ ApplicationMoreFiltersDialog / 435:2401 (reference 400×240, R20, clipped)
       └─ 筛选 (Primary, 50×32 sample)
 ```
 
-- Header / Body / Footer 三段首尾连接：**48 + 136 + 56 = 240px**，不另加一张卡片或 12px Header-to-Body Gap。Root 画板宽 400px、高 240px、`cornerRadius=20`、`clipsContent=true`，无可见 Root Fill、Stroke 或独立 Drop Shadow。
+- Header / Body / Footer 三段首尾连接：**48 + 136 + 56 = 240px**，不另加一张卡片或 12px Header-to-Body Gap。Root 画板宽 400px、高 240px、**Radius 20px**（`cornerRadius=20`）、`clipsContent=true`，无可见 Root Fill、Stroke 或独立 Drop Shadow。
 - **真实主题背景**绘制在各段的 Fill，而不是 Root：`435:2336`、`435:2339`、`435:2347` 均使用 Figma `主色中性色/导航背景` (`VariableID:11:131`)；Light `#FAF9F7`，Dark `#2F2D32`，由 Theme Owner 的双模式 Alias 解析。不得把 Root 的空 Fill 生成透明悬浮弹层，也不得将 Light 白色写死到 Dark。
 - Header 16/20px Primary Text，右侧 Close 是现有 32px Foundation Icon Button（内部 16px `icon/关闭`），样式与状态回到 Foundation Button；Header 分区含 0.5px 级内阴影边缘，Footer 含对应相反方向边缘，具体来源为 Figma 已登记的 Effect Style，**不新增可见 1px Border**。
 - Body 为 12px 四周 Padding；`435:2340` 是实际 **2 列 GRID**，列间距 **10px**、行间距 **10px**。画板宽 376px，示例每列 `(376−10)/2=183px`、每个 Trigger 高 32px；这不是所有屏幕强制固定 183px 的绝对宽。
@@ -42,7 +42,7 @@ ApplicationMoreFiltersDialog / 435:2401 (reference 400×240, R20, clipped)
 
 ## 3. 内容字段与 Filter Trigger
 
-- Figma GRID 内 `435:2341` 至 `435:2346` 有**6 个示例** Trigger（3 行×2 列），全部是 `39:2328 / 快捷筛选` 的 INSTANCE：首项 `435:2341` 使用 `39:2349 / 已选择`，另五项使用 `39:2322 / 默认`。屏幕上重复的“筛选名称”是演示 Placeholder，**不能当作 6 个真实业务字段**。
+- Figma GRID 内 `435:2341` 至 `435:2346` 有**6 个示例** Trigger（3 行×2 列），全部是 `39:2328 / 快捷筛选` 的 INSTANCE：首项 `435:2341` 使用 `39:2349 / 已选择`，另五项使用 `39:2322 / 默认`。屏幕上重复的“筛选名称”是演示 Placeholder，**不是固定六个字段**，不能当作 6 个真实业务字段。
 - 每个字段结构为 `label` + 16px Chevron，Trigger **高 32px、Radius 12px、左右 Padding 10px、文案/箭头 Gap 2px**。Default/Hover/Pressed 采用 Shared Interaction Surface 双端 Gradient/高光；Selected closed 用 Default Gradient + Primary Label + Chevron Down；Open 用 Primary 6% Solid + Chevron Up。**不应使用普通 Foundation Select 白底描边替换这些 Trigger**。
 - 菜单具体选项、Single/Multi/级联与选中状态由业务 Field Schema 提供；已有 `ApplicationFilterMenu` 与 `89:3754 / 选项卡常规` 只在真实选择类型匹配时复用，弹窗 Owner 不复制第二套单/多选 Item 样式。
 - GRID 根据**真实筛选字段数**生成 0..N 个项，排列顺序由页面已登记字段 Schema 决定；无可用字段时必须显示明确 Empty/No Permission 状态而不是六个虚拟 Trigger，不执行无数据的“筛选”。候选字段不应与已配置 Quick Filter 偏好做强制四项截断。
