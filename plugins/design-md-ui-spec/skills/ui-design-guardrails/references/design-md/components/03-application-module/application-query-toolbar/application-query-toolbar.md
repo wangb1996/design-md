@@ -40,8 +40,8 @@ ApplicationQueryToolbar
 │  │  ├─ Search
 │  │  ├─ Sort (fixed visible)
 │  │  ├─ Inline Quick Filters (selected, max 4, all visible)
-│  │  ├─ Custom Quick Filters Action (icon-only)
-│  │  └─ Detailed Filter (opens all-filter dialog)
+│  │  ├─ More Filters Trigger「更多」（optional; actual menu/dialog business-defined）
+│  │  └─ Custom Quick Filters Action（Icon-only; optional, 36×32px）
 │  └─ Right  Presentation / Local Display Actions (optional)
 └─ Row 3 / Feedback (conditional; SLOT `84:3013`)
    ├─ Applied Filter Tags × N
@@ -51,7 +51,7 @@ ApplicationQueryToolbar
 固定物理顺序：
 
 ```text
-Context Summary → Divider → Search → Sort → All Selected Quick Filters (max 4) → Custom Quick Filters → Detailed Filter
+Context Summary → Divider → Search → Sort → All Selected Quick Filters (max 4) → More Filters (conditional) → Custom Quick Filters (conditional)
 ```
 
 Summary 缺失时，Summary 与 Divider 一同收起，Search 成为左侧第一项。Sort 不得移到筛选之后，也不得进入用户显隐配置。
@@ -190,7 +190,7 @@ Row 1 只有存在 Business View Tabs 或真实 Header Actions 时渲染；没�
 - 用户最多选择 4 个 Quick Filter；所选字段全部按配置顺序直接展示在 Sort 之后，不折叠、不隐藏，也不保留额外展开状态。Figma 示例字段“单据类型 / 所属法人”仅用于视觉校准，业务项目必须替换为已登记字段；
 - 自定义快捷筛选最新 `39:2414` 为 **36×32px** Secondary Icon-only Button（16px `icon/更多` + 10px 左右 Padding），Hover/Focus Tooltip「自定义筛选项」与 Accessible Name 必须存在；显隐受 `自定义筛选#248:1` 和真实业务权限控制，最多 4 个快捷字段的既有约束不变。
 - 当前 `更多筛选#248:0` 对应 `39:2626` **66×32px「更多」** QuickFilter Trigger；它独立于 `39:2414` 的 Icon-only 自定义筛选。旧「详细筛选」文字只是历史形式；该 Figma 静态组件无 Prototype Reaction，不能凭“更多”私自推断为旧版快捷字段展开动作，具体菜单/弹窗按真实业务合同。
-- 当前工具栏不生成额外快捷筛选展开按钮，也不持有展开状态；Detailed Filter 弹窗才是访问全部筛选项的入口；
+- 当前 Figma 有独立 `更多筛选`（「更多」Trigger）与 `自定义筛选`（Icon-only Button）两个可选能力，**均不拥有快捷字段自动折叠/展开状态**。如将「更多」连接到全部筛选条件的 Menu/Dialog，必须由页面合同明确菜单内容和 Apply/Cancel/Clear 行为；不能把旧“详细筛选”固定文案或弹窗当作 Figma 已证实的强制行为；
 - 已生效条件必须通过 Trigger 或 Row 3 Feedback 可感知；
 - Inline Quick Filter Trigger 必须使用 `ApplicationFilterMenu / Figma 39:2328 快捷筛选`，**不是 Foundation Select**。Filter / Select Trigger 的 32px 高度、12px 圆角由对应 Owner 持有；Filter Trigger 使用 10px 水平 Padding、Label 与 16px Chevron 间距 2px，关闭 `chevron-down`、打开 `chevron-up`；Default/Hover/Pressed 采用共享交互表面，Open 为 6% Primary Solid。普通表单 Select **不使用该渐变**；不使用浏览器原生箭头、字符或 CSS 三角形；
 - Query Left 内部 Gap **4px**、Body 左右大组 Gap **12px**；右组 Figma `39:1944` 展示 66×32px「列表」+ 36×32px「设置」，二者 Gap 4px；显隐分别由 `内容模式切换#248:2`、`自定义列表#248:3` 与当前业务能力决定。
@@ -335,8 +335,8 @@ PageState.pageMode
 - 最低支持 1024px，验收 200% zoom；
 - Row 2 空间不足时允许查询组换行；
 - Presentation Settings 保持可访问；
-- Search → Sort → Quick Filters → Custom → Detailed 的相对顺序在换行后仍保持；
-- Sort、Custom Quick Filters 与 Detailed Filter 必须保持可达，不为节省宽度而隐藏；
+- Search → Sort → Quick Filters → More（conditional）→ Custom（conditional） 的相对顺序在换行后仍保持；
+- 固定 Sort 始终保持可达；启用的 `更多筛选`、`自定义筛选` 与其它获授权筛选动作也应在换行或低宽度下可达，不能无条件隐藏已开启的业务入口；
 - 能力不得因换行或折叠丢失；
 - Row 1 / Row 3 没有内容时必须完全收起。
 
@@ -362,7 +362,7 @@ PageState.pageMode
 - 禁止所有 Presentation 固定显示“视图设置”；
 - 禁止 Search 默认逐字请求；
 - 禁止 Search / Filters 进入 Shell；
-- 禁止增加快捷筛选展开按钮、隐藏已选 Trigger，或把 Detailed Filter 误做成局部快捷筛选展开器；
+- 禁止凭“更多”文字臆造旧版快捷筛选展开状态、隐藏已选 Quick Filter Trigger，或把 `更多筛选` 与 `自定义筛选` 两个独立显隐开关合并；
 - 禁止隐藏、移动或重排 Sort；禁止把 Sort 纳入 Quick Filter 自定义范围；
 - 禁止空 Row / 空 Action Slot 保留透明占位；
 - 禁止消费 `--application-* / --ui-*`。
