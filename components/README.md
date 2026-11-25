@@ -223,13 +223,13 @@ Surface = color.neutral.bg.1 (#FFFFFF)
 
 设计来源：Figma `PS4I3rCMCtVQzYouWtQtKP`。本节仅用于规范维护与覆盖审计；**生成时关键尺寸、状态、交互仍以对应唯一 Owner 文档为准**，不因本索引复制造型参数。
 
-已检查整个 Figma 文件的 10 个页面：**42 个 Component Sets、279 个 Component Nodes**（含变体，不代表 279 个独立业务组件）、**124 个变量**（基础 **61** 个、`浅色/深色` 两个 Mode；应用 **63** 个、仅 `浅色` Mode）、8 个 Effect Styles。前次检查发现的 91 个交互节点和 124 条原型反应属于**此前快照**，本轮未重新统计全部 Prototype 连线；完整视觉回归尚未执行。
+当前盘点：此前全库 10 页基线为 42 Sets / 279 Nodes；本次复核图标页新增 1 Set / 4 Nodes 后为 **43 个 Component Sets、283 个 Component Nodes**（含变体，不代表 279 个独立业务组件）、**124 个变量**（基础 **61** 个、`浅色/深色` 两个 Mode；应用 **63** 个、仅 `浅色` Mode）、8 个 Effect Styles。前次检查发现的 91 个交互节点和 124 条原型反应属于**此前快照**，本轮未重新统计全部 Prototype 连线；完整视觉回归尚未执行。
 
 | Figma 页面 | Component Sets / Nodes | 主要对应 Normative Owner / 处理结果 |
 | --- | ---: | --- |
 | 框架结构 | 11 / 39 | `02-应用外层框架`、Primary/SecondaryNavigation、ModuleSwitcher、GlobalSidebar；身份区/平台侧栏已校准 |
 | 数据更新、操作 | 2 / 9 | ApplicationPageHeader（3 类型×2 布局=6）与数据更新（3 状态）；有操作真实 SLOT、12/16px 时间文字、12px 刷新图标、上下 Gradient Accent 均已校准；SystemButton 复用 Foundation Button |
-| 图标 | 2 / 57 | 全局 Icon & Asset Contract；同名异义隔离、尺寸/方向变换说明已补充 |
+| 图标 | 3 / 61 | 全局 Icon & Asset Contract；新增 `445:2514 / 气泡` 4 个方向 Variant，由 Foundation Tooltip 持有视觉/运行时合同 |
 | 标签 | 1 / 15 | Foundation Badge；3 尺寸 × 5 色调已校准 |
 | 按钮 | 1 / 21 | Foundation Button；32px 基准已校准；共享双色标与高光由跨组件交互表面 Owner 持有 |
 | 搜索筛选 | **1 / 9** | 新增 `435:2401 / 更多筛选` 独立 Component（400×244 / 双列 Grid / 3 个 Footer Actions）；查询组合 `84:2803` 仍保留 2 SLOT + 6 Boolean，弹窗独立 Owner |
@@ -266,7 +266,7 @@ Surface = color.neutral.bg.1 (#FFFFFF)
 
 ### GAP Design Kit 新增 Dialog Footer（2026-11-24 最终补录）
 
-Figma `354:2226 / 弹窗操作` 是独立 Component，尺寸 680×56px，四边 Padding 12px、按钮间 Gap 4px、背景主题导航 Surface，含可复用真实 `SLOT` 属性 `操作按钮#354:3`。它已经被 `188:685 / 默认` 和 `188:687 / 提示` 弹窗复用，规范由 `components/01-foundation/foundation-dialog/foundation-dialog.md` 持有，FormDialog 只消费。Figma 左侧的“共100条数据，当前第6条”是样例文案，不允许静态生成。此段所述组件新增当时为 **261** 个 Component Nodes、38 个 Component Sets；现行总数以本文件顶部索引的 **279 Nodes / 42 Sets** 为准。
+Figma `354:2226 / 弹窗操作` 是独立 Component，尺寸 680×56px，四边 Padding 12px、按钮间 Gap 4px、背景主题导航 Surface，含可复用真实 `SLOT` 属性 `操作按钮#354:3`。它已经被 `188:685 / 默认` 和 `188:687 / 提示` 弹窗复用，规范由 `components/01-foundation/foundation-dialog/foundation-dialog.md` 持有，FormDialog 只消费。Figma 左侧的“共100条数据，当前第6条”是样例文案，不允许静态生成。此段所述组件新增当时为 **261** 个 Component Nodes、38 个 Component Sets；现行总数以本文件顶部索引的 **283 Nodes / 43 Sets** 为准。
 
 
 ### 2026-11-24 早期补查（39 Sets / 263 Nodes；历史快照）
@@ -312,9 +312,16 @@ Figma 二级导航 Module Switcher 实际使用 `367:2189` 的特制 `icon/模�
 该次检查时 Figma 搜索筛选页为 **1 Set / 8 Components**。完整 `84:2803` 现行三行参考 **116px**：`39:2134` Tab Slot 为 40px（Tab Gap 12px / 底部 Padding 8px / Selected Indicator 3px），`39:1906` Query Body 32px，`84:3013` Applied Filters Slot 28px（Item Gap 4px），Root 相邻 Gap 8px。Tag `84:2796` 为 Primary 6% 胶囊、12px Close；一次性 Clear `84:3009` 是 **40×28px「清空」胶囊**。六个 Boolean 均只对真实业务能力/条件生效；不能因 Figma 预览都打开而默认创建所有入口。SearchField 四态与 Quick Filter 五态本次复核无视觉结构变更。
 
 
-### GAP 2026-11-25 新增 `435:2401 / 更多筛选` 的现行盘点（42 / 279 / 124）
+### GAP 2026-11-25 新增 `435:2401 / 更多筛选` 的历史盘点（42 / 279 / 124）
 
-- Figma 最新 10 页合计 **42 个 Component Sets / 279 个 Component Nodes / 124 个变量**（基础 61 / 应用 63）。搜索筛选页从 1/8 增为 **1/9**：新增 `435:2401 / 更多筛选` 独立 Component（**400×244px / Radius 20px**），不是新的 Component Set、通用 Dialog Variant 或 Page Mode。
+- 该次 Figma 10 页基线合计 **42 个 Component Sets / 279 个 Component Nodes / 124 个变量**（基础 61 / 应用 63）。搜索筛选页从 1/8 增为 **1/9**：新增 `435:2401 / 更多筛选` 独立 Component（**400×244px / Radius 20px**），不是新的 Component Set、通用 Dialog Variant 或 Page Mode。
 - `435:2401` 使用 Header `435:2336` **48px**、直接 Grid Body `435:2340` **140px**、Footer `435:2347` **56px**；Body 本身即两列 Grid `435:2340` 间距 10px、六个示例 183×32px Trigger 都复用 `39:2328 / 快捷筛选`。Footer **真实复用 `354:2226 / 弹窗操作` 和 `操作按钮#354:3` SLOT**，示例三个按钮「取消 / 清空 / 筛选」。完整结构、Theme、Draft/Applied 语义与异常处理由 `components/03-application-module/application-more-filters-dialog/application-more-filters-dialog.md` **唯一 Owner** 持有。
 - 旧 `435:2339 / 内容插槽` 已删除；`435:2340 / Frame 1` 直接归 Root，GRID FRAME 横向 FILL、纵向 HUG、12px Padding、透明无独立 Fill；Root 绑定 `VariableID:11:131`。六字段示例 Body `12+116+12=140px`，整弹窗 `48+140+56=244px`，已解决原 4px 冲突。`componentPropertyDefinitions={}` 仍无内容 SLOT；Click→Open/Overlay 仍未建立，Root paddingBottom56 不重复叠加，不谎称完整交互已验收。
 - 输入选择页为 **11 Sets / 60 Nodes**，比上一轮多 5 个新节点；属于本次任务之外的输入/日期元素变更，只更新最新盘点数量，**不表示已按此任务完成新节点的样式、交互和生成规范同步**。其他八页组件数量未变，基础/应用变量保持 61+63=124。
+
+
+### GAP 2026-11-25 新增 `445:2514 / 气泡`
+
+- 图标页已核对为 **3 Sets / 61 Component Nodes**（此前 2/57），本次增量为 1 Set / 4 Variants。按此前全库基线推得 **43 个 Component Sets、283 个 Component Nodes**；124 个变量及 8 个 Effect Styles 沿用此前盘点，并未在本轮重新逐页清点全部变量、样式或 Prototype。
+- `445:2513 / 下`（默认）、`445:2515 / 上`、`445:2518 / 左`、`445:2521 / 右` 为箭头方向，不是气泡所在 side。四个变体 Body 为 R12、10px Padding、14/20px、HUG、单行 40px；Arrow 为 12×12px 三角 Vector，绝对定位，Body/Arrow 均使用 `349:2171/2172` 双端变量，Body 有共享高光。
+- 正式 Owner 为 [`foundation-tooltip`](01-foundation/foundation-tooltip/foundation-tooltip.md)，不另造同义 Bubble Owner，也不计作图标资产、交互 Popover 或 Page Mode。旧 Tooltip 黑底白字/R8 和 Bubble R20 规则由本次正式视觉覆盖。
