@@ -228,7 +228,7 @@ Row 3 / Feedback (conditional)
 └─ 「清空」胶囊（真实已应用过滤条件非空才存在）
 ```
 
-Sort 后最多 4 个真实业务选定的 Quick Filter 直接展示（不凭 Figma 示例隐藏/展开），Sort 不可隐藏、移动或重排。最新 `84:2803` 区分 **「更多筛选」`39:2626`（66×32px「更多」Trigger）**与 **「自定义筛选」`39:2414`（36×32px Secondary Icon-only Button，Tooltip/Accessible Name「自定义筛选项」）**，二者是独立 Boolean、不能互相冒充；「更多」究竟打开 Menu 还是 Dialog 尚无 Figma Prototype 证据，必须由业务合同决定。旧版「详细筛选」文字和 32×32px Icon-only 尺寸只作历史参考。
+Sort 后最多 4 个已选 Quick Filter 仍全部直显，Sort 不可隐藏、移动或重排。`84:2803` 的 `39:2626 / 更多`（66×32px）是独立 `435:2401 / 更多筛选` 弹窗入口，**不是**自动展开隐藏 Quick Filters；`39:2414 / 自定义筛选`（36×32px）只负责前四个内联快捷字段配置。弹窗实际尺寸和交互必须读取 `components/03-application-module/application-more-filters-dialog/application-more-filters-dialog.md`，不能继续将其描述成“菜单或弹窗无设计”。Figma 尚无 Click→Open 连线，运行时受控实现与 Figma Prototype 是否完成要分别核验。
 
 已校准关键值：
 
@@ -551,7 +551,7 @@ Figma `354:2226 / 弹窗操作`（680×56px）是独立可复用组件，`188:68
 
 ### GAP 2026-11-24 最终组件校准与单主分支读取规则
 
-- 最新 Figma `PS4I3rCMCtVQzYouWtQtKP`：**10 页 / 42 Component Sets / 273 Component Nodes，基础/应用变量 61+63=124**，效果样式 8；此处覆盖本规范早期的 38/261 盘点记录。只有 `main` 是后续更新的规范来源，所有生成器必须从 `main` HEAD 读取相同 Owner，不得指向未合并的 agent/codex/Beta 历史分支。
+- 最新 Figma `PS4I3rCMCtVQzYouWtQtKP`：**10 页 / 42 Component Sets / 279 Component Nodes，基础/应用变量 61+63=124**，效果样式 8；此处覆盖本规范早期的 38/261 盘点记录。只有 `main` 是后续更新的规范来源，所有生成器必须从 `main` HEAD 读取相同 Owner，不得指向未合并的 agent/codex/Beta 历史分支。
 - **Button**：Figma `类型10` 为主要按钮的 Hover/Pressed，`类型11` 为二级按钮的 Hover/Pressed；以 Button Owner 的 ID 映射归一，Secondary 等有不可见 Solid + 可见渐变的节点只渲染可见 Fill。Figma 示例双下载图标和示意文字不作为默认业务 API。
 - **快捷筛选**：Figma `39:2328 / 快捷筛选` 具有专用 32px Trigger 的五态与真实独立菜单组合。QueryToolbar 的 Inline Quick Filter 只选 `ApplicationFilterMenu`，不得把它生成成普通 Foundation Select；`89:3754` 的单/多/级联菜单只有业务显式需要才出现。
 - **表格组合**：Figma 新增 `375:2137 / 表格组合`（Default + 多选），其可替换表体 Slot、44px 表头、48px 多选工具条、56px 条件分页由 `ApplicationRecordList` 持有；列表 Canvas 仍保持统一 Surface，不新增第七种 Page Type/Mode。
@@ -582,7 +582,7 @@ Figma `354:2226 / 弹窗操作`（680×56px）是独立可复用组件，`188:68
 - Default 4%/6%、Hover 8%/10%、Pressed 12%/16% 复用 `07-交互表面` 的双色标；Default/Hover/Disabled 有准确的 `按钮高光`，Pressed/Selected 无高光，**非 Selected 均没有可见 Stroke**。Table Header/Cell 不因为分页按钮复用渐变而统一改成渐变。
 - `143:1724 / 分页行` 宽度弹性，高 **56px**、四边 Padding 12px、Gap 4px；左侧 Summary 优先 `每页 {pageSize} 条，共 {totalRecords} 条数据`（14/20px），Page Size Trigger 采用 `39:2322` / `39:2328` 的 QuickFilter **外观而非业务筛选语义**，跳页采用 `89:3614` 的 **64×32px** Form Input；选项、跳转和总页数均须真实可计算。
 - Figma Table Assembly `375:2137` 内 **Header → Body → Footer 无多余 12px Gap**；无真实分页能力时整段不生成。上一/下一在源组件集没有单独 Disabled 变体，真实边界仍须语义禁用；不得擅自补造 Figma 状态或复制画板“20 条/1094 条”的值。
-- 最新 Figma 10 页、42 Component Sets、273 Component Nodes（基础/应用变量 61+63=124）。输入选择页新添 `394:2748 / 日期元素` 四态只登记清单，不等于该组件已在本次通过设计验收。
+- 最新 Figma 10 页、42 Component Sets、279 Component Nodes（基础/应用变量 61+63=124）。输入选择页新添 `394:2748 / 日期元素` 四态只登记清单，不等于该组件已在本次通过设计验收。
 
 
 ### GAP 2026-11-25 「数据筛选搜索」六个 Figma 属性与真实 SLOT（Normative）
@@ -592,3 +592,12 @@ Figma `354:2226 / 弹窗操作`（680×56px）是独立可复用组件，`188:68
 几何：完整三行参考 **116px**（Tab SLOT 40 + Root Gap 8 + Query 32 + Root Gap 8 + Feedback 28）；Tab 内 Gap12、Selected Indicator3；Query Left Gap4、左右大组 Gap12；Applied Tag 高28/Radius8、Gap4，Clear Chip 40×28。Root 1876px、五个样例 Tab、“筛选名称”、排序选项、已选数量与三枚示例快捷字段**不得硬编码**。自定义筛选 36×32；右侧模式/设置分别 66×32、36×32（真实能力下显示）。
 
 **交互与状态**：固定 Sort 不属于可隐藏 Boolean；「更多筛选」不是已经证明的旧 Quick Filter 展开动作。Tag Close 删除单项，独立「清空」只清已应用的筛选条件；同时清空搜索 Keyword 或 Sort 需真实页面合同明确授权。每次更改有效条件需按业务 Query Owner 同步结果集、分页和 Filter Trigger。Figma 此组合无 Prototype Reaction，未提供真实菜单、搜索提交或后端结果证明。视觉 Gradient、SearchField Focus、快捷筛选五态继续读取各自已有唯一 Owner。
+
+
+### GAP 2026-11-25 `435:2401 / 更多筛选` 生成硬约束（Normative）
+
+当 `84:2803` 的 `更多筛选#248:0` 对应真实获授权筛选能力时，`39:2626 / 更多` 打开**独立 `435:2401` 筛选弹窗**，唯一 Owner 为 `components/03-application-module/application-more-filters-dialog/application-more-filters-dialog.md`，与 `39:2414` 自定义内联字段配置入口不同。Figma 新弹窗视觉参考 **400×240px / R20**：Header 48px、Body 136px、Footer 56px；2 列 Grid 每项 183×32px、Gap 10px；全部字段 Trigger 是 `39:2328 / 快捷筛选` Instance，背景主题导航 `VariableID:11:131`（Light `#FAF9F7` / Dark `#2F2D32`）。**Footer `435:2347` 真实复用 `354:2226 / 弹窗操作`**及 `操作按钮#354:3` SLOT，操作顺序为取消（Secondary）、清空（Secondary）、筛选（Primary）。
+
+**数据逻辑**：示例六个「筛选名称」不是业务 Schema 或字段数量限制；Popup 可包含所有获授权字段，而内联快捷区仍最多四个直显。打开时从 `appliedFilters` 初始化 `draftFilters`；取消/关闭丢草稿，「清空」只清草稿且保持弹窗，「筛选」提交成功才应用并联动结果/标签/合法页码；失败保留弹窗和错误。Toolbar 标签「清空」是独立的已应用筛选级操作，不能与弹窗清空互相偷换。Field Menu 单/多选复用 `ApplicationFilterMenu`，不重绘为白底 Form Select。
+
+**Figma Source Gap**：`435:2339 / 内容插槽` 名为插槽但 `type=FRAME`、`componentPropertyDefinitions={}`；本 Popup 尚未与入口 Click 连接；Body 136px + Grid116px + 上下12px Padding 相差 4px。生成时动态调整 Body 高度并保持字段可达，不得裁切控件、把 Root `paddingBottom=56` 再叠加成额外 Footer 空白，或谎称源 Figma 是完整 Modal Prototype。新的已盘点基线 **42 Sets / 279 Nodes / 124 Variables**；输入选择页额外五个节点未在本轮完成 Owner 审查。

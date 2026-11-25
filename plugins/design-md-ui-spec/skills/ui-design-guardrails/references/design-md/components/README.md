@@ -223,7 +223,7 @@ Surface = color.neutral.bg.1 (#FFFFFF)
 
 设计来源：Figma `PS4I3rCMCtVQzYouWtQtKP`。本节仅用于规范维护与覆盖审计；**生成时关键尺寸、状态、交互仍以对应唯一 Owner 文档为准**，不因本索引复制造型参数。
 
-已检查整个 Figma 文件的 10 个页面：**42 个 Component Sets、273 个 Component Nodes**（含变体，不代表 273 个独立业务组件）、**124 个变量**（基础 **61** 个、`浅色/深色` 两个 Mode；应用 **63** 个、仅 `浅色` Mode）、8 个 Effect Styles。前次检查发现的 91 个交互节点和 124 条原型反应属于**此前快照**，本轮未重新统计全部 Prototype 连线；完整视觉回归尚未执行。
+已检查整个 Figma 文件的 10 个页面：**42 个 Component Sets、279 个 Component Nodes**（含变体，不代表 279 个独立业务组件）、**124 个变量**（基础 **61** 个、`浅色/深色` 两个 Mode；应用 **63** 个、仅 `浅色` Mode）、8 个 Effect Styles。前次检查发现的 91 个交互节点和 124 条原型反应属于**此前快照**，本轮未重新统计全部 Prototype 连线；完整视觉回归尚未执行。
 
 | Figma 页面 | Component Sets / Nodes | 主要对应 Normative Owner / 处理结果 |
 | --- | ---: | --- |
@@ -232,8 +232,8 @@ Surface = color.neutral.bg.1 (#FFFFFF)
 | 图标 | 2 / 57 | 全局 Icon & Asset Contract；同名异义隔离、尺寸/方向变换说明已补充 |
 | 标签 | 1 / 15 | Foundation Badge；3 尺寸 × 5 色调已校准 |
 | 按钮 | 1 / 21 | Foundation Button；32px 基准已校准；共享双色标与高光由跨组件交互表面 Owner 持有 |
-| 搜索筛选 | 1 / 8 | `84:2803 / 数据筛选搜索`：2 个真实 SLOT + 6 个显隐 Boolean；完整 116px / 28px Tag Gap 4px + 40×28px「清空」胶囊；SearchField、FilterMenu 视觉 Owner 保持独立 |
-| 输入选择 | **11 / 55** | Input、Select、Combobox、Field、Checkbox、RadioGroup、Switch；新增 `394:2748 / 日期元素` 四态，本次只核对新增清单数量，未执行其视觉/交互 Owner 审查 |
+| 搜索筛选 | **1 / 9** | 新增 `435:2401 / 更多筛选` 独立 Component（400×240 / 双列 Grid / 3 个 Footer Actions）；查询组合 `84:2803` 仍保留 2 SLOT + 6 Boolean，弹窗独立 Owner |
+| 输入选择 | **11 / 60** | Input、Select、Combobox、Field、Checkbox、RadioGroup、Switch、日期元素；较上轮另增 5 个节点（含日期元素衍生态），**尚未按本次更多筛选任务审查其视觉/交互** |
 | 列表 | **7 / 47** | `375:2350 / 表体行`分级、`375:2137 / 表格组合`与 BatchBar；`142:1535 / 分页元素`新增数字 Selected `394:2759`，现为 20 正式 Variant，56px Footer 校准 |
 | 抽屉弹窗 | **5 / 20** | 原 Drawer / Dialog Owner 仍有效；新增 `380:2530 / 统计` 组件集和两个新统计变体，本次仅核对数量，**不声称已完成其视觉与业务 Owner 审查** |
 | 财务组件 | 1 / 2 | 新增 ApplicationInvoiceDocument Owner；只读/编辑两种发票视图 |
@@ -266,7 +266,7 @@ Surface = color.neutral.bg.1 (#FFFFFF)
 
 ### GAP Design Kit 新增 Dialog Footer（2026-11-24 最终补录）
 
-Figma `354:2226 / 弹窗操作` 是独立 Component，尺寸 680×56px，四边 Padding 12px、按钮间 Gap 4px、背景主题导航 Surface，含可复用真实 `SLOT` 属性 `操作按钮#354:3`。它已经被 `188:685 / 默认` 和 `188:687 / 提示` 弹窗复用，规范由 `components/01-foundation/foundation-dialog/foundation-dialog.md` 持有，FormDialog 只消费。Figma 左侧的“共100条数据，当前第6条”是样例文案，不允许静态生成。此段所述组件新增当时为 **261** 个 Component Nodes、38 个 Component Sets；现行总数以本文件顶部索引的 **273 Nodes / 42 Sets** 为准。
+Figma `354:2226 / 弹窗操作` 是独立 Component，尺寸 680×56px，四边 Padding 12px、按钮间 Gap 4px、背景主题导航 Surface，含可复用真实 `SLOT` 属性 `操作按钮#354:3`。它已经被 `188:685 / 默认` 和 `188:687 / 提示` 弹窗复用，规范由 `components/01-foundation/foundation-dialog/foundation-dialog.md` 持有，FormDialog 只消费。Figma 左侧的“共100条数据，当前第6条”是样例文案，不允许静态生成。此段所述组件新增当时为 **261** 个 Component Nodes、38 个 Component Sets；现行总数以本文件顶部索引的 **279 Nodes / 42 Sets** 为准。
 
 
 ### 2026-11-24 早期补查（39 Sets / 263 Nodes；历史快照）
@@ -299,9 +299,9 @@ Figma 二级导航 Module Switcher 实际使用 `367:2189` 的特制 `icon/模�
 - 抽屉弹窗页新增 `380:2530 / 统计`，目前仅登记 5/20 的最新清单数量；本次未审其新统计变体的布局/交互，不得据此宣称整库视觉通过。旧 39/263/120 和 6/43 为先前快照，不再作为最新生成基线。
 
 
-### GAP 2026-11-24 分页更新后最新清单（42 Sets / 273 Nodes / 124 Variables）
+### GAP 2026-11-24 分页组件清单历史快照（42 Sets / 273 Nodes / 124 Variables）
 
-- Figma 最新 10 个页面合计 **42 个 Component Sets / 273 个 Component Nodes / 124 个 Variables**（Foundation 61，Application 63），取代上一轮 41/268 的当前数；页组件原型交互条数本轮未做全局重计，历史 91/124 反应计数不可当作最新。
+- 该次快照记录 10 个页面合计 **42 个 Component Sets / 273 个 Component Nodes / 124 个 Variables**（Foundation 61，Application 63），取代上一轮 41/268 的当前数；页组件原型交互条数本轮未做全局重计，历史 91/124 反应计数不可当作最新。
 - 列表页现为 **7 Sets / 47 Nodes**：`142:1535 / 分页元素` 当前 **20 个正式 Variant**，较前次 19 个增加数字 `394:2759 / 状态=选中`；`142:1544 / 点击` 是暂态渐变，不能代表 Current。历史四个翻页方向“选中”节点 `394:2761 / 2763 / 2765 / 2767` **不属于当前正式组件集**，不得把本分页 set 错统计成 24 态。
 - `143:1724 / 分页行` 为 862×56px 画板参考、四边 12px Padding、4px Gap；当前页 **Primary 15% Solid + 1px INSIDE Stroke**，默认/移入/点击页码与翻页按钮采用共享双色 Gradient 与 `按钮高光`，具体唯一规则在 `components/02-application-atomic/list-table-pagination/list-table-pagination.md`。Page Size 触发器用 `39:2322` 外观，Jump 用 `89:3614` 输入，都是业务受控；画板页码、20/1094 数据为示例。
 - 输入选择页现为 **11 Sets / 55 Nodes**：发现新增 `394:2748 / 日期元素` 4 态；该新增组件属于另一项 Figma 增量，本轮**只清点数量，不将其状态假装已经完成设计规范与视觉复核**。其它页面数量未变。
@@ -309,4 +309,12 @@ Figma 二级导航 Module Switcher 实际使用 `367:2189` 的特制 `icon/模�
 
 ### GAP 2026-11-25 最新数据筛选搜索组件同步
 
-Figma 搜索筛选页仍为 **1 Set / 8 Components**。完整 `84:2803` 现行三行参考 **116px**：`39:2134` Tab Slot 为 40px（Tab Gap 12px / 底部 Padding 8px / Selected Indicator 3px），`39:1906` Query Body 32px，`84:3013` Applied Filters Slot 28px（Item Gap 4px），Root 相邻 Gap 8px。Tag `84:2796` 为 Primary 6% 胶囊、12px Close；一次性 Clear `84:3009` 是 **40×28px「清空」胶囊**。六个 Boolean 均只对真实业务能力/条件生效；不能因 Figma 预览都打开而默认创建所有入口。SearchField 四态与 Quick Filter 五态本次复核无视觉结构变更。
+该次检查时 Figma 搜索筛选页为 **1 Set / 8 Components**。完整 `84:2803` 现行三行参考 **116px**：`39:2134` Tab Slot 为 40px（Tab Gap 12px / 底部 Padding 8px / Selected Indicator 3px），`39:1906` Query Body 32px，`84:3013` Applied Filters Slot 28px（Item Gap 4px），Root 相邻 Gap 8px。Tag `84:2796` 为 Primary 6% 胶囊、12px Close；一次性 Clear `84:3009` 是 **40×28px「清空」胶囊**。六个 Boolean 均只对真实业务能力/条件生效；不能因 Figma 预览都打开而默认创建所有入口。SearchField 四态与 Quick Filter 五态本次复核无视觉结构变更。
+
+
+### GAP 2026-11-25 新增 `435:2401 / 更多筛选` 的现行盘点（42 / 279 / 124）
+
+- Figma 最新 10 页合计 **42 个 Component Sets / 279 个 Component Nodes / 124 个变量**（基础 61 / 应用 63）。搜索筛选页从 1/8 增为 **1/9**：新增 `435:2401 / 更多筛选` 独立 Component（**400×240px / Radius 20px**），不是新的 Component Set、通用 Dialog Variant 或 Page Mode。
+- `435:2401` 使用 Header `435:2336` **48px**、Body `435:2339` **136px**、Footer `435:2347` **56px**；Body 的两列 Grid `435:2340` 间距 10px、六个示例 183×32px Trigger 都复用 `39:2328 / 快捷筛选`。Footer **真实复用 `354:2226 / 弹窗操作` 和 `操作按钮#354:3` SLOT**，示例三个按钮「取消 / 清空 / 筛选」。完整结构、Theme、Draft/Applied 语义与异常处理由 `components/03-application-module/application-more-filters-dialog/application-more-filters-dialog.md` **唯一 Owner** 持有。
+- 当前源 `435:2339 / 内容插槽` 实际是 **FRAME（非 SLOT）**；新 Component 没有 `componentPropertyDefinitions` 或 Click→Overlay Prototype 连线；Body 136px 与 12+116+12=140px 的上下 Padding/Grid 算术差 4px，以上均登记为设计源缺口，不谎称交互/完整视觉已验收。
+- 输入选择页为 **11 Sets / 60 Nodes**，比上一轮多 5 个新节点；属于本次任务之外的输入/日期元素变更，只更新最新盘点数量，**不表示已按此任务完成新节点的样式、交互和生成规范同步**。其他八页组件数量未变，基础/应用变量保持 61+63=124。

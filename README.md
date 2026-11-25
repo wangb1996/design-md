@@ -220,7 +220,7 @@ Row 3 / Feedback (conditional)
 └─ 唯一「清空」胶囊（真实筛选非空才显示）
 ```
 
-最多 4 个业务配置的 Quick Filter 直接展示在 Sort 之后（上限不变），Sort 固定在 Search 后且不可隐藏。最新 Figma 的 **「更多筛选」**是独立的 66×32px 入口；其具体菜单/弹窗由业务定义，不能误当为隐藏快捷字段的自动展开。**「自定义筛选」**为单独的 36×32px Icon-only Button，Hover/Focus Tooltip 为「自定义筛选项」。二者与右侧内容模式切换、列表设置都按真实能力显隐。
+最多 4 个已选 Quick Filter 仍直接显示在 Sort 后，Sort 不可隐藏；`39:2626 / 更多` 是独立 **66×32px** Trigger，业务启用后打开新增 `435:2401 / 更多筛选` 的 **400×240px** 筛选弹窗（独立 Owner：`application-more-filters-dialog`），不再仅停留于“菜单或弹窗待定”。`39:2414 / 自定义筛选` 是单独的 36×32px Icon-only 设置入口。Figma 入口 Click→Open 连线仍未补齐，但运行时草稿/应用合同已在新 Owner 中定义；不能把弹窗当成收起的第 5 个快捷筛选。
 
 关键校准：
 
@@ -368,7 +368,7 @@ outputFormat
 
 ## GAP Design Kit 2026-11-24 更新
 
-- 基础 Token 已新增 Dark 模式；当前 Figma 是 **10 页、42 个组件集、273 个组件节点、124 个变量（基础 61 / 应用 63）**和 8 个效果样式。
+- 基础 Token 已新增 Dark 模式；当前 Figma 是 **10 页、42 个组件集、279 个组件节点、124 个变量（基础 61 / 应用 63）**和 8 个效果样式。
 - `06-基础通用规范/06-主题适配/主题适配.md` 解析 Light/Dark；Foundation 文件保留 Light 默认基础值。
 - 双色渐变/高光的唯一共享视觉 Owner 是 `06-基础通用规范/07-交互表面/交互表面.md`，Button、SearchField、Filter Trigger 与查询摘要仅负责各自状态/布局；不为普通 Input/Select 添加渐变。
 - 新独立 Figma `348:2217 / 抽屉头部` 是三种抽屉的共用结构，其生成合同仍由 `ApplicationDetailDrawer` 持有。
@@ -381,7 +381,7 @@ Figma `354:2226 / 弹窗操作` 新增独立 680×56px Footer Component，默认
 
 ## 2026-11-24 统一 main 分支及最新 Figma
 
-所有生成与规范维护统一以 `main` HEAD 的 Normative Markdown 为准，不再以 Beta/agent/codex 分支作为运行时规范来源。Figma 最新校准 **10 页、42 组件集、273 个组件节点、124 个变量**。按钮 `类型10/11`、快捷筛选 Trigger/Menu 分离、表格组合默认/多选状态及其真正 Slot 已通过各 Owner 登记；历史 Figma 导出图片只做非权威对照。仓库中 Codex 插件快照属于自动从 `main` Root Markdown 复制的**发布产物**，不能成为另一个规范事实源。
+所有生成与规范维护统一以 `main` HEAD 的 Normative Markdown 为准，不再以 Beta/agent/codex 分支作为运行时规范来源。Figma 最新校准 **10 页、42 组件集、279 个组件节点、124 个变量**。按钮 `类型10/11`、快捷筛选 Trigger/Menu 分离、表格组合默认/多选状态及其真正 Slot 已通过各 Owner 登记；历史 Figma 导出图片只做非权威对照。仓库中 Codex 插件快照属于自动从 `main` Root Markdown 复制的**发布产物**，不能成为另一个规范事实源。
 
 
 ### GAP 2026-11-24 专用模块切换 SVG 的离线处理
@@ -407,7 +407,7 @@ Figma 新增 `375:2350 / 表体行`，有默认、紧急、中等、一般四种
 
 `143:1724 / 分页行` 高 56px、四边 Padding 12px、内部 Gap 4px，Page Size 视觉来自 `39:2322` 的渐变 Trigger，页码 Jump 是 `89:3614` 的 64×32px Form Input。Figma 页面展示的“每页 20 条、共 1094 条”只是示例。Table Assembly 的 Header、Body、Footer 连续排列，不在 Table/Footer 之间额外插入旧 12px Gap。**一切细节以 `ListTablePagination` Owner 为准**。
 
-最新 Figma 全库清单已调整为 **42 Sets / 273 Nodes**；输入选择页额外新增的日期元素尚未完成独立规范审查。发布给 Codex 插件的镜像只能从此 `main` Root Markdown 同步，不得保留旧 Current 6% 规则。
+最新 Figma 全库清单已调整为 **42 Sets / 279 Nodes**；输入选择页额外新增的日期元素尚未完成独立规范审查。发布给 Codex 插件的镜像只能从此 `main` Root Markdown 同步，不得保留旧 Current 6% 规则。
 
 
 ### GAP 2026-11-25 最新「数据筛选搜索」组合
@@ -415,3 +415,12 @@ Figma 新增 `375:2350 / 表体行`，有默认、紧急、中等、一般四种
 Figma `84:2803` 的两个正式 Slot 为 `39:2134 / tab插槽`（40px，Padding Bottom 8px，Tab Gap 12px）和 `84:3013 / 已筛选标签插槽`（28px，Tag Gap 4px）。`84:2796` 标签是 **Primary 6% Solid、12/16px Primary 字体、12px 关闭图标、8px Radius**；独立 `84:3009`「清空」按钮 **40×28px**，采用同色胶囊而非旧「重置」文字链接。
 
 Figma 定义六个可见性 Boolean：`tab开关`、`标签开关`、`更多筛选`、`自定义筛选`、`内容模式切换`、`自定义列表`；源默认全开仅是预览，业务页面必须根据 Tabs、应用条件和真实能力决定哪些出现，不能照搬示例五个 Tab、三个筛选字段、默认「列表」或假过滤结果。**当前唯一组合 Owner**：`components/03-application-module/application-query-toolbar/application-query-toolbar.md`。搜索框自身 4 态、快捷筛选 Trigger 5 态仍沿用既有独立 Owner，未因本次改动新增私有边框或高光。
+
+
+### GAP 2026-11-25 `435:2401 / 更多筛选` 现行新增
+
+入口为 `39:2626 / 更多`（`更多筛选#248:0` 控制显隐），打开**独立** `435:2401 / 更多筛选`，不是把内联快捷字段从 4 个折叠为更多。弹窗源画板 **400×240px / R20**，三段为 Header **48px**（标题/32px Close）、Body **136px**（12px Padding、两列 183×32px Trigger/Grid Gap 10px）与共享 Footer **56px**（`354:2226 / 弹窗操作`，真实 Actions SLOT，按钮示例「取消」「清空」「筛选」）。真实 Filter Schema 可包含 0..N 个获授权字段，不复制画板六条「筛选名称」。
+
+规范运行时分离 **`draftFilters` 与 `appliedFilters`**：取消/关闭丢弃草稿、弹窗「清空」清空草稿且保持打开，点「筛选」并成功提交后才联动结果/Tag/分页；工具栏 Tag 的「清空」则是列表已应用条件级别的动作。新增唯一 Owner：`components/03-application-module/application-more-filters-dialog/application-more-filters-dialog.md`。Figma 的「内容插槽」仍是 FRAME、Click→Open 线未建、Body 12px+116px+12px 比实际 136px 多 4px，均是仍待修改/验证的设计源缺口。
+
+最新 Figma 清单为 **42 Component Sets / 279 Component Nodes / 124 Variables**，其中 Search/Filter 页 1/9；输入选择页 11/60（另新增五个未单独审查的节点）。以上文档更新已对齐 `main` 与 Codex 插件镜像，不代表实际生成页面已完成 Dark、Responsive 或 A11y 回归。
