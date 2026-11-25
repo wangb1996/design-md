@@ -1,6 +1,6 @@
 # 规范展示应用视觉参考索引
 
-> 截图由用户提供；仅用于视觉校准，Normative Markdown 仍为结构、Token、状态、交互的唯一规范事实。
+> 历史截图由用户提供；2026-11-25 新增由 Figma 节点直接取得的原始 PNG；仅用于视觉校准，Normative Markdown 仍为结构、Token、状态、交互的唯一规范事实。
 > 来源：SupervisionPlatform / 规范展示应用与 Figma 导出；收录：2026-10-12、2026-10-28；原始图片无裁剪、无重绘。
 
 | 图片 | 页面/区域 | 结构或模式 | 校准要点 |
@@ -25,7 +25,7 @@
 |---|---|---|---|
 | [![query-toolbar-default.png](visual-assets/standards-showcase/query-toolbar-default.png)](visual-assets/standards-showcase/query-toolbar-default.png) | `2015:480` | `Tabs + Query` | 1878×72px 导出；Row 1 / Row 2 均为 32px，中间 8px；Sort 固定在 Search 后、Filters 前 |
 | [![query-toolbar-without-tabs.png](visual-assets/standards-showcase/query-toolbar-without-tabs.png)](visual-assets/standards-showcase/query-toolbar-without-tabs.png) | `2015:562` | `Query only` | 1878×32px 导出；Tab Row 与对应 8px Gap 同时收起 |
-| [![query-toolbar-selected-filters-dropdown.png](visual-assets/standards-showcase/query-toolbar-selected-filters-dropdown.png)](visual-assets/standards-showcase/query-toolbar-selected-filters-dropdown.png) | `2015:386` | `Tabs + Query + Feedback / dropdown open` | 1878×255px 导出；旧画板视觉不等于当前 Toolbar 高度，**现行 108px**，Page Mode Dropdown 是 Overlay，不计入文档流高度 |
+| [![query-toolbar-selected-filters-dropdown.png](visual-assets/standards-showcase/query-toolbar-selected-filters-dropdown.png)](visual-assets/standards-showcase/query-toolbar-selected-filters-dropdown.png) | `2015:386` | `Tabs + Query + Feedback / dropdown open` | 1878×255px 导出；旧画板视觉不等于当前 Toolbar 高度，**该历史节点为 108px；现行 Owner 为 116px**，Page Mode Dropdown 是 Overlay，不计入文档流高度 |
 
 以上三张条带图是对应 Figma 节点的静态导出，用于离线视觉校准；设计备注和未显示状态仍以对应 Normative Owner 的文字合同为准。
 
@@ -45,7 +45,7 @@ Figma 节点链接用于规范维护和人工校准，不是页面生成时的�
 
 ## 维护约定
 
-- 命名：`{domain}-{state-or-mode}.png`，避免覆盖其它版本；只保留真实项目截图。
+- 命名：`{domain}-{state-or-mode}.png`，避免覆盖其它版本；只保留真实项目截图或 Figma 原节点渲染，禁止用生成结果代替设计源。
 - 截图更新时记录来源、日期、页面模式及界面状态；视觉参考不得覆盖 `GENERATIVE-SPEC.md` 或对应 Normative Owner。
 - 截图中的业务演示文案和模拟数据不作为规范字段或数据口径。
 - 若截图与 Normative Owner 冲突，以 Owner 为准并明确标记 Drift。
@@ -63,7 +63,7 @@ Figma 节点链接用于规范维护和人工校准，不是页面生成时的�
 
 ## GAP 2026-11-24 最新组件视觉优先级（Informative）
 
-旧 `M0LYoEPnwKuqzX268RT1Fr` 截图只用于业务工具栏结构与历史场景对照；当前 **Button / 快捷筛选 / 表格组合** 外观应读取最新 Figma `PS4I3rCMCtVQzYouWtQtKP`，但交付生成仍以 Owner 自包含文档为 Normative。具体节点：`24:2110 / Button`、`39:2328 / 快捷筛选`、`89:3754 / 选项卡常规`、`375:2137 / 表格组合`。最新 Feedback Tag 28px、Toolbar 流内高 32/72/108px。禁止因旧图片的 104px/24px 数值覆盖新规范。
+旧 `M0LYoEPnwKuqzX268RT1Fr` 截图只用于业务工具栏结构与历史场景对照；当前 **Button / 快捷筛选 / 表格组合** 外观应读取最新 Figma `PS4I3rCMCtVQzYouWtQtKP`，但交付生成仍以 Owner 自包含文档为 Normative。具体节点：`24:2110 / Button`、`39:2328 / 快捷筛选`、`89:3754 / 选项卡常规`、`375:2137 / 表格组合`。最新 Feedback Tag 28px、Toolbar 历史流内高 32/72/108px；当前为 32/68/80/116px。禁止因旧图片的 104px/24px 数值覆盖新规范。
 
 
 ## GAP Design Kit 2026-11-24 固定 SVG 图标索引
@@ -73,3 +73,42 @@ Figma 节点链接用于规范维护和人工校准，不是页面生成时的�
 | [`application-module-switch.svg`](visual-assets/icons/application-module-switch.svg) | `367:2189 / icon/模块切换` | `ApplicationModuleSwitcher.Trigger` | 16×16px，Figma 源导出彩色 SVG；仅此功能图标允许独立于 Lucide，不能回退 `299:1888 / icon/模块切换旧` |
 
 文件原始包含 `#A79C96` / `#5D4138` 两层圆角方块、半透明模糊层和白色循环箭头；所有颜色/路径/滤镜以仓库内 SVG 为准，不要求生成器运行时访问 Figma。
+
+
+## 2026-11-25 直接导出的三级视觉参考（Informative）
+
+以下 PNG 直接来自 Figma 已存在的 Node，未重绘、未拼接、未改色。截图为源节点原始像素尺寸（非 2x 资源）；组件集可能包含编辑器边界及透明底，不能将其当运行时边框或宿主合成色。主题为当前源节点显示状态，不能仅凭本次导出宣称深色状态已核验。组件源优先于历史页面的控件外观；页面源用于结构和密度；如与 Normative Owner 不符，标记 Drift，不反向修改规范值。
+
+| 级别 / PNG | 来源节点 | 原始尺寸 | Owner |
+|---|---|---|---|
+| [foundation/button](visual-assets/foundation/button/source.png) | [24:2110](https://www.figma.com/design/PS4I3rCMCtVQzYouWtQtKP?node-id=24-2110) | 1118×158 | [Owner](../components/01-foundation/foundation-button/foundation-button.md) |
+| [application-atomic/search-field](visual-assets/application-atomic/search-field/source.png) | [39:2199](https://www.figma.com/design/PS4I3rCMCtVQzYouWtQtKP?node-id=39-2199) | 280×228 | [Owner](../components/02-application-atomic/search-field/search-field.md) |
+| [application-atomic/application-filter-menu](visual-assets/application-atomic/application-filter-menu/source.png) | [39:2328](https://www.figma.com/design/PS4I3rCMCtVQzYouWtQtKP?node-id=39-2328) | 142×280 | [Owner](../components/02-application-atomic/application-filter-menu/application-filter-menu.md) |
+| [application-atomic/list-table-pagination](visual-assets/application-atomic/list-table-pagination/source.png) | [142:1535](https://www.figma.com/design/PS4I3rCMCtVQzYouWtQtKP?node-id=142-1535) | 1020×70 | [Owner](../components/02-application-atomic/list-table-pagination/list-table-pagination.md) |
+| [foundation/tooltip](visual-assets/foundation/tooltip/source.png) | [445:2514](https://www.figma.com/design/PS4I3rCMCtVQzYouWtQtKP?node-id=445-2514) | 124×260 | [Owner](../components/01-foundation/foundation-tooltip/foundation-tooltip.md) |
+| [foundation/select-options](visual-assets/foundation/select-options/source.png) | [89:3754](https://www.figma.com/design/PS4I3rCMCtVQzYouWtQtKP?node-id=89-3754) | 674×210 | [Owner](../components/01-foundation/foundation-select/foundation-select.md) |
+| [application-module/application-query-toolbar](visual-assets/application-module/application-query-toolbar/source.png) | [84:2803](https://www.figma.com/design/PS4I3rCMCtVQzYouWtQtKP?node-id=84-2803) | 1876×116 | [Owner](../components/03-application-module/application-query-toolbar/application-query-toolbar.md) |
+| [application-module/application-more-filters-dialog](visual-assets/application-module/application-more-filters-dialog/source.png) | [435:2401](https://www.figma.com/design/PS4I3rCMCtVQzYouWtQtKP?node-id=435-2401) | 400×244 | [Owner](../components/03-application-module/application-more-filters-dialog/application-more-filters-dialog.md) |
+| [application-module/application-record-list](visual-assets/application-module/application-record-list/source.png) | [375:2137](https://www.figma.com/design/PS4I3rCMCtVQzYouWtQtKP?node-id=375-2137) | 1023×454 | [Owner](../components/03-application-module/application-record-list/application-record-list.md) |
+| [application-module/matter-level-rows](visual-assets/application-module/matter-level-rows/source.png) | [375:2350](https://www.figma.com/design/PS4I3rCMCtVQzYouWtQtKP?node-id=375-2350) | 788×390 | [Owner](../components/03-application-module/application-record-list/application-record-list.md) |
+| [application-module/application-page-header](visual-assets/application-module/application-page-header/source.png) | [24:1521](https://www.figma.com/design/PS4I3rCMCtVQzYouWtQtKP?node-id=24-1521) | 1920×504 | [Owner](../components/03-application-module/application-page-header/application-page-header.md) |
+| [application-module/data-update](visual-assets/application-module/data-update/source.png) | [300:2325](https://www.figma.com/design/PS4I3rCMCtVQzYouWtQtKP?node-id=300-2325) | 183×140 | [Owner](../components/03-application-module/application-page-header/application-page-header.md) |
+| [standards-showcase/figma/workbench-overview](visual-assets/standards-showcase/figma/workbench-overview/source.png) | [2026:1267](https://www.figma.com/design/M0LYoEPnwKuqzX268RT1Fr?node-id=2026-1267) | 1920×1080 | [Owner](../05-页面类型/01-工作台/工作台.md) |
+| [standards-showcase/figma/workbench-all-pending](visual-assets/standards-showcase/figma/workbench-all-pending/source.png) | [2038:2548](https://www.figma.com/design/M0LYoEPnwKuqzX268RT1Fr?node-id=2038-2548) | 1920×1080 | [Owner](../05-页面类型/01-工作台/工作台.md) |
+| [standards-showcase/figma/ledger-list](visual-assets/standards-showcase/figma/ledger-list/source.png) | [2006:2360](https://www.figma.com/design/M0LYoEPnwKuqzX268RT1Fr?node-id=2006-2360) | 2186×1130 | [Owner](../03-页面布局/01-列表布局/列表布局.md) |
+| [standards-showcase/figma/ledger-split](visual-assets/standards-showcase/figma/ledger-split/source.png) | [2006:2031](https://www.figma.com/design/M0LYoEPnwKuqzX268RT1Fr?node-id=2006-2031) | 2186×1130 | [Owner](../03-页面布局/03-分栏布局/分栏布局.md) |
+| [standards-showcase/figma/ledger-card](visual-assets/standards-showcase/figma/ledger-card/source.png) | [2006:2628](https://www.figma.com/design/M0LYoEPnwKuqzX268RT1Fr?node-id=2006-2628) | 2186×1130 | [Owner](../03-页面布局/02-卡片布局/卡片布局.md) |
+| [standards-showcase/figma/ledger-board](visual-assets/standards-showcase/figma/ledger-board/source.png) | [2006:2791](https://www.figma.com/design/M0LYoEPnwKuqzX268RT1Fr?node-id=2006-2791) | 2186×1130 | [Owner](../03-页面布局/04-看板布局/看板布局.md) |
+| [standards-showcase/figma/shell-basic](visual-assets/standards-showcase/figma/shell-basic/source.png) | [2006:3037](https://www.figma.com/design/M0LYoEPnwKuqzX268RT1Fr?node-id=2006-3037) | 2186×96 | [Owner](../02-应用外层框架/应用外层框架.md) |
+| [standards-showcase/figma/shell-group](visual-assets/standards-showcase/figma/shell-group/source.png) | [2006:3185](https://www.figma.com/design/M0LYoEPnwKuqzX268RT1Fr?node-id=2006-3185) | 2186×144 | [Owner](../02-应用外层框架/应用外层框架.md) |
+| [standards-showcase/figma/shell-platform](visual-assets/standards-showcase/figma/shell-platform/source.png) | [2006:3359](https://www.figma.com/design/M0LYoEPnwKuqzX268RT1Fr?node-id=2006-3359) | 2186×1142 | [Owner](../02-应用外层框架/应用外层框架.md) |
+| [standards-showcase/figma/drawer-regular](visual-assets/standards-showcase/figma/drawer-regular/source.png) | [2006:3706](https://www.figma.com/design/M0LYoEPnwKuqzX268RT1Fr?node-id=2006-3706) | 1280×1142 | [Owner](../components/03-application-module/application-detail-drawer/application-detail-drawer.md) |
+| [standards-showcase/figma/drawer-main-aside](visual-assets/standards-showcase/figma/drawer-main-aside/source.png) | [2006:3734](https://www.figma.com/design/M0LYoEPnwKuqzX268RT1Fr?node-id=2006-3734) | 1280×1142 | [Owner](../components/03-application-module/application-detail-drawer/application-detail-drawer.md) |
+| [standards-showcase/figma/drawer-media-summary](visual-assets/standards-showcase/figma/drawer-media-summary/source.png) | [2006:3803](https://www.figma.com/design/M0LYoEPnwKuqzX268RT1Fr?node-id=2006-3803) | 1280×1142 | [Owner](../components/03-application-module/application-detail-drawer/application-detail-drawer.md) |
+
+### 生成与维护
+
+- 生成前先从本索引选出所用组件、组合和页面的适用参考，阅读其 Normative Owner；有新版组件参考时不得用旧页面截图覆盖组件视觉事实。
+- 生成后对同主题、状态、背景、视口的截图分别进行组件 / 组合 / 页面校准；测量实际 CSS 与交互，静态图片不证明运行时行为。
+- 维护按 Node ID 重取原始图像，保持稳定路径、登记日期/来源/像素尺寸/主题/适用状态；同步根规范与插件镜像。禁止以生成 HTML 截图作为 Figma 原图。
+- 缺口：尚未完整覆盖所有 Foundation、Dark、宿主背景、窄视口、日历及其余页面类型。旧台账节点 `1979:2`、`1973:17259` 本次未找到，改用当前 Page 9 的 `2006:2360`、`2006:2031` 作结构参考；不据此推断源规范节点已替换。历史参考继续保留，不冒充新版组件。

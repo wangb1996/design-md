@@ -126,6 +126,11 @@ WORKBENCH 默认使用 `workbenchScene = overview`，按“52px Context Area →
 
 LEDGER 同时开放 LIST 与 SPLIT 时存在强制例外：即使 SPLIT 有默认物理 Variant，也不得默认猜测左侧 Locator 卡片维度。生成前必须询问“切换到分栏后，左侧卡片按什么业务维度展示”，并确认卡片 Title / Count / Meta / Sort 与右侧 Result Scope 映射；当前上下文已有明确答案时才可直接复用。未确认时不得把 SPLIT 加入可用切换项。
 
+
+### 3A.1 三级视觉参考选择（2026-11-25）
+
+生成前与生成后均须读取 `references/visual-reference-index.md`，根据实际使用的组件、组合和页面选择对应 PNG。`visual-assets/foundation/`、`application-atomic/`、`application-module/` 是组件/组合参考；`standards-showcase/` 是页面结构参考。最新组件源用于视觉状态校准，历史整页图仅用于未冲突的空间与结构校准；Normative Owner 始终优先。原始像素尺寸、源主题、编辑器外框不得直接复制成运行时尺寸或 Stroke。未取得匹配主题、真实宿主背景或状态参考时登记视觉校准 Gap，不声称像素一致。
+
 ---
 
 ## 4. 五层运行时模型
