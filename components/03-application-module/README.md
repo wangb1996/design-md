@@ -213,7 +213,7 @@ BOARD
 
 Figma `1998:164` 的 CARD 在 QueryToolbar 上方条件显示 Business View；Figma `1998:1087` 的 BOARD 当前只显示一行 QueryToolbar。两者的 Page Mode Dropdown 均在 Row 2 右侧，后接独立 32×32px Presentation Settings；缺失 Business View 或 Settings 时对应容器与间距完全收起。
 
-现行 `84:2803 / 数据筛选搜索` 为 **40px Tab SLOT + 32px Query + 28px Feedback SLOT**，相邻 Root Gap 8px，完整 116px；无内容时组合分别为 32/68/80/116px，而非旧 32/72/108px。Query Left 固定 Summary → Divider → Search → Sort → 最多 4 个全直显内联 Quick Filter → 可选 `39:2626 / 更多` → 可选 `39:2414 / 自定义筛选`。`更多` 对应独立 `435:2401 / 更多筛选` 的 400×240px 轻量筛选弹窗；字段 GRID 双列 Gap 10px、共享 Footer `354:2226`，草稿/提交/取消行为由 `application-more-filters-dialog/application-more-filters-dialog.md` 唯一 Owner 持有。Sort 仍不可隐藏；自定义筛选 Icon-only 36×32px，Tooltip 为“自定义筛选项”。Page Mode Dropdown 仍归对应页面根状态；Figma 点击连线未补齐，不可伪称已通过真实原型验收。
+现行 `84:2803 / 数据筛选搜索` 为 **40px Tab SLOT + 32px Query + 28px Feedback SLOT**，相邻 Root Gap 8px，完整 116px；无内容时组合分别为 32/68/80/116px，而非旧 32/72/108px。Query Left 固定 Summary → Divider → Search → Sort → 最多 4 个全直显内联 Quick Filter → 可选 `39:2626 / 更多` → 可选 `39:2414 / 自定义筛选`。`更多` 对应独立 `435:2401 / 更多筛选` 的 400×244px 轻量筛选弹窗；字段 GRID 双列 Gap 10px、共享 Footer `354:2226`，草稿/提交/取消行为由 `application-more-filters-dialog/application-more-filters-dialog.md` 唯一 Owner 持有。Sort 仍不可隐藏；自定义筛选 Icon-only 36×32px，Tooltip 为“自定义筛选项”。Page Mode Dropdown 仍归对应页面根状态；Figma 点击连线未补齐，不可伪称已通过真实原型验收。
 
 ### DataDisplay
 
