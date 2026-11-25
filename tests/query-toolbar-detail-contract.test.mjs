@@ -379,6 +379,26 @@ test('GAP Pagination 最新 20 态区分 Selected 15% 与 Pressed 共享渐变',
   assert.match(index,/42 个 Component Sets、279 个 Component Nodes/);
 });
 
+test('GAP Foundation Pagination 20 态与 ListTablePagination 共用同一 Figma Current/Pressed 语义', async () => {
+  const [foundation,mirror,atomic] = await Promise.all([
+    'components/01-foundation/foundation-pagination/foundation-pagination.md',
+    'plugins/design-md-ui-spec/skills/ui-design-guardrails/references/design-md/components/01-foundation/foundation-pagination/foundation-pagination.md',
+    'components/02-application-atomic/list-table-pagination/list-table-pagination.md',
+  ].map(p => readFile(path.join(repoRoot,p),'utf8')));
+  assert.equal(foundation, mirror, 'Foundation Pagination plugin mirror must match canonical spec');
+  for(const id of ['142:1535','394:2759','142:1544','VariableID:89:3325','VariableID:11:136'])
+    assert.ok(foundation.includes(id), 'missing Figma pagination reference '+id);
+  assert.match(foundation,/20\/20/);
+  assert.match(foundation,/15% Primary Solid/);
+  assert.match(foundation,/1px INSIDE Primary Stroke/);
+  assert.match(foundation,/4%\/6%/);
+  assert.match(foundation,/8%\/10%/);
+  assert.match(foundation,/12%\/16%/);
+  assert.match(foundation,/aria-current="page"/);
+  assert.match(atomic,/15% Primary Solid/);
+  assert.doesNotMatch(foundation,/current page\\s*->\\s*Primary 6%|Current = 6% Primary/);
+});
+
 test('GAP Pagination Footer Summary Page Size Jump 与 Table Assembly 真实装配',async()=>{
   const [pagination,record,gen,gov,index]=await Promise.all([
     'components/02-application-atomic/list-table-pagination/list-table-pagination.md',
