@@ -107,9 +107,9 @@ Figma `2015:480 / 2015:562` 的默认画面中，“单据类型”在无 Feedba
 
 本组件是快捷字段筛选，不等于完整高级筛选面板。
 
-当业务需要多字段组合、Apply / Reset、复杂条件编辑时，应由 `More Filters / Advanced Filter` 上层 Owner 承载。若采用独立 Popover，该 Owner 必须登记自己的宽度；常规快捷 FilterMenu 不因为高级筛选存在而扩大到面板尺寸。
+现有独立上层 Owner 为 `components/03-application-module/application-more-filters-dialog/application-more-filters-dialog.md`，源 Figma `435:2401 / 更多筛选`，画板宽 **400px**；它持有多字段 `draftFilters`、Cancel / Clear Draft / Apply 和两列布局。每个字段仍然复用本 `ApplicationFilterMenu` 的五态 Trigger 与单/多选 OptionMenu；不把高级筛选 Grid 或业务提交状态塞入单个 FilterMenu，也不因为弹窗存在而把普通 Trigger 扩大到 400px。
 
-工具栏中的 Custom Quick Filters Action 与 Detailed Filter 由 `ApplicationQueryToolbar` 持有：前者配置内联快捷字段，后者打开包含全部筛选项的弹窗。本组件只渲染一个字段 Trigger，不拥有快捷字段数量、自定义面板、Detailed Filter Dialog 或 Sort 可见性。
+工具栏中的 `39:2414 / 自定义筛选` 由 `ApplicationQueryToolbar` 持有可见性和配置入口；`39:2626 / 更多` 则调用 `ApplicationMoreFiltersDialog` 的真实 Field Grid，最多 4 个内联快捷字段的上限**不适用于高级筛选弹窗所有获授权字段**。本原子 Owner 只负责单字段 Trigger/Menu，不拥有弹窗的提交、草稿、Footer、权限或 Sort 状态。
 
 ## 9. 使用边界
 

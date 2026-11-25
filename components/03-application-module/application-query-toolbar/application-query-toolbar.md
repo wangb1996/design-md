@@ -40,7 +40,7 @@ ApplicationQueryToolbar
 │  │  ├─ Search
 │  │  ├─ Sort (fixed visible)
 │  │  ├─ Inline Quick Filters (selected, max 4, all visible)
-│  │  ├─ More Filters Trigger「更多」（optional; actual menu/dialog business-defined）
+│  │  ├─ More Filters Trigger「更多」（optional; opens 435:2401 / ApplicationMoreFiltersDialog when authorized）
 │  │  └─ Custom Quick Filters Action（Icon-only; optional, 36×32px）
 │  └─ Right  Presentation / Local Display Actions (optional)
 └─ Row 3 / Feedback (conditional; SLOT `84:3013`)
@@ -189,8 +189,8 @@ Row 1 只有存在 Business View Tabs 或真实 Header Actions 时渲染；没�
 - Sort 只修改结果顺序；具体排序项、默认项和选中反馈由当前页面 Owner 登记，三个 Figma 节点未给出菜单内容；
 - 用户最多选择 4 个 Quick Filter，**全部直接展示**；真实已选字段按业务配置顺序放在 Sort 之后、独立「更多」之前，不折叠、不隐藏。示例的三个「筛选名称」只用于 Figma 校准，必须替换为已登记真实字段；
 - 自定义快捷筛选最新 `39:2414` 为 **36×32px** Secondary Icon-only Button（16px `icon/更多` + 10px 左右 Padding），Hover/Focus Tooltip「自定义筛选项」与 Accessible Name 必须存在；显隐受 `自定义筛选#248:1` 和真实业务权限控制，最多 4 个快捷字段的既有约束不变。
-- 当前 `更多筛选#248:0` 对应 `39:2626` **66×32px「更多」** QuickFilter Trigger；它独立于 `39:2414` 的 Icon-only 自定义筛选。旧「详细筛选」文字只是历史形式；该 Figma 静态组件无 Prototype Reaction，不能凭“更多”私自推断为旧版快捷字段展开动作，具体菜单/弹窗按真实业务合同。
-- 当前 Figma 有独立 `更多筛选`（「更多」Trigger）与 `自定义筛选`（Icon-only Button）两个可选能力，**均不拥有快捷字段自动折叠/展开状态**。如将「更多」连接到全部筛选条件的 Menu/Dialog，必须由页面合同明确菜单内容和 Apply/Cancel/Clear 行为；不能把旧“详细筛选”固定文案或弹窗当作 Figma 已证实的强制行为；
+- 当前 `更多筛选#248:0` 对应 `39:2626` 的 **66×32px「更多」** Trigger，已新增独立 `435:2401 / 更多筛选` 弹窗，正式 Owner 为 `application-more-filters-dialog/application-more-filters-dialog.md`。入口获授权后打开该多字段筛选弹窗，**不是**旧版隐藏 Quick Filter 展开；Figma 仅有源组件，尚未记录从 Trigger 到 Popup 的点击连线，运行时交互以弹窗 Owner 的明确合同为准。
+- 当前 Figma 的 `更多筛选`（打开 `435:2401`）与 `自定义筛选`（仅配置最多 4 个内联字段）是两个独立显隐开关，**均不创建快捷字段展开状态**；前者的字段 GRID/取消/清空/筛选草稿生命周期只由 `ApplicationMoreFiltersDialog` 持有，后者保持独立设置行为。
 - 已生效条件必须通过 Trigger 或 Row 3 Feedback 可感知；
 - Inline Quick Filter Trigger 必须使用 `ApplicationFilterMenu / Figma 39:2328 快捷筛选`，**不是 Foundation Select**。Filter / Select Trigger 的 32px 高度、12px 圆角由对应 Owner 持有；Filter Trigger 使用 10px 水平 Padding、Label 与 16px Chevron 间距 2px，关闭 `chevron-down`、打开 `chevron-up`；Default/Hover/Pressed 采用共享交互表面，Open 为 6% Primary Solid。普通表单 Select **不使用该渐变**；不使用浏览器原生箭头、字符或 CSS 三角形；
 - Query Left 内部 Gap **4px**、Body 左右大组 Gap **12px**；右组 Figma `39:1944` 展示 66×32px「列表」+ 36×32px「设置」，二者 Gap 4px；显隐分别由 `内容模式切换#248:2`、`自定义列表#248:3` 与当前业务能力决定。
@@ -376,7 +376,7 @@ PageState.pageMode
 - [ ] 本组合 Row 2 的 Source 顺序为 Context Summary → Divider → Search → 固定 Sort → 全部已选 Quick Filters（最多 4 个）→ 可选「更多」Trigger → 可选自定义筛选 Icon-only；右侧模式入口和设置按钮独立受控；
 - [ ] Sort 固定显示于 Search 后、Filters 前，不允许隐藏或重排；
 - [ ] 现行自定义筛选按钮是 **36×32px** Secondary Icon-only Action，Tooltip / Accessible Name「自定义筛选项」；
-- [ ] `更多筛选` 是 **66×32px「更多」** Quick Filter Trigger；是否打开业务 Menu/Dialog 必须有真实 Owner/操作定义，不得凭静态 Figma 冒充既有“详细筛选”弹窗或旧快捷字段展开状态；
+- [ ] 获授权 `39:2626 / 更多`（66×32px）打开 `435:2401 / 更多筛选`；`39:2414 / 自定义筛选`（36×32px）只负责内联字段配置，二者不合并，也不生成旧隐藏快捷筛选展开态。Figma 点击连线尚未建立，运行时必须接入真实打开/关闭回调；
 - [ ] 现行 `84:2803` 的完整三行 **116px**、Tab+Query **80px**、Query+Feedback **68px**、Query Only **32px**；Root Gap 8px，关闭的 Slot 不留透明占位或 Gap，仍在同一 List Surface；
 - [ ] LEDGER / CARD 有真实 Business View 时采用最新 `84:2803` 的 Tab Slot+Query **80px** 参考；无 Tabs 时整个 Slot 与 Gap 收起（旧 72px 仅属于历史画板）；
 - [ ] LEDGER / BOARD 当前使用单行 32px Toolbar，未凭空生成 Business View Row；
@@ -400,7 +400,7 @@ PageState.pageMode
 | --- | --- | --- |
 | `tab开关#247:13` + `tab插槽#247:20` (SLOT) | `39:2134`，40px，Tab gap 12px | 仅业务有真实 Business View 时显示，不复制示例 5 Tab。 |
 | `标签开关#247:17` + `已筛选标签插槽#84:30` (SLOT) | `84:3013`，28px，Tag gap 4px | 只有真实已应用条件时显示 Tag×N + 一个「清空」；否则收起行及 Gap。 |
-| `更多筛选#248:0` | `39:2626`，66×32px「更多」Trigger | 仅真实业务能力存在时开放；Figma 未证明菜单/弹窗行为。 |
+| `更多筛选#248:0` | `39:2626`，66×32px「更多」Trigger | 有真实授权能力时打开独立 `435:2401 / 更多筛选`；行为及字段草稿由 `ApplicationMoreFiltersDialog` 唯一 Owner 持有，Figma Click 连线仍缺。 |
 | `自定义筛选#248:1` | `39:2414`，36×32px Secondary Icon-only Button | 真实可配置快捷字段且有权限时显示，Accessible Name/Tooltip 完整。 |
 | `内容模式切换#248:2` | `70:2661`，66×32px，示例「列表」 | 仅多模式业务开放时显示，Page Mode State 仍由宿主控制。 |
 | `自定义列表#248:3` | `70:2662`，36×32px「设置」Icon-only Button | 仅存在当前 Presentation Settings 时显示；非 LIST 时须按实际类型切换。 |
@@ -408,6 +408,13 @@ PageState.pageMode
 六个 BOOLEAN 在 Figma Main Component 的 `defaultValue=true` **仅属于画板预览状态**，不授权创建不存在的业务动作。`39:2323 / 排序规则` 没有显隐 Boolean，仍是固定 Sort。`84:2803` 本体没有 Prototype Reaction；真实 Apply/Cancel/Reset、过滤数据请求、权限校验、键盘和焦点管理须由业务合同提供。
 
 Row 2 现行样例：`39:2305 / 查询摘要`（220×32）→ `39:1913 / Divider`（1×20）→ `39:2290 / 搜索`（240×32，示例 Placeholder「请输入搜索内容」）→ `39:2323 / 排序规则`（94×32）→ 三个示例 QuickFilter 字段 → `39:2626 / 更多`（66×32）→ `39:2414 / Icon-only 自定义筛选`（36×32）。右侧 `39:1944 / 列表工具` 包含「列表」模式入口（66×32）和「设置」（36×32）。**全部字段、数量、文案与 1876px 宽度都只是 Figma 样例**；不能生成没有业务依据的固定 Tab/筛选项/更多菜单。
+## 14.3 「更多筛选」弹窗的唯一组合入口（2026-11-25）
+
+- 当前源 `435:2401` 是 **400×240px / R20** 的独立「更多筛选」COMPONENT，Header **48px** + 双列 Grid Body **136px** + 复用 `354:2226` 的 Footer **56px**。弹窗字段是 `39:2328 / 快捷筛选` 的 INSTANCE（画板 2 列 3 行、183×32px、Gap 10px），**不是固定六个字段**。
+- Footer 右侧**真正**使用 `操作按钮#354:3` SLOT，动作从左到右为「取消」（次要）、「清空」（次要）、「筛选」（主要），只通过该弹窗 Owner 处理 Draft；不能误把 `84:3009` 的 Feedback「清空」胶囊与弹窗内清空草稿混为一个立即生效的行为。
+- 弹窗层 `435:2339` 虽命名「内容插槽」，但实际上是 `FRAME` 且源组件 **没有 SLOT Property**。Figma Click→Open/Overlay 也未建立；这些是设计源缺口，不得在生成文档中声明已完成 Figma 原型接线。实际使用时仍需可访问打开/关闭/回焦，以及 Apply 成功后同步 Query、Filter Tags、Pagination。
+- 精确尺寸、Theme、内边距、字段网格、关闭/取消/清空/筛选、响应式及仍需修复的 Body 4px 溢出，全部参见唯一 Owner：`components/03-application-module/application-more-filters-dialog/application-more-filters-dialog.md`。QueryToolbar 只负责 `更多筛选#248:0` 可见性、入口位置与向上层传递状态，不复制弹窗内部组件。
+
 ## 15. Figma 台账组合校准
 
 Figma LIST `1979:2`、SPLIT `1973:17259`、CARD `1998:164` 与 BOARD `1998:1087` 共同确认：普通 Page Mode 的 Toolbar 可在 Row 2 右侧承载 Page Mode Dropdown；CARD 可有条件显示 Business View Row，当前 BOARD 参考没有该行；SPLIT 不得复制根 Page Mode 入口。不同控制分别映射 `businessView`、`pageMode`、`dataPresentation`、`presentationSettingsByType`，不得共用状态。以上为自包含文字合同，不将 Figma 或项目代码作为运行时依赖。
@@ -421,7 +428,7 @@ Figma LIST `1979:2`、SPLIT `1973:17259`、CARD `1998:164` 与 BOARD `1998:1087`
 - 台账可明确选择 `query-dialog` 搜索模式：**只读搜索入口 → 综合查询 Dialog → Apply**，而非在工具栏每次输入字符就过滤。只读入口点击、Enter 或 Space 打开查询弹窗；显示当前已应用关键词，支持 Clear。未选择该模式时继续使用 `inline-submit`。
 - 综合查询 Dialog 分离编辑中 `draftKeyword / draftFilters` 与 `appliedKeyword / appliedFilters`；打开时从 applied 初始化 draft，Enter 或 Apply 提交、Cancel 关闭不保存草稿，清空已应用条件需同步刷新当前结果。
 - Business View 只在真实业务视图存在时作为 `tab插槽` 首行（40px，内部 Tab Gap 12px/Indicator 3px），Root Gap 8px；Query Row 按 Context Summary → Divider → Search → 固定 Sort → Quick Filters → 可选「更多」 → 可选自定义筛选排列，右侧模式/展示设置按权限显示。Feedback 仅实际应用条件非空时插入 28px Slot（根 Gap 8px），内部 Tag Gap 4px + 独立「清空」胶囊。SPLIT 左右定位仍由独立 Owner 持有，不混用根 Page Mode；
-- Quick Filter Trigger 固定显示字段名称，不由选项值覆盖；Custom Quick Filters 的业务配置最多 4 个字段且全部直显；Figma「更多」入口的菜单/弹窗行为尚无 Prototype 证明，不能默认展开隐藏的快捷字段。所有 Trigger 32px 高、12px Radius，真实 FilterMenu 状态由对应 Owner 负责；Sort 必须位于 Search 后且固定展示。
+- Quick Filter Trigger 固定显示字段名称，不由选项值覆盖；Custom Quick Filters 最多 4 个字段且全部直显；「更多」`39:2626` 已有新弹窗 `435:2401`，须使用独立多字段 Draft→Apply 合同而非展开旧 Quick Filter。每个 Trigger 32px 高、Radius 12px、真实选项菜单由 FilterMenu Owner 持有；Sort 固定在 Search 后，不可隐藏。
 - Applied Filter Feedback 使用可移除条件标签，单条移除 / Clear All 必须同步 applied 状态、字段 Trigger、统计、分页以及结果集。搜索触发器、弹窗、筛选菜单各自维护焦点与关闭恢复。
 - SPLIT 左侧 Locator Search 不属于右侧此全局 QueryToolbar，左侧筛选仅作用左侧导航；右侧 Search / Filter 仅作用当前业务结果。
 - `references/visual-assets/standards-showcase/query-toolbar-default.png`、`query-toolbar-without-tabs.png`、`query-toolbar-selected-filters-dropdown.png` 只是旧 `2015:*` 场景的**离线历史参考**；目前完整 Toolbar 的 116px、两个 SLOT、六个显隐属性与 Tags/Clear 的实际几何只认现行 `84:2803` 与本 Owner，不得让旧截图反向覆盖。

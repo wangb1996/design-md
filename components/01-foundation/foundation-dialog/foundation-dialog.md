@@ -49,7 +49,7 @@ Figma `188:686 / 弹窗` 含普通 680×401px 和提示 680×240px 两种内容�
 
 ### 3.2 GAP Design Kit 可复用弹窗操作 / Dialog Action Footer（2026-11-24）
 
-Figma 新增独立 `354:2226 / 弹窗操作`，示例尺寸 **680×56px**、Auto Layout Horizontal、四边 Padding **12px**、左右组间距 **4px**、背景为主题导航 Surface（Light `#FAF9F7`，Dark `#2F2D32`）。当前 Figma `188:685 / 默认` 与 `188:687 / 提示` 都实例化这一组件，故它是共用的 Footer 结构，而非独立的新 Dialog Variant 或新 Page Mode。
+Figma 新增独立 `354:2226 / 弹窗操作`，示例尺寸 **680×56px**、Auto Layout Horizontal、四边 Padding **12px**、左右组间距 **4px**、背景为主题导航 Surface（Light `#FAF9F7`，Dark `#2F2D32`）。当前 Figma `188:685 / 默认`、`188:687 / 提示` **以及新增 `435:2401 / 更多筛选` 的 `435:2347`** 均复用这一 56px Footer；第三个使用者的画板宽为 **400px**，说明共享 Footer 宽度必须由容器决定，不可锁死 680px。`435:2401` 是筛选弹窗独立 COMPONENT，**不是**通用 Dialog 第三种 Variant 或新 Page Mode。
 
 ```text
 Dialog.ActionsFooter (Foundation Dialog internal shared slot)
@@ -69,10 +69,14 @@ Dialog.ActionsFooter (Foundation Dialog internal shared slot)
 
 ### 3.3 验收增量
 
-- [ ] 普通/提示 Dialog 的 56px Footer 复用 `354:2226`，四周 12px Padding、Actions 4px Gap；
+- [ ] 普通/提示 Dialog **和 `435:2401 / 更多筛选`** 的 56px Footer 都复用 `354:2226`，四周 12px Padding、Actions 4px Gap；
 - [ ] Figma `操作按钮#354:3` 为真实 `SLOT`，渲染的 Button 来自合法业务动作与 Foundation Button；
 - [ ] 无真实记录上下文时不输出“共100条数据，当前第6条”，也不凭预览强制创建两个按钮；
 - [ ] Header / Body / Footer 结构、焦点、主题、滚动与响应式满足原 Dialog 合同。
+
+### 3.4 更多筛选复用边界（2026-11-25）
+
+`ApplicationMoreFiltersDialog` 的 400×240px 来源于 `435:2401`，作为业务筛选动作不受**新建对象** Dialog 680–1280px 的特殊宽度下限约束；它同样使用主题导航背景、可访问标题、Close 及 `354:2226` 的 Footer、`操作按钮#354:3` SLOT。筛选字段/Cancel/Clear/Apply 由独立业务 Owner 持有，Foundation Dialog 不应复制字段 Grid。当前 Figma 此组件 `435:2339 / 内容插槽` 是普通 FRAME，没有 Component SLOT；完整 Popup 的 Overlay/Modal 位置与触发 Click 尚未提供 Figma 连线，不得冒充已验收。
 
 ## 4. Boundary
 
