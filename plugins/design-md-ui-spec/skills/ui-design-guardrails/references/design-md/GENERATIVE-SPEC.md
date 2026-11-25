@@ -328,7 +328,8 @@ Input / Select / Textarea    = 12px radius
 Checkbox                     = 4px radius
 Content Background Surface  = 20px radius
 CARD/BOARD Record Card       = 12px radius
-Dialog / Popover / Bubble    = 20px radius
+Dialog / Popover    = 20px radius
+Tooltip / Bubble          = 12px radius
 Full-height side Drawer      = 0px radius
 Filter Trigger               = 32px height / 12px radius / 10px padding / 2px gap / up-down Chevron
 Tabs line                    = 0 padding / 16px gap / 2px active indicator
@@ -551,7 +552,7 @@ Figma `354:2226 / 弹窗操作`（680×56px）是独立可复用组件，`188:68
 
 ### GAP 2026-11-24 最终组件校准与单主分支读取规则
 
-- 最新 Figma `PS4I3rCMCtVQzYouWtQtKP`：**10 页 / 42 Component Sets / 279 Component Nodes，基础/应用变量 61+63=124**，效果样式 8；此处覆盖本规范早期的 38/261 盘点记录。只有 `main` 是后续更新的规范来源，所有生成器必须从 `main` HEAD 读取相同 Owner，不得指向未合并的 agent/codex/Beta 历史分支。
+- 最新 Figma `PS4I3rCMCtVQzYouWtQtKP`：**10 页 / 43 Component Sets / 283 Component Nodes，基础/应用变量 61+63=124**，效果样式 8；此处覆盖本规范早期的 38/261 盘点记录。只有 `main` 是后续更新的规范来源，所有生成器必须从 `main` HEAD 读取相同 Owner，不得指向未合并的 agent/codex/Beta 历史分支。
 - **Button**：Figma `类型10` 为主要按钮的 Hover/Pressed，`类型11` 为二级按钮的 Hover/Pressed；以 Button Owner 的 ID 映射归一，Secondary 等有不可见 Solid + 可见渐变的节点只渲染可见 Fill。Figma 示例双下载图标和示意文字不作为默认业务 API。
 - **快捷筛选**：Figma `39:2328 / 快捷筛选` 具有专用 32px Trigger 的五态与真实独立菜单组合。QueryToolbar 的 Inline Quick Filter 只选 `ApplicationFilterMenu`，不得把它生成成普通 Foundation Select；`89:3754` 的单/多/级联菜单只有业务显式需要才出现。
 - **表格组合**：Figma 新增 `375:2137 / 表格组合`（Default + 多选），其可替换表体 Slot、44px 表头、48px 多选工具条、56px 条件分页由 `ApplicationRecordList` 持有；列表 Canvas 仍保持统一 Surface，不新增第七种 Page Type/Mode。
@@ -582,7 +583,7 @@ Figma `354:2226 / 弹窗操作`（680×56px）是独立可复用组件，`188:68
 - Default 4%/6%、Hover 8%/10%、Pressed 12%/16% 复用 `07-交互表面` 的双色标；Default/Hover/Disabled 有准确的 `按钮高光`，Pressed/Selected 无高光，**非 Selected 均没有可见 Stroke**。Table Header/Cell 不因为分页按钮复用渐变而统一改成渐变。
 - `143:1724 / 分页行` 宽度弹性，高 **56px**、四边 Padding 12px、Gap 4px；左侧 Summary 优先 `每页 {pageSize} 条，共 {totalRecords} 条数据`（14/20px），Page Size Trigger 采用 `39:2322` / `39:2328` 的 QuickFilter **外观而非业务筛选语义**，跳页采用 `89:3614` 的 **64×32px** Form Input；选项、跳转和总页数均须真实可计算。
 - Figma Table Assembly `375:2137` 内 **Header → Body → Footer 无多余 12px Gap**；无真实分页能力时整段不生成。上一/下一在源组件集没有单独 Disabled 变体，真实边界仍须语义禁用；不得擅自补造 Figma 状态或复制画板“20 条/1094 条”的值。
-- 最新 Figma 10 页、42 Component Sets、279 Component Nodes（基础/应用变量 61+63=124）。输入选择页新添 `394:2748 / 日期元素` 四态只登记清单，不等于该组件已在本次通过设计验收。
+- 最新 Figma 10 页、43 Component Sets、283 Component Nodes（基础/应用变量 61+63=124）。输入选择页新添 `394:2748 / 日期元素` 四态只登记清单，不等于该组件已在本次通过设计验收。
 
 
 ### GAP 2026-11-25 「数据筛选搜索」六个 Figma 属性与真实 SLOT（Normative）
@@ -601,3 +602,10 @@ Figma `354:2226 / 弹窗操作`（680×56px）是独立可复用组件，`188:68
 **数据逻辑**：示例六个「筛选名称」不是业务 Schema 或字段数量限制；Popup 可包含所有获授权字段，而内联快捷区仍最多四个直显。打开时从 `appliedFilters` 初始化 `draftFilters`；取消/关闭丢草稿，「清空」只清草稿且保持弹窗，「筛选」提交成功才应用并联动结果/标签/合法页码；失败保留弹窗和错误。Toolbar 标签「清空」是独立的已应用筛选级操作，不能与弹窗清空互相偷换。Field Menu 单/多选复用 `ApplicationFilterMenu`，不重绘为白底 Form Select。
 
 **Figma Source Gap / 最新结构**：旧 `435:2339 / 内容插槽` 已删除；Root `435:2401` 的直接 `435:2340 / Frame 1` 是 GRID FRAME（横向 FILL、纵向 HUG、12px Padding、10px Gap、无独立 Fill），根组件绑定 `VariableID:11:131`。六字段示例 `12+116+12=140px`，整体 `48+140+56=244px`，旧 4px 冲突已修复。`componentPropertyDefinitions={}`，无内容 SLOT；Popup 仍无入口 Click→Open/Overlay 连线；Root `paddingBottom=56` 不得在 Footer 后重复累加。真实字段数决定 Body 高度，不固定 244px，不裁切、不谎称完整 Modal Prototype。此前盘点基线 **42 Sets / 279 Nodes / 124 Variables**；输入选择页额外五个节点未在本轮完成 Owner 审查。
+
+
+### GAP 2026-11-25 气泡组件（Foundation Tooltip）
+
+Figma `445:2514 / 气泡` 是 Foundation Tooltip 的正式视觉 Owner（`components/01-foundation/foundation-tooltip/foundation-tooltip.md`）：四个箭头方向 `下/上/左/右`（默认下），Body R12、四边 Padding 10px、14/20px 文字、单行 40px，宽度 HUG；12×12px 三角 Vector 绝对定位，箭头方向与气泡所在 side 相反。Body 与 Arrow 固定复用 12%/16% 双端渐变，Body 有共享高光及 12px Background Blur，Arrow 无独立高光；主文字与渐变随主题。不得继续生成旧黑底白字 R8 Tooltip 或将气泡套用 Dialog/Popover 的 R20。Tooltip 由真实 Hover/Focus 触发、无必须操作控件；交互型 Popover 保持独立 Owner。
+
+本次按已核对图标页从 2 Sets / 57 Nodes 变为 3 Sets / 61 Nodes 的增量更新盘点至 43 Sets / 283 Nodes，沿用此前变量与效果样式基线，未宣称全库变量、原型或视觉回归重验。
