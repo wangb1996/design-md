@@ -462,9 +462,9 @@ test('GAP More Filters 435:2401 uses Figma 400px dialog anatomy and shared foote
     'components/01-foundation/foundation-dialog/foundation-dialog.md',
     'components/02-application-atomic/application-filter-menu/application-filter-menu.md',
   ].map(p=>readFile(path.join(repoRoot,p),'utf8')));
-  for(const source of ['435:2401','435:2336','435:2337','435:2338','435:2339','435:2340','435:2341','435:2346','435:2347','354:2226','操作按钮#354:3'])
+  for(const source of ['435:2401','435:2336','435:2337','435:2338','435:2340','435:2341','435:2346','435:2347','354:2226','操作按钮#354:3'])
     assert.ok(popup.includes(source),'Figma source absent '+source);
-  for(const geometry of ['400×240','48px','136px','56px','183×32','10px','Radius 20'])
+  for(const geometry of ['400×244','48px','140px','56px','183×32','10px','Radius 20'])
     assert.ok(popup.includes(geometry),'Figma geometry absent '+geometry);
   assert.match(popup,/双列|2 列/);
   assert.match(popup,/取消/);
@@ -494,7 +494,14 @@ test('GAP More Filters controls Draft/Applied and links query toolbar while reco
   assert.match(popup,/取消.*Draft|取消.*草稿/s);
   assert.match(popup,/清空.*Draft|清空.*草稿/s);
   assert.match(popup,/筛选.*提交|onApply/);
-  assert.match(popup,/type=FRAME/);
+  assert.match(popup,/435:2339.*已删除/);
+  assert.match(popup,/435:2340.*直接 GRID FRAME/);
+  assert.match(popup,/横向 FILL、纵向 HUG/);
+  assert.match(popup,/主题背景已改为 Root 主导/);
+  assert.match(popup,/没有独立 Fill/);
+  assert.match(popup,/48 \+ 140 \+ 56 = 244px/);
+  assert.match(popup,/4px 高度冲突已修复/);
+  assert.match(popup,/paddingBottom=56/);
   assert.match(popup,/componentPropertyDefinitions=\{\}/);
   assert.match(popup,/12\+116\+12=140px/);
   assert.match(popup,/Click.*Open/);
