@@ -403,3 +403,35 @@ test('GAP Pagination Footer Summary Page Size Jump 与 Table Assembly 真实装�
   assert.match(index,/11 \/ 55/);
   assert.match(index,/394:2748/);
 });
+
+test('GAP 数据筛选搜索 84:2803：真实 Slots、六个 Boolean 与 116px 三行组合',async()=>{
+  const [toolbar,gen,readme,index,governance,search,filter]=await Promise.all([
+    'components/03-application-module/application-query-toolbar/application-query-toolbar.md',
+    'GENERATIVE-SPEC.md','README.md','components/README.md',
+    '06-基础通用规范/04-验收与治理/验收与治理.md',
+    'components/02-application-atomic/search-field/search-field.md',
+    'components/02-application-atomic/application-filter-menu/application-filter-menu.md',
+  ].map(p=>readFile(path.join(repoRoot,p),'utf8')));
+  for(const id of ['84:2803','39:2134','84:3013','84:2796','84:3009','39:1906','39:2626','39:2414','70:2661','70:2662'])
+    assert.ok(toolbar.includes(id),'missing Figma source '+id);
+  for(const prop of ['tab开关#247:13','标签开关#247:17','更多筛选#248:0','自定义筛选#248:1','内容模式切换#248:2','自定义列表#248:3','tab插槽#247:20','已筛选标签插槽#84:30'])
+    assert.ok(toolbar.includes(prop),'missing component property '+prop);
+  assert.match(toolbar,/32\/68\/80\/116px/);
+  assert.match(toolbar,/Bottom Padding 8px/);
+  assert.match(toolbar,/12px/);
+  assert.match(toolbar,/Indicator \*\*3px\*\*/);
+  assert.match(toolbar,/Gap \*\*4px\*\*/);
+  assert.match(toolbar,/40×28px/);
+  assert.match(toolbar,/Primary 6% Solid/);
+  assert.match(toolbar,/「清空」/);
+  assert.match(toolbar,/clipsContent=false/);
+  assert.match(toolbar,/172px/);
+  assert.match(toolbar,/没有 Prototype Reaction/);
+  assert.match(toolbar,/最多选择 4 个[^\n]*全部直接展示/);
+  assert.match(gen,/32\/68\/80\/116px/);
+  assert.match(readme,/完整三行[^\n]*116px/);
+  assert.match(index,/搜索筛选 \| 1 \/ 8/);
+  assert.match(governance,/84:3009/);
+  assert.match(search,/39:2199/);
+  assert.match(filter,/39:2328/);
+});
