@@ -232,7 +232,7 @@ Surface = color.neutral.bg.1 (#FFFFFF)
 | 图标 | 2 / 57 | 全局 Icon & Asset Contract；同名异义隔离、尺寸/方向变换说明已补充 |
 | 标签 | 1 / 15 | Foundation Badge；3 尺寸 × 5 色调已校准 |
 | 按钮 | 1 / 21 | Foundation Button；32px 基准已校准；共享双色标与高光由跨组件交互表面 Owner 持有 |
-| 搜索筛选 | 1 / 8 | SearchField、QueryToolbar、FilterMenu：渐变 / 高光共享、Focus 有值双状态区分；28px Tag 与 108px 工具栏 |
+| 搜索筛选 | 1 / 8 | `84:2803 / 数据筛选搜索`：2 个真实 SLOT + 6 个显隐 Boolean；完整 116px / 28px Tag Gap 4px + 40×28px「清空」胶囊；SearchField、FilterMenu 视觉 Owner 保持独立 |
 | 输入选择 | **11 / 55** | Input、Select、Combobox、Field、Checkbox、RadioGroup、Switch；新增 `394:2748 / 日期元素` 四态，本次只核对新增清单数量，未执行其视觉/交互 Owner 审查 |
 | 列表 | **7 / 47** | `375:2350 / 表体行`分级、`375:2137 / 表格组合`与 BatchBar；`142:1535 / 分页元素`新增数字 Selected `394:2759`，现为 20 正式 Variant，56px Footer 校准 |
 | 抽屉弹窗 | **5 / 20** | 原 Drawer / Dialog Owner 仍有效；新增 `380:2530 / 统计` 组件集和两个新统计变体，本次仅核对数量，**不声称已完成其视觉与业务 Owner 审查** |
@@ -305,3 +305,8 @@ Figma 二级导航 Module Switcher 实际使用 `367:2189` 的特制 `icon/模�
 - 列表页现为 **7 Sets / 47 Nodes**：`142:1535 / 分页元素` 当前 **20 个正式 Variant**，较前次 19 个增加数字 `394:2759 / 状态=选中`；`142:1544 / 点击` 是暂态渐变，不能代表 Current。历史四个翻页方向“选中”节点 `394:2761 / 2763 / 2765 / 2767` **不属于当前正式组件集**，不得把本分页 set 错统计成 24 态。
 - `143:1724 / 分页行` 为 862×56px 画板参考、四边 12px Padding、4px Gap；当前页 **Primary 15% Solid + 1px INSIDE Stroke**，默认/移入/点击页码与翻页按钮采用共享双色 Gradient 与 `按钮高光`，具体唯一规则在 `components/02-application-atomic/list-table-pagination/list-table-pagination.md`。Page Size 触发器用 `39:2322` 外观，Jump 用 `89:3614` 输入，都是业务受控；画板页码、20/1094 数据为示例。
 - 输入选择页现为 **11 Sets / 55 Nodes**：发现新增 `394:2748 / 日期元素` 4 态；该新增组件属于另一项 Figma 增量，本轮**只清点数量，不将其状态假装已经完成设计规范与视觉复核**。其它页面数量未变。
+
+
+### GAP 2026-11-25 最新数据筛选搜索组件同步
+
+Figma 搜索筛选页仍为 **1 Set / 8 Components**。完整 `84:2803` 现行三行参考 **116px**：`39:2134` Tab Slot 为 40px（Tab Gap 12px / 底部 Padding 8px / Selected Indicator 3px），`39:1906` Query Body 32px，`84:3013` Applied Filters Slot 28px（Item Gap 4px），Root 相邻 Gap 8px。Tag `84:2796` 为 Primary 6% 胶囊、12px Close；一次性 Clear `84:3009` 是 **40×28px「清空」胶囊**。六个 Boolean 均只对真实业务能力/条件生效；不能因 Figma 预览都打开而默认创建所有入口。SearchField 四态与 Quick Filter 五态本次复核无视觉结构变更。

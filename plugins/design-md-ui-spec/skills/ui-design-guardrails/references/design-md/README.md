@@ -216,17 +216,18 @@ Row 2 / Body
 └─ Right  Page Mode Switch (ordinary modes, optional) → Presentation-specific Settings / Local Display Actions
 
 Row 3 / Feedback (conditional)
-└─ Applied Filter Tags
+├─ Applied Filter Tags × N
+└─ 唯一「清空」胶囊（真实筛选非空才显示）
 ```
 
-用户最多选择 4 个 Quick Filter，所选项全部直接展示在 Sort 之后。Sort 固定在 Search 后、Filters 前且不允许隐藏；Custom Quick Filters 使用 Icon-only Action，Hover / Focus Tooltip 为“自定义筛选项”；Detailed Filter 打开包含全部筛选项的弹窗。Toolbar 不持有额外展开动作或展开状态。
+最多 4 个业务配置的 Quick Filter 直接展示在 Sort 之后（上限不变），Sort 固定在 Search 后且不可隐藏。最新 Figma 的 **「更多筛选」**是独立的 66×32px 入口；其具体菜单/弹窗由业务定义，不能误当为隐藏快捷字段的自动展开。**「自定义筛选」**为单独的 36×32px Icon-only Button，Hover/Focus Tooltip 为「自定义筛选项」。二者与右侧内容模式切换、列表设置都按真实能力显隐。
 
 关键校准：
 
 ```text
-Business View Tabs gap = 16px
+Current Query Tab SLOT gap = 12px
 Conditional row gap    = 8px
-Business / Query row   = 32px / 32px
+Tab SLOT / Query row   = 40px / 32px (Tab visual 32px + bottom 8px)
 Applied Feedback row   = 28px
 SearchField radius      = 12px
 Filter / Select radius  = 12px
@@ -236,7 +237,7 @@ Dropdown Chevron        = 16px Lucide chevron-down
 
 Search 默认 Enter 或明确 Search 提交，不采用逐字请求。
 
-Figma `2015:386 / 2015:480 / 2015:562` 分别登记 `Tabs + Query + Feedback = 108px`、`Tabs + Query = 72px` 与 `Query only = 32px`。条件行间距统一为 8px；没有 Tabs / Feedback 时 Row 与 Gap 同时收起。普通 Select、NativeSelect、Page Mode Dropdown 默认使用 16×16px Lucide `chevron-down`；**Inline Quick Filter（Figma `39:2328 / 快捷筛选`）关闭向下、打开必须使用 `chevron-up`**，不可套用普通 Select 的规则。所有入口禁用浏览器默认箭头、字符与 CSS 三角形；NativeSelect 使用 `appearance: none` + 惰性 Icon Overlay。Page Mode Dropdown Card 当前为 `136×170px`、4px 内边距、16px 圆角，Item 高 32px；当前项使用 Check + selected 语义。
+现行 Figma `84:2803 / 数据筛选搜索` 的条件组合为 **32/68/80/116px**（Query Only / Query+Feedback / Tab+Query / 完整三行），Tab SLOT 40px、Root Row Gap 8px、Feedback 28px；Tab Gap **12px**、Selected Indicator **3px**、Tag Gap **4px**，不是旧 `2015:*` 的 72/108px、16px/2px/8px。当前 Tab 与 Tag 都是可复用 SLOT；Applied Filter 用 28px 的 Primary 6% Tag，后有一次 40×28px **「清空」胶囊**。普通 Select、NativeSelect、Page Mode Dropdown 仍使用正式 Lucide `chevron-down`；Quick Filter 的 Open 则使用 `chevron-up`，不使用原生或自绘箭头。旧 Dropdown Card 的形态仅在相关业务 Owner 已登记时复用。
 
 ---
 
@@ -363,7 +364,7 @@ outputFormat
 
 ## GAP Design Kit 2026-11-23 设计同步说明
 
-当前生成优先读取 `GENERATIVE-SPEC.md` 与对应 Owner：Input/Select/Search Focus 采用 Primary Border + 2px outside 15% Ring；Switch 为 60×32px；Toolbar 三行 108px、Applied Filters 28px；平台折叠侧栏 76px；一级应用身份区 112×32px、24px Logo；Drawer 的主辅区 Aside 360px 且允许图文摘要叠加主辅分栏。电子发票 read/edit 由独立 ApplicationInvoiceDocument Owner 承载。历史规范的视觉截图仍用于业务流程校准，不覆盖新组件的已证实尺寸。
+当前生成优先读取 `GENERATIVE-SPEC.md` 与对应 Owner：Input/Select/Search Focus 采用 Primary Border + 2px outside 15% Ring；Switch 为 60×32px；Toolbar 完整三行 **116px**、Applied Filters 28px；平台折叠侧栏 76px；一级应用身份区 112×32px、24px Logo；Drawer 的主辅区 Aside 360px 且允许图文摘要叠加主辅分栏。电子发票 read/edit 由独立 ApplicationInvoiceDocument Owner 承载。历史规范的视觉截图仍用于业务流程校准，不覆盖新组件的已证实尺寸。
 
 ## GAP Design Kit 2026-11-24 更新
 
@@ -407,3 +408,10 @@ Figma 新增 `375:2350 / 表体行`，有默认、紧急、中等、一般四种
 `143:1724 / 分页行` 高 56px、四边 Padding 12px、内部 Gap 4px，Page Size 视觉来自 `39:2322` 的渐变 Trigger，页码 Jump 是 `89:3614` 的 64×32px Form Input。Figma 页面展示的“每页 20 条、共 1094 条”只是示例。Table Assembly 的 Header、Body、Footer 连续排列，不在 Table/Footer 之间额外插入旧 12px Gap。**一切细节以 `ListTablePagination` Owner 为准**。
 
 最新 Figma 全库清单已调整为 **42 Sets / 273 Nodes**；输入选择页额外新增的日期元素尚未完成独立规范审查。发布给 Codex 插件的镜像只能从此 `main` Root Markdown 同步，不得保留旧 Current 6% 规则。
+
+
+### GAP 2026-11-25 最新「数据筛选搜索」组合
+
+Figma `84:2803` 的两个正式 Slot 为 `39:2134 / tab插槽`（40px，Padding Bottom 8px，Tab Gap 12px）和 `84:3013 / 已筛选标签插槽`（28px，Tag Gap 4px）。`84:2796` 标签是 **Primary 6% Solid、12/16px Primary 字体、12px 关闭图标、8px Radius**；独立 `84:3009`「清空」按钮 **40×28px**，采用同色胶囊而非旧「重置」文字链接。
+
+Figma 定义六个可见性 Boolean：`tab开关`、`标签开关`、`更多筛选`、`自定义筛选`、`内容模式切换`、`自定义列表`；源默认全开仅是预览，业务页面必须根据 Tabs、应用条件和真实能力决定哪些出现，不能照搬示例五个 Tab、三个筛选字段、默认「列表」或假过滤结果。**当前唯一组合 Owner**：`components/03-application-module/application-query-toolbar/application-query-toolbar.md`。搜索框自身 4 态、快捷筛选 Trigger 5 态仍沿用既有独立 Owner，未因本次改动新增私有边框或高光。
