@@ -410,9 +410,9 @@ PageState.pageMode
 Row 2 现行样例：`39:2305 / 查询摘要`（220×32）→ `39:1913 / Divider`（1×20）→ `39:2290 / 搜索`（240×32，示例 Placeholder「请输入搜索内容」）→ `39:2323 / 排序规则`（94×32）→ 三个示例 QuickFilter 字段 → `39:2626 / 更多`（66×32）→ `39:2414 / Icon-only 自定义筛选`（36×32）。右侧 `39:1944 / 列表工具` 包含「列表」模式入口（66×32）和「设置」（36×32）。**全部字段、数量、文案与 1876px 宽度都只是 Figma 样例**；不能生成没有业务依据的固定 Tab/筛选项/更多菜单。
 ## 14.3 「更多筛选」弹窗的唯一组合入口（2026-11-25）
 
-- 当前源 `435:2401` 是 **400×240px / R20** 的独立「更多筛选」COMPONENT，Header **48px** + 双列 Grid Body **136px** + 复用 `354:2226` 的 Footer **56px**。弹窗字段是 `39:2328 / 快捷筛选` 的 INSTANCE（画板 2 列 3 行、183×32px、Gap 10px），**不是固定六个字段**。
+- 当前源 `435:2401` 是 **400×244px / R20** 的独立「更多筛选」COMPONENT，Header **48px** + 双列 Grid Body **140px** + 复用 `354:2226` 的 Footer **56px**。弹窗字段是 `39:2328 / 快捷筛选` 的 INSTANCE（画板 2 列 3 行、183×32px、Gap 10px），**不是固定六个字段**。
 - Footer 右侧**真正**使用 `操作按钮#354:3` SLOT，动作从左到右为「取消」（次要）、「清空」（次要）、「筛选」（主要），只通过该弹窗 Owner 处理 Draft；不能误把 `84:3009` 的 Feedback「清空」胶囊与弹窗内清空草稿混为一个立即生效的行为。
-- 弹窗层 `435:2339` 虽命名「内容插槽」，但实际上是 `FRAME` 且源组件 **没有 SLOT Property**。Figma Click→Open/Overlay 也未建立；这些是设计源缺口，不得在生成文档中声明已完成 Figma 原型接线。实际使用时仍需可访问打开/关闭/回焦，以及 Apply 成功后同步 Query、Filter Tags、Pagination。
+- 旧 `435:2339 / 内容插槽` 已删除；`435:2340 / Frame 1` 是 Root 直接 Grid FRAME（横向 FILL、纵向 HUG、12px Padding、无独立 Fill），内容仍无正式 SLOT Property；Root 已绑定导航背景。Figma Click→Open/Overlay 仍未建立。实际使用时必须可访问打开/关闭/回焦，Apply 成功后同步 Query、Filter Tags、Pagination。
 - 精确尺寸、Theme、内边距、字段网格、关闭/取消/清空/筛选、响应式及仍需修复的 Body 4px 溢出，全部参见唯一 Owner：`components/03-application-module/application-more-filters-dialog/application-more-filters-dialog.md`。QueryToolbar 只负责 `更多筛选#248:0` 可见性、入口位置与向上层传递状态，不复制弹窗内部组件。
 
 ## 15. Figma 台账组合校准
