@@ -76,7 +76,7 @@ Dialog.ActionsFooter (Foundation Dialog internal shared slot)
 
 ### 3.4 更多筛选复用边界（2026-11-25）
 
-`ApplicationMoreFiltersDialog` 的 400×240px 来源于 `435:2401`，作为业务筛选动作不受**新建对象** Dialog 680–1280px 的特殊宽度下限约束；它同样使用主题导航背景、可访问标题、Close 及 `354:2226` 的 Footer、`操作按钮#354:3` SLOT。筛选字段/Cancel/Clear/Apply 由独立业务 Owner 持有，Foundation Dialog 不应复制字段 Grid。当前 Figma 此组件 `435:2339 / 内容插槽` 是普通 FRAME，没有 Component SLOT；完整 Popup 的 Overlay/Modal 位置与触发 Click 尚未提供 Figma 连线，不得冒充已验收。
+`ApplicationMoreFiltersDialog` 的 400×244px 来源于 `435:2401`，作为业务筛选动作不受**新建对象** Dialog 680–1280px 的特殊宽度下限约束；它同样使用主题导航背景、可访问标题、Close 及 `354:2226` 的 Footer、`操作按钮#354:3` SLOT。筛选字段/Cancel/Clear/Apply 由独立业务 Owner 持有，Foundation Dialog 不应复制字段 Grid。当前 Figma 已删除旧 `435:2339 / 内容插槽`，Root 直接包含 `435:2340 / Frame 1` GRID FRAME（400×140px 示例、纵向 HUG、12px Padding、无独立 Fill），没有内容 SLOT；根组件绑定导航背景，六字段示例整体 400×244px；完整 Popup 的 Overlay/Modal 位置与触发 Click 尚未提供 Figma 连线，不得冒充已验收。
 
 ## 4. Boundary
 
