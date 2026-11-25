@@ -232,7 +232,7 @@ Surface = color.neutral.bg.1 (#FFFFFF)
 | 图标 | 2 / 57 | 全局 Icon & Asset Contract；同名异义隔离、尺寸/方向变换说明已补充 |
 | 标签 | 1 / 15 | Foundation Badge；3 尺寸 × 5 色调已校准 |
 | 按钮 | 1 / 21 | Foundation Button；32px 基准已校准；共享双色标与高光由跨组件交互表面 Owner 持有 |
-| 搜索筛选 | **1 / 9** | 新增 `435:2401 / 更多筛选` 独立 Component（400×240 / 双列 Grid / 3 个 Footer Actions）；查询组合 `84:2803` 仍保留 2 SLOT + 6 Boolean，弹窗独立 Owner |
+| 搜索筛选 | **1 / 9** | 新增 `435:2401 / 更多筛选` 独立 Component（400×244 / 双列 Grid / 3 个 Footer Actions）；查询组合 `84:2803` 仍保留 2 SLOT + 6 Boolean，弹窗独立 Owner |
 | 输入选择 | **11 / 60** | Input、Select、Combobox、Field、Checkbox、RadioGroup、Switch、日期元素；较上轮另增 5 个节点（含日期元素衍生态），**尚未按本次更多筛选任务审查其视觉/交互** |
 | 列表 | **7 / 47** | `375:2350 / 表体行`分级、`375:2137 / 表格组合`与 BatchBar；`142:1535 / 分页元素`新增数字 Selected `394:2759`，现为 20 正式 Variant，56px Footer 校准 |
 | 抽屉弹窗 | **5 / 20** | 原 Drawer / Dialog Owner 仍有效；新增 `380:2530 / 统计` 组件集和两个新统计变体，本次仅核对数量，**不声称已完成其视觉与业务 Owner 审查** |
@@ -314,7 +314,7 @@ Figma 二级导航 Module Switcher 实际使用 `367:2189` 的特制 `icon/模�
 
 ### GAP 2026-11-25 新增 `435:2401 / 更多筛选` 的现行盘点（42 / 279 / 124）
 
-- Figma 最新 10 页合计 **42 个 Component Sets / 279 个 Component Nodes / 124 个变量**（基础 61 / 应用 63）。搜索筛选页从 1/8 增为 **1/9**：新增 `435:2401 / 更多筛选` 独立 Component（**400×240px / Radius 20px**），不是新的 Component Set、通用 Dialog Variant 或 Page Mode。
-- `435:2401` 使用 Header `435:2336` **48px**、Body `435:2339` **136px**、Footer `435:2347` **56px**；Body 的两列 Grid `435:2340` 间距 10px、六个示例 183×32px Trigger 都复用 `39:2328 / 快捷筛选`。Footer **真实复用 `354:2226 / 弹窗操作` 和 `操作按钮#354:3` SLOT**，示例三个按钮「取消 / 清空 / 筛选」。完整结构、Theme、Draft/Applied 语义与异常处理由 `components/03-application-module/application-more-filters-dialog/application-more-filters-dialog.md` **唯一 Owner** 持有。
-- 当前源 `435:2339 / 内容插槽` 实际是 **FRAME（非 SLOT）**；新 Component 没有 `componentPropertyDefinitions` 或 Click→Overlay Prototype 连线；Body 136px 与 12+116+12=140px 的上下 Padding/Grid 算术差 4px，以上均登记为设计源缺口，不谎称交互/完整视觉已验收。
+- Figma 最新 10 页合计 **42 个 Component Sets / 279 个 Component Nodes / 124 个变量**（基础 61 / 应用 63）。搜索筛选页从 1/8 增为 **1/9**：新增 `435:2401 / 更多筛选` 独立 Component（**400×244px / Radius 20px**），不是新的 Component Set、通用 Dialog Variant 或 Page Mode。
+- `435:2401` 使用 Header `435:2336` **48px**、直接 Grid Body `435:2340` **140px**、Footer `435:2347` **56px**；Body 本身即两列 Grid `435:2340` 间距 10px、六个示例 183×32px Trigger 都复用 `39:2328 / 快捷筛选`。Footer **真实复用 `354:2226 / 弹窗操作` 和 `操作按钮#354:3` SLOT**，示例三个按钮「取消 / 清空 / 筛选」。完整结构、Theme、Draft/Applied 语义与异常处理由 `components/03-application-module/application-more-filters-dialog/application-more-filters-dialog.md` **唯一 Owner** 持有。
+- 旧 `435:2339 / 内容插槽` 已删除；`435:2340 / Frame 1` 直接归 Root，GRID FRAME 横向 FILL、纵向 HUG、12px Padding、透明无独立 Fill；Root 绑定 `VariableID:11:131`。六字段示例 Body `12+116+12=140px`，整弹窗 `48+140+56=244px`，已解决原 4px 冲突。`componentPropertyDefinitions={}` 仍无内容 SLOT；Click→Open/Overlay 仍未建立，Root paddingBottom56 不重复叠加，不谎称完整交互已验收。
 - 输入选择页为 **11 Sets / 60 Nodes**，比上一轮多 5 个新节点；属于本次任务之外的输入/日期元素变更，只更新最新盘点数量，**不表示已按此任务完成新节点的样式、交互和生成规范同步**。其他八页组件数量未变，基础/应用变量保持 61+63=124。
