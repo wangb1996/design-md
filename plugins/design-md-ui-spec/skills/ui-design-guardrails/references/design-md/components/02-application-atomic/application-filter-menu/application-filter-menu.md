@@ -177,3 +177,8 @@ Figma `39:2328 / 快捷筛选` 的五个 Trigger 状态 `39:2322 / 2329 / 2333 /
 - [Figma 源 PNG：application-atomic/application-filter-menu](../../../references/visual-assets/application-atomic/application-filter-menu/source.png)
 
 生成及验收时按视觉参考索引选择匹配状态、主题和宿主背景；图片不覆盖本 Owner 的 Normative 数值、结构与运行时交互。源组件集编辑器边界不属于运行时描边。
+
+
+### 2026-12-10 FILL Trigger 内容对齐（Normative）
+
+在 `435:2401 / 更多筛选` 的 183px FILL 实例中，Label + Chevron 按 MIN 左对齐、垂直居中、2px Gap，Label HUG、Chevron 16px 固定；不可因外框 FILL 而将 Label 扩展至全部剩余宽度或将 Chevron 推至右边。自然宽度的普通快捷筛选保持原样，真实长文案需截断或按可用宽度处理，保留箭头和可访问名称。

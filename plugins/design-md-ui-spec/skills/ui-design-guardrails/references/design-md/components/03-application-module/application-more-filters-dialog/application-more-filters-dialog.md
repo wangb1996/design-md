@@ -103,3 +103,8 @@ onClearDraft / onApply(draftFilters)
 - [Figma 源 PNG：application-module/application-more-filters-dialog](../../../references/visual-assets/application-module/application-more-filters-dialog/source.png)
 
 生成及验收时按视觉参考索引选择匹配状态、主题和宿主背景；图片不覆盖本 Owner 的 Normative 数值、结构与运行时交互。页面源只用于未冲突的空间及结构校准。
+
+
+### 2026-12-10 字段内容对齐复核（Normative）
+
+`435:2341..435:2346` 六个 Trigger 仍为 183×32px、R12、横向 FILL，内部 `primaryAxisAlignItems=MIN`、垂直 CENTER、左右 Padding 10px、Gap 2px。当前 Label 示例宽56px、局部 x=10，Chevron 16px、局部 x=68；两者紧邻且整体靠左，**不再将箭头推到字段最右端**。剩余空间在箭头之后。禁止 space-between、给 Label 强制 flex:1 或以普通 Select 的右对齐箭头替代。Root 400×244px、Header48/Grid140/Footer56 与两列10px Gap 均保持不变；源 paddingBottom56 元数据冲突仍存在。源图已原位替换。

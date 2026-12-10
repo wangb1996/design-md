@@ -588,7 +588,7 @@ Figma `354:2226 / 弹窗操作`（680×56px）是独立可复用组件，`188:68
 - Default 4%/6%、Hover 8%/10%、Pressed 12%/16% 复用 `07-交互表面` 的双色标；Default/Hover/Disabled 有准确的 `按钮高光`，Pressed/Selected 无高光，**非 Selected 均没有可见 Stroke**。Table Header/Cell 不因为分页按钮复用渐变而统一改成渐变。
 - `143:1724 / 分页行` 宽度弹性，高 **56px**、四边 Padding 12px、Gap 4px；左侧 Summary 优先 `每页 {pageSize} 条，共 {totalRecords} 条数据`（14/20px），Page Size Trigger 采用 `39:2322` / `39:2328` 的 QuickFilter **外观而非业务筛选语义**，跳页采用 `89:3614` 的 **64×32px** Form Input；选项、跳转和总页数均须真实可计算。
 - Figma Table Assembly `375:2137` 内 **Header → Body → Footer 无多余 12px Gap**；无真实分页能力时整段不生成。上一/下一在源组件集没有单独 Disabled 变体，真实边界仍须语义禁用；不得擅自补造 Figma 状态或复制画板“20 条/1094 条”的值。
-- 最新 Figma 10 页、43 Component Sets、283 Component Nodes（基础/应用变量 61+63=124）。输入选择页新添 `394:2748 / 日期元素` 四态只登记清单，不等于该组件已在本次通过设计验收。
+- 最新 Figma 10 页、43 Component Sets、283 Component Nodes（基础/应用变量 61+63=124）。2026-11-25 历史清单曾记录 `394:2748 / 日期元素` 四态；2026-12-10 已复核为八个正式 Variant，并核对 `484:235 / 选日期` 单日及范围面板。当前以 FoundationCalendar Owner 为准；历史清单数量不作为当前总量断言。
 
 
 ### GAP 2026-11-25 「数据筛选搜索」六个 Figma 属性与真实 SLOT（Normative）
@@ -614,3 +614,8 @@ Figma `354:2226 / 弹窗操作`（680×56px）是独立可复用组件，`188:68
 Figma `445:2514 / 气泡` 是 Foundation Tooltip 的正式视觉 Owner（`components/01-foundation/foundation-tooltip/foundation-tooltip.md`）：四个箭头方向 `下/上/左/右`（默认下），Body R12、四边 Padding 10px、14/20px 文字、单行 40px，宽度 HUG；12×12px 三角 Vector 绝对定位，箭头方向与气泡所在 side 相反。Body 与 Arrow 固定复用 12%/16% 双端渐变，Body 有共享高光及 12px Background Blur，Arrow 无独立高光；主文字与渐变随主题。不得继续生成旧黑底白字 R8 Tooltip 或将气泡套用 Dialog/Popover 的 R20。Tooltip 由真实 Hover/Focus 触发、无必须操作控件；交互型 Popover 保持独立 Owner。
 
 本次按已核对图标页从 2 Sets / 57 Nodes 变为 3 Sets / 61 Nodes 的增量更新盘点至 43 Sets / 283 Nodes，沿用此前变量与效果样式基线，未宣称全库变量、原型或视觉回归重验。
+
+
+### 2026-12-10 日期选择与筛选字段生成门禁
+
+日期选择须读取 `components/01-foundation/foundation-calendar/foundation-calendar.md`，区分 24px/R8 日期元素、230×290px 单日面板、458×336px 范围面板与业务 CALENDAR Page Mode。日期元素使用共享渐变及按状态高光，选中实蓝，不复用分页选中样式。更多筛选的 FILL 字段内部 Label + Chevron 必须靠左紧邻，Gap 2px，非右端对齐。范围拉伸、缺失状态和宿主交互按 Owner Gap 管理。
