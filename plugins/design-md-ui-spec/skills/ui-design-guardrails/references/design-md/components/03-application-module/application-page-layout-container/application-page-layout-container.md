@@ -156,7 +156,7 @@ Content Canvas
    ├─ Ledger Summary / 64px / unboxed (when meaningful)
    ├─ 12px gap
    └─ Card Surface / white / 20px radius / 12px inner padding / border none / shadow none
-      ├─ Business View / 32px line Tabs (optional; present in current reference)
+      ├─ Business View / 32px pill Tabs (optional; present in current reference)
       ├─ 12px gap (only when Business View exists)
       ├─ QueryToolbar / 32px / Result Summary + Search + Filters | Page Mode + Settings
       ├─ 12px gap

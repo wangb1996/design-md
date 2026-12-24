@@ -25,7 +25,7 @@
 |---|---|---|---|
 | [![query-toolbar-default.png](visual-assets/standards-showcase/query-toolbar-default.png)](visual-assets/standards-showcase/query-toolbar-default.png) | `2015:480` | `Tabs + Query` | 1878×72px 导出；Row 1 / Row 2 均为 32px，中间 8px；Sort 固定在 Search 后、Filters 前 |
 | [![query-toolbar-without-tabs.png](visual-assets/standards-showcase/query-toolbar-without-tabs.png)](visual-assets/standards-showcase/query-toolbar-without-tabs.png) | `2015:562` | `Query only` | 1878×32px 导出；Tab Row 与对应 8px Gap 同时收起 |
-| [![query-toolbar-selected-filters-dropdown.png](visual-assets/standards-showcase/query-toolbar-selected-filters-dropdown.png)](visual-assets/standards-showcase/query-toolbar-selected-filters-dropdown.png) | `2015:386` | `Tabs + Query + Feedback / dropdown open` | 1878×255px 导出；旧画板视觉不等于当前 Toolbar 高度，**该历史节点为 108px；现行 Owner 为 116px**，Page Mode Dropdown 是 Overlay，不计入文档流高度 |
+| [![query-toolbar-selected-filters-dropdown.png](visual-assets/standards-showcase/query-toolbar-selected-filters-dropdown.png)](visual-assets/standards-showcase/query-toolbar-selected-filters-dropdown.png) | `2015:386` | `Tabs + Query + Feedback / dropdown open` | 历史示意，仅作业务场景参考 |
 
 以上三张条带图是对应 Figma 节点的静态导出，用于离线视觉校准；设计备注和未显示状态仍以对应 Normative Owner 的文字合同为准。
 
@@ -63,7 +63,7 @@ Figma 节点链接用于规范维护和人工校准，不是页面生成时的�
 
 ## GAP 2026-11-24 最新组件视觉优先级（Informative）
 
-旧 `M0LYoEPnwKuqzX268RT1Fr` 截图只用于业务工具栏结构与历史场景对照；当前 **Button / 快捷筛选 / 表格组合** 外观应读取最新 Figma `PS4I3rCMCtVQzYouWtQtKP`，但交付生成仍以 Owner 自包含文档为 Normative。具体节点：`24:2110 / Button`、`39:2328 / 快捷筛选`、`89:3754 / 选项卡常规`、`375:2137 / 表格组合`。最新 Feedback Tag 28px、Toolbar 历史流内高 32/72/108px；当前为 32/68/80/116px。禁止因旧图片的 104px/24px 数值覆盖新规范。
+旧 `M0LYoEPnwKuqzX268RT1Fr` 截图只用于业务工具栏结构与历史场景对照；当前 **Button / 快捷筛选 / 表格组合** 外观应读取最新 Figma `PS4I3rCMCtVQzYouWtQtKP`，但交付生成仍以 Owner 自包含文档为 Normative。具体节点：`24:2110 / Button`、`39:2328 / 快捷筛选`、`89:3754 / 选项卡常规`、`375:2137 / 表格组合`。最新 Feedback Tag 28px、Toolbar 历史流内高 32/72/108px；当前为 32/68/72/108px。禁止因旧图片的 104px/24px 数值覆盖新规范。
 
 
 ## GAP Design Kit 2026-11-24 固定 SVG 图标索引
@@ -87,7 +87,11 @@ Figma 节点链接用于规范维护和人工校准，不是页面生成时的�
 | [application-atomic/list-table-pagination](visual-assets/application-atomic/list-table-pagination/source.png) | [142:1535](https://www.figma.com/design/PS4I3rCMCtVQzYouWtQtKP?node-id=142-1535) | 1020×70 | [Owner](../components/02-application-atomic/list-table-pagination/list-table-pagination.md) |
 | [foundation/tooltip](visual-assets/foundation/tooltip/source.png) | [445:2514](https://www.figma.com/design/PS4I3rCMCtVQzYouWtQtKP?node-id=445-2514) | 124×260 | [Owner](../components/01-foundation/foundation-tooltip/foundation-tooltip.md) |
 | [foundation/select-options](visual-assets/foundation/select-options/source.png) | [89:3754](https://www.figma.com/design/PS4I3rCMCtVQzYouWtQtKP?node-id=89-3754) | 674×210 | [Owner](../components/01-foundation/foundation-select/foundation-select.md) |
-| [application-module/application-query-toolbar](visual-assets/application-module/application-query-toolbar/source.png) | [84:2803](https://www.figma.com/design/PS4I3rCMCtVQzYouWtQtKP?node-id=84-2803) | 1876×116 | [Owner](../components/03-application-module/application-query-toolbar/application-query-toolbar.md) |
+| [application-module/application-query-toolbar](visual-assets/application-module/application-query-toolbar/source.png) | [84:2803](https://www.figma.com/design/PS4I3rCMCtVQzYouWtQtKP?node-id=84-2803) | 1876×108 | [Owner](../components/03-application-module/application-query-toolbar/application-query-toolbar.md) |
+| [foundation/pill-tabs](visual-assets/foundation/pill-tabs/source.png) | [544:3415](https://www.figma.com/design/PS4I3rCMCtVQzYouWtQtKP?node-id=544-3415) | 266×32 | [Owner](../components/01-foundation/foundation-tabs/foundation-tabs.md) |
+| [foundation/pill-tab-states](visual-assets/foundation/pill-tab-states/source.png) | [544:3296](https://www.figma.com/design/PS4I3rCMCtVQzYouWtQtKP?node-id=544-3296) | 364×68 | [Owner](../components/01-foundation/foundation-tabs/foundation-tabs.md) |
+| [application-module/process-start](visual-assets/application-module/process-start/source.png) | [513:1369](https://www.figma.com/design/PS4I3rCMCtVQzYouWtQtKP?node-id=513-1369) | 336×178（含延伸线导出高 206） | [Owner](../components/03-application-module/application-record-detail-body/application-record-detail-body.md) |
+| [application-module/process-end](visual-assets/application-module/process-end/source.png) | [513:1370](https://www.figma.com/design/PS4I3rCMCtVQzYouWtQtKP?node-id=513-1370) | 336×178 | [Owner](../components/03-application-module/application-record-detail-body/application-record-detail-body.md) |
 | [application-module/application-more-filters-dialog](visual-assets/application-module/application-more-filters-dialog/source.png) | [435:2401](https://www.figma.com/design/PS4I3rCMCtVQzYouWtQtKP?node-id=435-2401) | 400×244 | [Owner](../components/03-application-module/application-more-filters-dialog/application-more-filters-dialog.md) |
 | [application-module/application-record-list](visual-assets/application-module/application-record-list/source.png) | [375:2137](https://www.figma.com/design/PS4I3rCMCtVQzYouWtQtKP?node-id=375-2137) | 1023×454 | [Owner](../components/03-application-module/application-record-list/application-record-list.md) |
 | [application-module/matter-level-rows](visual-assets/application-module/matter-level-rows/source.png) | [375:2350](https://www.figma.com/design/PS4I3rCMCtVQzYouWtQtKP?node-id=375-2350) | 788×390 | [Owner](../components/03-application-module/application-record-list/application-record-list.md) |

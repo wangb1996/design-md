@@ -226,9 +226,9 @@ Row 3 / Feedback (conditional)
 关键校准：
 
 ```text
-Current Query Tab SLOT gap = 12px
+Current Query pill gap = 4px
 Conditional row gap    = 8px
-Tab SLOT / Query row   = 40px / 32px (Tab visual 32px + bottom 8px)
+Tabs / Query row       = 32px / 32px
 Applied Feedback row   = 28px
 SearchField radius      = 12px
 Filter / Select radius  = 12px
@@ -238,7 +238,7 @@ Dropdown Chevron        = 16px Lucide chevron-down
 
 Search 默认 Enter 或明确 Search 提交，不采用逐字请求。
 
-现行 Figma `84:2803 / 数据筛选搜索` 的条件组合为 **32/68/80/116px**（Query Only / Query+Feedback / Tab+Query / 完整三行），Tab SLOT 40px、Root Row Gap 8px、Feedback 28px；Tab Gap **12px**、Selected Indicator **3px**、Tag Gap **4px**，不是旧 `2015:*` 的 72/108px、16px/2px/8px。当前 Tab 与 Tag 都是可复用 SLOT；Applied Filter 用 28px 的 Primary 6% Tag，后有一次 40×28px **「清空」胶囊**。普通 Select、NativeSelect、Page Mode Dropdown 仍使用正式 Lucide `chevron-down`；Quick Filter 的 Open 则使用 `chevron-up`，不使用原生或自绘箭头。旧 Dropdown Card 的形态仅在相关业务 Owner 已登记时复用。
+Figma `84:2803` 的单行组合为 **32/68/72/108px**，Tabs 采用 pill，行距 8px，反馈高 28px，项距 4px。Applied Filter 用 28px 的 Primary 6% Tag，后有一次 40×28px **「清空」胶囊**。普通 Select、NativeSelect、Page Mode Dropdown 仍使用正式 Lucide `chevron-down`；Quick Filter 的 Open 则使用 `chevron-up`，不使用原生或自绘箭头。旧 Dropdown Card 的形态仅在相关业务 Owner 已登记时复用。
 
 ---
 
@@ -365,11 +365,11 @@ outputFormat
 
 ## GAP Design Kit 2026-11-23 设计同步说明
 
-当前生成优先读取 `GENERATIVE-SPEC.md` 与对应 Owner：Input/Select/Search Focus 采用 Primary Border + 2px outside 15% Ring；Switch 为 60×32px；Toolbar 完整三行 **116px**、Applied Filters 28px；平台折叠侧栏 76px；一级应用身份区 112×32px、24px Logo；Drawer 的主辅区 Aside 360px 且允许图文摘要叠加主辅分栏。电子发票 read/edit 由独立 ApplicationInvoiceDocument Owner 承载。历史规范的视觉截图仍用于业务流程校准，不覆盖新组件的已证实尺寸。
+当前生成优先读取 `GENERATIVE-SPEC.md` 与对应 Owner：Input/Select/Search Focus 采用 Primary Border + 2px outside 15% Ring；Switch 为 60×32px；Toolbar 完整三行 **108px**、Applied Filters 28px；平台折叠侧栏 76px；一级应用身份区 112×32px、24px Logo；Drawer 的主辅区 Aside 360px 且允许图文摘要叠加主辅分栏。电子发票 read/edit 由独立 ApplicationInvoiceDocument Owner 承载。历史规范的视觉截图仍用于业务流程校准，不覆盖新组件的已证实尺寸。
 
 ## GAP Design Kit 2026-11-24 更新
 
-- 基础 Token 已新增 Dark 模式；当前 Figma 是 **10 页、43 个组件集、283 个组件节点、124 个变量（基础 61 / 应用 63）**和 8 个效果样式。
+- 基础 Token 已新增 Dark 模式；当前 Figma 是 **11 页、45 个组件集、291 个组件节点、124 个变量（基础 61 / 应用 63）**和 8 个效果样式。
 - `06-基础通用规范/06-主题适配/主题适配.md` 解析 Light/Dark；Foundation 文件保留 Light 默认基础值。
 - 双色渐变/高光的唯一共享视觉 Owner 是 `06-基础通用规范/07-交互表面/交互表面.md`，Button、SearchField、Filter Trigger 与查询摘要仅负责各自状态/布局；不为普通 Input/Select 添加渐变。
 - 新独立 Figma `348:2217 / 抽屉头部` 是三种抽屉的共用结构，其生成合同仍由 `ApplicationDetailDrawer` 持有。
@@ -382,7 +382,7 @@ Figma `354:2226 / 弹窗操作` 新增独立 680×56px Footer Component，默认
 
 ## 2026-11-24 统一 main 分支及最新 Figma
 
-所有生成与规范维护统一以 `main` HEAD 的 Normative Markdown 为准，不再以 Beta/agent/codex 分支作为运行时规范来源。Figma 最新校准 **10 页、43 组件集、283 个组件节点、124 个变量**。按钮 `类型10/11`、快捷筛选 Trigger/Menu 分离、表格组合默认/多选状态及其真正 Slot 已通过各 Owner 登记；历史 Figma 导出图片只做非权威对照。仓库中 Codex 插件快照属于自动从 `main` Root Markdown 复制的**发布产物**，不能成为另一个规范事实源。
+所有生成与规范维护统一以 `main` HEAD 的 Normative Markdown 为准，不再以 Beta/agent/codex 分支作为运行时规范来源。Figma 最新校准 **11 页、45 组件集、291 个组件节点、124 个变量**。按钮 `类型10/11`、快捷筛选 Trigger/Menu 分离、表格组合默认/多选状态及其真正 Slot 已通过各 Owner 登记；历史 Figma 导出图片只做非权威对照。仓库中 Codex 插件快照属于自动从 `main` Root Markdown 复制的**发布产物**，不能成为另一个规范事实源。
 
 
 ### GAP 2026-11-24 专用模块切换 SVG 的离线处理
@@ -408,14 +408,14 @@ Figma 新增 `375:2350 / 表体行`，有默认、紧急、中等、一般四种
 
 `143:1724 / 分页行` 高 56px、四边 Padding 12px、内部 Gap 4px，Page Size 视觉来自 `39:2322` 的渐变 Trigger，页码 Jump 是 `89:3614` 的 64×32px Form Input。Figma 页面展示的“每页 20 条、共 1094 条”只是示例。Table Assembly 的 Header、Body、Footer 连续排列，不在 Table/Footer 之间额外插入旧 12px Gap。**一切细节以 `ListTablePagination` Owner 为准**。
 
-最新 Figma 全库清单已调整为 **43 Sets / 283 Nodes**；输入选择页额外新增的日期元素尚未完成独立规范审查。发布给 Codex 插件的镜像只能从此 `main` Root Markdown 同步，不得保留旧 Current 6% 规则。
+当前全库盘点见 components/README.md，日期选择已按 12 月 10 日核验结果更新。
 
 
 ### GAP 2026-11-25 最新「数据筛选搜索」组合
 
-Figma `84:2803` 的两个正式 Slot 为 `39:2134 / tab插槽`（40px，Padding Bottom 8px，Tab Gap 12px）和 `84:3013 / 已筛选标签插槽`（28px，Tag Gap 4px）。`84:2796` 标签是 **Primary 6% Solid、12/16px Primary 字体、12px 关闭图标、8px Radius**；独立 `84:3009`「清空」按钮 **40×28px**，采用同色胶囊而非旧「重置」文字链接。
+Figma `84:2803` 由 `tab开关#576:6` 控制 Tabs，内容在内部 `Slot#576:5` 装配。反馈使用根层 `84:3013`，间距 4px。`84:2796` 标签是 **Primary 6% Solid、12/16px Primary 字体、12px 关闭图标、8px Radius**；独立 `84:3009`「清空」按钮 **40×28px**，采用同色胶囊而非旧「重置」文字链接。
 
-Figma 定义六个可见性 Boolean：`tab开关`、`标签开关`、`更多筛选`、`自定义筛选`、`内容模式切换`、`自定义列表`；源默认全开仅是预览，业务页面必须根据 Tabs、应用条件和真实能力决定哪些出现，不能照搬示例五个 Tab、三个筛选字段、默认「列表」或假过滤结果。**当前唯一组合 Owner**：`components/03-application-module/application-query-toolbar/application-query-toolbar.md`。搜索框自身 4 态、快捷筛选 Trigger 5 态仍沿用既有独立 Owner，未因本次改动新增私有边框或高光。
+Figma 定义六个可见性 Boolean：`tab开关`、`标签开关`、`更多筛选`、`自定义筛选`、`内容模式切换`、`自定义列表`；源默认全开仅是预览，业务页面必须根据 Tabs、应用条件和真实能力决定哪些出现，不能照搬示例四个 Tab、三个筛选字段、默认「列表」或假过滤结果。**当前唯一组合 Owner**：`components/03-application-module/application-query-toolbar/application-query-toolbar.md`。搜索框自身 4 态、快捷筛选 Trigger 5 态仍沿用既有独立 Owner，未因本次改动新增私有边框或高光。
 
 
 ### GAP 2026-11-25 `435:2401 / 更多筛选` 现行新增
@@ -424,7 +424,7 @@ Figma 定义六个可见性 Boolean：`tab开关`、`标签开关`、`更多筛�
 
 规范运行时分离 **`draftFilters` 与 `appliedFilters`**：取消/关闭丢弃草稿、弹窗「清空」清空草稿且保持打开，点「筛选」并成功提交后才联动结果/Tag/分页；工具栏 Tag 的「清空」则是列表已应用条件级别的动作。新增唯一 Owner：`components/03-application-module/application-more-filters-dialog/application-more-filters-dialog.md`。旧 `435:2339` 已删除，直接 Grid `435:2340` 横向 FILL、纵向 HUG、无独立 Fill，Root 绑定导航背景；`12+116+12=140px`，4px 冲突已解决。内容仍无正式 SLOT，Click→Open/Overlay 未定义，Root paddingBottom56 不重复计入布局。
 
-最新 Figma 清单为 **43 Component Sets / 283 Component Nodes / 124 Variables**，其中 Search/Filter 页 1/9；输入选择页 11/60（另新增五个未单独审查的节点）。以上文档更新已对齐 `main` 与 Codex 插件镜像，不代表实际生成页面已完成 Dark、Responsive 或 A11y 回归。
+本次查询区已完成结构核对，业务验收另行执行。
 
 
 ### GAP 2026-11-25 气泡组件（Foundation Tooltip）
@@ -432,3 +432,6 @@ Figma 定义六个可见性 Boolean：`tab开关`、`标签开关`、`更多筛�
 Figma `445:2514 / 气泡` 是 Foundation Tooltip 的正式视觉 Owner（`components/01-foundation/foundation-tooltip/foundation-tooltip.md`）：四个箭头方向 `下/上/左/右`（默认下），Body R12、四边 Padding 10px、14/20px 文字、单行 40px，宽度 HUG；12×12px 三角 Vector 绝对定位，箭头方向与气泡所在 side 相反。Body 与 Arrow 固定复用 12%/16% 双端渐变，Body 有共享高光及 12px Background Blur，Arrow 无独立高光；主文字与渐变随主题。不得继续生成旧黑底白字 R8 Tooltip 或将气泡套用 Dialog/Popover 的 R20。Tooltip 由真实 Hover/Focus 触发、无必须操作控件；交互型 Popover 保持独立 Owner。
 
 本次按已核对图标页从 2 Sets / 57 Nodes 变为 3 Sets / 61 Nodes 的增量更新盘点至 43 Sets / 283 Nodes，沿用此前变量与效果样式基线，未宣称全库变量、原型或视觉回归重验。
+
+### GAP 2026-12-24
+[查询工具栏](components/03-application-module/application-query-toolbar/application-query-toolbar.md) 完整三行 108px。使用 [pill Tabs](components/01-foundation/foundation-tabs/foundation-tabs.md) 和内层真实插槽。[流程记录](components/03-application-module/application-record-detail-body/application-record-detail-body.md) 与 [资料卡入口](components/03-application-module/application-primary-navigation/application-primary-navigation.md) 按场景使用。

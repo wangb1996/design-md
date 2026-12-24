@@ -110,7 +110,7 @@ Batch Actions
 | Subtle / Hover | `color.neutral.bg.3` | #F5F5F3 |
 | Border / Divider | `color.neutral.bg.5` | #DBD9CE |
 | Active / Focus | `color.primary` | #0071E3 |
-| 当前 Query Tab SLOT 内 Gap | Figma `39:2134` | **12px**；二级导航 Tab Gap 16px 不在此适用 |
+| Query Tabs | [Foundation Tabs · pill](../../01-foundation/foundation-tabs/foundation-tabs.md) | 实例 32px，内层真 SLOT 28px，Gap **4px** |
 | Query Left / Applied Chip gap | Figma Local | **4px**；Root Row gap 另为 8px |
 | Major group gap | `space.3` | 12px |
 | Toolbar row gap | `space.2` | 8px |
@@ -121,13 +121,13 @@ Batch Actions
 
 ```text
 standard control height = 32px
-Business View Tab visual = 32px; Tab SLOT height = 40px (32+8 bottom padding)
+Business View pill Tabs = 32px including 2px padding on each side
 Query body row height     = 32px single-line reference
 Applied feedback height   = 28px
 conditional row gap       = 8px
 ```
 
-最新 Figma `84:2803` 的单行条件高度为 **32/68/80/116px**：仅 Query=32px，Query+Feedback=68px，Tab SLOT+Query=80px，完整三行=116px。Tab Slot 40px（Tab 32px+Bottom Padding 8px），Query 32px、Feedback 28px，Root 相邻行 Gap 8px。早期 32/72/108px 属旧版快照，不得覆盖现行组件。
+Figma `84:2803` 单行条件高度为 **32/68/72/108px**。仅 Query=32px，Query+Feedback=68px，Tabs+Query=72px，完整三行=108px。相邻可见行 Gap 8px，不再叠加底部留白。内容换行时按实际行高自适应。
 
 已取消的 Tab 或 Feedback 需连同 Root Row Gap 一起收起；独立 `更多筛选` Boolean **不能被推断为旧版快捷字段展开按钮**，菜单/弹窗行为必须由业务 Owner 另行定义。
 
@@ -151,8 +151,8 @@ Row 1 只有存在 Business View Tabs 或真实 Header Actions 时渲染；没�
 
 - 建议 2–4 个稳定业务口径；
 - 单字段状态不是 Business View；
-- 最新 `39:2134 / tab插槽` 内 Gap **12px**，Selected 使用 Primary 文案及 **3px** 底部 Indicator（`I39:2111;18:189`，y=35）；历史 16px/2px 不是当前查询组合的事实，导航二级 Tab 的 16px/2px 是不同 Owner。
-- 当前 Tab 本体 32px、Padding 6px 12px；Tab SLOT 高 **40px**、Bottom Padding **8px**，再与 Query Body 保留外层 8px Root Gap。Figma 五个示例 Tab 不代表业务固定有五项。
+- `544:3503` 消费 `544:3415` 及其内部 `544:3352`，样式与四态按 Foundation Tabs 的 pill 变体；选中用内容卡片底和主色 Medium，无底部指示线。
+- `tab开关#576:6` 只控制实例显隐。内容替换在实例内的 `Slot#576:5` 完成。按业务视图生成，单一视图收起，不复制示例数量。
 - 切换默认保留 Search / Filters / Sort；
 - 当前项必须有明确 Selected 状态。
 
@@ -225,11 +225,11 @@ Page Mode Switch 修改 PageState.pageMode；它与 Presentation Settings 状态
 
 `2015:480 / 2015:562` 的“单据类型”在无 Feedback Row 时仍显示 Primary 文字和 6% Primary Surface。设计没有标注该样式是 open、active、focus 还是常驻 emphasis；实现不得仅根据颜色将其绑定为“已应用筛选”，必须由宿主显式给出状态。
 
-旧 Figma `2015:386` 仅作历史反馈/下拉场景参考。**现行 `84:2803` 高 116px**，其中 `84:3013` Slot 高 28px、Item Gap **4px**；当前用 `84:2796` Tag + `84:3009` **40×28px「清空」胶囊**，而非无底的旧「重置」文字链接。摘要中的已选 N 张必须与真实 Selection 对应，不与过滤标签数量绑定。
+旧 Figma `2015:386` 仅作历史反馈/下拉场景参考。**现行 `84:2803` 高 108px**，其中 `84:3013` Slot 高 28px、Item Gap **4px**；当前用 `84:2796` Tag + `84:3009` **40×28px「清空」胶囊**，而非无底的旧「重置」文字链接。摘要中的已选 N 张必须与真实 Selection 对应，不与过滤标签数量绑定。
 
 Figma `2015:562` 是“无 Tab 切换”状态：Row 1 与它后面的 8px Gap 一并收起，只保留一行 32px Query Body；不得为了对齐其它页面生成空 Tab 容器。
 
-Figma `1998:218` 的 LEDGER / CARD 延续同一两行结构：Row 1 为 Business View line Tabs，Row 2 左侧为 Result Summary → 240px Search 参考宽度 → Add Filter，右侧为显示“卡片”的 Page Mode Dropdown → 独立 32×32px 卡片设置。Business View 是条件行；按 `2015:480` 的最新 Toolbar 节奏，业务没有真实 Tabs 时，Row 1 和 8px Block Gap 一并收起。
+Figma `1998:218` 的 LEDGER / CARD 延续同一两行结构：Row 1 为 Business View pill Tabs，Row 2 左侧为 Result Summary → 240px Search 参考宽度 → Add Filter，右侧为显示“卡片”的 Page Mode Dropdown → 独立 32×32px 卡片设置。Business View 是条件行；按 `2015:480` 的最新 Toolbar 节奏，业务没有真实 Tabs 时，Row 1 和 8px Block Gap 一并收起。
 
 Figma `1998:1141` 的 LEDGER / BOARD 当前仅使用一行 32px Row 2：左侧 Result Summary → 240px Search 参考宽度 → Add Filter，右侧显示“看板”的 Page Mode Dropdown → 独立 32×32px 看板设置。不得仅为了与 CARD 对齐而生成空 Business View Row。
 
@@ -248,7 +248,7 @@ List Surface / 12px inner padding
    └─ Right  Data Presentation Dropdown → Presentation Settings
 ```
 
-- 当前 Figma 参考不渲染 Business View，QueryToolbar 直接成为 List Surface 第一行；页面合同确有多个业务视图时，才在它之前条件插入 Business View line Tabs，并保持 8px 间距；
+- 当前 Figma 参考不渲染 Business View，QueryToolbar 直接成为 List Surface 第一行；页面合同确有多个业务视图时，才在它之前条件插入 Business View pill Tabs，并保持 8px 间距；
 - QueryToolbar 与后续 DataTable 均属于同一白色 List Surface，不能拆成独立卡片；
 - Result Summary、Search、Add Filter、Data Presentation 与 Settings 的控制高度统一为 32px；
 - 画板中的 Search 参考宽度为 240px，但运行时可以在可用宽度内弹性增长或换行，不固定整页宽度；
@@ -372,13 +372,13 @@ PageState.pageMode
 ## 14. 验收
 
 - [ ] 普通模式下 Page Mode Switch 位于 Body Right Actions，且与 Presentation Settings 独立；
-- [ ] 现行 `84:2803` 的 Query Business View Tab Gap **12px**、Selected Indicator **3px**；Tab SLOT 40px（32px Tab+8px Bottom Padding），不可混用二级导航 16px/2px；
+- [ ] 查询区 Tabs 使用 pill，不影响二级导航 line、抽屉局部 Tabs 和工作台分类；
 - [ ] 本组合 Row 2 的 Source 顺序为 Context Summary → Divider → Search → 固定 Sort → 全部已选 Quick Filters（最多 4 个）→ 可选「更多」Trigger → 可选自定义筛选 Icon-only；右侧模式入口和设置按钮独立受控；
 - [ ] Sort 固定显示于 Search 后、Filters 前，不允许隐藏或重排；
 - [ ] 现行自定义筛选按钮是 **36×32px** Secondary Icon-only Action，Tooltip / Accessible Name「自定义筛选项」；
 - [ ] 获授权 `39:2626 / 更多`（66×32px）打开 `435:2401 / 更多筛选`；`39:2414 / 自定义筛选`（36×32px）只负责内联字段配置，二者不合并，也不生成旧隐藏快捷筛选展开态。Figma 点击连线尚未建立，运行时必须接入真实打开/关闭回调；
-- [ ] 现行 `84:2803` 的完整三行 **116px**、Tab+Query **80px**、Query+Feedback **68px**、Query Only **32px**；Root Gap 8px，关闭的 Slot 不留透明占位或 Gap，仍在同一 List Surface；
-- [ ] LEDGER / CARD 有真实 Business View 时采用最新 `84:2803` 的 Tab Slot+Query **80px** 参考；无 Tabs 时整个 Slot 与 Gap 收起（旧 72px 仅属于历史画板）；
+- [ ] 现行 `84:2803` 的完整三行 **108px**、Tab+Query **72px**、Query+Feedback **68px**、Query Only **32px**；Root Gap 8px，关闭的 Slot 不留透明占位或 Gap，仍在同一 List Surface；
+- [ ] CARD 有真实 Business View 且无反馈时高 72px。无页签时整行及对应间距收起。
 - [ ] LEDGER / BOARD 当前使用单行 32px Toolbar，未凭空生成 Business View Row；
 - [ ] CARD / BOARD 的右侧顺序均为 Page Mode Dropdown → 对应 32×32px Presentation Settings；
 - [ ] LEDGER / SPLIT 默认只有一行 32px QueryToolbar；Business View 缺失时不生成空 Row 1，且 Toolbar 与 Table 同处一个 List Surface；
@@ -390,15 +390,15 @@ PageState.pageMode
 
 ---
 
-## 14.1 最新 `84:2803 / 数据筛选搜索` 规范优先级（2026-11-25）
+## 14.1 最新 `84:2803 / 数据筛选搜索` 规范优先级（2026-12-24）
 
-现行 Root **1876×116px 为宽度弹性的画板参考**：`39:2134 / tab插槽` 40px（Tab 32px + Padding Bottom 8px）、`39:1906 / Body` 32px、`84:3013 / 已筛选标签插槽` 28px，Root 相邻 Row Gap 8px。四种单行高度为 **32/68/80/116px**，不是历史 32/72/108px。Tab Gap **12px**、Current Indicator **3px**，Applied Tag Gap **4px**；Tag 28px 和「清空」40×28px 胶囊不得被旧截图覆盖。
+现行 Root 参考 1876×108px，宽度随内容区适配。`544:3503 / Tabs`、`39:1906 / Body`、`84:3013 / 已筛选标签插槽` 依次高 32、32、28px，行距 8px。首行关闭时保留独立的已筛选标签行。仅后一插槽在 Root 直接暴露，不能把内层属性挂到 Root。
 
-## 14.2 Figma 六个显隐 Boolean + 两个真实 SLOT（Normative）
+## 14.2 Figma 六个显隐 Boolean + 根层与嵌套各一个真实 SLOT（Normative）
 
 | Figma 属性 | 实际受控节点 | 生成条件与默认行为 |
 | --- | --- | --- |
-| `tab开关#247:13` + `tab插槽#247:20` (SLOT) | `39:2134`，40px，Tab gap 12px | 仅业务有真实 Business View 时显示，不复制示例 5 Tab。 |
+| `tab开关#576:6` (BOOLEAN) | `544:3503` 可见性，内容在 Tabs 内层 `Slot#576:5` | 真实多视图才启用 |
 | `标签开关#247:17` + `已筛选标签插槽#84:30` (SLOT) | `84:3013`，28px，Tag gap 4px | 只有真实已应用条件时显示 Tag×N + 一个「清空」；否则收起行及 Gap。 |
 | `更多筛选#248:0` | `39:2626`，66×32px「更多」Trigger | 有真实授权能力时打开独立 `435:2401 / 更多筛选`；行为及字段草稿由 `ApplicationMoreFiltersDialog` 唯一 Owner 持有，Figma Click 连线仍缺。 |
 | `自定义筛选#248:1` | `39:2414`，36×32px Secondary Icon-only Button | 真实可配置快捷字段且有权限时显示，Accessible Name/Tooltip 完整。 |
@@ -419,7 +419,7 @@ Row 2 现行样例：`39:2305 / 查询摘要`（220×32）→ `39:1913 / Divider
 
 Figma LIST `1979:2`、SPLIT `1973:17259`、CARD `1998:164` 与 BOARD `1998:1087` 共同确认：普通 Page Mode 的 Toolbar 可在 Row 2 右侧承载 Page Mode Dropdown；CARD 可有条件显示 Business View Row，当前 BOARD 参考没有该行；SPLIT 不得复制根 Page Mode 入口。不同控制分别映射 `businessView`、`pageMode`、`dataPresentation`、`presentationSettingsByType`，不得共用状态。以上为自包含文字合同，不将 Figma 或项目代码作为运行时依赖。
 
-当前 GAP Design Kit `84:2803` 的单行高度已修正为 **32/68/80/116px**：Tab Slot 40px、Query 32px、Feedback 28px、两处 Root Gap 8px；旧 `2015:*` 的 32/72/108px 只是历史场景参考。Sort 固定在 Search 后；已选 Quick Filter 仍按业务上限最多 4 项直显；Figma 的「更多筛选」与「自定义筛选」是不同可见性开关，不能擅自推断旧快捷字段自动展开。
+当前条件高度按 14.1 装配。Sort 固定在 Search 后；已选 Quick Filter 仍按业务上限最多 4 项直显；Figma 的「更多筛选」与「自定义筛选」是不同可见性开关，不能擅自推断旧快捷字段自动展开。
 
 ---
 
@@ -427,11 +427,11 @@ Figma LIST `1979:2`、SPLIT `1973:17259`、CARD `1998:164` 与 BOARD `1998:1087`
 
 - 台账可明确选择 `query-dialog` 搜索模式：**只读搜索入口 → 综合查询 Dialog → Apply**，而非在工具栏每次输入字符就过滤。只读入口点击、Enter 或 Space 打开查询弹窗；显示当前已应用关键词，支持 Clear。未选择该模式时继续使用 `inline-submit`。
 - 综合查询 Dialog 分离编辑中 `draftKeyword / draftFilters` 与 `appliedKeyword / appliedFilters`；打开时从 applied 初始化 draft，Enter 或 Apply 提交、Cancel 关闭不保存草稿，清空已应用条件需同步刷新当前结果。
-- Business View 只在真实业务视图存在时作为 `tab插槽` 首行（40px，内部 Tab Gap 12px/Indicator 3px），Root Gap 8px；Query Row 按 Context Summary → Divider → Search → 固定 Sort → Quick Filters → 可选「更多」 → 可选自定义筛选排列，右侧模式/展示设置按权限显示。Feedback 仅实际应用条件非空时插入 28px Slot（根 Gap 8px），内部 Tag Gap 4px + 独立「清空」胶囊。SPLIT 左右定位仍由独立 Owner 持有，不混用根 Page Mode；
+- Business View 只在有多个业务视图时使用 32px pill 首行，Root Gap 8px；Query Row 按 Context Summary → Divider → Search → 固定 Sort → Quick Filters → 可选「更多」 → 可选自定义筛选排列，右侧模式/展示设置按权限显示。Feedback 仅实际应用条件非空时插入 28px Slot（根 Gap 8px），内部 Tag Gap 4px + 独立「清空」胶囊。SPLIT 左右定位仍由独立 Owner 持有，不混用根 Page Mode；
 - Quick Filter Trigger 固定显示字段名称，不由选项值覆盖；Custom Quick Filters 最多 4 个字段且全部直显；「更多」`39:2626` 已有新弹窗 `435:2401`，须使用独立多字段 Draft→Apply 合同而非展开旧 Quick Filter。每个 Trigger 32px 高、Radius 12px、真实选项菜单由 FilterMenu Owner 持有；Sort 固定在 Search 后，不可隐藏。
 - Applied Filter Feedback 使用可移除条件标签，单条移除 / Clear All 必须同步 applied 状态、字段 Trigger、统计、分页以及结果集。搜索触发器、弹窗、筛选菜单各自维护焦点与关闭恢复。
 - SPLIT 左侧 Locator Search 不属于右侧此全局 QueryToolbar，左侧筛选仅作用左侧导航；右侧 Search / Filter 仅作用当前业务结果。
-- `references/visual-assets/standards-showcase/query-toolbar-default.png`、`query-toolbar-without-tabs.png`、`query-toolbar-selected-filters-dropdown.png` 只是旧 `2015:*` 场景的**离线历史参考**；目前完整 Toolbar 的 116px、两个 SLOT、六个显隐属性与 Tags/Clear 的实际几何只认现行 `84:2803` 与本 Owner，不得让旧截图反向覆盖。
+- `references/visual-assets/standards-showcase/query-toolbar-default.png`、`query-toolbar-without-tabs.png`、`query-toolbar-selected-filters-dropdown.png` 只是旧 `2015:*` 场景的**离线历史参考**；目前完整 Toolbar 的 108px、分层 SLOT、六个显隐属性与 Tags/Clear 的实际几何只认现行 `84:2803` 与本 Owner，不得让旧截图反向覆盖。
 - `references/visual-assets/standards-showcase/query-toolbar-more-filters.png` 是旧版历史入口和反馈的视觉记录，其中自动展开隐藏快捷字段、隐藏 Sort 的机制均不属于现行事实。当前应使用独立的 `更多筛选`、`自定义筛选` Boolean 和真实字段状态，不把历史 Tooltip/弹窗描述当强制样式。
 
 
@@ -455,7 +455,7 @@ Query Toolbar Body 的每个 Inline Quick Filter 都使用 `ApplicationFilterMen
 
 ### 2026-11-25 新版数据筛选搜索样式不可被历史记录覆盖
 
-历史 `2015:*` 的 **72/108px、16px Query Tab Gap、2px Query Tab Indicator、8px Tag Gap、无底「重置」文本、32px 宽 Icon-only 自定义按钮、默认固定「详细筛选」文字**若与现行 Figma `84:2803` 相冲突，以 14.1/14.2 和 Row 3 最新 Owner 为准。SearchField 四态、快捷筛选五态和共享交互表面的 Theme 渐变/Focus Ring 不受本次组合结构变更影响；禁止在完整 Toolbar 上增加独立白底 Border 或第二份 Search/Filter 外观。
+历史截图只说明业务场景。查询页签、筛选标签和工具按钮均按现行组件及各自 Owner 实现。
 
 
 ## 视觉参考资源（Informative / 2026-11-25）

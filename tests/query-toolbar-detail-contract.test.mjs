@@ -91,7 +91,7 @@ test('GAP 查询、基础控件、表格、分页及财务模块尺寸同步', a
   );
   const [toolbar, input, sw, table, pagination, invoice] = entries;
   assert.match(toolbar, /Applied Filter Tag height\s*=\s*28px/);
-  assert.match(toolbar, /32 \/ 72 \/ 108px/);
+  assert.match(toolbar, /32\/68\/72\/108px/);
   assert.match(input, /2px outside/);
   assert.match(input, /15%/);
   assert.match(sw, /track size\s*=\s*60 × 32px/);
@@ -160,7 +160,7 @@ test('GAP 2026-11-24 主题、交互表面、搜索筛选与抽屉 Header 规范
   assert.match(toolbar, /07-交互表面/);
   assert.match(drawer, /348:2217/);
   assert.match(drawer, /Record Identifier/);
-  assert.match(index, /283 个 Component Nodes/);
+  assert.match(index, /291 个 Component Nodes/);
   assert.match(index, /124 个变量/);
   assert.match(foundation, /Light \/ Dark/);
   assert.match(gen, /07-交互表面\/交互表面\.md/);
@@ -182,7 +182,7 @@ test('GAP Dialog Action Footer 使用可复用 SLOT 并拒绝 Figma 假示例数
   assert.match(form, /5\.2 底部操作复用/);
   assert.match(form, /示意上下文/);
   assert.match(index, /5 \/ 20/);
-  assert.match(index, /283 个 Component Nodes/);
+  assert.match(index, /291 个 Component Nodes/);
 });
 
 test('GAP 最新 Button、快捷筛选和表格组合采用确定性映射，不被通用 Select 覆盖', async () => {
@@ -205,7 +205,7 @@ test('GAP 最新 Button、快捷筛选和表格组合采用确定性映射，不
   assert.match(list, /375:2137/);
   assert.match(list, /Slot#375:0/);
   assert.match(spec, /Quick Filter.*chevron-up|打开.*chevron-up/);
-  assert.match(index, /43 个 Component Sets、283 个 Component Nodes/);
+  assert.match(index, /45 个 Component Sets、291 个 Component Nodes/);
 });
 
 
@@ -246,7 +246,7 @@ test('GAP Button Search Quick Filter 只绘制 Figma 可见 Stroke，精确复�
   assert.match(surface,/box-shadow:[\s\S]*inset \.5px/);
   assert.match(surface,/39:2304/);
   assert.match(surface,/Quick Filter[\s\S]*五态均/);
-  assert.match(button,/24:2109[\s\S]*stroke\.visible=false/);
+  assert.match(button,/24:2109[\s\S]*strokes\[0\]\.visible=false/);
   assert.doesNotMatch(button,/\+ 高光 \+ Neutral Border/);
   assert.match(search,/39:2198[\s\S]*39:2200[\s\S]*Stroke/);
   assert.match(search,/39:2207[\s\S]*39:2218/);
@@ -347,7 +347,7 @@ test('GAP 多选批量操作栏遵循真实选中数量和 Figma 48px 精确几�
   assert.match(record,/selectedCount > 0/);
   assert.match(checkbox,/部分选中/);
   assert.match(gen,/事项分级行和批量操作统一生成入口/);
-  assert.match(index,/43 个 Component Sets、283 个 Component Nodes/);
+  assert.match(index,/45 个 Component Sets、291 个 Component Nodes/);
   assert.match(index,/124 个变量/);
 });
 
@@ -376,7 +376,7 @@ test('GAP Pagination 最新 20 态区分 Selected 15% 与 Pressed 共享渐变',
   assert.match(theme,/Pagination Elements/);
   assert.match(record,/394:2759/);
   assert.match(spec,/数字页码 Current 唯一来源/);
-  assert.match(index,/43 个 Component Sets、283 个 Component Nodes/);
+  assert.match(index,/45 个 Component Sets、291 个 Component Nodes/);
 });
 
 test('GAP Foundation Pagination 20 态与 ListTablePagination 共用同一 Figma Current/Pressed 语义', async () => {
@@ -395,7 +395,7 @@ test('GAP Foundation Pagination 20 态与 ListTablePagination 共用同一 Figma
   assert.match(foundation,/8%\/10%/);
   assert.match(foundation,/12%\/16%/);
   assert.match(foundation,/aria-current="page"/);
-  assert.match(atomic,/15% Primary Solid/);
+  assert.match(atomic,/Current\*\* \| \*\*`color.primary` 15% Solid/);
   assert.doesNotMatch(foundation,/current page\\s*->\\s*Primary 6%|Current = 6% Primary/);
 });
 
@@ -420,11 +420,11 @@ test('GAP Pagination Footer Summary Page Size Jump 与 Table Assembly 真实装�
   assert.match(gen,/Header → Body → Footer 无多余 12px Gap/);
   assert.match(gov,/394:2759/);
   assert.match(index,/7 \/ 47/);
-  assert.match(index,/11 \/ 60/);
+  assert.match(index,/12 \/ 61/);
   assert.match(index,/394:2748/);
 });
 
-test('GAP 数据筛选搜索 84:2803：真实 Slots、六个 Boolean 与 116px 三行组合',async()=>{
+test('GAP 数据筛选搜索 84:2803：真实 Slots、六个 Boolean 与 108px 三行组合',async()=>{
   const [toolbar,gen,readme,index,governance,search,filter]=await Promise.all([
     'components/03-application-module/application-query-toolbar/application-query-toolbar.md',
     'GENERATIVE-SPEC.md','README.md','components/README.md',
@@ -432,14 +432,14 @@ test('GAP 数据筛选搜索 84:2803：真实 Slots、六个 Boolean 与 116px �
     'components/02-application-atomic/search-field/search-field.md',
     'components/02-application-atomic/application-filter-menu/application-filter-menu.md',
   ].map(p=>readFile(path.join(repoRoot,p),'utf8')));
-  for(const id of ['84:2803','39:2134','84:3013','84:2796','84:3009','39:1906','39:2626','39:2414','70:2661','70:2662'])
+  for(const id of ['84:2803','544:3503','84:3013','84:2796','84:3009','39:1906','39:2626','39:2414','70:2661','70:2662'])
     assert.ok(toolbar.includes(id),'missing Figma source '+id);
-  for(const prop of ['tab开关#247:13','标签开关#247:17','更多筛选#248:0','自定义筛选#248:1','内容模式切换#248:2','自定义列表#248:3','tab插槽#247:20','已筛选标签插槽#84:30'])
+  for(const prop of ['tab开关#576:6','标签开关#247:17','更多筛选#248:0','自定义筛选#248:1','内容模式切换#248:2','自定义列表#248:3','Slot#576:5','已筛选标签插槽#84:30'])
     assert.ok(toolbar.includes(prop),'missing component property '+prop);
-  assert.match(toolbar,/32\/68\/80\/116px/);
-  assert.match(toolbar,/Bottom Padding 8px/);
-  assert.match(toolbar,/12px/);
-  assert.match(toolbar,/Indicator \*\*3px\*\*/);
+  assert.match(toolbar,/32\/68\/72\/108px/);
+  assert.match(toolbar,/544:3503[\s\S]*544:3415[\s\S]*544:3352/);
+  assert.match(toolbar,/首行关闭时保留独立的已筛选标签行/);
+  assert.match(toolbar,/无底部指示线/);
   assert.match(toolbar,/Gap \*\*4px\*\*/);
   assert.match(toolbar,/40×28px/);
   assert.match(toolbar,/Primary 6% Solid/);
@@ -448,8 +448,8 @@ test('GAP 数据筛选搜索 84:2803：真实 Slots、六个 Boolean 与 116px �
   assert.match(toolbar,/172px/);
   assert.match(toolbar,/没有 Prototype Reaction/);
   assert.match(toolbar,/最多选择 4 个[^\n]*全部直接展示/);
-  assert.match(gen,/32\/68\/80\/116px/);
-  assert.match(readme,/完整三行[^\n]*116px/);
+  assert.match(gen,/32\/68\/72\/108px/);
+  assert.match(readme,/完整三行[^\n]*108px/);
   assert.match(index,/搜索筛选 \| \*\*1 \/ 9\*\*/);
   assert.match(governance,/84:3009/);
   assert.match(search,/39:2199/);
@@ -509,9 +509,9 @@ test('GAP More Filters controls Draft/Applied and links query toolbar while reco
   assert.match(toolbar,/application-more-filters-dialog/);
   assert.match(module,/application-more-filters-dialog/);
   assert.match(gen,/draftFilters/);
-  assert.match(index,/43 个 Component Sets、283 个 Component Nodes/);
+  assert.match(index,/45 个 Component Sets、291 个 Component Nodes/);
   assert.match(index,/搜索筛选 \| \*\*1 \/ 9\*\* \|/);
-  assert.match(index,/输入选择 \| \*\*11 \/ 60\*\* \|/);
+  assert.match(index,/输入选择 \| \*\*12 \/ 61\*\* \|/);
   assert.match(index,/124 个变量/);
 });
 
@@ -532,11 +532,35 @@ test('GAP Foundation Tooltip uses 445:2514 four-direction R12 Bubble and shared 
   for(const value of ['12×12px','14/20px','10px','40px','12%/16%','12px BACKGROUND_BLUR','aria-describedby','role="tooltip"','clipsContent = false'])
     assert.ok(tooltip.includes(value),'missing contract '+value);
   assert.match(tooltip,/方向是\*\*箭头所在边与指向\*\*/);
-  assert.match(tooltip,/不是按钮 Pressed 状态/);
+  assert.match(tooltip,/不代表气泡处于按钮 Pressed 状态/);
   assert.match(tooltip,/无 Prototype Reaction/);
   for(const doc of [gen,root,governance,surface,theme,index]) assert.match(doc,/445:2514/);
   for(const doc of [gen,root,governance]) assert.doesNotMatch(doc,/Dialog \/ Popover \/ Bubble/);
   assert.match(popover,/20px Radius/);
-  assert.match(index,/43 个 Component Sets、283 个 Component Nodes/);
+  assert.match(index,/45 个 Component Sets、291 个 Component Nodes/);
   assert.match(index,/图标 \| 3 \/ 61/);
+});
+
+test('查询页签、流程节点、资料入口与插件同步', async () => {
+  const mirror = 'plugins/design-md-ui-spec/skills/ui-design-guardrails/references/design-md/';
+  const owners = {
+    'components/01-foundation/foundation-tabs/foundation-tabs.md': ['544:3296','544:3415','544:3352','Slot#576:5','544:3297','544:3300','544:3303','544:3306','R10','R12','aria-selected','Home/End'],
+    'components/03-application-module/application-query-toolbar/application-query-toolbar.md': ['tab开关#576:6','544:3503','Slot#576:5','84:3013','32/68/72/108px'],
+    'components/03-application-module/application-record-detail-body/application-record-detail-body.md': ['513:1369','513:1370','信息区域#515:0','Slot#515:1','无下行线'],
+    'components/03-application-module/application-primary-navigation/application-primary-navigation.md': ['256:2170','544:3267','45×16px'],
+    'GENERATIVE-SPEC.md': ['tab开关#576:6','Slot#576:5','32/68/72/108px'],
+    'components/README.md': ['12 / 44','12 / 61','流程 | 0 / 2','45 个 Component Sets、291 个 Component Nodes']
+  };
+  for (const [file, terms] of Object.entries(owners)) {
+    const source = await readFile(path.join(repoRoot,file),'utf8');
+    terms.forEach(term => assert.ok(source.includes(term),file+' 缺少 '+term));
+    assert.doesNotMatch(source,/39:2134|tab插槽#247:20|tab开关#247:13|32\/68\/80\/116px/);
+    assert.equal(await readFile(path.join(repoRoot,mirror,file),'utf8'),source);
+  }
+  for(const [name,w,h] of [['foundation/pill-tabs',266,32],['foundation/pill-tab-states',364,68],['application-module/application-query-toolbar',1876,108],['application-module/process-start',336,206],['application-module/process-end',336,178]]) {
+    const file = 'references/visual-assets/'+name+'/source.png';
+    const bytes = await readFile(path.join(repoRoot,file));
+    assert.deepEqual([bytes.readUInt32BE(16),bytes.readUInt32BE(20)],[w,h]);
+    assert.deepEqual(await readFile(path.join(repoRoot,mirror,file)),bytes);
+  }
 });

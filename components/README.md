@@ -223,19 +223,20 @@ Surface = color.neutral.bg.1 (#FFFFFF)
 
 设计来源：Figma `PS4I3rCMCtVQzYouWtQtKP`。本节仅用于规范维护与覆盖审计；**生成时关键尺寸、状态、交互仍以对应唯一 Owner 文档为准**，不因本索引复制造型参数。
 
-当前盘点：此前全库 10 页基线为 42 Sets / 279 Nodes；本次复核图标页新增 1 Set / 4 Nodes 后为 **43 个 Component Sets、283 个 Component Nodes**（含变体，不代表 279 个独立业务组件）、**124 个变量**（基础 **61** 个、`浅色/深色` 两个 Mode；应用 **63** 个、仅 `浅色` Mode）、8 个 Effect Styles。前次检查发现的 91 个交互节点和 124 条原型反应属于**此前快照**，本轮未重新统计全部 Prototype 连线；完整视觉回归尚未执行。
+当前盘点（2026-12-24）：11 页，**45 个 Component Sets、291 个 Component Nodes**（含变体），124 个变量（基础 61，应用 63），8 个效果样式。各页均按本地组件重新计数，历史段落仅记录当时观察。
 
 | Figma 页面 | Component Sets / Nodes | 主要对应 Normative Owner / 处理结果 |
 | --- | ---: | --- |
-| 框架结构 | 11 / 39 | `02-应用外层框架`、Primary/SecondaryNavigation、ModuleSwitcher、GlobalSidebar；身份区/平台侧栏已校准 |
+| 框架结构 | 12 / 44 | `02-应用外层框架`、Primary/SecondaryNavigation、ModuleSwitcher、GlobalSidebar；身份区/平台侧栏已校准，新增 pill Tabs 与资料卡进入区 |
 | 数据更新、操作 | 2 / 9 | ApplicationPageHeader（3 类型×2 布局=6）与数据更新（3 状态）；有操作真实 SLOT、12/16px 时间文字、12px 刷新图标、上下 Gradient Accent 均已校准；SystemButton 复用 Foundation Button |
 | 图标 | 3 / 61 | 全局 Icon & Asset Contract；新增 `445:2514 / 气泡` 4 个方向 Variant，由 Foundation Tooltip 持有视觉/运行时合同 |
 | 标签 | 1 / 15 | Foundation Badge；3 尺寸 × 5 色调已校准 |
 | 按钮 | 1 / 21 | Foundation Button；32px 基准已校准；共享双色标与高光由跨组件交互表面 Owner 持有 |
-| 搜索筛选 | **1 / 9** | 新增 `435:2401 / 更多筛选` 独立 Component（400×244 / 双列 Grid / 3 个 Footer Actions）；查询组合 `84:2803` 仍保留 2 SLOT + 6 Boolean，弹窗独立 Owner |
-| 输入选择 | **11 / 60** | Input、Select、Combobox、Field、Checkbox、RadioGroup、Switch、日期元素；较上轮另增 5 个节点（含日期元素衍生态），**尚未按本次更多筛选任务审查其视觉/交互** |
+| 搜索筛选 | **1 / 9** | 新增 `435:2401 / 更多筛选` 独立 Component（400×244 / 双列 Grid / 3 个 Footer Actions）；查询组合 `84:2803` 含根层反馈槽、Tabs 内层槽及 6 Boolean，弹窗独立 Owner |
+| 输入选择 | **12 / 61** | 表单、快捷筛选、日期元素及单日和范围面板 |
 | 列表 | **7 / 47** | `375:2350 / 表体行`分级、`375:2137 / 表格组合`与 BatchBar；`142:1535 / 分页元素`新增数字 Selected `394:2759`，现为 20 正式 Variant，56px Footer 校准 |
 | 抽屉弹窗 | **5 / 20** | 原 Drawer / Dialog Owner 仍有效；新增 `380:2530 / 统计` 组件集和两个新统计变体，本次仅核对数量，**不声称已完成其视觉与业务 Owner 审查** |
+| 流程 | 0 / 2 | ApplicationRecordDetailBody 的起止节点与信息插槽 |
 | 财务组件 | 1 / 2 | 新增 ApplicationInvoiceDocument Owner；只读/编辑两种发票视图 |
 
 **已确认的限制 / 维护待办**：
@@ -309,7 +310,7 @@ Figma 二级导航 Module Switcher 实际使用 `367:2189` 的特制 `icon/模�
 
 ### GAP 2026-11-25 最新数据筛选搜索组件同步
 
-该次检查时 Figma 搜索筛选页为 **1 Set / 8 Components**。完整 `84:2803` 现行三行参考 **116px**：`39:2134` Tab Slot 为 40px（Tab Gap 12px / 底部 Padding 8px / Selected Indicator 3px），`39:1906` Query Body 32px，`84:3013` Applied Filters Slot 28px（Item Gap 4px），Root 相邻 Gap 8px。Tag `84:2796` 为 Primary 6% 胶囊、12px Close；一次性 Clear `84:3009` 是 **40×28px「清空」胶囊**。六个 Boolean 均只对真实业务能力/条件生效；不能因 Figma 预览都打开而默认创建所有入口。SearchField 四态与 Quick Filter 五态本次复核无视觉结构变更。
+组合 `84:2803` 完整三行 108px。首行 pill Tabs 32px，`39:1906` Query Body 32px，`84:3013` Applied Filters Slot 28px（Item Gap 4px），Root 相邻 Gap 8px。Tag `84:2796` 为 Primary 6% 胶囊、12px Close；一次性 Clear `84:3009` 是 **40×28px「清空」胶囊**。六个 Boolean 均只对真实业务能力/条件生效；不能因 Figma 预览都打开而默认创建所有入口。SearchField 四态与 Quick Filter 五态本次复核无视觉结构变更。
 
 
 ### GAP 2026-11-25 新增 `435:2401 / 更多筛选` 的历史盘点（42 / 279 / 124）

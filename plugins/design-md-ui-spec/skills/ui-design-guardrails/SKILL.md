@@ -36,4 +36,7 @@ description: 依据 design-md v2.0 自包含规范设计、实现或评审 PC �
 
 ## 参考资料
 
-`references/design-md/` 包含与本次 main 根目录一致的 124 份 Markdown 和 16 张视觉参考图片。优先从 `GENERATIVE-SPEC.md` 开始；再依照其“标准读取顺序”加载对应 Owner。仅使用本 Plugin 随包快照，或者仓库 main 的正式 Normative 文件；两者由同步脚本校验相同，不允许混入旧分支内容。
+`references/design-md/` 包含与本次 main 根目录一致的 同步后的 Markdown 与视觉参考图片。优先从 `GENERATIVE-SPEC.md` 开始；再依照其“标准读取顺序”加载对应 Owner。仅使用本 Plugin 随包快照，或者仓库 main 的正式 Normative 文件；两者由同步脚本校验相同，不允许混入旧分支内容。
+
+## SaaS 场景核对
+查询业务视图读取 Foundation Tabs 与 ApplicationQueryToolbar。按有无业务视图、有无反馈交叉验证，不挪用导航或抽屉变体。发生流程历史、账户菜单时分别读取 ApplicationRecordDetailBody、ApplicationPrimaryNavigation。按验收与治理文档逐项检查，记录证据与不适用项。

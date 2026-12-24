@@ -334,3 +334,17 @@ File Item 无 Border、无 Shadow。Preview 与 Download 使用 Foundation Butto
 - [ ] Condensed / Compact 下字段网格降列，文件 Meta / Actions 可换行且不裁切；
 - [ ] Compact 下 `main-aside` 按 Main → Aside 单列重排，内容不丢失；
 - [ ] 200% zoom 下内容顺序、媒体替代文本和指标均可访问。
+
+## 流程记录 · GAP 2026-12-24
+[起始节点](../../../references/visual-assets/application-module/process-start/source.png) · [结束节点](../../../references/visual-assets/application-module/process-end/source.png)
+
+在详情正文或抽屉确有流程历史时，按业务顺序展示有序列表，保留可读的节点名、状态、时间和处理人。无流程业务不生成。不可用起止示例推断中间审批分支、处理权限或办理动作。
+
+| 组件 | 信息区 SLOT | 时间轴 |
+|---|---|---|
+| 513:1369 起始节点 | 513:1371，`信息区域#515:0` | 有下一节点时绘制 1px 线至下一圆点 |
+| 513:1370 结束节点 | 515:7，`Slot#515:1` | 仅圆点，无下行线 |
+
+- 336×178px 为两条短信息的示例，纵向 HUG。预留左侧 28px，其内 24px 轨道，圆点距左和上各 4px，外 16px、内 12px。线随实际高度延伸，不按导出图裁切。
+- 内容参考宽 308px，自适应。标题 16/24px 与 24px 状态标签相隔 8px，下隔 4px 放次要时间 14/20px。再隔 8px 放 36px 圆形头像和 14/20px 处理人，间距 8px。示例等待和成功按业务状态使用标签语义。
+- 信息区上距 10px，内部间距 4px，单条使用主题中性背景、R8、四边 8px、次要文字 14/20px。长文换行，零条时收起整个信息区及上距。头像不重复朗读，状态提供文字；不得复制示例时间、姓名或固定两条信息。
