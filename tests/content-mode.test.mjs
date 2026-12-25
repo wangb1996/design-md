@@ -40,3 +40,9 @@ test('分栏右侧内容标题与数据更新区分开装配',async()=>{
   assert.ok(doc.includes('#分栏标题与数据更新'));
  }
 });
+test('GAP 分栏内容区域 584:3213 使用统一的四边内边距',async()=>{
+ const layout=await moduleDoc('page-layout-container');
+ assert.match(layout,/584:3213[^\n]*四边内边距[^\n]*12px/);
+ assert.match(layout,/12、36、114px/);
+ assert.doesNotMatch(layout,/顶距 0|纵坐标 0、24、102px/);
+});
