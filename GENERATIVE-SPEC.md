@@ -1,5 +1,7 @@
 # design-md v2.0 生成执行合同 / GENERATIVE SPEC PACKAGE
 
+> 普通 PC SaaS 内容页默认五种页面模式，分栏右侧四种呈现，右侧禁止再次分栏。未指定时直接采用[内容模式与切换预览](components/03-application-module/application-page-layout-container/application-page-layout-container.md#内容模式与切换预览)的默认集合，初始选中项单独确定。
+
 > 版本：v2.0.0-draft  
 > 状态：Normative / 生成期最高优先级合同  
 > 目标：**任何人或生成器只使用本仓库 Normative Markdown，即可生成结构、视觉、交互、图标资产与响应式行为确定的业务页面。**
@@ -189,7 +191,7 @@ LIST / CARD / BOARD / CALENDAR
 → Data Control / Query Toolbar / Right Actions
 
 SPLIT
-→ Left Sidebar / Locator Search-Control Row / Right Side
+→ Left Sidebar / Locator 标题行 / Right Side
 ```
 
 规则：
@@ -199,7 +201,7 @@ SPLIT
 - 同一页面最多一组；
 - Page Header 不承载 Page Mode Switch；
 - 普通模式下 Page Mode Switch 与 Query / Presentation Settings 同处 Data Control，但状态彼此独立；
-- SPLIT 下 Page Mode Switch 位于左侧 Locator Search-Control Row 右侧；
+- SPLIT 下 Page Mode Switch 位于左侧 Locator 标题行 右侧；
 - Responsive 不得把 Page Mode Switch 搬到错误作用域。
 - LIST 与 SPLIT 切换必须按目标 Page Mode Owner 完整替换 Surface；禁止为复用实现而混合 Sidebar、Toolbar 位置、Surface 层级、间距或局部几何。
 
@@ -273,50 +275,19 @@ Timeline       → 时间轴设置
 
 ---
 
-## 8. LIST / SPLIT / CARD / BOARD Contract
+## 8. LIST / SPLIT / CARD / BOARD / CALENDAR Contract
 
-LEDGER / LIST 的标准装配以 Figma `1979:2` 校准后的文字合同为准：52px 全宽 Context Area 后进入 12px Padding 的浅色内容区；有真实汇总时先放 64px 无框 Ledger Summary，再以 12px 间距进入一张 20px Radius、12px 内边距的连续白色 List Surface。Business View、Query、DataTable 与 Footer / Pagination 必须同处该 Surface。普通 LIST 的 Page Mode 入口在 QueryToolbar 右侧，不生成 Locator 或 Split Sidebar；2186px 画板宽度不是运行时固定宽度。
+GAP Design Kit 584:3436 使用 ApplicationPageLayoutContainer 的[内容模式与切换预览](components/03-application-module/application-page-layout-container/application-page-layout-container.md#内容模式与切换预览)。先按 pageType 与可用模式锁定变体、插槽和对应参考，再读各模式业务及交互要求。此组件的尺寸、记录卡结构与入口位置优先于历史页面和下文通用 Surface 默认值。旧平台画板仅用于显式要求复现旧版的项目。
 
-```text
-Context Area
-└─ Page Actions
-
-Split Surface
-├─ Left Sidebar
-│  ├─ Locator Title / Header (optional)
-│  ├─ Search-Control Row
-│  │  ├─ Directory Search (optional)
-│  │  └─ Page Mode Switch (optional)
-│  ├─ Locator / Directory
-│  └─ Directory Settings (optional)
-└─ Right Content
-   ├─ Query / Business View (optional)
-   ├─ View Mode Switch (optional)
-   ├─ Presentation Settings (optional)
-   └─ Data Display / Work Surface
-```
-
-- Locator Search 只筛选左侧 Locator / Directory；
-- Page Mode Switch 位于左侧 Search-Control Row 右侧；
-- Right View Mode 只改变 `splitState.dataPresentation`；
-- Right View Mode 不修改 `PageState.pageMode`；
-- 无 Tabs 时不创建空行 / Divider / gap / placeholder；
-- Standard Sidebar = 360px，Compact = 300px；
-- Right Content 使用 `minmax(0, 1fr)`。
-
-LEDGER / SPLIT 的规范装配以本仓库文字合同为准：全宽 Context Area 之后才进入 `360px + minmax(0,1fr)` 内容分栏；左侧是页面内部 Locator，不是 `GlobalSidebar` 或应用外层导航。右栏使用 12px Padding，按“64px 无框 Ledger Summary → 12px Gap → 单一白色 List Surface”排列。Figma `1973:17259` 的当前默认 List Surface 直接从一行 32px QueryToolbar 开始，再进入 DataTable → Footer / Pagination；Business View 只在业务合同真实要求时条件插入，不是固定首行，也不得为空行预留高度。Toolbar、Table 与 Footer 不得拆成卡片堆，台账统计不得混入 WORKBENCH 指标卡。左侧 Page Mode 与右侧 Data Presentation 必须是两个独立控件和状态。
-
-Figma `1973:17259` 的 2186px 宽度仅用于设计校准，不是运行时固定宽度。生成器必须使用弹性右栏、表格局部横向滚动和已登记响应式规则，禁止固定页面宽度、整体缩放或为了填满画板虚构指标、列和记录。
-
-当 `availablePageModes` 同时包含 LIST 与 SPLIT 时，必须先完成 SPLIT Locator Dimension Gate。LIST 始终使用自身全宽 List Content；SPLIT 始终使用全宽 Context Area 后的 360px Locator + 弹性右栏。模式切换只保留兼容状态，不保留上一模式的物理布局；任何“半个 LIST + 半个 SPLIT”的折中结构均不合规。
-
-LEDGER / CARD 以 Figma `1998:164` 校准：全宽 52px Context Area → 12px Padding 浅色 Card Content → 64px 无框 Ledger Summary（可选）→ 12px Gap → 单一白色 Card Surface（20px Radius / 12px Padding）。当前 Card Surface 有 32px Business View Row 与 32px QueryToolbar Row；其内部行距按 Figma `2015:480` 更新为 8px。业务没有真实 Tabs 时首行与 Gap 完全收起。Card Grid 使用 12px Gap，桌面校准为 5×418px；Record Card 为 12px Radius、12px Padding、1px Border、195px 参考高，并严格使用 Title + Status → Identifier → Meta → Footer Values → Record Actions 的 anatomy。
-
-LEDGER / BOARD 以 Figma `1998:1087` 校准：Context、Content、Ledger Summary 与外层 Surface 层级和 CARD 同级，但当前 Board Surface 只有一行 32px QueryToolbar，不默认生成 Business View。KanbanBoard 使用横向 Lane Track；Lane 桌面参考宽 418px，Lane Header 高 46px，Header 与 Record Card 均为白色、1px Border、12px Radius、12px Padding，纵向 Gap 12px；Lane 本身没有浅灰背景或 20px 外框。Record Card 必须复用 CARD anatomy。
+- LIST 全宽内容区。表格、查询、条件反馈和分页共用一个连续面板。分页遵循[列表面板底部间距](components/03-application-module/application-page-layout-container/application-page-layout-container.md#列表面板底部间距)。
+- SPLIT 先明确定位维度和选中项对右栏结果的影响。左栏标题承载根模式切换，独立目录搜索仅筛定位项。弹性右栏承载当前范围的汇总、业务视图、查询和结果。右栏视图不修改根模式。标题操作按已确认的宿主约定装配一次。
+- CARD 保持与 LIST 相同的业务信息与查询范围，使用可重排的记录网格。BOARD 复用记录卡，按已确认的维度分列。
+- CALENDAR 明确时间字段、范围和事件映射，日、周、月仅改变时间粒度。
+- 模式切换保留兼容查询，按目标模式重新计算结果与汇总。入口随模式移动，旧表示与监听完整卸载。
 
 开放 BOARD 前必须完成 Lane Dimension Gate：明确 `laneDimension.id / label`、Lane Title 来源、顺序、空 Lane 策略与 Record → Lane 映射。未确认时不得从 Status、Filter、Card 字段或 Figma 示例“看板维度”推断。CARD 与 BOARD 切换必须完整替换 Card Grid / Lane Track，不能折中布局。
 
-Figma `1998:164` 与 `1998:1087` 的 2186px 画板、资产示例字段、数值和按钮文案都只用于结构校准，不是运行时宽度或业务默认值。
+示例框架的导航、更新时间、操作权限和内容数据按实际业务装配。
 
 ---
 

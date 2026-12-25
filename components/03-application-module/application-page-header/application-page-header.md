@@ -15,7 +15,7 @@ spec_version: v2.0.0-draft
 
 在默认 `BASIC_BUSINESS_APP` 中，数据型 Page Type 默认以本组件作为 Context Area。生成器只替换 Page Title、真实更新时间、刷新能力与获授权 Page Actions；不得改变已选 `contextLayout` 的结构、右侧 Actions 归属、52px 桌面节奏或状态样式。只有 Page Type Owner 明确登记为非数据页面或无 Context Area 时才可省略。
 
-明确不承担 Business View Tabs、Search、Filters、Sort、Batch Actions、Record Actions、Presentation Settings 及 Page Mode Switch。根 Page Mode Switch 在普通 LIST/CARD/BOARD/CALENDAR 的 Data Control 右侧，在 SPLIT 左侧 Locator Search-Control Row 右侧；SPLIT 右侧 Data Presentation Switch 独立留在右侧。任何旧文档把 Page Mode Switch 固定在 Context Area 的描述都视作已废弃。
+明确不承担 Business View Tabs、Search、Filters、Sort、Batch Actions、Record Actions、Presentation Settings 及 Page Mode Switch。根 Page Mode Switch 在普通 LIST/CARD/BOARD/CALENDAR 的 Data Control 右侧，在 SPLIT 左侧 Locator 标题行 右侧；SPLIT 右侧 Data Presentation Switch 独立留在右侧。任何旧文档把 Page Mode Switch 固定在 Context Area 的描述都视作已废弃。
 
 ## 2. Variants 与组件中心预设
 

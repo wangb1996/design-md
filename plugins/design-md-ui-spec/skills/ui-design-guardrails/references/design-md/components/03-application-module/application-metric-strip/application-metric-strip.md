@@ -8,6 +8,8 @@ spec_version: v2.0.0-draft
 
 # 指标区域 / ApplicationMetricStrip
 
+> GAP Design Kit 584:3436 采用[内容模式与切换预览](../application-page-layout-container/application-page-layout-container.md#内容模式与切换预览)。统计使用内容模式内的无框文本变体。保留字段单位与解释，必要时提供可访问说明，不套用工作台卡片。 下文传统布局的冲突尺寸和位置仅用于旧版复现。
+
 > 本文件是 Metrics 区域与基础 Metric Strip 的唯一 Normative Owner。
 
 ## 1. 定位

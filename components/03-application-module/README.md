@@ -1,5 +1,7 @@
 # Application Module / v2.0
 
+> GAP Design Kit 584:3436 见[内容模式与切换预览](application-page-layout-container/application-page-layout-container.md#内容模式与切换预览)。组件集由 ApplicationPageLayoutContainer 负责装配。
+
 > System Layer：`application-module`  
 > 状态：Normative / v2.0.0-draft  
 > Foundation Token：`../../01-设计Token.md`

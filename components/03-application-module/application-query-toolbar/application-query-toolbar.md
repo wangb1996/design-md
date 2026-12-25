@@ -7,6 +7,8 @@ spec_version: v2.0.0-draft
 
 # 应用查询工具栏 / ApplicationQueryToolbar
 
+> GAP Design Kit 584:3436 采用[内容模式与切换预览](../application-page-layout-container/application-page-layout-container.md#内容模式与切换预览)。保留业务筛选状态，区分根模式、分栏右侧展示与日历粒度。模式入口只出现一次。 下文传统布局的冲突尺寸和位置仅用于旧版复现。
+
 > Canvas 内 L3 Business View + L4 Data Control 的统一控制组件。Page Mode 状态不属于本组件；普通模式可由本组件右侧承载唯一的受控物理入口。
 
 Figma 视觉参考：
@@ -56,7 +58,7 @@ Context Summary → Divider → Search → Sort → All Selected Quick Filters (
 
 Summary 缺失时，Summary 与 Divider 一同收起，Search 成为左侧第一项。Sort 不得移到筛选之后，也不得进入用户显隐配置。
 
-LIST / CARD / BOARD / CALENDAR 开放多个模式时，Page Mode Switch 位于 Row 2 Body Right Actions，并排在 Presentation Settings 之前。SPLIT 的根模式入口位于左侧 Locator Search-Control Row，不进入右侧本 Toolbar。
+LIST / CARD / BOARD / CALENDAR 开放多个模式时，Page Mode Switch 位于 Row 2 Body Right Actions，并排在 Presentation Settings 之前。SPLIT 的根模式入口位于左侧 Locator 标题行，不进入右侧本 Toolbar。
 
 ---
 
@@ -237,7 +239,7 @@ CARD 与 BOARD 的 32×32px设置入口在视觉上可为 Icon-only，但 Access
 
 ### SPLIT
 
-SPLIT 的根 Page Mode Switch 位于左侧 Locator Search-Control Row 右侧；右侧 QueryToolbar 仅组合独立的 Data Presentation View Mode 和 Presentation Settings，不能复制根 Page Mode Switch。
+SPLIT 的根 Page Mode Switch 位于左侧 Locator 标题行 右侧；右侧 QueryToolbar 仅组合独立的 Data Presentation View Mode 和 Presentation Settings，不能复制根 Page Mode Switch。
 
 Figma `1973:17408` 的 LEDGER / SPLIT 右侧工具栏采用以下稳定装配：
 
@@ -328,7 +330,7 @@ onVisibleQuickFilterIdsChange(nextIds)   # nextIds length <= 4
 PageState.pageMode
 ```
 
-最后一项由普通模式 QueryToolbar 右侧的 Page Mode Switch 更新；在 SPLIT 中则由左侧 Locator Search-Control Row 的同类控件更新。本组件只接收并上报该根状态，不维护第二份。
+最后一项由普通模式 QueryToolbar 右侧的 Page Mode Switch 更新；在 SPLIT 中则由左侧 Locator 标题行 的同类控件更新。本组件只接收并上报该根状态，不维护第二份。
 
 ---
 
@@ -359,7 +361,7 @@ PageState.pageMode
 
 ## 13. 禁止事项
 
-- 禁止在 Header Row 承载 Page Mode Switch；普通模式必须在 Body Right Actions 承载，SPLIT 必须在左侧 Locator Search-Control Row 承载；
+- 禁止在 Header Row 承载 Page Mode Switch；普通模式必须在 Body Right Actions 承载，SPLIT 必须在左侧 Locator 标题行 承载；
 - 禁止把 Page Mode / View Mode / Presentation Settings 合并成泛化“视图”菜单；
 - 禁止所有 Presentation 固定显示“视图设置”；
 - 禁止 Search 默认逐字请求；

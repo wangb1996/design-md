@@ -7,6 +7,8 @@ spec_version: v2.0.0-draft
 
 # 业务记录列表 / ApplicationRecordList
 
+> GAP Design Kit 584:3436 采用[内容模式与切换预览](../application-page-layout-container/application-page-layout-container.md#内容模式与切换预览)。查询到表格的距离由内容面板决定，表格与分页保持连续。无分页时保留面板底部留白。 下文传统布局的冲突尺寸和位置仅用于旧版复现。
+
 > 统一业务记录表 Module。负责列、记录、选择、Row Action、空状态、分页插槽与受控 Detail 行为。
 
 ## 1. 定位

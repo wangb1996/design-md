@@ -7,11 +7,13 @@ spec_version: v2.0.0-draft
 
 # 分栏定位导航 / ApplicationSplitListSidebar
 
+> GAP Design Kit 584:3436 采用[内容模式与切换预览](../application-page-layout-container/application-page-layout-container.md#内容模式与切换预览)。根模式入口在标题行右侧，独立搜索行只过滤左侧目录。回切保留定位项和栏宽。 下文传统布局的冲突尺寸和位置仅用于旧版复现。
+
 ## 1. 定位
 
 SPLIT Left Sidebar 中的定位/目录模块，提供 Navigation Header、目录搜索、Locator / Directory、当前选择和可选目录设置。Figma `1973:17298` 是标准 360px 分类定位器校准：它属于页面内容分栏，不是平台 `GlobalSidebar`，两者不得混用。
 
-本组件**不拥有页面根 `pageMode` 状态**，但在 Locator Search-Control Row 右侧提供受控模式入口位置。Page Type / SPLIT Owner 可以在此呈现唯一 Page Mode Switch。
+本组件**不拥有页面根 `pageMode` 状态**，但在 Locator 标题行 右侧提供受控模式入口位置。Page Type / SPLIT Owner 可以在此呈现唯一 Page Mode Switch。
 
 ---
 
@@ -19,32 +21,13 @@ SPLIT Left Sidebar 中的定位/目录模块，提供 Navigation Header、目录
 
 ```text
 ApplicationSplitListSidebar
-├─ Navigation Header (conditional)
-│  └─ Title / Summary
-├─ Search-Control Row (conditional)
-│  ├─ Directory Search (optional)
-│  └─ Page Mode Switch (optional)
+├─ Navigation Header / Title + Summary → Page Mode Switch (optional)
+├─ Directory Search (optional)
 ├─ Locator / Directory Items
 └─ Directory Settings (optional)
 ```
 
-### Search-Control Row
-
-允许组合：
-
-```text
-Directory Search
-    只过滤左侧 Locator / Directory
-
-Page Mode Switch
-    仅当宿主 Page Type 开放两个及以上 Page Mode
-```
-
-Page Mode Switch 固定在 Search-Control Row 右端；Directory Search 缺失时仍靠右对齐，但不生成空搜索框。两者都缺失时整行不渲染。
-
-没有 Title / Summary 时不生成空 Header。
-
----
+标题右端放唯一的页面模式入口。搜索框单独占下一行，只过滤左侧定位项。无搜索时收起该行，保留页面模式入口。标题和入口都不存在时收起标题行。
 
 ## 3. Props / Generation Contract
 
@@ -103,7 +86,7 @@ directorySettings?: optional action
 
 Sidebar 360px / 300px 宽度由 SPLIT Layout Owner 持有，本组件不重复定义。
 
-固定分栏右侧使用 1px Divider。可调宽时由宿主使用[拖动组件](../../02-application-atomic/application-split-resize-handle/application-split-resize-handle.md)，Sidebar 取消右侧边框。Search-Control Row 使用 8px 间距并占满 Sidebar 宽度；Directory Search 弹性占据剩余空间。标准 360px Sidebar 下，画板参考为 Search 约 233px、Page Mode 入口约 94px；运行时以弹性布局为准，不能把 2186px 画板尺寸写成固定页面宽度。Page Mode 入口高 32px、圆角 12px，显示模式图标、当前模式文字和下拉指示。展开菜单只列出实际开放模式，当前项带勾选与 selected/current 语义；不得退化成只显示图标的无名称按钮。
+固定分栏右侧使用 1px Divider。可调宽时由宿主使用[拖动组件](../../02-application-atomic/application-split-resize-handle/application-split-resize-handle.md)，Sidebar 取消右侧边框。标题行与独立搜索行之间留 12px。模式入口显示当前模式文字和下拉指示，选中项保留勾选和可访问状态。
 
 ### Locator Item
 
@@ -124,16 +107,15 @@ Locator Item / 70px desktop reference
 ## 5. Navigation Header 与 Search-Control Row
 
 ```text
-Title / Summary
-
-Directory Search               Page Mode Switch
+Title / Summary               Page Mode Switch
+Directory Search
 ```
 
 规则：
 
 - Title 是当前 Locator / Directory 的身份，不是页面主标题的重复副本；
-- Navigation Header 只表达当前 Locator / Directory 身份，不承载 Page Mode；
-- Page Mode Switch 在 Search-Control Row 中必须显示当前模式；
+- Navigation Header 承载定位标题与 Page Mode；
+- Page Mode Switch 在定位标题行中必须显示当前模式；
 - Page Mode Switch 只修改调用方传入的页面根状态；
 - Search-Control Row 不允许放 SPLIT Right View Mode 或 Presentation Settings；
 - 没有 Page Mode 时右侧不留固定宽度。
@@ -159,7 +141,7 @@ Left Sidebar 可以持有：
 
 ```text
 Navigation Header
-Search-Control Row / Directory Search / Page Mode physical slot (when assigned)
+定位标题行 / 受控 Page Mode 入口和独立目录搜索
 Locator / Directory
 Directory Settings
 Current locator selection
@@ -186,7 +168,7 @@ Page Mode 的**状态 Owner 仍是 PageState**，Sidebar 只提供物理挂载�
 - Standard / Condensed 宽度由 SPLIT Owner 分配 360px；
 - Compact 由 SPLIT Owner 分配 300px；
 - Header Title 可截断；
-- 200% zoom 下 Search-Control Row 允许换行，但 Page Mode 不进入 Header 或右侧内容；
+- 200% zoom 下 Search-Control Row 允许换行，Page Mode 保留在左侧定位标题行；
 - Directory Search 与 Page Mode 不能相互覆盖，搜索框优先弹性收缩且保持可输入宽度。
 
 ---
@@ -194,18 +176,18 @@ Page Mode 的**状态 Owner 仍是 PageState**，Sidebar 只提供物理挂载�
 ## 9. Accessibility
 
 - Sidebar 使用 `<aside>` 或等价 landmark，并有可访问名称；
-- Search-Control Row 的 Page Mode Switch 有独立 aria-label；
+- 定位标题行的 Page Mode Switch 有独立 aria-label；
 - Current Item 使用 `aria-current` 或等价语义；
 - Search 有明确 label；
 - Item 可以完全通过键盘选择；
-- Search-Control Row 保持 Search → Page Mode → Locator Items 的可理解 Tab 顺序。
+- 左栏保持 Page Mode → Search → Locator Items 的可理解 Tab 顺序。
 
 ---
 
 ## 10. 禁止事项
 
 - 禁止在 Sidebar 内维护第二份 `pageMode`；
-- 禁止把 Page Mode Switch 放进 Navigation Header 或目录项；
+- 禁止把 Page Mode Switch 放进搜索行或目录项；
 - 禁止把 Right View Mode / Presentation Settings 放进 Search-Control Row；
 - 禁止在 PageHeader、Search-Control Row 与其它区域重复 Page Mode Switch；
 - 禁止消费 `--application-* / --ui-*`；
@@ -217,10 +199,10 @@ Page Mode 的**状态 Owner 仍是 PageState**，Sidebar 只提供物理挂载�
 
 ## 11. 验收
 
-- [ ] Navigation Header 只显示 Locator 身份；
-- [ ] LEDGER / SPLIT 可在 Search-Control Row 右侧呈现唯一 Page Mode Switch；
+- [ ] Navigation Header 显示 Locator 身份与可选根模式入口；
+- [ ] LEDGER / SPLIT 可在定位标题行右侧呈现唯一 Page Mode Switch；
 - [ ] Sidebar 不拥有 Page Mode 状态副本；
-- [ ] Search 与 Page Mode 状态分离但物理同行；
+- [ ] Search 与 Page Mode 状态分离且分行排列；
 - [ ] LIST + SPLIT 多模式台账的 Locator Dimension 与 Item 展示逻辑已确认且同源；
 - [ ] 标准 Sidebar 为 360px、12px Padding、右侧只保留静态分隔线或拖动组件之一；Locator Item 为 12px Padding / 12px Radius / 8px Gap；
 - [ ] Current Item 的背景、Border、Count 与说明文字均可辨识；

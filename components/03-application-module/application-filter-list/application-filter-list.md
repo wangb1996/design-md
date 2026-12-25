@@ -89,7 +89,7 @@ Page Mode Switch
 
 - 不允许在右侧装载 Page Mode Switch；
 - 可以按 SPLIT Right Owner 装载 View Mode / Presentation Settings；
-- Page Mode Switch 仍位于 Left Locator Search-Control Row 右侧。
+- Page Mode Switch 仍位于 Left Locator 标题行 右侧。
 - Ledger Metrics 保持在本 List Surface 之外；本组件默认从 QueryToolbar 开始承载右侧列表任务，有真实 Business View 时才增加条件首行；
 - Toolbar 与 DataTable 间距为 12px，DataTable 与 Pagination Footer 连续排列，不拆分为多个独立白色 Surface。
 

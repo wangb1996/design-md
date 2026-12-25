@@ -7,6 +7,8 @@ spec_version: v2.0.0-draft
 
 # 数据展示容器 / ApplicationDataDisplay
 
+> GAP Design Kit 584:3436 采用[内容模式与切换预览](../application-page-layout-container/application-page-layout-container.md#内容模式与切换预览)。按当前模式替换呈现主体。卡片和看板共用内容卡片，日历用日历卡片和星期头。 下文传统布局的冲突尺寸和位置仅用于旧版复现。
+
 > L5 Data Presentation 的统一承载与复用层。
 
 ## 1. 支持的 Data Presentation
