@@ -599,3 +599,20 @@ test('查询条件、展示偏好与本页选择的作用域独立', async () =>
     assert.ok(doc.includes(record+'.md#本页选择与结果变化'),file);
   }
 });
+
+test('详情与流程分别处理异常，关闭后隔离旧请求', async () => {
+  const load = file => readFile(path.join(repoRoot,file),'utf8');
+  const drawer = 'application-detail-drawer';
+  const body = 'application-record-detail-body';
+  for (const [owner,section,terms] of [
+    [drawer,'详情状态与请求隔离',['加载','重试','无权限','不存在','旧请求','焦点','来源']],
+    [body,'流程加载与空历史',['局部重试','保留','空历史','未结束','模拟','末节点']]
+  ]) {
+    const doc = await load('components/03-application-module/'+owner+'/'+owner+'.md');
+    const part = doc.split('### '+section+'\n')[1]?.split('\n##')[0] || '';
+    for (const term of terms) assert.ok(part.includes(term),section+' '+term);
+    for (const file of ['GENERATIVE-SPEC.md','06-基础通用规范/04-验收与治理/验收与治理.md']) {
+      assert.ok((await load(file)).includes(owner+'.md#'+section),file+' '+section);
+    }
+  }
+});
