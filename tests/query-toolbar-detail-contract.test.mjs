@@ -579,3 +579,23 @@ test('二级页的两种数据更新布局均由上级面包屑返回', async ()
   }
   assert.doesNotMatch(header,/Ghost Back|Ghost 返回|返回 Ghost Button/);
 });
+
+test('查询条件、展示偏好与本页选择的作用域独立', async () => {
+  const load = file => readFile(path.join(repoRoot,file),'utf8');
+  const owner = 'application-query-toolbar';
+  const record = 'application-record-list';
+  const toolbar = await load(`components/03-application-module/${owner}/${owner}.md`);
+  const list = await load(`components/03-application-module/${record}/${record}.md`);
+  const section = toolbar.split('### 查询与展示偏好联动\n')[1]?.split('\n##')[0] || '';
+  for(const item of ['字段名称','已应用条件','最多 4','草稿','排序','页码','列设置','不可用','不提交']) {
+    assert.ok(section.includes(item),item);
+  }
+  for(const item of ['本页选择','稳定记录键','半选','授权','详情返回','列显隐']) {
+    assert.ok(list.includes(item),item);
+  }
+  for(const file of ['GENERATIVE-SPEC.md','06-基础通用规范/04-验收与治理/验收与治理.md']) {
+    const doc=await load(file);
+    assert.ok(doc.includes(owner+'.md#查询与展示偏好联动'),file);
+    assert.ok(doc.includes(record+'.md#本页选择与结果变化'),file);
+  }
+});
