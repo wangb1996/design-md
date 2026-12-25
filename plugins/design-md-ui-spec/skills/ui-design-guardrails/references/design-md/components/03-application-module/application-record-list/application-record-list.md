@@ -283,6 +283,8 @@ Footer (within same Table/List Surface)
 
 在 Figma `375:2137 / 表格组合` 中 **Header → Body Slot → Footer 连续装配，`itemSpacing = 0`**；所以此结构**不增加旧版“Table 与 Footer 12px Gap”**。56px 是 Footer 自身高度，包含上/下各 12px 的 Padding。面板外层与分页栏的衔接按 [列表面板底部间距](../application-page-layout-container/application-page-layout-container.md#列表面板底部间距) 执行。
 
+列表上方有统计区时按[统计区与列表滚动](../application-page-layout-container/application-page-layout-container.md#统计区与列表滚动)处理上移、停靠和反向恢复。
+
 分页依赖当前 Result Set；查询、筛选、页尺寸变更由上层决定是否回第一页并清理无效 Selection，不能由分页控件内部私自请求数据。第一/末页禁用相关按钮，Figma 仅给 First/Last 明确禁用 Variant，Previous/Next 的禁用需要业务语义，不应伪造其已登记 Figma 图片。200% Zoom 下保证 Summary、前后翻页、当前页、必要 Page Size 入口及键盘焦点可达。
 
 ---

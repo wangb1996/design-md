@@ -135,3 +135,22 @@ test('单行下拉菜单按最长选项与选中标记撑宽，只在视口不�
   }
   assert.doesNotMatch(menu, /136[–—\s/]+320px/);
 });
+
+test('有统计区的列表先滚统计，停靠后只滚表体', async () => {
+  const owner = 'application-page-layout-container';
+  const doc = await readRepoFile(`components/03-application-module/${owner}/${owner}.md`);
+  const section = doc.split('### 统计区与列表滚动\n')[1]?.split('\n##')[0] || '';
+  for (const fact of ['LIST', 'SPLIT', '数据更新模块实际底边 + 12px', '剩余滚动量',
+    '表体回到顶部', '横向滚动', '无统计区', '分页', '重新测量']) {
+    assert.ok(section.includes(fact), fact);
+  }
+  for (const path of [
+    'components/03-application-module/application-record-list/application-record-list.md',
+    'components/03-application-module/application-metric-strip/application-metric-strip.md',
+    '03-页面布局/01-列表布局/列表布局.md', '03-页面布局/03-分栏布局/分栏布局.md',
+    '05-页面类型/02-台账/台账.md', 'GENERATIVE-SPEC.md',
+    '06-基础通用规范/04-验收与治理/验收与治理.md',
+  ]) {
+    assert.ok((await readRepoFile(path)).includes(owner + '.md#统计区与列表滚动'), path);
+  }
+});

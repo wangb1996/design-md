@@ -282,6 +282,7 @@ Timeline       → 时间轴设置
 GAP Design Kit 584:3436 使用 ApplicationPageLayoutContainer 的[内容模式与切换预览](components/03-application-module/application-page-layout-container/application-page-layout-container.md#内容模式与切换预览)。先按 pageType 与可用模式锁定变体、插槽和对应参考，再读各模式业务及交互要求。此组件的尺寸、记录卡结构与入口位置优先于历史页面和下文通用 Surface 默认值。旧平台画板仅用于显式要求复现旧版的项目。
 
 - LIST 全宽内容区。表格、查询、条件反馈和分页共用一个连续面板。分页遵循[列表面板底部间距](components/03-application-module/application-page-layout-container/application-page-layout-container.md#列表面板底部间距)。
+- 列表上方有统计区时按[统计区与列表滚动](components/03-application-module/application-page-layout-container/application-page-layout-container.md#统计区与列表滚动)处理上移、停靠和反向恢复。
 - SPLIT 先明确定位维度和选中项对右栏结果的影响。左栏标题承载根模式切换，独立目录搜索仅筛定位项。弹性右栏承载当前范围的汇总、业务视图、查询和结果。右栏视图不修改根模式。标题操作按已确认的宿主约定装配一次。
 - CARD 保持与 LIST 相同的业务信息与查询范围，使用可重排的记录网格。BOARD 复用记录卡，按已确认的维度分列。
 - CALENDAR 明确时间字段、范围和事件映射，日、周、月仅改变时间粒度。
