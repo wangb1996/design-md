@@ -49,7 +49,7 @@ DataTable / CardList / KanbanBoard / Calendar / Chart / Timeline 是数据展示
 - Selection 列宽 42px，仅在真实支持批量操作时显示；
 - 列顺序为 Selection（可选）→ Primary Identifier → Core Fields → Status / Owner / Time → Row Actions；
 - 表格内部承担横向滚动，页面 Canvas 不被表格最小宽度撑开；
-- Pagination 位于 Table Surface 底部；Footer 与 Table 间距 12px，桌面分页控件高 32px；左侧表达显示范围与总数，右侧按 Page Size → Previous → Current → Next 排列；无真实分页时完全不渲染。
+- Pagination 位于 Table Surface 底部；Footer 与 Table 连续排列，面板底部遵循[列表面板底部间距](../application-page-layout-container/application-page-layout-container.md#列表面板底部间距)，桌面分页控件高 32px；左侧表达显示范围与总数，右侧按 Page Size → Previous → Current → Next 排列；无真实分页时完全不渲染。
 - Figma LIST `1979:99` 与 SPLIT `1973:17454` 共同校准 Header 36px、Selection 42px、两行主标识 Row 57px；57px 仅用于两行内容参考，其它 Row 仍按真实内容自适应。
 
 ### 3.3 CardList

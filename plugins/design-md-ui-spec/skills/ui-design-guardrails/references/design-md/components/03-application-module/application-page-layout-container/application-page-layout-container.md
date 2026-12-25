@@ -121,6 +121,13 @@ Surface 内的 Settings 属于 Data Presentation，不改变 Page Mode。
 
 以上五种 Surface 互斥。共享 Query State、Selection 或基础组件不授权修改各自的结构合同；尤其 LIST 必须保持全宽内容区，SPLIT 必须保持左 Locator + 右 Content，不能因为代码复用而交换 Toolbar、Sidebar、Surface、间距或控制位置。
 
+### 列表面板底部间距
+
+LIST 与 SPLIT 右栏中，若 List Surface 的末项是实际渲染的分页栏，面板使用 `padding-bottom: 0px`。分页栏底边与面板内底边对齐，中间不留 margin、空槽或占位。仅调整面板底部，顶部及左右内边距、面板外侧页面间距均沿用对应布局。紧凑、换行及缩放状态同样适用。
+
+- 标准桌面面板内边距按上、右、下、左为 `12px 12px 0px 12px`。分页栏按 [ListTablePagination](../../02-application-atomic/list-table-pagination/list-table-pagination.md) 保留自身内边距与高度。标准单行高 56px，32px 控件下方只保留分页栏自身的 12px。空间不足时允许换行增高。
+- 无分页栏时保留面板默认内边距。判断以实际渲染为准，禁用翻页按钮不等于隐藏分页栏。其他面板沿用各自规范。
+
 ### LEDGER / LIST 标准装配
 
 Figma `1979:2` 固定以下普通台账列表层级：
@@ -131,7 +138,7 @@ Content Canvas
 └─ List Content / subtle background / 12px padding
    ├─ Ledger Summary / 64px / unboxed (when meaningful)
    ├─ 12px gap
-   └─ List Surface / white / 20px radius / 12px inner padding / border none / shadow none / min-height fills remainder
+   └─ List Surface / white / 20px radius / 12px top and side padding / border none / shadow none / min-height fills remainder
       ├─ Business View + Query Toolbar
       ├─ 12px gap
       ├─ DataTable
@@ -245,16 +252,15 @@ Content Canvas
    └─ Right Content / minmax(0, 1fr) / 12px padding
       ├─ Ledger Summary / 64px
       ├─ 12px gap
-      └─ List Surface / white / 20px radius / 12px inner padding / border none / shadow none
+      └─ List Surface / white / 20px radius / 12px top and side padding / border none / shadow none
          ├─ Business View (optional; absent in current Figma reference)
          ├─ Query Toolbar / one 32px row
          ├─ 12px gap
          ├─ DataTable
-         ├─ 12px gap
          └─ Result Footer + Pagination
 ```
 
-解释：Right Content 顶部 12px Padding 后先放 64px Ledger Summary；Summary 与 List Surface 之间是 12px Gap。List Surface 内部从 12px Padding 开始，当前 Figma 参考直接组织一行 32px Toolbar；Toolbar 与 Table、Table 与 Footer 之间分别保持 12px 间距。Business View 仅在业务合同真实要求时条件插入 Toolbar 之前；缺失时不保留空行或额外间距。不得把 Metrics 塞进白色 List Surface，也不得把 Toolbar、Table、Pagination 拆成多张卡片。List / Card / Board Surface 均是无 Border、无 Shadow 的外层内容背景面；只有 Record Card、Lane Header、Table Divider 等已登记的内部元素可以使用 Border。
+解释：Right Content 顶部 12px Padding 后先放 64px Ledger Summary；Summary 与 List Surface 之间是 12px Gap。List Surface 内部从 12px Padding 开始，当前 Figma 参考直接组织一行 32px Toolbar；Toolbar 与 Table 之间保持 12px 间距。Table 与 Footer 连续排列，底部按上文「列表面板底部间距」执行。Business View 仅在业务合同真实要求时条件插入 Toolbar 之前；缺失时不保留空行或额外间距。不得把 Metrics 塞进白色 List Surface，也不得把 Toolbar、Table、Pagination 拆成多张卡片。List / Card / Board Surface 均是无 Border、无 Shadow 的外层内容背景面；只有 Record Card、Lane Header、Table Divider 等已登记的内部元素可以使用 Border。
 
 - Context Area 横跨完整内容宽度，不能缩进到右栏，也不能被左侧 Locator 截断；
 - 360px Sidebar 是页面内部 Locator，不是应用外层左侧导航或平台 `GlobalSidebar`；

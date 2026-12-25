@@ -73,3 +73,25 @@ test('外层内容背景 Surface 无边框和阴影，边框只属于已登记�
     /Content Surface[^\n]*不等于[^\n]*Foundation Card/,
   );
 });
+
+test('LIST 和 SPLIT 的分页栏贴合面板底边，保留分页栏自身及无分页时的留白', async () => {
+  const [layout, pagination, record, ledger, list, split, generation, review] =
+    await Promise.all([
+      'components/03-application-module/application-page-layout-container/application-page-layout-container.md',
+      'components/02-application-atomic/list-table-pagination/list-table-pagination.md',
+      'components/03-application-module/application-record-list/application-record-list.md',
+      '05-页面类型/02-台账/台账.md',
+      '03-页面布局/01-列表布局/列表布局.md',
+      '03-页面布局/03-分栏布局/分栏布局.md',
+      'GENERATIVE-SPEC.md',
+      '06-基础通用规范/04-验收与治理/验收与治理.md',
+    ].map(readRepoFile));
+  assert.match(layout, /LIST 与 SPLIT[^\n]*分页栏[^\n]*padding-bottom: 0px/);
+  assert.match(layout, /无分页栏[^\n]*默认内边距/);
+  assert.match(pagination, /Footer \*\*56px \/ 四边 Padding 12px/);
+  assert.match(record, /Toolbar-to-Table gap\s*=\s*12px/);
+  for (const doc of [layout, ledger, list, split, record, generation, review]) {
+    assert.match(doc, /列表面板底部间距/);
+    assert.doesNotMatch(doc, /12px gap\n\s*└─ (?:Result )?Footer/i);
+  }
+});

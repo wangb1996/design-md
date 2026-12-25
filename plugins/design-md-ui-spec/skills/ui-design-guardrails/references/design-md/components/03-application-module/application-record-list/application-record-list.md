@@ -127,8 +127,8 @@ Toolbar、Table、Batch、Pagination 在视觉上属于同一个 List 工作区�
 
 ```text
 Table Container
-padding = 12px
-gap     = 12px
+top and side padding = 12px
+bottom padding = ApplicationPageLayoutContainer
 radius  = 20px
 Toolbar-to-Table gap = 12px
 
@@ -279,7 +279,7 @@ Footer (within same Table/List Surface)
 
 分页 Trigger 复用 `39:2328 / 快捷筛选` 的**外观**，但状态属于 `pageSize`，不能混到 `QueryToolbar` 的业务 Filter；Jump Input 复用 Figma `89:3614 / 表单/输入`，只能在真实支持跳转且有合法校验时出现。Figma 示例 `20 条 / 1094 条`、选中数字 1、候选页码都不得固定生成。
 
-在 Figma `375:2137 / 表格组合` 中 **Header → Body Slot → Footer 连续装配，`itemSpacing = 0`**；所以此结构**不增加旧版“Table 与 Footer 12px Gap”**。56px 是 Footer 自身高度，包含上/下各 12px 的 Padding。更外层 List Surface 的 12px 工作区 Padding 不得误用为 Table 与 Pagination 之间的缝隙。
+在 Figma `375:2137 / 表格组合` 中 **Header → Body Slot → Footer 连续装配，`itemSpacing = 0`**；所以此结构**不增加旧版“Table 与 Footer 12px Gap”**。56px 是 Footer 自身高度，包含上/下各 12px 的 Padding。面板外层与分页栏的衔接按 [列表面板底部间距](../application-page-layout-container/application-page-layout-container.md#列表面板底部间距) 执行。
 
 分页依赖当前 Result Set；查询、筛选、页尺寸变更由上层决定是否回第一页并清理无效 Selection，不能由分页控件内部私自请求数据。第一/末页禁用相关按钮，Figma 仅给 First/Last 明确禁用 Variant，Previous/Next 的禁用需要业务语义，不应伪造其已登记 Figma 图片。200% Zoom 下保证 Summary、前后翻页、当前页、必要 Page Size 入口及键盘焦点可达。
 
@@ -368,7 +368,7 @@ RecordList 本身不拥有 Page Mode 状态。
 - [ ] Row Detail 与 Row Actions 不冲突；
 - [ ] Selection / Batch 作用域明确；
 - [ ] Pagination 与 Result Set 一致；
-- [ ] Footer 与 Table 同处一个 List Surface，间距 12px，分页控件高 32px；
+- [ ] Footer 与 Table 在同一 List Surface 内连续排列，分页控件高 32px；
 - [ ] Table 自己承担横向滚动；
 - [ ] 1024×576 / 200% zoom 可访问；
 - [ ] 只凭本仓库即可还原列表行为。

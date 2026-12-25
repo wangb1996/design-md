@@ -45,7 +45,7 @@ ApplicationFilterList / List Surface
 
 默认优先 `queryToolbarProps` + RecordList。`toolbar / toolbarFooter` 属于受控扩展，不应绕过标准 QueryToolbar 创建第二套主查询栏。
 
-Figma `1973:17406` 的 LEDGER / SPLIT 右侧 List Surface 使用白色背景、20px 圆角与 12px 内边距。当前参考从一行 32px QueryToolbar 直接开始，随后是 Table 和 Pagination Footer；Business View 只在业务合同真实要求时条件插入 Toolbar 之前。上述内容均在这一张连续 Surface 内；List Surface 本身不再叠加第二层 Card、Shadow 或分离 Border。Ledger Summary 位于 List Surface 之前的 Right Content 浅色背景上，不属于本组件内部。
+Figma `1973:17406` 的 LEDGER / SPLIT 右侧 List Surface 使用白色背景、20px 圆角，顶部及左右内边距为 12px，底部遵循[列表面板底部间距](../application-page-layout-container/application-page-layout-container.md#列表面板底部间距)。当前参考从一行 32px QueryToolbar 直接开始，随后是 Table 和 Pagination Footer；Business View 只在业务合同真实要求时条件插入 Toolbar 之前。上述内容均在这一张连续 Surface 内；List Surface 本身不再叠加第二层 Card、Shadow 或分离 Border。Ledger Summary 位于 List Surface 之前的 Right Content 浅色背景上，不属于本组件内部。
 
 ---
 
@@ -91,7 +91,7 @@ Page Mode Switch
 - 可以按 SPLIT Right Owner 装载 View Mode / Presentation Settings；
 - Page Mode Switch 仍位于 Left Locator Search-Control Row 右侧。
 - Ledger Metrics 保持在本 List Surface 之外；本组件默认从 QueryToolbar 开始承载右侧列表任务，有真实 Business View 时才增加条件首行；
-- Toolbar、DataTable 与 Pagination Footer 之间使用 12px 纵向节奏，不拆分为多个独立白色 Surface。
+- Toolbar 与 DataTable 间距为 12px，DataTable 与 Pagination Footer 连续排列，不拆分为多个独立白色 Surface。
 
 ---
 

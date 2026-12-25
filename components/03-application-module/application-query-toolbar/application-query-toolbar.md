@@ -242,11 +242,13 @@ SPLIT 的根 Page Mode Switch 位于左侧 Locator Search-Control Row 右侧；�
 Figma `1973:17408` 的 LEDGER / SPLIT 右侧工具栏采用以下稳定装配：
 
 ```text
-List Surface / 12px inner padding
+List Surface / 12px top and side padding
 └─ QueryToolbar / one 32px row
    ├─ Left   Result Summary → Search → Add Filter
    └─ Right  Data Presentation Dropdown → Presentation Settings
 ```
+
+分页栏与面板的衔接遵循 ApplicationPageLayoutContainer 的[列表面板底部间距](../application-page-layout-container/application-page-layout-container.md#列表面板底部间距)。
 
 - 当前 Figma 参考不渲染 Business View，QueryToolbar 直接成为 List Surface 第一行；页面合同确有多个业务视图时，才在它之前条件插入 Business View pill Tabs，并保持 8px 间距；
 - QueryToolbar 与后续 DataTable 均属于同一白色 List Surface，不能拆成独立卡片；

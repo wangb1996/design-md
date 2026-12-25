@@ -36,6 +36,8 @@ ListTablePagination / 143:1724 / 862×56px reference
 
 Footer 使用 Auto Layout Horizontal；参考宽 **862px 不是 CSS 固定宽**，高 56px，Padding Top/Right/Bottom/Left **12px**，所有紧邻组件 Gap **4px**。Figma Root Fill 为 `主色中性色/内容卡片` Alias（Light `#FFFFFF`，Dark 由 Theme Owner 解析），**在同一 Table/List Surface 内连续衔接**，不另造白色分页 Card、独立分隔线或固定 862px 的内容宽。
 
+分页栏内边距属于组件自身。列表和分栏的外围留白遵循[列表面板底部间距](../../03-application-module/application-page-layout-container/application-page-layout-container.md#列表面板底部间距)，不得通过裁减分页栏自身内边距来消除重复留白。
+
 Figma 示例 `每页 20条，共1094条数据`、页码 `1/2/19/20`、跳转输入和选项 `每页20条` 都是画板演示内容；数据一律取当前真实 Result Set / `pageSize`。左侧 Summary **当前优先使用 Figma 句式** `每页 {pageSize} 条，共 {totalRecords} 条数据`，不是旧版默认 `显示 {start} 到 {end} 条记录`；若业务明确要求范围信息才可以额外显示准确 `start/end`，不能用假范围。
 
 ## 4. Figma 分页元素变体矩阵（20/20）

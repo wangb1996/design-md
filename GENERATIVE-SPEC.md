@@ -588,6 +588,7 @@ Figma `354:2226 / 弹窗操作`（680×56px）是独立可复用组件，`188:68
 - Default 4%/6%、Hover 8%/10%、Pressed 12%/16% 复用 `07-交互表面` 的双色标；Default/Hover/Disabled 有准确的 `按钮高光`，Pressed/Selected 无高光，**非 Selected 均没有可见 Stroke**。Table Header/Cell 不因为分页按钮复用渐变而统一改成渐变。
 - `143:1724 / 分页行` 宽度弹性，高 **56px**、四边 Padding 12px、Gap 4px；左侧 Summary 优先 `每页 {pageSize} 条，共 {totalRecords} 条数据`（14/20px），Page Size Trigger 采用 `39:2322` / `39:2328` 的 QuickFilter **外观而非业务筛选语义**，跳页采用 `89:3614` 的 **64×32px** Form Input；选项、跳转和总页数均须真实可计算。
 - Figma Table Assembly `375:2137` 内 **Header → Body → Footer 无多余 12px Gap**；无真实分页能力时整段不生成。上一/下一在源组件集没有单独 Disabled 变体，真实边界仍须语义禁用；不得擅自补造 Figma 状态或复制画板“20 条/1094 条”的值。
+- 生成 LIST 或 SPLIT 的结果列表时，按是否渲染分页栏应用 ApplicationPageLayoutContainer 的[列表面板底部间距](components/03-application-module/application-page-layout-container/application-page-layout-container.md#列表面板底部间距)。分页组件与面板分别验收。
 - 最新 Figma 11 页、45 Component Sets、291 Component Nodes（基础/应用变量 61+63=124）。2026-11-25 历史清单曾记录 `394:2748 / 日期元素` 四态；2026-12-10 已复核为八个正式 Variant，并核对 `484:235 / 选日期` 单日及范围面板。当前以 FoundationCalendar Owner 为准；历史清单数量不作为当前总量断言。
 
 
