@@ -289,7 +289,7 @@ Figma 二级导航 Module Switcher 实际使用 `367:2189` 的特制 `icon/模�
 ### GAP 2026-11-24 数据更新操作与 Button 色标最终复查
 
 - Button **15/15 个可见 Gradient Variant 已完整绑定两端变量**，危险 Hover `89:3071` 的最后两个 Hover Stop 已绑定 `349:2169 / 349:2170`。危险 Pressed `89:3206` 继续使用共享 12%/16% 变量；**生成/验收规则不能再声称尚有 1 个 Gradient 未绑定**。
-- `33:1059 / 数据更新、操作` 页仍为 `2 Sets / 9 Nodes`。Figma `24:1521` 的 `6` 个 Header 变体（3 类型×2 布局）由 `ApplicationPageHeader` 持有；`300:2325` 三态 `Default / Hover / Pressed` 的 122×16px 时间+图标均无背景/描边，文字 12/16px，Refresh Icon 12px。
+- `33:1059 / 数据更新、操作` 页仍为 `2 Sets / 9 Nodes`。Figma `24:1521` 的 `6` 个 Header 变体（3 类型×2 布局）中的二级页面采用[二级页面面包屑](03-application-module/application-page-header/application-page-header.md#二级页面面包屑)，样式由 `ApplicationPageHeader` 持有；`300:2325` 三态 `Default / Hover / Pressed` 的 122×16px 时间+图标均无背景/描边，文字 12/16px，Refresh Icon 12px。
 - `上下` Header 使用 4×36px `#005BB7→#56AAFF` Gradient Bar + 标题/日期双行；`左右` Header 使用 1×12px Divider。右侧 `页面操作#207:11` 是真正 SLOT（Gap 4px），不能当固定两颗示例按钮。底部 `分割线-下` 使用 0.5px `INNER_SHADOW`；系统应用操作需继承 Foundation Button 10px Padding、2px Icon Gap、Hidden Stroke / 高光规则。
 - 旧 `1996:148` 灰底 Refresh Hover、`12×12 Divider`、日期字体 16/20px、以及 Button Gradient 的 13/15 未绑定结论，均已被本次复核替代。视觉渲染、Dark Theme、响应式与无障碍仍须在生成页面中实测，不能仅因文档对齐而判定通过。
 

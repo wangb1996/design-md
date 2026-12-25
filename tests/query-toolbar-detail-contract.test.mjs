@@ -564,3 +564,18 @@ test('查询页签、流程节点、资料入口与插件同步', async () => {
     assert.deepEqual(await readFile(path.join(repoRoot,mirror,file)),bytes);
   }
 });
+
+test('二级页的两种数据更新布局均由上级面包屑返回', async () => {
+  const load = p => readFile(path.join(repoRoot,p),'utf8');
+  const header = await load('components/03-application-module/application-page-header/application-page-header.md');
+  for (const fact of ['614:12374','614:12371','上级名称/','16/20px','4px','aria-current','backAction','当前页不可点击']) {
+    assert.ok(header.includes(fact),fact);
+  }
+  for (const file of ['README.md','00-应用UI框架总纲.md','GENERATIVE-SPEC.md',
+    'components/README.md','05-页面类型/01-工作台/工作台.md','06-基础通用规范/04-验收与治理/验收与治理.md']) {
+    const doc=await load(file);
+    assert.ok(doc.includes('application-page-header.md#二级页面面包屑'),file);
+    assert.doesNotMatch(doc,/68×32px Ghost 返回|返回目标的 Ghost Back|Back Control → Title = 待办事项/);
+  }
+  assert.doesNotMatch(header,/Ghost Back|Ghost 返回|返回 Ghost Button/);
+});

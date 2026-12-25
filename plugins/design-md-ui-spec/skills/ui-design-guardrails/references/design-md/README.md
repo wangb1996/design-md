@@ -168,7 +168,7 @@ integrationMode   # only when required
 
 页面 Context Area 统一复用 `ApplicationPageHeader`：52px 桌面参考高度、12px 横向内边距、`#F5F5F3` 主题背景及 Figma `分割线-下` 的 0.5px 底部 INNER_SHADOW。默认 `contextLayout=inline` 为 **Title(16/32) → 1×12px Divider → Data Update(12/16px 时间 + 12×12px Refresh Icon)**；仅明确配置 `contextLayout=stacked` 时使用 **4×36px 蓝色渐变条 + Title(16/20)/Date(12/16) 上下结构**，无中间 Divider。Data Update Figma `300:2325` 的视觉内容为 122×16px，三态**没有背景/边框/高光**，而是 Default `#696865`、Hover `#157FEB`、Pressed `#006AD5` 的文本及图标变色；运行时仅可加透明 ≥32px 热区，不得加历史 `#EAE9E5` Hover 色块。
 
-最新 Figma `24:1521` 有 **二级页面/有操作/无操作 × 左右/上下** 六个真实变体；`页面操作#207:11` 为可替换的真实 SLOT（32px 高、Gap 4px），只展示获授权业务动作。二级页面才添加真实 68×32px Ghost 返回；无操作状态连 Slot 都没有，不得生成空白。Figma `300:2325` 仅有 Default/Hover/Pressed 三种颜色态，不能把旧 `1996:148` 的背景当作新视觉来源，也不能用客户端当前时钟伪造更新时间。
+最新 Figma `24:1521` 有 **二级页面/有操作/无操作 × 左右/上下** 六个真实变体；`页面操作#207:11` 为可替换的真实 SLOT（32px 高、Gap 4px），只展示获授权业务动作。按[二级页面面包屑](components/03-application-module/application-page-header/application-page-header.md#二级页面面包屑)提供返回上级的入口；无操作状态连 Slot 都没有，不得生成空白。Figma `300:2325` 仅有 Default/Hover/Pressed 三种颜色态，不能把旧 `1996:148` 的背景当作新视觉来源，也不能用客户端当前时钟伪造更新时间。
 
 ---
 
