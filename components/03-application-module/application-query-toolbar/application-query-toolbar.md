@@ -219,7 +219,7 @@ CALENDAR  → 日历设置
 
 Page Mode Switch 修改 PageState.pageMode；它与 Presentation Settings 状态隔离，Page Header 不承载该切换。
 
-模式入口使用单个紧凑下拉触发器：高度 32px、圆角 12px、10px 水平内边距、Label / Chevron gap 2px，显示当前模式的可理解名称与 16px Lucide `chevron-down`；展开后只列出当前页面实际开放的模式，当前项同时显示 16px 勾选与 selected/current 语义。旧 Figma `2015:386` 的下拉卡片为 `136×170px`，宽度允许在 `136–320px` 内按内容与碰撞约束调整；使用 4px 内边距、16px 圆角、1px Border 与双层低强度 Shadow。Item 为 32px 高、6px 12px 内边距、12px 圆角。顺序固定为 LIST、SPLIT、CARD、BOARD、CALENDAR 中的实际子集。不得临时改成横排分段按钮，也不得只用图标隐藏当前模式名称。
+模式入口使用单个紧凑下拉触发器：高度 32px、圆角 12px、10px 水平内边距、Label / Chevron gap 2px，显示当前模式的可理解名称与 16px Lucide `chevron-down`；展开后只列出当前页面实际开放的模式，当前项同时显示 16px 勾选与 selected/current 语义。旧 Figma `2015:386` 的下拉卡片为 `136×170px`，排序、快捷筛选和模式菜单均按 DropdownMenu 的[单行选项宽度](../../01-foundation/foundation-dropdown-menu/foundation-dropdown-menu.md#单行选项宽度)计算实际宽度；使用 4px 内边距、16px 圆角、1px Border 与双层低强度 Shadow。Item 为 32px 高、6px 12px 内边距、12px 圆角。顺序固定为 LIST、SPLIT、CARD、BOARD、CALENDAR 中的实际子集。不得临时改成横排分段按钮，也不得只用图标隐藏当前模式名称。
 
 旧版 Figma `2015:480` 的 LEDGER / LIST 历史工具栏为：
 

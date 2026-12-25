@@ -72,6 +72,7 @@ Pressed 结束后应按真实 `currentPage` 重新计算最终显示（若请求
 ## 6. Page Size / Jump Control
 
 - `143:1724` 的 Page-size Trigger 实例是 Figma `39:2322`，来自组件集 `39:2328 / 快捷筛选`；**仅复用其 32px Gradient Trigger / Chevron 视觉**（画板当前 97×32px），实际行为是 `pageSizeOptions` 单选与 `onPageSizeChange`，不是往业务 QueryToolbar 新增一个数据筛选条件。
+- Page Size 下拉菜单按 DropdownMenu 的[单行选项宽度](../../01-foundation/foundation-dropdown-menu/foundation-dropdown-menu.md#单行选项宽度)展开，在页脚靠右时优先调整面板位置。
 - 此 Trigger 的 Default/Hover/Pressed/Open 对应 `ApplicationFilterMenu` 的已登记视觉状态（包括箭头变化和隐藏 Stroke）。Page Size Menu 内容与选择反馈必须按实际业务选项决定，当前 Figma Footer 未展示一个可据此锁定选项数的展开菜单；不能把表单 `FoundationSelect` 白底渲染逻辑套回此 Trigger。
 - Page Size 默认标签为 `每页 {pageSize} 条`，选项只有 `pageSizeOptions` 有可信选项时才出现；选中项保留 Check/Radio 和可访问当前值语义。`pageSize` 变化是否重置到第一页由列表 Owner 统一处理，不能由视觉 Component 私自重置。
 - `第 + Input + 页` 为 Figma Jump 结构，输入框使用 `89:3614 / 表单/输入 / 默认`（**64×32px**）；仅业务支持有效跳转时启用。输入仅接受 `1..pageCount` 的整数，失效页码不得触发 `onPageJump`；Enter 和明确确认动作必须可操作。Figma 里并没有能证明跳转接口成功的真实行为。

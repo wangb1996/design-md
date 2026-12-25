@@ -115,3 +115,23 @@ test('SPLIT 拖动组件由独立规范定义，装配时不叠加静态分隔�
   const theme = await readRepoFile('06-基础通用规范/06-主题适配/主题适配.md');
   for (const value of ['#1D85EE', '#569FE9', '#648EB9']) assert.ok(theme.includes(value));
 });
+
+test('单行下拉菜单按最长选项与选中标记撑宽，只在视口不足时截断', async () => {
+  const menu = await readRepoFile('components/01-foundation/foundation-dropdown-menu/foundation-dropdown-menu.md');
+  assert.match(menu, /最长选项/);
+  assert.match(menu, /预留.*勾选/);
+  assert.match(menu, /不换行/);
+  assert.match(menu, /视口.*省略.*全文/);
+  for (const path of [
+    'GENERATIVE-SPEC.md',
+    '06-基础通用规范/04-验收与治理/验收与治理.md',
+    'components/03-application-module/application-query-toolbar/application-query-toolbar.md',
+    'components/02-application-atomic/application-filter-menu/application-filter-menu.md',
+    'components/02-application-atomic/list-table-pagination/list-table-pagination.md',
+  ]) {
+    const doc = await readRepoFile(path);
+    assert.ok(doc.includes('foundation-dropdown-menu.md#单行选项宽度'), path);
+    assert.doesNotMatch(doc, /136[–—\s/]+320px|Dropdown Card\s*= 136px current width/);
+  }
+  assert.doesNotMatch(menu, /136[–—\s/]+320px/);
+});

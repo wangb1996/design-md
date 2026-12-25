@@ -95,6 +95,8 @@ Figma `2015:480 / 2015:562` 的默认画面中，“单据类型”在无 Feedba
 
 ## 7. Menu 交互合同
 
+普通单行选项按 DropdownMenu 的[单行选项宽度](../../01-foundation/foundation-dropdown-menu/foundation-dropdown-menu.md#单行选项宽度)展开。保留触发器原有宽度和状态。
+
 - 默认值时 Trigger 不高亮；非默认值或显式 `active` 才表达已生效状态；
 - 单选和多选都使用 Check Indicator 表达选择；
 - Hover / keyboard-highlight 使用中性交互面；

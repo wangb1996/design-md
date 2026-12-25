@@ -254,7 +254,7 @@ Search 默认 Enter 或明确 Search 提交。
 
 当前 `84:2803` 的单行条件高度 32/68/72/108px，Root Gap 8px。业务视图用 pill，反馈行高 28px，Tag Gap 4px。Feedback 中每条 `84:2796` Tag 使用 Primary 6% Solid 与 12px 移除 Icon，末尾仅一个 `84:3009`「清空」40×28px 胶囊。Dropdown Overlay 不计入文档流。
 
-**类型区分**：普通 Foundation Select、NativeSelect 与 Page Mode Dropdown 默认使用正式 Lucide `chevron-down`（16×16px，16px 坐标路径 `M4 6L8 10L12 6`）；NativeSelect 保留原生语义但用 `appearance: none` + 惰性 Icon Overlay。**Inline Quick Filter** 必须使用 Figma `39:2328 / 快捷筛选` 的 `ApplicationFilterMenu`：关闭为 `chevron-down`，激活/展开为 `chevron-up`，且按其独立 Trigger State 取背景；禁止将普通 Select 的“展开箭头仍向下”规则套用于快捷筛选。所有控件均禁用浏览器默认箭头、字符、CSS 三角形或自绘近似。Figma Page Mode Dropdown Card = 136px current width / 170px current five-item height / 4px padding / 16px radius / 1px Border / 4px side offset；Item = 32px min-height / 6px 12px padding / 12px radius；当前项用 Check + selected 语义。
+**类型区分**：普通 Foundation Select、NativeSelect 与 Page Mode Dropdown 默认使用正式 Lucide `chevron-down`（16×16px，16px 坐标路径 `M4 6L8 10L12 6`）；NativeSelect 保留原生语义但用 `appearance: none` + 惰性 Icon Overlay。**Inline Quick Filter** 必须使用 Figma `39:2328 / 快捷筛选` 的 `ApplicationFilterMenu`：关闭为 `chevron-down`，激活/展开为 `chevron-up`，且按其独立 Trigger State 取背景；禁止将普通 Select 的“展开箭头仍向下”规则套用于快捷筛选。所有控件均禁用浏览器默认箭头、字符、CSS 三角形或自绘近似。Figma Page Mode Dropdown Card = 短文案参考宽 136px / 五项参考高 170px / 4px padding / 16px radius / 1px Border / 4px side offset；Item = 32px min-height / 6px 12px padding / 12px radius；当前项用 Check + selected 语义。
 
 ---
 
@@ -341,13 +341,14 @@ Full-height side Drawer      = 0px radius
 Filter Trigger               = 32px height / 12px radius / 10px padding / 2px gap / up-down Chevron
 Tabs line                    = 0 padding / 16px gap / 2px active indicator
 Dropdown Chevron            = ordinary Select down / Quick Filter open up / no native arrow
-Dropdown Card               = 136px current width / 4px padding / 16px radius
+Dropdown Card               = content-sized width / 4px padding / 16px radius
 ```
 
 Input / Selection 类控件：
 
 - 标准 Input / Select 的 Focus 使用 1px Primary Border + 2px outside Primary 15% Ring；Textarea 的焦点由自己的 Owner 单独登记，不得按旧输入框状态推断；
 - SearchField 的 Default/Hover 使用共享主题双色标与高光；真正 Focus 使用 Default 渐变（无高光）+ Primary Border + 2px outside Primary 15% Ring；Has Value 不自动等于 Focus。普通 Input / Select 仍使用主题纯色 Surface，禁止误叠加 Search 渐变；
+- 单行下拉菜单按 DropdownMenu 的[单行选项宽度](components/01-foundation/foundation-dropdown-menu/foundation-dropdown-menu.md#单行选项宽度)装配，保留勾选位置，先撑宽再避让视口。
 - Selected Menu Item 主要使用 Check / selected state 表达，不能只依赖高饱和背景色；
 - Icon-only Action 必须有自身可见 focus-visible 反馈。
 
