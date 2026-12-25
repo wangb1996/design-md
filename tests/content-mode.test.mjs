@@ -33,3 +33,10 @@ test('普通页面默认五种，分栏右侧默认四种并禁止递归',async(
   assert.doesNotMatch(doc,/Locator Search-Control Row|才额外开放/);
  }
 });
+test('分栏右侧内容标题与数据更新区分开装配',async()=>{
+ const layout=await moduleDoc('page-layout-container');
+ for(const token of ['607:12369','584:3213','20px','24px','600','设置页','常规列表','数据更新'])assert.ok(layout.includes(token),token);
+ for(const doc of [await moduleDoc('page-header'),await read('GENERATIVE-SPEC.md'),await read('03-页面布局/03-分栏布局/分栏布局.md'),await read('05-页面类型/02-台账/台账.md'),await read('06-基础通用规范/04-验收与治理/验收与治理.md')]){
+  assert.ok(doc.includes('#分栏标题与数据更新'));
+ }
+});

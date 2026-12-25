@@ -7,6 +7,8 @@ spec_version: v2.0.0-draft
 
 # 页面上下文区 / ApplicationPageHeader
 
+> [分栏标题与数据更新](../application-page-layout-container/application-page-layout-container.md#分栏标题与数据更新)　常规列表的通栏数据更新区与设置页的右栏数据更新区均复用本组件。GAP 示例的上下式布局使用 stacked。右侧独立范围标题不生成第二个 PageHeader。
+
 > Canvas Context Area、Data Update Trigger 和页面级操作 Slot 的唯一组件 Owner。**最新视觉事实以 GAP Design Kit `24:1521 / 数据更新操作`（6 个状态/布局组合）和 `300:2325 / 数据更新`（3 个交互状态）为准**；旧 Figma `1996:103 / 1996:126 / 1996:148` 及台账页面仅作历史场景参考，不能覆盖最新文字颜色、Layout 和背景。无需在生成时在线访问 Figma。
 
 ## 1. 职责与作用域

@@ -1,5 +1,7 @@
 # design-md v2.0 生成执行合同 / GENERATIVE SPEC PACKAGE
 
+> [分栏标题与数据更新](components/03-application-module/application-page-layout-container/application-page-layout-container.md#分栏标题与数据更新)　常规列表切换分栏保留通栏数据更新区，右栏显示定位标题。设置页分栏沿用右栏数据更新结构。
+
 > 普通 PC SaaS 内容页默认五种页面模式，分栏右侧四种呈现，右侧禁止再次分栏。未指定时直接采用[内容模式与切换预览](components/03-application-module/application-page-layout-container/application-page-layout-container.md#内容模式与切换预览)的默认集合，初始选中项单独确定。
 
 > 版本：v2.0.0-draft  
