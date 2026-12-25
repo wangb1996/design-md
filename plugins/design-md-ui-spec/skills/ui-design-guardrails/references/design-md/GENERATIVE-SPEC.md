@@ -1,5 +1,7 @@
 # design-md v2.0 生成执行合同 / GENERATIVE SPEC PACKAGE
 
+> 2026-12-25 · [组件库盘点](components/README.md#组件库复核)。查询组、搜索框、列表工具按[查询栏](components/03-application-module/application-query-toolbar/application-query-toolbar.md#搜索框位置)依次排列。详情、新建弹窗、平台导航与分栏复用[拖动组件](components/02-application-atomic/application-split-resize-handle/application-split-resize-handle.md#宿主与边界)。缺省图选择见[空状态](components/01-foundation/foundation-empty/foundation-empty.md#缺省反馈)。
+
 > [分栏标题与数据更新](components/03-application-module/application-page-layout-container/application-page-layout-container.md#分栏标题与数据更新)　常规列表切换分栏保留通栏数据更新区，右栏显示定位标题。设置页分栏沿用右栏数据更新结构。
 
 > 普通 PC SaaS 内容页默认五种页面模式，分栏右侧四种呈现，右侧禁止再次分栏。未指定时直接采用[内容模式与切换预览](components/03-application-module/application-page-layout-container/application-page-layout-container.md#内容模式与切换预览)的默认集合，初始选中项单独确定。
@@ -114,7 +116,7 @@ Page Type 先确定任务、允许的 Page Mode 和业务内容；Page Mode 决�
 | --- | --- | --- |
 | 基础版业务应用 | 应用一级导航 48px → 应用二级导航 48px → 内容区域 | 不生成 `GlobalSidebar`、集团信息栏或左侧占位 |
 | 集团版业务应用 | 集团信息栏 48px → 应用一级导航 48px → 应用二级导航 48px → 内容区域 | 不生成 `GlobalSidebar` 或其它额外行 |
-| 平台版 | 左侧 `GlobalSidebar` + 右侧应用一级导航 48px → 应用二级导航 48px → 内容区域 | 视口宽度 >1180px 时侧栏 260px，<=1180px 时 76px；不生成集团信息栏 |
+| 平台版 | 左侧 `GlobalSidebar` + 右侧应用一级导航 48px → 应用二级导航 48px → 内容区域 | 视口宽度 （默认）>1180px 时侧栏 260px，<=1180px 时 76px；不生成集团信息栏 |
 
 用户未明确指定外层形态时，默认 `applicationShell = BASIC_BUSINESS_APP`，不再把外层版本作为前置询问项。只有用户明确要求“集团版”或“平台版”时才分别使用 `GROUP_BUSINESS_APP` 或 `PLATFORM_APP`。不得根据页面复杂度、模块数量、业务名称、视觉偏好或响应式状态自动升级外层；不得使用其它外层名称替代上述三种形态，也不得组合出额外外层。`GlobalSidebar` 只属于平台版；集团信息栏只属于集团版。
 
@@ -231,7 +233,8 @@ Row 1 / Header (conditional)
 └─ Local Header Actions
 
 Row 2 / Body
-├─ Left   Context Summary → Divider → Search → Sort → 全部已选 Quick Filters（最多 4 个）→ 更多筛选（可选）→ 自定义筛选（可选）
+├─ Left   Context Summary → Divider → Sort → 全部已选 Quick Filters（最多 4 个）→ 更多筛选（可选）→ 自定义筛选（可选）
+├─ Search
 └─ Right  Page Mode Switch (ordinary modes, optional) → Presentation-specific Settings / Local Display Actions
 
 Row 3 / Feedback (conditional)
@@ -538,7 +541,7 @@ Figma `354:2226 / 弹窗操作`（680×56px）是独立可复用组件，`188:68
 
 ### GAP 2026-11-24 最终组件校准与单主分支读取规则
 
-- 最新 Figma `PS4I3rCMCtVQzYouWtQtKP`：**11 页 / 45 Component Sets / 291 Component Nodes，基础/应用变量 61+63=124**，效果样式 8；此处覆盖本规范早期的 38/261 盘点记录。只有 `main` 是后续更新的规范来源，所有生成器必须从 `main` HEAD 读取相同 Owner，不得指向未合并的 agent/codex/Beta 历史分支。
+- 最新 Figma `PS4I3rCMCtVQzYouWtQtKP`：**11 页 / 47 Component Sets / 314 Component Nodes，基础/应用变量 61+63=124**，效果样式 8；此处覆盖本规范早期的 38/261 盘点记录。只有 `main` 是后续更新的规范来源，所有生成器必须从 `main` HEAD 读取相同 Owner，不得指向未合并的 agent/codex/Beta 历史分支。
 - **Button**：Figma `类型10` 为主要按钮的 Hover/Pressed，`类型11` 为二级按钮的 Hover/Pressed；以 Button Owner 的 ID 映射归一，Secondary 等有不可见 Solid + 可见渐变的节点只渲染可见 Fill。Figma 示例双下载图标和示意文字不作为默认业务 API。
 - **快捷筛选**：Figma `39:2328 / 快捷筛选` 具有专用 32px Trigger 的五态与真实独立菜单组合。QueryToolbar 的 Inline Quick Filter 只选 `ApplicationFilterMenu`，不得把它生成成普通 Foundation Select；`89:3754` 的单/多/级联菜单只有业务显式需要才出现。
 - **表格组合**：Figma 新增 `375:2137 / 表格组合`（Default + 多选），其可替换表体 Slot、44px 表头、48px 多选工具条、56px 条件分页由 `ApplicationRecordList` 持有；列表 Canvas 仍保持统一 Surface，不新增第七种 Page Type/Mode。
@@ -570,7 +573,7 @@ Figma `354:2226 / 弹窗操作`（680×56px）是独立可复用组件，`188:68
 - `143:1724 / 分页行` 宽度弹性，高 **56px**、四边 Padding 12px、Gap 4px；左侧 Summary 优先 `每页 {pageSize} 条，共 {totalRecords} 条数据`（14/20px），Page Size Trigger 采用 `39:2322` / `39:2328` 的 QuickFilter **外观而非业务筛选语义**，跳页采用 `89:3614` 的 **64×32px** Form Input；选项、跳转和总页数均须真实可计算。
 - Figma Table Assembly `375:2137` 内 **Header → Body → Footer 无多余 12px Gap**；无真实分页能力时整段不生成。上一/下一在源组件集没有单独 Disabled 变体，真实边界仍须语义禁用；不得擅自补造 Figma 状态或复制画板“20 条/1094 条”的值。
 - 生成 LIST 或 SPLIT 的结果列表时，按是否渲染分页栏应用 ApplicationPageLayoutContainer 的[列表面板底部间距](components/03-application-module/application-page-layout-container/application-page-layout-container.md#列表面板底部间距)。分页组件与面板分别验收。
-- 最新 Figma 11 页、45 Component Sets、291 Component Nodes（基础/应用变量 61+63=124）。2026-11-25 历史清单曾记录 `394:2748 / 日期元素` 四态；2026-12-10 已复核为八个正式 Variant，并核对 `484:235 / 选日期` 单日及范围面板。当前以 FoundationCalendar Owner 为准；历史清单数量不作为当前总量断言。
+- 最新 Figma 11 页、47 Component Sets、314 Component Nodes（基础/应用变量 61+63=124）。2026-11-25 历史清单曾记录 `394:2748 / 日期元素` 四态；2026-12-10 已复核为八个正式 Variant，并核对 `484:235 / 选日期` 单日及范围面板。当前以 FoundationCalendar Owner 为准；历史清单数量不作为当前总量断言。
 
 
 ### GAP 2026-11-25 「数据筛选搜索」六个 Figma 属性与真实 SLOT（Normative）

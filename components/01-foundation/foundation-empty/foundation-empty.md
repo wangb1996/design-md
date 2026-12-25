@@ -7,6 +7,13 @@ spec_version: v2.0.0-draft
 
 # Empty / 空状态
 
+## 缺省反馈
+
+[583:2613 缺省反馈](https://www.figma.com/design/PS4I3rCMCtVQzYouWtQtKP/GAP-Design-kit?node-id=583-2613) 的图文组合为 200×228px。图 200×200px，间隔 8px，说明 14/20px 居中。实例替换 `缺省图#583:0`，`显示操作#583:1` 默认关闭。只在真实可恢复且有权限时显示操作。装饰图提供空替代文本，状态由文字说明，窄小区域可缩图。下方标题与描述层级适用于需要额外说明的场景。
+
+[583:2598 图集](https://www.figma.com/design/PS4I3rCMCtVQzYouWtQtKP/GAP-Design-kit?node-id=583-2598) 按真实原因选择。01 暂无数据、02 搜索无结果、03 暂无文件、04 暂无邮件、05 暂无待办、06 通知已关闭、07 暂无图片、08 暂无对话、09 网络断开、10 无访问权限、11 页面不存在、12 系统维护。只读场景不添加新建。搜索无结果允许清除查询，未授权不暴露数据。加载中与一般请求失败不能推断为无数据或断网。
+
+
 ## 1. 定位
 
 基础空状态内容 Primitive，负责 Icon / Title / Description / optional Action 的稳定信息层级。空状态原因、业务文案与恢复动作由上层 Owner 持有。

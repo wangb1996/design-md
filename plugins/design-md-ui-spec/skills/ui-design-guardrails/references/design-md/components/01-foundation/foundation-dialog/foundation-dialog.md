@@ -7,6 +7,11 @@ spec_version: v2.0.0-draft
 
 # Dialog / 弹窗
 
+## 左右调宽
+
+[188:685 默认弹窗](https://www.figma.com/design/PS4I3rCMCtVQzYouWtQtKP/GAP-Design-kit?node-id=188-685) 内容两侧复用[拖动组件](../../02-application-atomic/application-split-resize-handle/application-split-resize-handle.md#宿主与边界)。上避开 48px 标题，下避开 56px 操作区，保持视口居中。左右拖动等量改变两侧，保留草稿与焦点。新建弹窗用户确认宽度 680–1280px，优先限制在安全视口内。其他默认弹窗沿用自身可用范围，无余量不显示手柄。提示变体 `188:687` 与独立更多筛选 `435:2401` 不加手柄。
+
+
 ## 1. 定位
 
 基础模态 Overlay Primitive，负责 Overlay、Content、Header、Body、Footer、关闭入口、焦点陷阱与焦点回归。表单字段、业务动作、保存逻辑和尺寸 Variant 由上层 Dialog Owner 明确。所有**新建**业务操作必须采用视口居中的模态 Dialog，不能以 Drawer、独立页面或 Popover 替代。

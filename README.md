@@ -1,5 +1,7 @@
 # design-md v2.0 UI 生成规范包
 
+> 2026-12-25 · [组件库盘点](components/README.md#组件库复核)。查询组、搜索框、列表工具按[查询栏](components/03-application-module/application-query-toolbar/application-query-toolbar.md#搜索框位置)依次排列。详情、新建弹窗、平台导航与分栏复用[拖动组件](components/02-application-atomic/application-split-resize-handle/application-split-resize-handle.md#宿主与边界)。缺省图选择见[空状态](components/01-foundation/foundation-empty/foundation-empty.md#缺省反馈)。
+
 当前目标版本：**v2.0.0-draft**  
 生成期最高合同：`GENERATIVE-SPEC.md`
 
@@ -152,7 +154,7 @@ integrationMode   # only when required
 | --- | --- | --- |
 | 基础版 | 应用一级导航 → 应用二级导航 → 内容区域 | 48px + 48px = 96px |
 | 集团版 | 集团信息栏 → 应用一级导航 → 应用二级导航 → 内容区域 | 48px + 48px + 48px = 144px |
-| 平台版 | 左侧 `GlobalSidebar` + 右侧应用一级导航 → 应用二级导航 → 内容区域 | >1180px 侧栏 260px，<=1180px 侧栏 76px；右侧导航 96px |
+| 平台版 | 左侧 `GlobalSidebar` + 右侧应用一级导航 → 应用二级导航 → 内容区域 | （默认）>1180px 侧栏 260px，<=1180px 侧栏 76px；右侧导航 96px |
 
 未明确指定外层形态时默认生成基础版 `BASIC_BUSINESS_APP`，不追加 Shell 选择问题；只有用户明确要求集团版或平台版时才切换对应形态。不得根据页面复杂度、模块数量或视觉偏好自动升级外层。
 
@@ -213,7 +215,8 @@ Row 1 / Header (conditional)
 └─ Local Header Actions
 
 Row 2 / Body
-├─ Left   Context Summary → Divider → Search → Sort → 全部已选 Quick Filters（最多 4 个）→ 更多筛选（可选）→ 自定义筛选（可选）
+├─ Left   Context Summary → Divider → Sort → 全部已选 Quick Filters（最多 4 个）→ 更多筛选（可选）→ 自定义筛选（可选）
+├─ Search
 └─ Right  Page Mode Switch (ordinary modes, optional) → Presentation-specific Settings / Local Display Actions
 
 Row 3 / Feedback (conditional)
@@ -369,7 +372,7 @@ outputFormat
 
 ## GAP Design Kit 2026-11-24 更新
 
-- 基础 Token 已新增 Dark 模式；当前 Figma 是 **11 页、45 个组件集、291 个组件节点、124 个变量（基础 61 / 应用 63）**和 8 个效果样式。
+- 基础 Token 已新增 Dark 模式；当前 Figma 是 **11 页、47 个组件集、314 个组件节点、124 个变量（基础 61 / 应用 63）**和 8 个效果样式。
 - `06-基础通用规范/06-主题适配/主题适配.md` 解析 Light/Dark；Foundation 文件保留 Light 默认基础值。
 - 双色渐变/高光的唯一共享视觉 Owner 是 `06-基础通用规范/07-交互表面/交互表面.md`，Button、SearchField、Filter Trigger 与查询摘要仅负责各自状态/布局；不为普通 Input/Select 添加渐变。
 - 新独立 Figma `348:2217 / 抽屉头部` 是三种抽屉的共用结构，其生成合同仍由 `ApplicationDetailDrawer` 持有。
@@ -382,7 +385,7 @@ Figma `354:2226 / 弹窗操作` 新增独立 680×56px Footer Component，默认
 
 ## 2026-11-24 统一 main 分支及最新 Figma
 
-所有生成与规范维护统一以 `main` HEAD 的 Normative Markdown 为准，不再以 Beta/agent/codex 分支作为运行时规范来源。Figma 最新校准 **11 页、45 组件集、291 个组件节点、124 个变量**。按钮 `类型10/11`、快捷筛选 Trigger/Menu 分离、表格组合默认/多选状态及其真正 Slot 已通过各 Owner 登记；历史 Figma 导出图片只做非权威对照。仓库中 Codex 插件快照属于自动从 `main` Root Markdown 复制的**发布产物**，不能成为另一个规范事实源。
+所有生成与规范维护统一以 `main` HEAD 的 Normative Markdown 为准，不再以 Beta/agent/codex 分支作为运行时规范来源。Figma 最新校准 **11 页、47 组件集、314 个组件节点、124 个变量**。按钮 `类型10/11`、快捷筛选 Trigger/Menu 分离、表格组合默认/多选状态及其真正 Slot 已通过各 Owner 登记；历史 Figma 导出图片只做非权威对照。仓库中 Codex 插件快照属于自动从 `main` Root Markdown 复制的**发布产物**，不能成为另一个规范事实源。
 
 
 ### GAP 2026-11-24 专用模块切换 SVG 的离线处理

@@ -7,11 +7,25 @@ spec_version: v2.0.0-draft
 
 # 拖动组件 / ApplicationSplitResizeHandle
 
+## 宿主与边界
+
+保留组件 ID。2026-12-25 用户确认复用，热区中心对齐宿主边界，绝对定位，不占布局宽度。应用中动态更新受控区域的可用范围，窄屏无调节余量时收起手柄和焦点。每个手柄指向实际受控区域。拖动期间 Esc 仅取消调宽，释放指针不触发遮罩关闭。宿主卸载时释放捕获与监听。
+
+| 宿主 | Figma 实例 | 装配 |
+|---|---|---|
+| 分栏 | 584:3434 内 | 左右栏交界，沿用分栏规则 |
+| [详情](../../03-application-module/application-detail-drawer/application-detail-drawer.md) | 631:12577 | 左边缘通高，右端固定 |
+| [普通弹窗](../../01-foundation/foundation-dialog/foundation-dialog.md) | 631:12581、631:12585 | 内容区左右各一个，关于中心对称 |
+| [平台侧栏](../../03-application-module/global-sidebar/global-sidebar.md) | 631:12589、631:12596 | 展开和收起均在右边缘通高 |
+
+不同宿主分别管理尺寸与复位。平台两档切换，其余按对应范围调节。下文左栏指分栏场景。
+
+
 [框架结构 · GAP Design Kit 584:2767](https://www.figma.com/design/PS4I3rCMCtVQzYouWtQtKP/GAP-Design-kit?node-id=584-2767) · [三态参考图](../../../references/visual-assets/application-atomic/application-split-resize-handle/source.png)
 
 ## 用途和结构
 
-仅用于可调宽的横向 SPLIT。由分栏宿主在左右栏交界处叠放一个纵向分隔控件，覆盖两栏各半个热区。宿主提供左栏 ID、当前宽度、最小和最大宽度及恢复默认动作。宽度上下限与持久化由布局管理。本组件不承载业务内容。
+在可调宽的横向 SPLIT 中，由分栏宿主在左右栏交界处叠放一个纵向分隔控件，覆盖两栏各半个热区。宿主提供左栏 ID、当前宽度、最小和最大宽度及恢复默认动作。宽度上下限与持久化由布局管理。本组件不承载业务内容。
 
 ```text
 separator（垂直、可聚焦、可访问名称、指向左栏）
@@ -43,7 +57,7 @@ Figma 四条 CHANGE_TO 连线均为 INSTANT，延时为零。MOUSE_ENTER 从默�
 
 - 命中区使用 col-resize 光标。主指针按下后捕获指针并持续显示点击态，拖出热区仍可调节。只在实际移动时显示独立的宽度读数，禁止改变栏宽分配。释放时提交，Escape、pointercancel、失去捕获或窗口失焦时回滚并移除读数。
 - 使用 role="separator"、tabindex="0"、aria-orientation="vertical"、aria-controls 和可访问名称。同步 aria-valuemin、aria-valuemax、aria-valuenow。键盘焦点清晰可见，方向键微调、Shift 加速、Home/End 到界、Enter 或双击复位。
-- 上下布局隐藏控件并移出焦点序列。离开 SPLIT 时卸载。调宽不重置数据、选择、页码和滚动位置。
+- 上下布局隐藏控件并移出焦点序列。分栏实例离开 SPLIT 时卸载。调宽不重置数据、选择、页码和滚动位置。
 
 ## 验收
 

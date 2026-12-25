@@ -46,3 +46,30 @@ test('GAP 分栏内容区域 584:3213 使用统一的四边内边距',async()=>{
  assert.match(layout,/12、36、114px/);
  assert.doesNotMatch(layout,/顶距 0|纵坐标 0、24、102px/);
 });
+
+test('查询栏三组次序与全局生成入口一致',async()=>{
+ const doc=await moduleDoc('query-toolbar');
+ assert.doesNotMatch(doc,/Sort 固定在 Search 后|39:2290|Divider → Search → Sort/);
+ assert.match(doc,/39:1907.*639:12600.*39:1944/);
+ assert.match(doc,/39:2323.*39:2626.*39:2414.*639:12600.*39:1944/);
+ for(const name of ['GENERATIVE-SPEC.md','README.md','00-应用UI框架总纲.md','05-页面类型/02-台账/台账.md']){
+  const text=await read(name);
+  assert.match(text,/Summary → Divider → Sort[^\n]*Quick Filters[\s\S]{0,110}Search/);
+  assert.doesNotMatch(text,/Divider → Search → Sort|Search 后、Filters 前/);
+ }
+});
+test('拖动按宿主配置边缘和范围，不改变提示及更多筛选',async()=>{
+ const handle=await read('components/02-application-atomic/application-split-resize-handle/application-split-resize-handle.md');
+ for(const node of ['631:12577','631:12581','631:12585','631:12589','631:12596'])assert.ok(handle.includes(node));
+ assert.match(await moduleDoc('detail-drawer'),/960–1280px 连续调节/);
+ assert.match(await read('components/01-foundation/foundation-dialog/foundation-dialog.md'),/680–1280px.*188:687.*435:2401.*不加手柄/);
+ assert.match(await read('components/03-application-module/global-sidebar/global-sidebar.md'),/76px、260px 两档/);
+});
+test('逐页组件数与清单一致，保留缺省反馈语义',async()=>{
+ const index=await read('components/README.md');
+ const rows=[...index.split('## 组件库复核')[1].split('**已确认的限制')[0].matchAll(/^\| [^|]+ \| [*]*(\d+) \/ (\d+)/gm)];
+ assert.equal(rows.length,11);
+ for(const [i,total] of [[1,47],[2,314]])assert.equal(rows.reduce((n,r)=>n+Number(r[i]),0),total);
+ const empty=await read('components/01-foundation/foundation-empty/foundation-empty.md');
+ assert.match(empty,/01 暂无数据、02 搜索无结果.*10 无访问权限.*12 系统维护/);
+});

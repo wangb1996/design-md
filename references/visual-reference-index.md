@@ -1,5 +1,7 @@
 # 规范展示应用视觉参考索引
 
+[查询栏最新位置 84:2803](visual-assets/application-module/application-query-toolbar/source.png) 以筛选组、搜索、列表工具为序。下方 2015 系列仅记录旧画板结构，不能用来确定现行搜索位置。
+
 > GAP Design Kit 584:3436 见[内容模式与切换预览](../components/03-application-module/application-page-layout-container/application-page-layout-container.md#内容模式与切换预览)。五个变体和框架示例的六张缩略图见对应表格。优先于下列历史页面图。
 
 > 历史截图由用户提供；2026-11-25 新增由 Figma 节点直接取得的原始 PNG；仅用于视觉校准，Normative Markdown 仍为结构、Token、状态、交互的唯一规范事实。

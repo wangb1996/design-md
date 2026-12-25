@@ -7,6 +7,13 @@ spec_version: v2.0.0-draft
 
 # 业务详情抽屉 / ApplicationDetailDrawer
 
+## 拖动调宽
+
+[151:2115](https://www.figma.com/design/PS4I3rCMCtVQzYouWtQtKP/GAP-Design-kit?node-id=151-2115) 左缘使用[拖动组件](../../02-application-atomic/application-split-resize-handle/application-split-resize-handle.md#宿主与边界)，包含头部全高，向左拖变宽。用户确认桌面 960–1280px 连续调节，保留按内容选取的初始宽度。视口安全上限优先，调宽不切换详情类型、重取数据或清空滚动与输入。
+
+主内容槽 `151:2136` 可放 `619:12378 / Tabs`（544:3415，示例 224×32，左上各 12px，距下方模块标题 16px）。仅多组真实内容时使用。主图、流程区域、统计项分别由 `主图#619:13`、`流程区域#619:14`、`统计项#619:15` 控制，按数据和权限收起。
+
+
 > 以右侧附着、全高 Drawer 承载 DETAIL 业务能力；与独立详情页默认复用同一 `ApplicationRecordDetailBody`。台账详情的桌面视觉基准为 Figma `GAP平台 / 1981:727 / 抽屉-常规`、`1981:920 / 抽屉-带图片`、`1984:1026 / 抽屉-常规-左右分区` 与 [`2006:3706 / 抽屉-常规-字段与文件内容`](https://www.figma.com/design/M0LYoEPnwKuqzX268RT1Fr/GAP%E5%B9%B3%E5%8F%B0?node-id=2006-3706&m=dev)。
 
 ## 1. 正式变体与布局

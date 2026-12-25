@@ -7,6 +7,11 @@ spec_version: v2.1.0-draft
 
 # 平台全局导航 / GlobalSidebar
 
+## 手动切换宽度
+
+[24:1069](https://www.figma.com/design/PS4I3rCMCtVQzYouWtQtKP/GAP-Design-kit?node-id=24-1069) 两态均在右侧叠放通高的[拖动组件](../../02-application-atomic/application-split-resize-handle/application-split-resize-handle.md#宿主与边界)。初始与复位遵循 1180px 断点。手动拖动或方向键仅在 76px、260px 两档间切换，与折叠按钮共享状态，内容随实际宽度偏移。基础版、集团版及二级导航设置面板不套用。
+
+
 ## 1. 定位
 
 仅属于 `PLATFORM_APP` 平台版外层，承载平台身份、平台级目的地、共享工具、业务应用入口及当前用户区。基础版和集团版不得显示本组件或为其保留空白。它不是 SPLIT Page Mode 的 Left Sidebar。
@@ -65,7 +70,7 @@ common tool / management icon box = 36px
 business application logo box     = 36px
 ```
 
-全局导航栏贯穿应用视口高度并固定在最左侧。有效视口宽度大于 1180px 时展开宽度固定为 260px；宽度不超过 1180px 时折叠为 76px。视口高度不触发折叠；不得在两种宽度之间自行挑选中间值。右侧应用主区必须按当前展开/折叠宽度完整偏移，不能覆盖、挤压或重复绘制全局导航。
+全局导航栏贯穿应用视口高度并固定在最左侧。有效视口宽度大于 1180px 时展开宽度固定为 260px；宽度不超过 1180px 时折叠为 76px。视口高度不触发折叠；不得在两种宽度之间自行挑选中间值。右侧应用主区必须按当前展开/折叠宽度完整偏移，不能覆盖、挤压或重复绘制全局导航。默认宽度由断点决定，手动切换按 GlobalSidebar 执行。
 
 业务应用列表/卡片切换属于 GlobalSidebar 内部状态，不进入 Foundation Token；导航栏宽度也不是 Page Mode 或页面内容的可选布局。
 
@@ -99,7 +104,7 @@ Figma `24:1069 / 导航组合-平台版本`：展开宽 260px、折叠宽 **76px
 ## 7. 验收
 
 - [ ] 只在平台版显示，基础版与集团版无侧栏或占位；
-- [ ] 视口宽度 >1180px 时为 260px，<=1180px 时为 76px；
+- [ ] 视口宽度 >1180px 时为 260px，<=1180px 时为 76px；默认宽度由断点决定，手动切换按 GlobalSidebar 执行。
 - [ ] 展开态依次包含 48px Platform Header、三组已登记导航内容和 56px Current User Bar；
 - [ ] Platform Header 与 Current User Bar 内部动作未省略、复制或重排；
 - [ ] 右侧应用区按侧栏实际宽度偏移且没有重叠。

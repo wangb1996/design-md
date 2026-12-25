@@ -31,7 +31,7 @@ components/
 
 ### Application Atomic
 
-分栏调宽使用[拖动组件](02-application-atomic/application-split-resize-handle/application-split-resize-handle.md)（GAP Design Kit 584:2767）。
+分栏、详情抽屉、默认弹窗和平台侧栏共用[拖动组件](02-application-atomic/application-split-resize-handle/application-split-resize-handle.md)（GAP Design Kit 584:2767）。
 
 带有稳定应用语义但仍可独立复用的原子能力，例如 SearchField、FilterMenu、Selection Checkbox。
 
@@ -221,23 +221,23 @@ Surface = color.neutral.bg.1 (#FFFFFF)
 
 ---
 
-## GAP Design Kit 全库盘点索引（Informative / 首次 2026-11-23，更新至 2026-11-24）
+## 组件库复核
 
 设计来源：Figma `PS4I3rCMCtVQzYouWtQtKP`。本节仅用于规范维护与覆盖审计；**生成时关键尺寸、状态、交互仍以对应唯一 Owner 文档为准**，不因本索引复制造型参数。
 
-历史盘点（2026-12-24）：11 页，**45 个 Component Sets、291 个 Component Nodes**（含变体），124 个变量（基础 61，应用 63），8 个效果样式。各页均按本地组件重新计数，历史段落仅记录当时观察。
+2026-12-25 逐页读取 11 页，**47 个组件集、314 个组件节点**（含 241 个变体与 73 个独立组件），124 个变量（基础 61，应用 63），8 个效果样式。组件集与节点分开计数，不计实例、示例画板和插槽。此前总数与旧分表不完全相符，差值不能作为新增或删除的证据。此表仅说明结构覆盖，未逐个复验全部样式和交互。
 
 | Figma 页面 | Component Sets / Nodes | 主要对应 Normative Owner / 处理结果 |
 | --- | ---: | --- |
-| 框架结构 | 12 / 44 | `02-应用外层框架`、Primary/SecondaryNavigation、ModuleSwitcher、GlobalSidebar；身份区/平台侧栏已校准，新增 pill Tabs 与资料卡进入区 |
+| 框架结构 | 15 / 59 | 外层与导航、Tabs、用户资料、拖动组件、内容卡片、五种内容模式、看板状态。切换预览图不计入组件。 |
 | 数据更新、操作 | 2 / 9 | ApplicationPageHeader（3 类型×2 布局=6）与数据更新（3 状态）；有操作真实 SLOT、12/16px 时间文字、12px 刷新图标、上下 Gradient Accent 均已校准；SystemButton 复用 Foundation Button |
-| 图标 | 3 / 61 | 全局 Icon & Asset Contract；新增 `445:2514 / 气泡` 4 个方向 Variant，由 Foundation Tooltip 持有视觉/运行时合同 |
+| 图标 | 4 / 74 | 图标、气泡、12 种缺省图与缺省反馈。 |
 | 标签 | 1 / 15 | Foundation Badge；3 尺寸 × 5 色调已校准 |
 | 按钮 | 1 / 21 | Foundation Button；32px 基准已校准；共享双色标与高光由跨组件交互表面 Owner 持有 |
 | 搜索筛选 | **1 / 9** | 新增 `435:2401 / 更多筛选` 独立 Component（400×244 / 双列 Grid / 3 个 Footer Actions）；查询组合 `84:2803` 含根层反馈槽、Tabs 内层槽及 6 Boolean，弹窗独立 Owner |
 | 输入选择 | **12 / 61** | 表单、快捷筛选、日期元素及单日和范围面板 |
 | 列表 | **7 / 47** | `375:2350 / 表体行`分级、`375:2137 / 表格组合`与 BatchBar；`142:1535 / 分页元素`新增数字 Selected `394:2759`，现为 20 正式 Variant，56px Footer 校准 |
-| 抽屉弹窗 | **5 / 20** | 原 Drawer / Dialog Owner 仍有效；新增 `380:2530 / 统计` 组件集和两个新统计变体，本次仅核对数量，**不声称已完成其视觉与业务 Owner 审查** |
+| 抽屉弹窗 | **3 / 15** | 详情抽屉、头部、字段、默认与提示弹窗、操作区和六种统计变体。 |
 | 流程 | 0 / 2 | ApplicationRecordDetailBody 的起止节点与信息插槽 |
 | 财务组件 | 1 / 2 | 新增 ApplicationInvoiceDocument Owner；只读/编辑两种发票视图 |
 

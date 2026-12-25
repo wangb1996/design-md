@@ -160,7 +160,7 @@ test('GAP 2026-11-24 主题、交互表面、搜索筛选与抽屉 Header 规范
   assert.match(toolbar, /07-交互表面/);
   assert.match(drawer, /348:2217/);
   assert.match(drawer, /Record Identifier/);
-  assert.match(index, /291 个 Component Nodes/);
+  assert.match(index, /314 个组件节点/);
   assert.match(index, /124 个变量/);
   assert.match(foundation, /Light \/ Dark/);
   assert.match(gen, /07-交互表面\/交互表面\.md/);
@@ -181,8 +181,8 @@ test('GAP Dialog Action Footer 使用可复用 SLOT 并拒绝 Figma 假示例数
   assert.match(foundation, /间距 \*\*4px\*\*/);
   assert.match(form, /5\.2 底部操作复用/);
   assert.match(form, /示意上下文/);
-  assert.match(index, /5 \/ 20/);
-  assert.match(index, /291 个 Component Nodes/);
+  assert.match(index, /3 \/ 15/);
+  assert.match(index, /314 个组件节点/);
 });
 
 test('GAP 最新 Button、快捷筛选和表格组合采用确定性映射，不被通用 Select 覆盖', async () => {
@@ -205,7 +205,7 @@ test('GAP 最新 Button、快捷筛选和表格组合采用确定性映射，不
   assert.match(list, /375:2137/);
   assert.match(list, /Slot#375:0/);
   assert.match(spec, /Quick Filter.*chevron-up|打开.*chevron-up/);
-  assert.match(index, /45 个 Component Sets、291 个 Component Nodes/);
+  assert.match(index, /47 个组件集、314 个组件节点/);
 });
 
 
@@ -347,7 +347,7 @@ test('GAP 多选批量操作栏遵循真实选中数量和 Figma 48px 精确几�
   assert.match(record,/selectedCount > 0/);
   assert.match(checkbox,/部分选中/);
   assert.match(gen,/事项分级行和批量操作统一生成入口/);
-  assert.match(index,/45 个 Component Sets、291 个 Component Nodes/);
+  assert.match(index,/47 个组件集、314 个组件节点/);
   assert.match(index,/124 个变量/);
 });
 
@@ -376,7 +376,7 @@ test('GAP Pagination 最新 20 态区分 Selected 15% 与 Pressed 共享渐变',
   assert.match(theme,/Pagination Elements/);
   assert.match(record,/394:2759/);
   assert.match(spec,/数字页码 Current 唯一来源/);
-  assert.match(index,/45 个 Component Sets、291 个 Component Nodes/);
+  assert.match(index,/47 个组件集、314 个组件节点/);
 });
 
 test('GAP Foundation Pagination 20 态与 ListTablePagination 共用同一 Figma Current/Pressed 语义', async () => {
@@ -509,7 +509,7 @@ test('GAP More Filters controls Draft/Applied and links query toolbar while reco
   assert.match(toolbar,/application-more-filters-dialog/);
   assert.match(module,/application-more-filters-dialog/);
   assert.match(gen,/draftFilters/);
-  assert.match(index,/45 个 Component Sets、291 个 Component Nodes/);
+  assert.match(index,/47 个组件集、314 个组件节点/);
   assert.match(index,/搜索筛选 \| \*\*1 \/ 9\*\* \|/);
   assert.match(index,/输入选择 \| \*\*12 \/ 61\*\* \|/);
   assert.match(index,/124 个变量/);
@@ -537,8 +537,8 @@ test('GAP Foundation Tooltip uses 445:2514 four-direction R12 Bubble and shared 
   for(const doc of [gen,root,governance,surface,theme,index]) assert.match(doc,/445:2514/);
   for(const doc of [gen,root,governance]) assert.doesNotMatch(doc,/Dialog \/ Popover \/ Bubble/);
   assert.match(popover,/20px Radius/);
-  assert.match(index,/45 个 Component Sets、291 个 Component Nodes/);
-  assert.match(index,/图标 \| 3 \/ 61/);
+  assert.match(index,/47 个组件集、314 个组件节点/);
+  assert.match(index,/图标 \| 4 \/ 74/);
 });
 
 test('查询页签、流程节点、资料入口与插件同步', async () => {
@@ -549,7 +549,7 @@ test('查询页签、流程节点、资料入口与插件同步', async () => {
     'components/03-application-module/application-record-detail-body/application-record-detail-body.md': ['513:1369','513:1370','信息区域#515:0','Slot#515:1','无下行线'],
     'components/03-application-module/application-primary-navigation/application-primary-navigation.md': ['256:2170','544:3267','45×16px'],
     'GENERATIVE-SPEC.md': ['tab开关#576:6','Slot#576:5','32/68/72/108px'],
-    'components/README.md': ['12 / 44','12 / 61','流程 | 0 / 2','45 个 Component Sets、291 个 Component Nodes']
+    'components/README.md': ['15 / 59','12 / 61','流程 | 0 / 2','47 个组件集、314 个组件节点']
   };
   for (const [file, terms] of Object.entries(owners)) {
     const source = await readFile(path.join(repoRoot,file),'utf8');
