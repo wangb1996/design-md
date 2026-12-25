@@ -264,7 +264,7 @@ Content Canvas
 
 - Context Area 横跨完整内容宽度，不能缩进到右栏，也不能被左侧 Locator 截断；
 - 360px Sidebar 是页面内部 Locator，不是应用外层左侧导航或平台 `GlobalSidebar`；
-- Sidebar 与 Right Content 共用浅色页面背景，Sidebar 仅以右侧 1px Divider 分隔；
+- Sidebar 与 Right Content 共用浅色页面背景，固定分栏使用 1px Divider，可调宽分栏使用[拖动组件](../../02-application-atomic/application-split-resize-handle/application-split-resize-handle.md)覆盖边界，禁止再画静态分隔线；
 - 画板 2186px 只用于比例校准，运行时使用 `360px minmax(0, 1fr)`，禁止固定页面宽度或整体缩放；
 - 切换 Locator 后，Right Metrics、Result Summary、Table 与 Pagination 共享同一 Result Scope；
 - 如果业务没有可信 Ledger Metrics，整段 Summary 收起，List Surface 上移，不保留 64px 空槽。

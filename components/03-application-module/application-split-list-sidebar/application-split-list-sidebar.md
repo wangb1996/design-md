@@ -103,7 +103,7 @@ directorySettings?: optional action
 
 Sidebar 360px / 300px 宽度由 SPLIT Layout Owner 持有，本组件不重复定义。
 
-Sidebar 根容器右侧使用 1px Divider。Search-Control Row 使用 8px 间距并占满 Sidebar 宽度；Directory Search 弹性占据剩余空间。标准 360px Sidebar 下，画板参考为 Search 约 233px、Page Mode 入口约 94px；运行时以弹性布局为准，不能把 2186px 画板尺寸写成固定页面宽度。Page Mode 入口高 32px、圆角 12px，显示模式图标、当前模式文字和下拉指示。展开菜单只列出实际开放模式，当前项带勾选与 selected/current 语义；不得退化成只显示图标的无名称按钮。
+固定分栏右侧使用 1px Divider。可调宽时由宿主使用[拖动组件](../../02-application-atomic/application-split-resize-handle/application-split-resize-handle.md)，Sidebar 取消右侧边框。Search-Control Row 使用 8px 间距并占满 Sidebar 宽度；Directory Search 弹性占据剩余空间。标准 360px Sidebar 下，画板参考为 Search 约 233px、Page Mode 入口约 94px；运行时以弹性布局为准，不能把 2186px 画板尺寸写成固定页面宽度。Page Mode 入口高 32px、圆角 12px，显示模式图标、当前模式文字和下拉指示。展开菜单只列出实际开放模式，当前项带勾选与 selected/current 语义；不得退化成只显示图标的无名称按钮。
 
 ### Locator Item
 
@@ -222,7 +222,7 @@ Page Mode 的**状态 Owner 仍是 PageState**，Sidebar 只提供物理挂载�
 - [ ] Sidebar 不拥有 Page Mode 状态副本；
 - [ ] Search 与 Page Mode 状态分离但物理同行；
 - [ ] LIST + SPLIT 多模式台账的 Locator Dimension 与 Item 展示逻辑已确认且同源；
-- [ ] 标准 Sidebar 为 360px、12px Padding、右侧 1px Divider；Locator Item 为 12px Padding / 12px Radius / 8px Gap；
+- [ ] 标准 Sidebar 为 360px、12px Padding、右侧只保留静态分隔线或拖动组件之一；Locator Item 为 12px Padding / 12px Radius / 8px Gap；
 - [ ] Current Item 的背景、Border、Count 与说明文字均可辨识；
 - [ ] Right View Mode / Settings 不进入 Sidebar；
 - [ ] 360px / 300px 下内容可读且 200% zoom 可访问。

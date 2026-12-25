@@ -18,6 +18,7 @@ Application Atomic 表达可单独复用的应用级 UI 能力，不拥有完整
 - `application-filter-menu`
 
 ### application-lists
+- [拖动组件](application-split-resize-handle/application-split-resize-handle.md) / ApplicationSplitResizeHandle
 - `list-table-pagination`
 - `list-selection-checkbox`
 

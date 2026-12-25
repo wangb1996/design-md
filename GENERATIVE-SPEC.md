@@ -205,6 +205,8 @@ SPLIT
 
 ### SPLIT View Mode
 
+可调宽 SPLIT 须先读取[拖动组件](components/02-application-atomic/application-split-resize-handle/application-split-resize-handle.md)及其主题映射，加载 GAP 584:2767 三态参考，再装配唯一的交互边界。静态分隔线与可调宽组件互斥。
+
 ```text
 Right View Mode
 → splitState.dataPresentation

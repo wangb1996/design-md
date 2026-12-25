@@ -127,3 +127,7 @@ Figma 节点链接用于规范维护和人工校准，不是页面生成时的�
 | [更多筛选](visual-assets/application-module/application-more-filters-dialog/source.png) | 435:2401 | 400×244 | 原位替换：字段文案和箭头紧邻靠左 |
 
 12 张已有核心组件源图重新导出，11 张 PNG blob SHA 一致，更多筛选发生变化。上述新增图为当前源节点原始渲染，编辑器边框不是运行时描边。日期选择 Owner 已覆盖，业务日历页面参考仍是独立待补项。10 个页面做了结构目录盘点，变量集合数量基础61、应用63不变；本次未逐项复核所有变量值或全部未入库组件，不宣称全库像素验收。源主题/真实 Dark、范围缺失变体与宿主交互仍待验收。
+
+## GAP 分栏调宽
+
+[584:2767 默认、移入与点击](visual-assets/application-atomic/application-split-resize-handle/source.png) · [拖动组件](../components/02-application-atomic/application-split-resize-handle/application-split-resize-handle.md)。组件集画布仅用于状态校准，三列之间的留白不进入页面。

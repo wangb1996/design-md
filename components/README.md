@@ -31,6 +31,8 @@ components/
 
 ### Application Atomic
 
+分栏调宽使用[拖动组件](02-application-atomic/application-split-resize-handle/application-split-resize-handle.md)（GAP Design Kit 584:2767）。
+
 带有稳定应用语义但仍可独立复用的原子能力，例如 SearchField、FilterMenu、Selection Checkbox。
 
 ### Application Module
@@ -223,7 +225,7 @@ Surface = color.neutral.bg.1 (#FFFFFF)
 
 设计来源：Figma `PS4I3rCMCtVQzYouWtQtKP`。本节仅用于规范维护与覆盖审计；**生成时关键尺寸、状态、交互仍以对应唯一 Owner 文档为准**，不因本索引复制造型参数。
 
-当前盘点（2026-12-24）：11 页，**45 个 Component Sets、291 个 Component Nodes**（含变体），124 个变量（基础 61，应用 63），8 个效果样式。各页均按本地组件重新计数，历史段落仅记录当时观察。
+历史盘点（2026-12-24）：11 页，**45 个 Component Sets、291 个 Component Nodes**（含变体），124 个变量（基础 61，应用 63），8 个效果样式。各页均按本地组件重新计数，历史段落仅记录当时观察。
 
 | Figma 页面 | Component Sets / Nodes | 主要对应 Normative Owner / 处理结果 |
 | --- | ---: | --- |

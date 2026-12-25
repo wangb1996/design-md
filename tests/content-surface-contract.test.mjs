@@ -95,3 +95,23 @@ test('LIST 和 SPLIT 的分页栏贴合面板底边，保留分页栏自身及�
     assert.doesNotMatch(doc, /12px gap\n\s*└─ (?:Result )?Footer/i);
   }
 });
+
+test('SPLIT 拖动组件由独立规范定义，装配时不叠加静态分隔线', async () => {
+  const id = 'application-split-resize-handle';
+  const doc = await readRepoFile(`components/02-application-atomic/${id}/${id}.md`);
+  for (const fact of ['584:2767', '584:2766', '584:2768', '584:2775', '12×333px',
+    '0.5px', '6×20px', '16px', 'MOUSE_ENTER', 'MOUSE_LEAVE', 'MOUSE_DOWN', 'MOUSE_UP',
+    'INSTANT', 'aria-valuenow', 'pointercancel', '主色中性色/禁用']) {
+    assert.ok(doc.includes(fact), fact);
+  }
+  for (const path of [
+    '03-页面布局/03-分栏布局/分栏布局.md',
+    'components/03-application-module/application-split-list-sidebar/application-split-list-sidebar.md',
+    'components/03-application-module/application-page-layout-container/application-page-layout-container.md',
+    'GENERATIVE-SPEC.md', '06-基础通用规范/04-验收与治理/验收与治理.md',
+  ]) {
+    assert.ok((await readRepoFile(path)).includes(id), path);
+  }
+  const theme = await readRepoFile('06-基础通用规范/06-主题适配/主题适配.md');
+  for (const value of ['#1D85EE', '#569FE9', '#648EB9']) assert.ok(theme.includes(value));
+});
