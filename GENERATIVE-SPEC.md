@@ -2,7 +2,7 @@
 
 > 一级页默认隐藏数据更新操作区，二级页有真实上级时使用面包屑。按[页头显隐](components/03-application-module/application-page-header/application-page-header.md#页头显隐)决定是否装配。下文画板和结构示例中的页头仅在启用时占位。可查看的业务记录按[整行打开详情](components/03-application-module/application-record-list/application-record-list.md#整行打开详情)执行。
 
-> 2026-12-25 · [组件库盘点](components/README.md#组件库复核)。查询组、搜索框、列表工具按[查询栏](components/03-application-module/application-query-toolbar/application-query-toolbar.md#搜索框位置)依次排列。详情、新建弹窗、平台导航与分栏复用[拖动组件](components/02-application-atomic/application-split-resize-handle/application-split-resize-handle.md#宿主与边界)。缺省图选择见[空状态](components/01-foundation/foundation-empty/foundation-empty.md#缺省反馈)。
+> 2026-12-25 · [组件库盘点](components/README.md#组件库复核)。左侧筛选组与右侧工具组（搜索、排序、模式、设置）按[查询栏](components/03-application-module/application-query-toolbar/application-query-toolbar.md#搜索框位置)依次排列。详情、新建弹窗、平台导航与分栏复用[拖动组件](components/02-application-atomic/application-split-resize-handle/application-split-resize-handle.md#宿主与边界)。缺省图选择见[空状态](components/01-foundation/foundation-empty/foundation-empty.md#缺省反馈)。
 
 > [分栏标题与数据更新](components/03-application-module/application-page-layout-container/application-page-layout-container.md#分栏标题与数据更新)　常规列表切换分栏保留页头显隐选择，启用时通栏显示，右栏显示定位标题。设置页分栏沿用右栏数据更新结构。
 
@@ -235,16 +235,15 @@ Row 1 / Header (conditional)
 └─ Local Header Actions
 
 Row 2 / Body
-├─ Left   Context Summary → Divider → Sort → 全部已选 Quick Filters（最多 4 个）→ 更多筛选（可选）→ 自定义筛选（可选）
-├─ Search
-└─ Right  Page Mode Switch (ordinary modes, optional) → Presentation-specific Settings / Local Display Actions
+├─ Left   Context Summary → Divider → 全部已选 Quick Filters（最多 4 个）→ 更多筛选（可选）→ 自定义筛选（可选）
+└─ Right  Search → Sort → Page Mode Switch (ordinary modes, optional) → Presentation-specific Settings / Local Display Actions
 
 Row 3 / Feedback (conditional)
 ├─ Applied Filter Tags × N
 └─ 「清空」胶囊（真实已应用过滤条件非空才存在）
 ```
 
-Sort 后最多 4 个已选 Quick Filter 仍全部直显，Sort 不可隐藏、移动或重排。`84:2803` 的 `39:2626 / 更多`（66×32px）是独立 `435:2401 / 更多筛选` 弹窗入口，**不是**自动展开隐藏 Quick Filters；`39:2414 / 自定义筛选`（36×32px）只负责前四个内联快捷字段配置。弹窗实际尺寸和交互必须读取 `components/03-application-module/application-more-filters-dialog/application-more-filters-dialog.md`，不能继续将其描述成“菜单或弹窗无设计”。Figma 尚无 Click→Open 连线，运行时受控实现与 Figma Prototype 是否完成要分别核验。
+左组最多 4 个已选 Quick Filter 仍全部直显，Sort 不可隐藏、移动或重排。`84:2803` 的 `39:2626 / 更多`（66×32px）是独立 `435:2401 / 更多筛选` 弹窗入口，**不是**自动展开隐藏 Quick Filters；`39:2414 / 自定义筛选`（36×32px）只负责前四个内联快捷字段配置。弹窗实际尺寸和交互必须读取 `components/03-application-module/application-more-filters-dialog/application-more-filters-dialog.md`，不能继续将其描述成“菜单或弹窗无设计”。Figma 尚无 Click→Open 连线，运行时受控实现与 Figma Prototype 是否完成要分别核验。
 
 已校准关键值：
 
@@ -320,7 +319,7 @@ Dialog / Popover    = 20px radius
 Tooltip / Bubble          = 12px radius
 Full-height side Drawer      = 0px radius
 Filter Trigger               = 32px height / 12px radius / 10px padding / 2px gap / up-down Chevron
-Tabs line                    = 0 padding / 16px gap / 2px active indicator
+Tabs line                    = 0 padding / 16px gap / 2px active indicator (二级导航 24:166 使用 36px 高、8px 间距、3px 底线)
 Dropdown Chevron            = ordinary Select down / Quick Filter open up / no native arrow
 Dropdown Card               = content-sized width / 4px padding / 16px radius
 ```
@@ -580,9 +579,9 @@ Figma `354:2226 / 弹窗操作`（680×56px）是独立可复用组件，`188:68
 
 ### GAP 2026-11-25 「数据筛选搜索」六个 Figma 属性与真实 SLOT（Normative）
 
-**`84:2803`** 在根层保留 `已筛选标签插槽#84:30`。Tabs 实例 `544:3503` 内的 `Slot#576:5` 接收业务视图。六个 BOOLEAN 分别为 `tab开关#576:6`、`标签开关#247:17`、`更多筛选#248:0`、`自定义筛选#248:1`、`内容模式切换#248:2`、`自定义列表#248:3`。**Figma 中六项 defaultValue=true 只是画板示例，不构成业务权限**：无 Tab 无首行、无 appliedFilters 无 Feedback Row、无已授权入口就不显示；不留占位和多余 Root Gap。
+**`84:2803`** 在根层保留 `已筛选标签插槽#84:30`。Tabs 实例 `544:3503` 内的 `Slot#576:5` 接收业务视图。六个 BOOLEAN 分别为 `tab开关#576:6`、`标签开关#247:17`、`更多筛选#248:0`、`自定义筛选#248:1`、`内容模式切换#248:2`、`自定义列表#248:3`。**Figma 中六项 defaultValue=true 只是画板示例，不构成业务权限**：无 Tab 且无授权操作时收起首行、无 appliedFilters 无 Feedback Row、无已授权入口就不显示；不留占位和多余 Root Gap。
 
-完整三行参考 **108px**（32 + 8 + 32 + 8 + 28），按可见行计算。Query Left Gap4、左右大组 Gap12；Applied Tag 高28/Radius8、Gap4，Clear Chip 40×28。Root 1876px、四个样例 Tab、“筛选名称”、排序选项、已选数量与三枚示例快捷字段**不得硬编码**。自定义筛选 36×32；右侧模式/设置分别 66×32、36×32（真实能力下显示）。
+完整三行参考 **108px**（32 + 8 + 32 + 8 + 28），按可见行计算。Query 左右各组内部 Gap4、左右大组 Gap12；Applied Tag 高28/Radius8、Gap4，Clear Chip 40×28。Root 1876px、四个样例 Tab、“筛选名称”、排序选项、已选数量与三枚示例快捷字段**不得硬编码**。自定义筛选 36×32；右侧模式/设置分别 66×32、36×32（真实能力下显示）。
 
 **交互与状态**：固定 Sort 不属于可隐藏 Boolean；「更多筛选」不是已经证明的旧 Quick Filter 展开动作。Tag Close 删除单项，独立「清空」只清已应用的筛选条件；同时清空搜索 Keyword 或 Sort 需真实页面合同明确授权。每次更改有效条件需按业务 Query Owner 同步结果集、分页和 Filter Trigger。Figma 此组合无 Prototype Reaction，未提供真实菜单、搜索提交或后端结果证明。视觉 Gradient、SearchField Focus、快捷筛选五态继续读取各自已有唯一 Owner。
 

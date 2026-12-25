@@ -215,7 +215,7 @@ BOARD
 
 Figma `1998:164` 的 CARD 在 QueryToolbar 上方条件显示 Business View；Figma `1998:1087` 的 BOARD 当前只显示一行 QueryToolbar。两者的 Page Mode Dropdown 均在 Row 2 右侧，后接独立 32×32px Presentation Settings；缺失 Business View 或 Settings 时对应容器与间距完全收起。
 
-`84:2803` 现行单行组合为 32/68/72/108px，Tabs 为 32px pill，按真实业务视图装配。查询栏依次为 Summary → Divider → Sort → 最多 4 个全直显内联 Quick Filter → 可选 `39:2626 / 更多` → 可选 `39:2414 / 自定义筛选` → Search → 列表工具。`更多` 对应独立 `435:2401 / 更多筛选` 的 400×244px 轻量筛选弹窗；字段 GRID 双列 Gap 10px、共享 Footer `354:2226`，草稿/提交/取消行为由 `application-more-filters-dialog/application-more-filters-dialog.md` 唯一 Owner 持有。Sort 仍不可隐藏；自定义筛选 Icon-only 36×32px，Tooltip 为“自定义筛选项”。Page Mode Dropdown 仍归对应页面根状态；Figma 点击连线未补齐，不可伪称已通过真实原型验收。
+`84:2803` 现行单行组合为 32/68/72/108px，Tabs 为 32px pill，按真实业务视图装配。查询栏依次为 Summary → Divider → 最多 4 个全直显内联 Quick Filter → 可选 `39:2626 / 更多` → 可选 `39:2414 / 自定义筛选` → Search → Sort → 列表工具。`更多` 对应独立 `435:2401 / 更多筛选` 的 400×244px 轻量筛选弹窗；字段 GRID 双列 Gap 10px、共享 Footer `354:2226`，草稿/提交/取消行为由 `application-more-filters-dialog/application-more-filters-dialog.md` 唯一 Owner 持有。Sort 仍不可隐藏；自定义筛选 Icon-only 36×32px，Tooltip 为“自定义筛选项”。Page Mode Dropdown 仍归对应页面根状态；Figma 点击连线未补齐，不可伪称已通过真实原型验收。
 
 ### DataDisplay
 
@@ -252,7 +252,7 @@ SPLIT
 
 Application Primary Navigation 在三种形态中均为 48px，身份区为 112×32px（24×24px Logo + 14/20px Title），不含 Title Description。Application Secondary Navigation 为 48px，左侧模块槽固定 168px，业务 Tab 使用 16×16px Icon + Visible Label，右侧固定 32×32px Navigation Settings；账号及其它 Shell Utility 不进入本行。
 
-未指定外层形态时默认 `BASIC_BUSINESS_APP`。基础版使用固定装配，只替换 Identity、Module、Tab、真实 Data Update 和获授权动作内容。Secondary Business Tabs 固定使用 `line`：TabList 0 Padding、Item Gap 16px、2px Active Indicator；Module Switcher 的 Trigger 固定为通用 16px 模块切换 Icon + Label + Chevron，打开 168px 全高左侧菜单列，Item 为 Label + conditional Check，并同步切换 Module、Business Tabs 与 Route；Navigation Settings 使用 260px 右侧 Drawer、36px Header、4px Gap 的 40px Item 列表，显隐/排序默认即时应用且至少保留一个可见 Tab。
+未指定外层形态时默认 `BASIC_BUSINESS_APP`。基础版使用固定装配，只替换 Identity、Module、Tab、真实 Data Update 和获授权动作内容。Secondary Business Tabs 固定使用 `line`：TabList 0 Padding、页签高 36px、Item Gap 8px、3px Active Indicator；Module Switcher 的 Trigger 固定为通用 16px 模块切换 Icon + Label + Chevron，打开 168px 全高左侧菜单列，Item 为 Label + conditional Check，并同步切换 Module、Business Tabs 与 Route；Navigation Settings 使用 260px 右侧 Drawer、36px Header、4px Gap 的 40px Item 列表，显隐/排序默认即时应用且至少保留一个可见 Tab。
 
 ---
 

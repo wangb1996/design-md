@@ -1,5 +1,7 @@
 # 规范展示应用视觉参考索引
 
+[数据筛选搜索 84:2803](visual-assets/application-module/application-query-toolbar/source.png) · [二级导航 24:166](visual-assets/application-module/application-secondary-navigation/source.png)。历史画板只用于对应场景，当前装配读取这两个组件。
+
 [查询栏最新位置 84:2803](visual-assets/application-module/application-query-toolbar/source.png) 以筛选组、搜索、列表工具为序。下方 2015 系列仅记录旧画板结构，不能用来确定现行搜索位置。
 
 > GAP Design Kit 584:3436 见[内容模式与切换预览](../components/03-application-module/application-page-layout-container/application-page-layout-container.md#内容模式与切换预览)。五个变体和框架示例的六张缩略图见对应表格。优先于下列历史页面图。
@@ -27,7 +29,7 @@
 
 | 图片 | 对应 Figma 节点 | 状态 | 校准要点 |
 |---|---|---|---|
-| [![query-toolbar-default.png](visual-assets/standards-showcase/query-toolbar-default.png)](visual-assets/standards-showcase/query-toolbar-default.png) | `2015:480` | `Tabs + Query` | 1878×72px 导出；Row 1 / Row 2 均为 32px，中间 8px；Sort 固定在 Search 后、Filters 前 |
+| [![query-toolbar-default.png](visual-assets/standards-showcase/query-toolbar-default.png)](visual-assets/standards-showcase/query-toolbar-default.png) | `2015:480` | `Tabs + Query` | 1878×72px 导出；Row 1 / Row 2 均为 32px，中间 8px；历史排序位置，当前按 84:2803 |
 | [![query-toolbar-without-tabs.png](visual-assets/standards-showcase/query-toolbar-without-tabs.png)](visual-assets/standards-showcase/query-toolbar-without-tabs.png) | `2015:562` | `Query only` | 1878×32px 导出；Tab Row 与对应 8px Gap 同时收起 |
 | [![query-toolbar-selected-filters-dropdown.png](visual-assets/standards-showcase/query-toolbar-selected-filters-dropdown.png)](visual-assets/standards-showcase/query-toolbar-selected-filters-dropdown.png) | `2015:386` | `Tabs + Query + Feedback / dropdown open` | 历史示意，仅作业务场景参考 |
 
@@ -38,7 +40,7 @@
 | Figma 节点 | 页面/区域 | 结构或模式 | 校准要点 |
 |---|---|---|---|
 | [`2015:386 / 已选择筛选项、下拉卡片`](https://www.figma.com/design/M0LYoEPnwKuqzX268RT1Fr/GAP%E5%B9%B3%E5%8F%B0?node-id=2015-386&m=dev) | QueryToolbar | `Tabs + Query + Feedback / dropdown open` | 固定顺序、最多 4 个 Quick Filter 全部直显、28px Applied Filter Tag、“重置”、136×170px Page Mode Dropdown |
-| [`2015:480 / 默认`](https://www.figma.com/design/M0LYoEPnwKuqzX268RT1Fr/GAP%E5%B9%B3%E5%8F%B0?node-id=2015-480&m=dev) | QueryToolbar | `Tabs + Query` | Sort 固定在 Search 后 / Filters 前；最多 4 个已选 Quick Filter 全部直显；Custom 为 Icon-only + Tooltip；Detailed Filter 打开全部筛选弹窗 |
+| [`2015:480 / 默认`](https://www.figma.com/design/M0LYoEPnwKuqzX268RT1Fr/GAP%E5%B9%B3%E5%8F%B0?node-id=2015-480&m=dev) | QueryToolbar | `Tabs + Query` | 历史排序位置，当前按 84:2803；最多 4 个已选 Quick Filter 全部直显；Custom 为 Icon-only + Tooltip；Detailed Filter 打开全部筛选弹窗 |
 | [`2015:562 / 无 Tab 切换`](https://www.figma.com/design/M0LYoEPnwKuqzX268RT1Fr/GAP%E5%B9%B3%E5%8F%B0?node-id=2015-562&m=dev) | QueryToolbar | `Query only` | Tab Row 与 8px Gap 同时收起，仅保留 32px Query Row |
 | [`2077:302 / 新建选择-默认`](https://www.figma.com/design/M0LYoEPnwKuqzX268RT1Fr/GAP%E5%B9%B3%E5%8F%B0?node-id=2077-302&m=dev) | SystemCreateButton | `新建选择 / 默认` | 单个 Primary Button + 向下箭头；按钮高 32px、Radius 12px，不是 split button |
 | [`2077:303 / 新建选择-展开`](https://www.figma.com/design/M0LYoEPnwKuqzX268RT1Fr/GAP%E5%B9%B3%E5%8F%B0?node-id=2077-303&m=dev) | SystemCreateButton | `新建选择 / 展开` | 按钮向上箭头；右对齐 208px 菜单，卡片 Radius 16px、菜单项 Radius 12px |

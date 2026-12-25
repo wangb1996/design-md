@@ -9,6 +9,15 @@ spec_version: v2.0.0-draft
 
 > 图标事实源：`../../../06-基础通用规范/05-图标与视觉资产/图标与视觉资产.md`
 
+## 二级导航装配
+
+[完整组件 24:166](https://www.figma.com/design/PS4I3rCMCtVQzYouWtQtKP/GAP-Design-kit?node-id=24-166) · [离线参考](../../../references/visual-assets/application-module/application-secondary-navigation/source.png)
+
+- 导航高 48px，左槽 168×48px，中间 `24:216`（`Slot#163:4`）弹性填充，右侧设置 32×32px。三区间隔 8px，右留 12px。底边与左槽右边界使用 0.5px 内描边。
+- 左槽左距 12px，16px 模块切换 SVG 与名称间隔 4px，文字 14/20px、500。单模块保留图标与名称，移除箭头、菜单与焦点。多模块按 Module Switcher 装配。
+- 独立页签 `19:234` 高 32px。完整导航中的 `24:91/92/93` 实例高 36px，上下各 6px，左右内距 12px。48px 页签容器内间距 8px。图标和文字间隔 4px。窄屏只滚动中间区域，当前项始终可见。
+- 默认文字 14/20px、400，悬停用中性色 6% 底、圆角 12px。选中图文使用主色、字重 500，底线高 3px，左右内缩 12px，贴导航底边（行内 y=45–48）。文字按主题实测对比度。此装配仅覆盖二级导航，通用 Tabs 保留自身尺寸。
+
 ## 1. 定位
 
 Application Secondary Navigation 是 Shell 的模块与模块内业务导航行。
@@ -51,13 +60,13 @@ Application Secondary Navigation
 | --- | --- | --- |
 | Font | `font.family.default` | PingFang SC / Microsoft YaHei / Arial / sans-serif |
 | Body | `font.size.14 / line.height.20` | 14 / 20px |
-| Text / active indicator | `color.neutral.fg.4` | #1F1E1A |
+| Text | `color.neutral.fg.4` | #1F1E1A |
 | Muted | `color.neutral.fg.2` | #696865 |
 | Navigation background | `color.neutral.bg.2` | #FAF9F7 |
-| Neutral hover | `color.neutral.bg.3` | #F5F5F3 |
+| Tab hover | neutral overlay | 6% |
 | Divider | `color.neutral.bg.5` | #DBD9CE |
-| Focus / drop indicator | `color.primary` | #0071E3 |
-| Tab item gap (`line`) | `space.4` | 16px |
+| Active / focus / drop indicator | `color.primary` | #0071E3 |
+| Tab item gap (`line`) | `space.2` | 8px |
 | Icon / Label gap | `space.1` | 4px |
 | Settings gap | `space.2` | 8px |
 | Settings drawer padding | `space.1` | 4px |
@@ -72,10 +81,10 @@ Application Secondary Navigation
 ```text
 Secondary Navigation height = 48px
 Module navigation slot      = 168px
-Business Tab height          = 32px nominal interaction row
+Business Tab height          = 36px in 24:166
 Tab Icon                      = 16 × 16px
-Line Tab item gap             = 16px
-Active indicator              = 2px bottom line
+Line Tab item gap             = 8px
+Active indicator              = 3px bottom line
 Navigation Settings action    = 32 × 32px
 
 Settings Drawer width         = 260px
@@ -117,8 +126,8 @@ route / navigation target
 - Icon 不替代可见 Label；
 - Icon + Label 作为完整交互单元；
 - Business Tabs 直接复用 `Tabs variant="line"`；
-- `line` TabList：0 padding、16px item gap、透明背景；
-- Active 使用正文强调 + 2px bottom indicator，不使用胶囊 Active 背景；
+- `line` TabList：0 padding、8px item gap、透明背景；
+- Active 使用主色 + 3px bottom indicator，不使用胶囊 Active 背景；
 - 当前 Tab 来自真实路由/模块状态，不创建视觉-only selected 状态；
 - 缺失专属 Icon 语义时使用已登记 deterministic fallback；Registry 也没有合适语义时视为 Spec Gap。
 
@@ -126,8 +135,8 @@ route / navigation target
 
 ```text
 inactive      = muted text / transparent / no indicator
-hover         = primary text / transparent / no indicator
-selected      = primary text / medium / 2px bottom indicator
+hover         = muted text / neutral 6% / no indicator
+selected      = primary text / medium / 3px bottom indicator
 focus-visible = selected or inactive visual + explicit Primary focus cue
 disabled      = muted disabled visual / no navigation
 ```
@@ -301,8 +310,8 @@ Navigation Settings 固定在二级导航最右侧，不得省略、复制或进
 - [ ] 右侧 Navigation Settings 固定 32×32px；
 - [ ] 所有 Business Tabs = Icon + Label；
 - [ ] Tab Icon = 16×16px；
-- [ ] Tabs 使用 `line`：0 padding + 16px gap；
-- [ ] Active = 2px bottom indicator，无胶囊背景；
+- [ ] Tabs 使用 `line`：0 padding + 8px gap；
+- [ ] Active = 3px bottom indicator，无胶囊背景；
 - [ ] Navigation Settings 使用右侧 260px Drawer；
 - [ ] Drawer 从当前二级导航行底部开始，modal=false，overlay 透明，4px Padding / 2px Child Gap / 0px Radius；
 - [ ] Header = 36px；List Top = 42px；Item Gap = 4px；Item = 40px / 0 8px Padding / 12px Radius；

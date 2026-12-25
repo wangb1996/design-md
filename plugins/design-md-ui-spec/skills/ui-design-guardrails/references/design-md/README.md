@@ -2,7 +2,7 @@
 
 > 一级页默认隐藏数据更新操作区，二级页有真实上级时使用面包屑。按[页头显隐](components/03-application-module/application-page-header/application-page-header.md#页头显隐)决定是否装配。下文画板和结构示例中的页头仅在启用时占位。可查看的业务记录按[整行打开详情](components/03-application-module/application-record-list/application-record-list.md#整行打开详情)执行。
 
-> 2026-12-25 · [组件库盘点](components/README.md#组件库复核)。查询组、搜索框、列表工具按[查询栏](components/03-application-module/application-query-toolbar/application-query-toolbar.md#搜索框位置)依次排列。详情、新建弹窗、平台导航与分栏复用[拖动组件](components/02-application-atomic/application-split-resize-handle/application-split-resize-handle.md#宿主与边界)。缺省图选择见[空状态](components/01-foundation/foundation-empty/foundation-empty.md#缺省反馈)。
+> 2026-12-25 · [组件库盘点](components/README.md#组件库复核)。左侧筛选组与右侧工具组（搜索、排序、模式、设置）按[查询栏](components/03-application-module/application-query-toolbar/application-query-toolbar.md#搜索框位置)依次排列。详情、新建弹窗、平台导航与分栏复用[拖动组件](components/02-application-atomic/application-split-resize-handle/application-split-resize-handle.md#宿主与边界)。缺省图选择见[空状态](components/01-foundation/foundation-empty/foundation-empty.md#缺省反馈)。
 
 当前目标版本：**v2.0.0-draft**  
 生成期最高合同：`GENERATIVE-SPEC.md`
@@ -164,7 +164,7 @@ integrationMode   # only when required
 
 应用二级导航为 48px，左侧固定 168px 模块导航槽，中间显示按应用配置排序的 `16px Icon + Visible Label` 业务 Tab，并使用 `Tabs variant = line`，右侧固定 32×32px“自定义二级导航”入口。账号、应用切换、搜索等动作不得由生成器自动补入本行。
 
-基础版是固定装配模板：一级导航、二级导航和数据页面 Context Area 的行序、尺寸、槽位、交互状态与响应式行为不变；生成器只替换 Logo、应用名称、Module、Tab、真实更新时间、获授权动作及业务内容。Business Tab 的 `line` 标准为 TabList 0 Padding、Item Gap 16px、2px Active Indicator，不再使用旧 8px Tab Gap。Module Switcher 打开固定 168px 左侧菜单列而非 320px Popover；Navigation Settings 打开 260px 右侧设置区，显隐与排序即时应用，不生成 Save / Apply Footer。
+基础版是固定装配模板：一级导航、二级导航和数据页面 Context Area 的行序、尺寸、槽位、交互状态与响应式行为不变；生成器只替换 Logo、应用名称、Module、Tab、真实更新时间、获授权动作及业务内容。Business Tab 的 `line` 标准为 TabList 0 Padding、页签高 36px、Item Gap 8px、3px Active Indicator。Module Switcher 打开固定 168px 左侧菜单列而非 320px Popover；Navigation Settings 打开 260px 右侧设置区，显隐与排序即时应用，不生成 Save / Apply Footer。
 
 每个业务 Tab 必须有可解析 `iconId`；禁止纯文字业务 Tab、Emoji 或依赖外部 Icon Library 的未解析名称。
 
@@ -217,16 +217,15 @@ Row 1 / Header (conditional)
 └─ Local Header Actions
 
 Row 2 / Body
-├─ Left   Context Summary → Divider → Sort → 全部已选 Quick Filters（最多 4 个）→ 更多筛选（可选）→ 自定义筛选（可选）
-├─ Search
-└─ Right  Page Mode Switch (ordinary modes, optional) → Presentation-specific Settings / Local Display Actions
+├─ Left   Context Summary → Divider → 全部已选 Quick Filters（最多 4 个）→ 更多筛选（可选）→ 自定义筛选（可选）
+└─ Right  Search → Sort → Page Mode Switch (ordinary modes, optional) → Presentation-specific Settings / Local Display Actions
 
 Row 3 / Feedback (conditional)
 ├─ Applied Filter Tags × N
 └─ 唯一「清空」胶囊（真实筛选非空才显示）
 ```
 
-最多 4 个已选 Quick Filter 仍直接显示在 Sort 后，Sort 不可隐藏；`39:2626 / 更多` 是独立 **66×32px** Trigger，业务启用后打开新增 `435:2401 / 更多筛选` 的 **400×244px** 筛选弹窗（独立 Owner：`application-more-filters-dialog`），不再仅停留于“菜单或弹窗待定”。`39:2414 / 自定义筛选` 是单独的 36×32px Icon-only 设置入口。Figma 入口 Click→Open 连线仍未补齐，但运行时草稿/应用合同已在新 Owner 中定义；不能把弹窗当成收起的第 5 个快捷筛选。
+最多 4 个已选 Quick Filter 仍直接显示在左组，Sort 不可隐藏；`39:2626 / 更多` 是独立 **66×32px** Trigger，业务启用后打开新增 `435:2401 / 更多筛选` 的 **400×244px** 筛选弹窗（独立 Owner：`application-more-filters-dialog`），不再仅停留于“菜单或弹窗待定”。`39:2414 / 自定义筛选` 是单独的 36×32px Icon-only 设置入口。Figma 入口 Click→Open 连线仍未补齐，但运行时草稿/应用合同已在新 Owner 中定义；不能把弹窗当成收起的第 5 个快捷筛选。
 
 关键校准：
 

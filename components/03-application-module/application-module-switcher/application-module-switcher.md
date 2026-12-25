@@ -129,7 +129,7 @@ menu:    closed / open / scrolling
 
 ## 9. 验收
 
-- [ ] 多模块 Trigger = 16px 通用切换 Icon → Label → Chevron，单模块 Static Anchor 无 Chevron / Empty Menu；
+- [ ] 多模块 Trigger = 16px 通用切换 Icon → Label → Chevron，单模块 Static Anchor 保留 16px 模块切换图标与 14/20px、500 的名称，无 Chevron / Empty Menu；
 - [ ] Module Menu = 168px / Secondary Bottom → Viewport Bottom / 4px Padding / 2px Row Gap / 1px Right Divider / 0px Radius；
 - [ ] Module Item = 40px / 8px 12px Padding / 8px Gap / 12px Radius / conditional 16px Check / no Icon；
 - [ ] default / hover / open / focus-visible / disabled / selected 状态可辨识；

@@ -47,15 +47,25 @@ test('GAP 分栏内容区域 584:3213 使用统一的四边内边距',async()=>{
  assert.doesNotMatch(layout,/顶距 0|纵坐标 0、24、102px/);
 });
 
-test('查询栏三组次序与全局生成入口一致',async()=>{
+test('查询栏左侧筛选，右侧搜索、排序、模式和设置',async()=>{
  const doc=await moduleDoc('query-toolbar');
- assert.doesNotMatch(doc,/Sort 固定在 Search 后|39:2290|Divider → Search → Sort/);
- assert.match(doc,/39:1907.*639:12600.*39:1944/);
- assert.match(doc,/39:2323.*39:2626.*39:2414.*639:12600.*39:1944/);
+ assert.match(doc,/657:12771.*544:3503.*657:13072/);
+ assert.match(doc,/39:1907.*39:1944/);
+ assert.match(doc,/39:2626.*39:2414.*657:12693.*657:12694.*70:2661.*70:2662/);
+ assert.doesNotMatch(doc,/39:2323|639:12600|筛选项前|Sort → Quick Filters/);
  for(const name of ['GENERATIVE-SPEC.md','README.md','00-应用UI框架总纲.md','05-页面类型/02-台账/台账.md']){
   const text=await read(name);
-  assert.match(text,/Summary → Divider → Sort[^\n]*Quick Filters[\s\S]{0,110}Search/);
-  assert.doesNotMatch(text,/Divider → Search → Sort|Search 后、Filters 前/);
+  assert.match(text,/Summary → Divider → 全部已选 Quick Filters[\s\S]{0,130}Search → Sort/);
+  assert.doesNotMatch(text,/Divider → Sort|筛选项前/);
+ }
+});
+test('二级导航以完整导航中的实例和底线为准',async()=>{
+ const doc=await moduleDoc('secondary-navigation');
+ for(const token of ['24:166','24:216','19:234','36px','8px','3px','0.5px','单模块保留图标','application-secondary-navigation/source.png'])assert.ok(doc.includes(token),token);
+ assert.doesNotMatch(doc,/16px item gap|2px bottom indicator/);
+ for(const name of ['query-toolbar','secondary-navigation']){
+  const image=await readFile(new URL('../references/visual-assets/application-module/application-'+name+'/source.png',import.meta.url));
+  assert.deepEqual([image.readUInt32BE(16),image.readUInt32BE(20)],name==='query-toolbar'?[1876,108]:[1920,48]);
  }
 });
 test('拖动按宿主配置边缘和范围，不改变提示及更多筛选',async()=>{

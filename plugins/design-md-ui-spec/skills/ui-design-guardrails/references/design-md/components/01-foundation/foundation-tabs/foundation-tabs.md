@@ -7,6 +7,8 @@ spec_version: v2.0.0-draft
 
 # Tabs / 标签页
 
+应用二级导航采用[二级导航装配](../../03-application-module/application-secondary-navigation/application-secondary-navigation.md#二级导航装配)中的实例尺寸，以下为独立 Tabs 规格。
+
 ## 1. 定位
 
 基础同层内容切换 Primitive，负责 TabList、Tab Trigger、Tab Panel、selected 与键盘导航。Business View、二级导航、状态 Tabs 等具体业务语义由上层 Owner 持有。
