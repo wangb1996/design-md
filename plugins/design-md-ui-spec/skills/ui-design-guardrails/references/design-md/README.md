@@ -365,7 +365,7 @@ outputFormat
 
 ## GAP Design Kit 2026-11-23 设计同步说明
 
-当前生成优先读取 `GENERATIVE-SPEC.md` 与对应 Owner：Input/Select/Search Focus 采用 Primary Border + 2px outside 15% Ring；Switch 为 60×32px；Toolbar 完整三行 **108px**、Applied Filters 28px；平台折叠侧栏 76px；一级应用身份区 112×32px、24px Logo；Drawer 的主辅区 Aside 360px 且允许图文摘要叠加主辅分栏。电子发票 read/edit 由独立 ApplicationInvoiceDocument Owner 承载。历史规范的视觉截图仍用于业务流程校准，不覆盖新组件的已证实尺寸。
+当前生成优先读取 `GENERATIVE-SPEC.md` 与对应 Owner：Input/Select/Search Focus 采用 Primary Border + 2px outside 15% Ring；Switch 为 40×22px；Toolbar 完整三行 **108px**、Applied Filters 28px；平台折叠侧栏 76px；一级应用身份区 112×32px、24px Logo；Drawer 的主辅区 Aside 360px 且允许图文摘要叠加主辅分栏。电子发票 read/edit 由独立 ApplicationInvoiceDocument Owner 承载。历史规范的视觉截图仍用于业务流程校准，不覆盖新组件的已证实尺寸。
 
 ## GAP Design Kit 2026-11-24 更新
 

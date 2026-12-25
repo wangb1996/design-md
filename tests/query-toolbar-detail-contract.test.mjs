@@ -94,8 +94,8 @@ test('GAP 查询、基础控件、表格、分页及财务模块尺寸同步', a
   assert.match(toolbar, /32\/68\/72\/108px/);
   assert.match(input, /2px outside/);
   assert.match(input, /15%/);
-  assert.match(sw, /track size\s*=\s*60 × 32px/);
-  assert.match(sw, /thumb size\s*=\s*26 × 26px/);
+  assert.match(sw, /track size\s*=\s*40 × 22px/);
+  assert.match(sw, /thumb size\s*=\s*16 × 16px/);
   assert.match(table, /16 \/ 20px Regular/);
   assert.match(pagination, /Footer[\s\S]*?56px/);
   assert.match(invoice, /mode = read \| edit/);
@@ -614,5 +614,32 @@ test('详情与流程分别处理异常，关闭后隔离旧请求', async () =>
     for (const file of ['GENERATIVE-SPEC.md','06-基础通用规范/04-验收与治理/验收与治理.md']) {
       assert.ok((await load(file)).includes(owner+'.md#'+section),file+' '+section);
     }
+  }
+});
+
+test('账户按权限提供唯一入口，活动页签在窄屏和重排后仍可达',async()=>{
+  const load = file=>readFile(path.join(repoRoot,file),'utf8');
+  for(const [owner,heading,terms] of [
+    ['application-primary-navigation','资料权限与焦点',['身份摘要','无权限','单一焦点','逐层','触发器']],
+    ['application-secondary-navigation','当前页签可见性与返回',['容器收窄','初次进入','重排','横向','设置入口','滚动位置']]
+  ]){
+    const link='components/03-application-module/'+owner+'/'+owner+'.md';
+    const section=(await load(link)).split('### '+heading+'\n')[1]?.split('\n##')[0]||'';
+    for(const term of terms)assert.ok(section.includes(term),heading+' '+term);
+    for(const file of ['GENERATIVE-SPEC.md','06-基础通用规范/04-验收与治理/验收与治理.md']){
+      assert.ok((await load(file)).includes(link+'#'+heading),file+' '+heading);
+    }
+  }
+});
+
+test('表单开关的两态尺寸与导航、生成入口一致',async()=>{
+  const load=file=>readFile(path.join(repoRoot,file),'utf8');
+  const sw=await load('components/01-foundation/foundation-switch/foundation-switch.md');
+  for(const term of ['147:595','147:597','off x:3px/y:3px','on x:21px/y:3px','200ms','prefers-reduced-motion'])assert.ok(sw.includes(term),term);
+  for(const f of ['README.md','GENERATIVE-SPEC.md','06-基础通用规范/04-验收与治理/验收与治理.md',
+    'components/03-application-module/application-secondary-navigation/application-secondary-navigation.md']){
+    const doc=await load(f);
+    assert.match(doc,/40\s*×\s*22px/);
+    assert.doesNotMatch(doc,/Switch[^\n；]*60\s*×\s*32px|Thumb 26px/);
   }
 });

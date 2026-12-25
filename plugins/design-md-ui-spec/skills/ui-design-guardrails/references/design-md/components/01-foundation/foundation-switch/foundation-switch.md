@@ -26,14 +26,15 @@ spec_version: v2.0.0-draft
 ## 3. Local Geometry
 
 ```text
-track size = 60 × 32px
+track size = 40 × 22px
 track radius = 16px
+track border = 1px inside / neutral 6%
 track padding = 2px
-thumb size = 26 × 26px
-thumb position = off x:3px/y:3px; on x:31px/y:3px
+thumb size = 16 × 16px
+thumb position = off x:3px/y:3px; on x:21px/y:3px
 ```
 
-这些尺寸属于 Switch Owner，不提升为 Foundation Token。
+2026-12-25 按 [GAP 147:596](https://www.figma.com/design/PS4I3rCMCtVQzYouWtQtKP/GAP-Design-kit?node-id=147-596) 与用户确认更新所有表单开关。关闭 147:595、开启 147:597 均为 40×22px，圆点直径 16px。尺寸包含描边和内边距，圆点坐标相对轨道外框，水平位移 18px。保留宿主行高和键盘触达范围，严禁拉伸轨道填满所在行。深色按主题映射中性背景、文字提示与成功色。尺寸由本组件持有。
 
 ## 4. States / A11y
 
@@ -53,8 +54,8 @@ thumb position = off x:3px/y:3px; on x:31px/y:3px
 - 禁止使用已删除的语义 alias。
 
 
-## GAP Design Kit 验收增量（2026-11-23）
+## GAP Design Kit 验收（2026-12-25）
 
-- [ ] Track = 60×32px / Radius 16px；Thumb = 26×26px；On/Off Track 均为 Neutral 6%；
+- [ ] Track = 40×22px / Radius 16px；Thumb = 16×16px；On/Off Track 均为 Neutral 6%；
 - [ ] Thumb Off = `#B9B8B6`，On = `#0DBE73`；
 - [ ] 原型点击切换与真实业务保存分离，保留 Focus、Disabled 和减少动画偏好。

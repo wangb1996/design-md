@@ -518,7 +518,7 @@ v2 发布前，仅提供 design-md Normative Markdown，至少生成并验收：
 
 ### GAP Design Kit 2026-11-23 完整校准变更
 
-当前生成必须以对应 Owner 最新合同为准：Primary Application Identity 112×32px、Logo 24×24px、平台 Sidebar 折叠态 76px；Button 默认 Padding 10px / Icon Gap 2px；Input/Select/SearchField Focus 为 1px Primary Border + 2px outside Primary 15% Ring；Switch 60×32px、Thumb 26px；QueryToolbar 32/68/72/108px，Applied Filter Tag 28px；Table Header 44px，普通单行 16/20px、历史业务双行密度由业务合同选择；Pagination Footer 56px；Drawer Aside 360px / Media 240×160px，显式支持 `media-summary + main-aside`；电子发票只读/编辑两种视图由独立 Invoice Owner 约束。静态画板不证明保存、税务校验或真实权限；未登记业务操作仍须按 Spec Gap 处理。
+当前生成必须以对应 Owner 最新合同为准：Primary Application Identity 112×32px、Logo 24×24px、平台 Sidebar 折叠态 76px；Button 默认 Padding 10px / Icon Gap 2px；Input/Select/SearchField Focus 为 1px Primary Border + 2px outside Primary 15% Ring；Switch 40×22px、Thumb 16px；QueryToolbar 32/68/72/108px，Applied Filter Tag 28px；Table Header 44px，普通单行 16/20px、历史业务双行密度由业务合同选择；Pagination Footer 56px；Drawer Aside 360px / Media 240×160px，显式支持 `media-summary + main-aside`；电子发票只读/编辑两种视图由独立 Invoice Owner 约束。静态画板不证明保存、税务校验或真实权限；未登记业务操作仍须按 Spec Gap 处理。
 
 
 ### GAP 2026-11-24 主题复检（历史 120 Variables；现行 124）
@@ -601,4 +601,4 @@ Figma `445:2514 / 气泡` 是 Foundation Tooltip 的正式视觉 Owner（`compon
 日期选择须读取 `components/01-foundation/foundation-calendar/foundation-calendar.md`，区分 24px/R8 日期元素、230×290px 单日面板、458×336px 范围面板与业务 CALENDAR Page Mode。日期元素使用共享渐变及按状态高光，选中实蓝，不复用分页选中样式。更多筛选的 FILL 字段内部 Label + Chevron 必须靠左紧邻，Gap 2px，非右端对齐。范围拉伸、缺失状态和宿主交互按 Owner Gap 管理。
 
 ## 2026-12-24 · SaaS 组件路由
-查询区有真实多视图时同时读取 Foundation Tabs 的 pill 和 ApplicationQueryToolbar。首行控制开关与内容插槽分层，检查四种组合。二级导航、抽屉和工作台保留本地变体。资料卡进入区查 ApplicationPrimaryNavigation 的账户入口。流程历史查 ApplicationRecordDetailBody 的起止节点与信息插槽，业务未提供流程时省略。交付前逐项记录适用性与验证证据，静态设计不证明交互已验收。
+查询区有真实多视图时同时读取 Foundation Tabs 的 pill 和 ApplicationQueryToolbar。首行控制开关与内容插槽分层，检查四种组合。二级导航、抽屉和工作台保留本地变体。按[资料权限与焦点](components/03-application-module/application-primary-navigation/application-primary-navigation.md#资料权限与焦点)和[当前页签可见性与返回](components/03-application-module/application-secondary-navigation/application-secondary-navigation.md#当前页签可见性与返回)装配账户与业务导航。流程历史查 ApplicationRecordDetailBody 的起止节点与信息插槽，业务未提供流程时省略。交付前逐项记录适用性与验证证据，静态设计不证明交互已验收。

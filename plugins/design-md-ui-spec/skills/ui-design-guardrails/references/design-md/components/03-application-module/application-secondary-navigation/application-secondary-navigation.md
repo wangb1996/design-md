@@ -86,7 +86,7 @@ Settings List top             = 42px (4px outer padding + 36px Header + 2px gap)
 Settings List item gap        = 4px
 Settings Item min-height      = 40px
 Drag Handle                   = 16 × 16px
-Visibility Switch             = Foundation Switch / 60 × 32px
+Visibility Switch             = Foundation Switch / 40 × 22px
 Drop insertion indicator      = 2px
 ```
 
@@ -160,9 +160,9 @@ Navigation Settings Trigger
 
 **不再使用 Popover 作为当前 Navigation Settings 标准承载。**
 
-### 5.1 GAP Design Kit 模块入口与开关校准（2026-11-23）
+### GAP Design Kit 模块入口与开关校准（2026-12-25）
 
-Figma `24:83 / 应用二级模块切换` 的多个模块触发器为 `16px 通用模块切换 Icon → 当前模块 Label → Chevron`，整体 Module Slot 168×48px；这不是让每个业务模块都配置一个私有 Logo。Figma `147:596 / 表单开关` 为 60×32px（Thumb 26px），本 Navigation Settings 复用当前 Foundation Switch，不再保留旧 32×18px 私有形态。40px Item 仍应允许它完整显示且保留垂直触达区；不足时按照 Owner 的确定性布局规则处理，不得拉伸或裁切开关。
+Figma `24:83 / 应用二级模块切换` 的多个模块触发器为 `16px 通用模块切换 Icon → 当前模块 Label → Chevron`，整体 Module Slot 168×48px；这不是让每个业务模块都配置一个私有 Logo。Figma `147:596 / 表单开关` 为 40×22px（Thumb 16px），本 Navigation Settings 复用[表单开关](../../01-foundation/foundation-switch/foundation-switch.md)的状态与动效。40px Item 仍应允许它完整显示且保留垂直触达区；不足时按照 Owner 的确定性布局规则处理，不得拉伸或裁切开关。
 
 ### 6.1 Drawer Geometry
 
@@ -195,7 +195,7 @@ item padding    = 0 8px
 item gap        = 4px
 item radius     = 12px
 handle          = 16px
-switch          = 60 × 32px (Foundation Switch)
+switch          = 40 × 22px (Foundation Switch)
 ```
 
 拖拽重排支持明确 `before / after` 插入位置：
@@ -259,6 +259,12 @@ Navigation Settings 固定在二级导航最右侧，不得省略、复制或进
 - 200% zoom 下 Module Switcher、Active Tab 与 Navigation Settings 均可键盘到达。
 
 ---
+
+### 当前页签可见性与返回
+
+- 初次进入、路由切换、容器收窄、重排和显隐更新后，按业务键定位当前页签。若超出可见边界，仅在页签条内部横向滚动所需距离。模块槽和设置入口固定，不移动正文或遮挡选中项。
+- 重新点击当前页签或键盘重复定位到同一项，保持原路由、查询、勾选和滚动位置，不重新创建结果区。设置关闭后焦点归还触发器，点击其它入口时将焦点交给新目标。
+- 校验选中与键盘焦点时限定在本导航条，正文页签、模式切换和待办筛选各自管理。拖动取消不变更顺序，插入指示清空。短视口的设置列表内部滚动，操作和开关仍可达。
 
 ## 10. Accessibility
 
