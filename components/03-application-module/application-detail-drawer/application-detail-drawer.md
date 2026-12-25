@@ -75,7 +75,8 @@ ApplicationDetailDrawer
 | --- | --- | --- |
 | Font | `font.family.default` | PingFang SC / Microsoft YaHei / Arial / sans-serif |
 | Header label / Action | `font.size.14 / line.height.20` | 14 / 20px |
-| Header surface / Content background | `color.neutral.bg.2` | #FAF9F7 |
+| Header | `主色中性色/内容卡片` | #FFFFFF / #29272D |
+| Drawer | `主色中性色/导航背景` | #FAF9F7 / #2F2D32 |
 | Primary text | `color.neutral.fg.4` | #1F1E1A |
 | Secondary text | `color.neutral.fg.3` | #9A9994 |
 | Border / Divider | `color.neutral.bg.5` | #DBD9CE |
@@ -120,8 +121,8 @@ Header
 
 动作规则：
 
-- Primary Action 最多 1 个，高 32px、水平 Padding 10px、Radius 12px，背景、状态和高光复用 Foundation Button；
-- Secondary Action 为 32px 高、水平 Padding 10px、Radius 12px，使用 Foundation Button 的当前主题渐变、Border 与高光；
+- Primary Action 最多 1 个，高 32px、水平 Padding 10px、Radius 12px，背景和交互状态复用 Foundation Button 的主要按钮规则；
+- Secondary Action 为 32px 高、水平 Padding 10px、Radius 12px，使用 Foundation Button 的当前主题单色填充、Border 与高光；
 - Close 固定排在最右，32×32px 点击区、16×16px 图标、12px Radius，并具有明确可访问名称；
 - Header Context Label 表达承载语义，例如“资产详情”，不重复业务主标题；旁侧 Record Identifier 仅在存在真实唯一编号且当前业务需要辨识时显示（不复制 Figma 示意编号），二者间距 10px；
 - 只渲染当前对象状态与权限允许的真实动作，不按 Figma 示例机械生成四个次要按钮；
@@ -142,11 +143,11 @@ ApplicationDetailDrawer.Header (shared reusable slot)
    └─ closeAction / 32×32px / icon-only, required
 ```
 
-Header Surface 复用主题导航 Surface（Light `#FAF9F7`、Dark `#2F2D32`）；高度 48px、左右 Padding 各 12px，Action Group 的示例尺寸 372×32px。Figma 示例包含 1 个主要按钮 96×32、3 个次要按钮各 76×32、1 个关闭按钮 32×32，间距 4px；这些宽度与数量**仅为示例，不是必须生成五个动作**。右侧动作仍按已有业务权限、风险确认与响应式溢出规则裁决。
+Header `348:2217` 使用内容卡片 `11:132`，底部 0.5px 内分隔线。根 `151:2115` 使用导航背景 `11:131`，透明内容槽透出根色。标题栏高度 48px、左右 Padding 各 12px，Action Group 的示例尺寸 372×32px。Figma 示例包含 1 个主要按钮 96×32、3 个次要按钮各 76×32、1 个关闭按钮 32×32，间距 4px；这些宽度与数量**仅为示例，不是必须生成五个动作**。右侧动作仍按已有业务权限、风险确认与响应式溢出规则裁决。
 
 新 Figma 独立组件尚未暴露 `componentPropertyDefinitions`（空对象）。因此规范只定义生成/业务集成需要的 `contextLabel`、可选 `recordIdentifier` 和有权限的 `actions[]`，不可声称 Figma 已经创建了对应的 Text/Boolean/Slot 组件属性。Header 源数据由调用方传入，不反向更新 RecordDetailBody 的真实业务标识或形成另一个 Action Owner。
 
-与 Foundation Button 的新版契约保持一致：常规文本按钮默认水平 Padding 10px，背景/高光/渐变由 Button Owner 持有，抽屉 Header 不复制按钮底色和状态样式。只有实际业务给出 5 个动作且宽度足够时才显示对应的 5 个 Button；空间不足时按优先级进入“更多”菜单并保留可达 Close。
+与 Foundation Button 的新版契约保持一致：常规文本按钮默认水平 Padding 10px，背景/高光/单色填充由 Button Owner 持有，抽屉 Header 不复制按钮底色和状态样式。只有实际业务给出 5 个动作且宽度足够时才显示对应的 5 个 Button；空间不足时按优先级进入“更多”菜单并保留可达 Close。
 ## 6. Content 与 Body 组合
 
 Content 使用 `color.neutral.bg.2 (#FAF9F7)`、12px Padding。内部信息层级、媒体摘要、指标和 Tabs 的几何由 `ApplicationRecordDetailBody` 持有。

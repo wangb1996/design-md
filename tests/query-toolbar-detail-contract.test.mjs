@@ -136,9 +136,9 @@ test('GAP 2026-11-24 主题、交互表面、搜索筛选与抽屉 Header 规范
   assert.match(theme, /3\.14:1/);
   assert.match(theme, /4\.01:1/);
   assert.match(surface, /按钮高光/);
-  assert.match(surface, /4%.*6%/);
-  assert.match(surface, /8%.*10%/);
-  assert.match(surface, /12%.*16%/);
+  assert.match(surface, /349:2167.*4%/);
+  assert.match(surface, /349:2169.*8%/);
+  assert.match(surface, /349:2171.*12%/);
   assert.match(surface, /39:2198|39:2199/);
   assert.match(surface, /39:2328/);
   assert.match(surface, /39:2304/);
@@ -152,10 +152,10 @@ test('GAP 2026-11-24 主题、交互表面、搜索筛选与抽屉 Header 规范
   assert.doesNotMatch(button, /\| Light 0% Stop → 100% Stop/);
   assert.match(search, /Has Value/);
   assert.match(search, /2px outside/);
-  assert.match(search, /8\/10%/);
+  assert.match(search, /8%/);
   assert.match(filter, /chevron-up/);
   assert.match(filter, /2px/);
-  assert.match(filter, /4\/6%/);
+  assert.match(filter, /4%/);
   assert.match(toolbar, /39:2304/);
   assert.match(toolbar, /07-交互表面/);
   assert.match(drawer, /348:2217/);
@@ -239,10 +239,10 @@ test('GAP Button Search Quick Filter 只绘制 Figma 可见 Stroke，精确复�
     'components/02-application-atomic/search-field/search-field.md',
     'components/02-application-atomic/application-filter-menu/application-filter-menu.md',
   ].map(file=>readFile(path.join(repoRoot,file),'utf8')));
-  assert.match(surface,/gradientTransform/);
-  assert.match(surface,/background-color: transparent/);
+  assert.doesNotMatch(surface,/linear-gradient|backdrop-filter: blur|349:21(?:68|70|72)/);
+  assert.match(surface,/background: rgba.*0?\.04/);
   assert.match(surface,/rgba\(31, 30, 26, \.06\)/);
-  assert.match(surface,/backdrop-filter: blur\(12px\)/);
+  assert.match(surface,/backdrop-filter: none/);
   assert.match(surface,/box-shadow:[\s\S]*inset \.5px/);
   assert.match(surface,/39:2304/);
   assert.match(surface,/Quick Filter[\s\S]*五态均/);
@@ -283,13 +283,13 @@ test('GAP 2026-11-24 Data Update/Actions 六个 PageHeader 变体与三态颜色
   assert.match(gen,/15\/15/);
   assert.match(gen,/页面操作#207:11/);
   assert.match(framework,/contextLayout=stacked/);
-  assert.match(governance,/15\/15 个可见 Gradient/);
+  assert.match(governance,/15\/15 个共享填充变体/);
   assert.match(index,/2 Sets \/ 9 Nodes/);
-  assert.match(surface,/绑定缺口现已清零/);
+  assert.match(surface,/无背景模糊/);
 });
 
 
-test('Button 可见 Gradient 已实现 15/15 双 Stop 变量绑定',async()=>{
+test('Button 15/15 共享变体采用单色填充及双内阴影',async()=>{
   const [surface,button,index]=await Promise.all([
     '06-基础通用规范/07-交互表面/交互表面.md',
     'components/01-foundation/foundation-button/foundation-button.md',
@@ -297,12 +297,12 @@ test('Button 可见 Gradient 已实现 15/15 双 Stop 变量绑定',async()=>{
   ].map(p=>readFile(path.join(repoRoot,p),'utf8')));
   assert.match(surface,/15\/15/);
   assert.match(button,/15\/15/);
-  assert.match(index,/15\/15 个可见 Gradient/);
+  assert.match(index,/15\/15 个共享填充变体/);
   assert.match(surface,/89:3071/);
   assert.match(button,/89:3071/);
   assert.match(surface,/VariableID:349:2169/);
-  assert.match(surface,/VariableID:349:2170/);
-  assert.match(surface,/缺口现已清零/);
+  assert.match(surface,/VariableID:349:2171/);
+  assert.match(surface,/无背景模糊/);
   assert.doesNotMatch(button,/仍未绑定/);
 });
 
@@ -352,7 +352,7 @@ test('GAP 多选批量操作栏遵循真实选中数量和 Figma 48px 精确几�
 });
 
 
-test('GAP Pagination 最新 20 态区分 Selected 15% 与 Pressed 共享渐变',async()=>{
+test('GAP Pagination 最新 20 态区分 Selected 15% 与 Pressed 共享单色填充',async()=>{
   const [pagination,record,surface,theme,index,spec]=await Promise.all([
     'components/02-application-atomic/list-table-pagination/list-table-pagination.md',
     'components/03-application-module/application-record-list/application-record-list.md',
@@ -368,9 +368,9 @@ test('GAP Pagination 最新 20 态区分 Selected 15% 与 Pressed 共享渐变',
   assert.match(pagination,/1px INSIDE Primary Stroke/);
   assert.match(pagination,/VariableID:89:3325/);
   assert.match(pagination,/aria-current="page"/);
-  assert.match(pagination,/VariableID:349:2167\/2168/);
-  assert.match(pagination,/VariableID:349:2169\/2170/);
-  assert.match(pagination,/VariableID:349:2171\/2172/);
+  assert.match(pagination,/VariableID:349:2167/);
+  assert.match(pagination,/VariableID:349:2169/);
+  assert.match(pagination,/VariableID:349:2171/);
   assert.match(pagination,/高光/);
   assert.match(surface,/ListTablePagination\.Item/);
   assert.match(theme,/Pagination Elements/);
@@ -391,9 +391,9 @@ test('GAP Foundation Pagination 20 态与 ListTablePagination 共用同一 Figma
   assert.match(foundation,/20\/20/);
   assert.match(foundation,/15% Primary Solid/);
   assert.match(foundation,/1px INSIDE Primary Stroke/);
-  assert.match(foundation,/4%\/6%/);
-  assert.match(foundation,/8%\/10%/);
-  assert.match(foundation,/12%\/16%/);
+  assert.match(foundation,/4%/);
+  assert.match(foundation,/8%/);
+  assert.match(foundation,/12%/);
   assert.match(foundation,/aria-current="page"/);
   assert.match(atomic,/Current\*\* \| \*\*`color.primary` 15% Solid/);
   assert.doesNotMatch(foundation,/current page\\s*->\\s*Primary 6%|Current = 6% Primary/);
@@ -497,7 +497,7 @@ test('GAP More Filters controls Draft/Applied and links query toolbar while reco
   assert.match(popup,/435:2339.*已删除/);
   assert.match(popup,/435:2340.*直接 GRID FRAME/);
   assert.match(popup,/横向 FILL、纵向 HUG/);
-  assert.match(popup,/主题背景已改为 Root 主导/);
+  assert.match(popup,/仅标题.*主色中性色\/导航背景/);
   assert.match(popup,/没有独立 Fill/);
   assert.match(popup,/48 \+ 140 \+ 56 = 244px/);
   assert.match(popup,/4px 高度冲突已修复/);
@@ -527,9 +527,9 @@ test('GAP Foundation Tooltip uses 445:2514 four-direction R12 Bubble and shared 
     '06-基础通用规范/06-主题适配/主题适配.md',
   ].map(p=>readFile(path.join(repoRoot,p),'utf8')));
   assert.equal(tooltip,mirror);
-  for(const id of ['445:2514','445:2513','445:2515','445:2518','445:2521','445:2511','445:2517','445:2520','445:2523','VariableID:349:2171','349:2172','VariableID:15:185'])
+  for(const id of ['445:2514','445:2513','445:2515','445:2518','445:2521','445:2511','445:2517','445:2520','445:2523','VariableID:349:2171','VariableID:15:185'])
     assert.ok(tooltip.includes(id),'missing source '+id);
-  for(const value of ['12×12px','14/20px','10px','40px','12%/16%','12px BACKGROUND_BLUR','aria-describedby','role="tooltip"','clipsContent = false'])
+  for(const value of ['12×12px','14/20px','10px','40px','12%','无背景模糊','aria-describedby','role="tooltip"','clipsContent = false'])
     assert.ok(tooltip.includes(value),'missing contract '+value);
   assert.match(tooltip,/方向是\*\*箭头所在边与指向\*\*/);
   assert.match(tooltip,/不代表气泡处于按钮 Pressed 状态/);
@@ -557,7 +557,7 @@ test('查询页签、流程节点、资料入口与插件同步', async () => {
     assert.doesNotMatch(source,/39:2134|tab插槽#247:20|tab开关#247:13|32\/68\/80\/116px/);
     assert.equal(await readFile(path.join(repoRoot,mirror,file),'utf8'),source);
   }
-  for(const [name,w,h] of [['foundation/pill-tabs',266,32],['foundation/pill-tab-states',364,68],['application-module/application-query-toolbar',1876,108],['application-module/process-start',336,206],['application-module/process-end',336,178]]) {
+  for(const [name,w,h] of [['foundation/pill-tabs',224,32],['foundation/pill-tab-states',364,68],['application-module/application-query-toolbar',1876,108],['application-module/process-start',336,206],['application-module/process-end',336,178]]) {
     const file = 'references/visual-assets/'+name+'/source.png';
     const bytes = await readFile(path.join(repoRoot,file));
     assert.deepEqual([bytes.readUInt32BE(16),bytes.readUInt32BE(20)],[w,h]);
@@ -658,4 +658,15 @@ test('主题实测按真实背景与状态验收，区分标签上下文和透�
   }
   const badge=await load('components/01-foundation/foundation-badge/foundation-badge.md');
   for(const term of ['记录卡','20px','24px','状态文字','对比度'])assert.ok(badge.includes(term),term);
+});
+
+test('弹层按区域读取内容卡片与导航背景',async()=>{
+ const [dialog,drawer,filters]=await Promise.all([
+  'components/01-foundation/foundation-dialog/foundation-dialog.md',
+  'components/03-application-module/application-detail-drawer/application-detail-drawer.md',
+  'components/03-application-module/application-more-filters-dialog/application-more-filters-dialog.md',
+ ].map(p=>readFile(path.join(repoRoot,p),'utf8')));
+ assert.match(dialog,/188:685.*188:687.*354:2226.*11:132.*#FFFFFF.*#29272D/);
+ assert.match(drawer,/348:2217.*11:132.*151:2115.*11:131/);
+ assert.match(filters,/435:2401.*435:2347.*11:132.*435:2336.*11:131/);
 });

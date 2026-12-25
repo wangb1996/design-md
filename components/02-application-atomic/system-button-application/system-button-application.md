@@ -29,7 +29,7 @@ SystemButton 是 Foundation Button 之上的应用动作语义适配器，负责
 | Body | `font.size.14 / line.height.20` | 14 / 20px |
 | Text | `color.neutral.fg.4` | #1F1E1A |
 | Muted / disabled | `color.neutral.fg.2` | #696865 |
-| Surface (semantic; Foundation owns actual) | Foundation Button / Shared Interaction Surface | Secondary / Icon 采用可见双端 Gradient，不固定为 #FFFFFF |
+| Surface (semantic; Foundation owns actual) | Foundation Button / Shared Interaction Surface | Secondary / Icon 采用可见 SOLID，不固定为 #FFFFFF |
 | Border (only where actually visible) | Foundation Button | Figma Secondary / Danger 1px Stroke 均隐藏，不默认绘制 Outline |
 | Primary / Focus | `color.primary` | #0071E3 |
 | Destructive | `color.danger` | #E11919 |
@@ -38,7 +38,7 @@ SystemButton 是 Foundation Button 之上的应用动作语义适配器，负责
 | Radius | Foundation Button | 12px |
 | Weight | `font.weight.regular` | 400 |
 
-Neutral Hover 继承 Foundation Button 的共享 8%/10% 双端 Gradient + `按钮高光`，而非旧的正文色 6% 单色交互混合面；Pressed 使用 12%/16% 双端 Gradient。实际 Stroke 可见性由 Foundation Button 决定，SystemButton 不增加私有 Border。
+Neutral Hover 继承 Foundation Button 的共享 8% SOLID + `按钮高光`，而非旧的正文色 6% 单色交互混合面；Pressed 使用 12% SOLID。实际 Stroke 可见性由 Foundation Button 决定，SystemButton 不增加私有 Border。
 
 ## 4. Size Mapping
 
@@ -68,13 +68,13 @@ text                       = on-primary / white
 Foundation Button variant = secondary (outline API alias still resolves secondary)
 text                       = color.neutral.fg.4 (#1F1E1A), Hover/Pressed -> color.primary
 visible stroke             = none (Figma visible=false)
-surface                    = shared default/hover/pressed two-stop Gradient + highlight
+surface                    = shared default/hover/pressed solid fill + highlight
 ```
 
 ### Quiet / Icon
 
-- `quiet` 映射 Foundation Button `ghost`：默认近乎透明且无高光，Hover/Pressed 使用共享双色标与高光。
-- `icon` **不能**映射为 Ghost：对应 Foundation `icon`（Figma `33:1396 / 89:3126 / 89:3142`），默认即使用共享 Default Gradient + 高光，Hover/Pressed 逐态递进。Icon-only 仍强制可访问名称。
+- `quiet` 映射 Foundation Button `ghost`：默认近乎透明且无高光，Hover/Pressed 使用共享状态色与高光。
+- `icon` **不能**映射为 Ghost：对应 Foundation `icon`（Figma `33:1396 / 89:3126 / 89:3142`），默认即使用共享 Default SOLID + 高光，Hover/Pressed 逐态递进。Icon-only 仍强制可访问名称。
 
 ### Link
 
@@ -82,7 +82,7 @@ surface                    = shared default/hover/pressed two-stop Gradient + hi
 
 ### Destructive
 
-映射 Foundation Button `destructive`，使用 `color.danger (#E11919)` 文本与共享 Default/Hover/Pressed Gradient + 高光；Figma `89:3206` 的 Pressed 已绑定 12%/16% 变量，不再有独立 8%/16% 危险双色标。不得添加私人红色 Stroke 或第二套危险按钮样式。
+映射 Foundation Button `destructive`，使用 `color.danger (#E11919)` 文本与共享 Default/Hover/Pressed SOLID + 高光；Figma `89:3206` 的 Pressed 已绑定 12% 变量，不再有独立 8%/16% 危险状态色。不得添加私人红色 Stroke 或第二套危险按钮样式。
 
 ## 6. SystemCreateButton / 新建内容选择
 
@@ -179,4 +179,4 @@ disabled?: boolean
 
 ### GAP 2026-11-24 动作按钮与页面操作 Slot 的对齐
 
-Figma `24:1521 / 数据更新操作` 的真实 `页面操作#207:11` SLOT 中，Button 示例为 Primary `96×32px` 与 Secondary `94×32px`，两者的 Slot `itemSpacing=4px`；这些宽度仅由示例文字与 Icon 决定。真实操作由 `ApplicationPageHeader` 根据权限提供，不能复制“主要操作/次要操作”或双下载图标。二级按钮实例已有隐藏 Solid/Stroke，**视觉只渲染可见双色 Gradient + 精确高光**；本 SystemButton 只负责动作语义与 Loading/Disabled，不生成 12px Padding、4px Icon Gap 或可见 Outline。
+Figma `24:1521 / 数据更新操作` 的真实 `页面操作#207:11` SLOT 中，Button 示例为 Primary `96×32px` 与 Secondary `94×32px`，两者的 Slot `itemSpacing=4px`；这些宽度仅由示例文字与 Icon 决定。真实操作由 `ApplicationPageHeader` 根据权限提供，不能复制“主要操作/次要操作”或双下载图标。二级按钮实例已有隐藏 Solid/Stroke，**视觉只渲染可见单色填充 + 精确高光**；本 SystemButton 只负责动作语义与 Loading/Disabled，不生成 12px Padding、4px Icon Gap 或可见 Outline。

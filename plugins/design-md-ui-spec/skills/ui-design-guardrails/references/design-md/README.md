@@ -97,7 +97,7 @@ Filter trigger height       = 32px
 Focus 合同由组件 Owner 持有：
 
 - Input / Select 的 Focus 使用 1px Primary Border + 2px outside Primary 15% Ring；Textarea 仍按自己的 Owner 定义焦点，不照搬 Input 细节；
-- SearchField 的 Focus 同样有 2px outside Primary 15% Ring，但当前表面是共享 Default 渐变（无高光），不是固定白底；有值不等于真正 Focus；
+- SearchField 的 Focus 同样有 2px outside Primary 15% Ring，但当前表面是共享 Default 单色填充（无高光），不是固定白底；有值不等于真正 Focus；
 - Icon-only Action 必须保留自身可见键盘焦点。
 
 ---
@@ -375,7 +375,7 @@ outputFormat
 
 - 基础 Token 已新增 Dark 模式；当前 Figma 是 **11 页、47 个组件集、314 个组件节点、124 个变量（基础 61 / 应用 63）**和 8 个效果样式。
 - `06-基础通用规范/06-主题适配/主题适配.md` 解析 Light/Dark；Foundation 文件保留 Light 默认基础值。
-- 双色渐变/高光的唯一共享视觉 Owner 是 `06-基础通用规范/07-交互表面/交互表面.md`，Button、SearchField、Filter Trigger 与查询摘要仅负责各自状态/布局；不为普通 Input/Select 添加渐变。
+- 单色填充/高光的唯一共享视觉 Owner 是 `06-基础通用规范/07-交互表面/交互表面.md`，Button、SearchField、Filter Trigger 与查询摘要仅负责各自状态/布局；不为普通 Input/Select 添加单色填充。
 - 新独立 Figma `348:2217 / 抽屉头部` 是三种抽屉的共用结构，其生成合同仍由 `ApplicationDetailDrawer` 持有。
 
 
@@ -396,7 +396,7 @@ Figma `354:2226 / 弹窗操作` 新增独立 680×56px Footer Component，默认
 
 ### GAP 2026-11-24 Button 绑定及 PageHeader 最终复核
 
-Figma Button **15/15 个可见 Gradient 的两端 Stop 已全部绑定**；最新核对的 `89:3071 / 危险 Hover` 为单一可见渐变，绑定 `VariableID:349:2169 / 349:2170`（Hover 8%/10%）。危险 Pressed `89:3206` 继续共享 12%/16% Gradient。数据更新三个状态无 Background/Border/Effect，PageHeader 六种布局/操作变体及 `页面操作#207:11` Slot 仍以各自 Owner 为准。**此结果仅代表设计源绑定完成，页面视觉回归与 A11y 仍需独立验收。**
+15/15 个共享填充变体各绑定一个 SOLID。默认、移入、按下对应 4%、8%、12%。危险 Hover `89:3071` 与 Pressed `89:3206` 同步采用该规则。 普通和提示弹窗的标题、内容与操作区均使用内容卡片色。详情抽屉头部使用内容卡片色，外层保留导航背景。更多筛选仅标题用导航背景，根与底栏用内容卡片色。
 
 
 ### GAP 2026-11-24 表格事项分级及批量操作样式更新
@@ -408,9 +408,9 @@ Figma 新增 `375:2350 / 表体行`，有默认、紧急、中等、一般四种
 
 ### GAP 2026-11-24 分页组件 Figma 更新与生成规则
 
-`142:1535 / 分页元素` 最新有 **20 个正式变体**，新增数字页码 Selected `394:2759`。当前页不再使用 Pressed 的 12%/16% Gradient，而是 **15% Primary Solid + 1px INSIDE Primary Stroke**；Default/Hover/Pressed 才使用共享 4/6、8/10、12/16 双端 Gradient 与对应高光。普通页码不画可见中性 Border。
+`142:1535 / 分页元素` 最新有 **20 个正式变体**，新增数字页码 Selected `394:2759`。当前页不再使用 Pressed 的 12% SOLID，而是 **15% Primary Solid + 1px INSIDE Primary Stroke**；Default/Hover/Pressed 才使用共享 4/6、8/10、12/16 SOLID 与对应高光。普通页码不画可见中性 Border。
 
-`143:1724 / 分页行` 高 56px、四边 Padding 12px、内部 Gap 4px，Page Size 视觉来自 `39:2322` 的渐变 Trigger，页码 Jump 是 `89:3614` 的 64×32px Form Input。Figma 页面展示的“每页 20 条、共 1094 条”只是示例。Table Assembly 的 Header、Body、Footer 连续排列，不在 Table/Footer 之间额外插入旧 12px Gap。**一切细节以 `ListTablePagination` Owner 为准**。
+`143:1724 / 分页行` 高 56px、四边 Padding 12px、内部 Gap 4px，Page Size 视觉来自 `39:2322` 的单色填充 Trigger，页码 Jump 是 `89:3614` 的 64×32px Form Input。Figma 页面展示的“每页 20 条、共 1094 条”只是示例。Table Assembly 的 Header、Body、Footer 连续排列，不在 Table/Footer 之间额外插入旧 12px Gap。**一切细节以 `ListTablePagination` Owner 为准**。
 
 当前全库盘点见 components/README.md，日期选择已按 12 月 10 日核验结果更新。
 
@@ -426,14 +426,14 @@ Figma 定义六个可见性 Boolean：`tab开关`、`标签开关`、`更多筛�
 
 入口为 `39:2626 / 更多`（`更多筛选#248:0` 控制显隐），打开**独立** `435:2401 / 更多筛选`，不是把内联快捷字段从 4 个折叠为更多。弹窗源画板 **400×244px / R20**，三段为 Header **48px**（标题/32px Close）、Body **140px**（12px Padding、两列 183×32px Trigger/Grid Gap 10px）与共享 Footer **56px**（`354:2226 / 弹窗操作`，真实 Actions SLOT，按钮示例「取消」「清空」「筛选」）。真实 Filter Schema 可包含 0..N 个获授权字段，不复制画板六条「筛选名称」。
 
-规范运行时分离 **`draftFilters` 与 `appliedFilters`**：取消/关闭丢弃草稿、弹窗「清空」清空草稿且保持打开，点「筛选」并成功提交后才联动结果/Tag/分页；工具栏 Tag 的「清空」则是列表已应用条件级别的动作。新增唯一 Owner：`components/03-application-module/application-more-filters-dialog/application-more-filters-dialog.md`。旧 `435:2339` 已删除，直接 Grid `435:2340` 横向 FILL、纵向 HUG、无独立 Fill，Root 绑定导航背景；`12+116+12=140px`，4px 冲突已解决。内容仍无正式 SLOT，Click→Open/Overlay 未定义，Root paddingBottom56 不重复计入布局。
+规范运行时分离 **`draftFilters` 与 `appliedFilters`**：取消/关闭丢弃草稿、弹窗「清空」清空草稿且保持打开，点「筛选」并成功提交后才联动结果/Tag/分页；工具栏 Tag 的「清空」则是列表已应用条件级别的动作。新增唯一 Owner：`components/03-application-module/application-more-filters-dialog/application-more-filters-dialog.md`。旧 `435:2339` 已删除，直接 Grid `435:2340` 横向 FILL、纵向 HUG、无独立 Fill，Root 绑定内容卡片色；`12+116+12=140px`，4px 冲突已解决。内容仍无正式 SLOT，Click→Open/Overlay 未定义，Root paddingBottom56 不重复计入布局。
 
 本次查询区已完成结构核对，业务验收另行执行。
 
 
 ### GAP 2026-11-25 气泡组件（Foundation Tooltip）
 
-Figma `445:2514 / 气泡` 是 Foundation Tooltip 的正式视觉 Owner（`components/01-foundation/foundation-tooltip/foundation-tooltip.md`）：四个箭头方向 `下/上/左/右`（默认下），Body R12、四边 Padding 10px、14/20px 文字、单行 40px，宽度 HUG；12×12px 三角 Vector 绝对定位，箭头方向与气泡所在 side 相反。Body 与 Arrow 固定复用 12%/16% 双端渐变，Body 有共享高光及 12px Background Blur，Arrow 无独立高光；主文字与渐变随主题。不得继续生成旧黑底白字 R8 Tooltip 或将气泡套用 Dialog/Popover 的 R20。Tooltip 由真实 Hover/Focus 触发、无必须操作控件；交互型 Popover 保持独立 Owner。
+Figma `445:2514 / 气泡` 是 Foundation Tooltip 的正式视觉 Owner（`components/01-foundation/foundation-tooltip/foundation-tooltip.md`）：四个箭头方向 `下/上/左/右`（默认下），Body R12、四边 Padding 10px、14/20px 文字、单行 40px，宽度 HUG；12×12px 三角 Vector 绝对定位，箭头方向与气泡所在 side 相反。Body 与 Arrow 固定复用 12% 单色填充，Body 有共享高光，无背景模糊，Arrow 无独立高光；主文字与单色填充随主题。不得继续生成旧黑底白字 R8 Tooltip 或将气泡套用 Dialog/Popover 的 R20。Tooltip 由真实 Hover/Focus 触发、无必须操作控件；交互型 Popover 保持独立 Owner。
 
 本次按已核对图标页从 2 Sets / 57 Nodes 变为 3 Sets / 61 Nodes 的增量更新盘点至 43 Sets / 283 Nodes，沿用此前变量与效果样式基线，未宣称全库变量、原型或视觉回归重验。
 

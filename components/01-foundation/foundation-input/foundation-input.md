@@ -81,4 +81,4 @@ Figma `89:3623` 的激活态有独立 `Rectangle 1` 焦点框：`strokeWeight=2p
 
 ## GAP 2026-11-24 纯色输入合同保留
 
-新版 Figma `89:3613 / 表单-输入` 的 Default、Hover、Focus、Selected 等采用主题感知的普通单色表面与对应 Border，没有接入 `按钮背景/*` 渐变或 `按钮高光`。仅搜索类 Application Atomic SearchField 使用共享交互表面，本 Foundation Input 的默认/激活/错误表面不得被批量改为按钮式渐变；Dark 由 Theme Alias 解析，Focus 的 2px 外环继续按本 Owner 绘制。
+新版 Figma `89:3613 / 表单-输入` 的 Default、Hover、Focus、Selected 等采用主题感知的普通单色表面与对应 Border，没有接入 `按钮背景/*` 单色填充或 `按钮高光`。仅搜索类 Application Atomic SearchField 使用共享交互表面，本 Foundation Input 的默认/激活/错误表面不得被批量改为按钮式单色填充；Dark 由 Theme Alias 解析，Focus 的 2px 外环继续按本 Owner 绘制。

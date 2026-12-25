@@ -35,15 +35,15 @@ ApplicationMoreFiltersDialog / 435:2401 (reference 400×244, R20, clipped, verti
 ```
 
 - Header / Body / Footer 三段首尾连接，Y 坐标依次 0 / 48 / 188：**48 + 140 + 56 = 244px**。Root 宽 400px、垂直 Auto Layout、纵向 HUG、**Radius 20px**、`clipsContent=true`、`itemSpacing=0`，无可见 Stroke 或独立 Drop Shadow。244px 是六字段示例高度，不是运行时固定高度。
-- **主题背景已改为 Root 主导**：`435:2401`、Header `435:2336`、Footer `435:2347` 均绑定 `主色中性色/导航背景` (`VariableID:11:131`)，Light `#FAF9F7` / Dark `#2F2D32`；直接子 Grid `435:2340` 没有独立 Fill，继承可见 Root 背景。不创建独立内容卡片、不写死浅色。
+- 根 `435:2401` 和底栏 `435:2347` 使用内容卡片 `VariableID:11:132`（#FFFFFF / #29272D）。仅标题 `435:2336` 保留 `主色中性色/导航背景`（`VariableID:11:131`，#FAF9F7 / #2F2D32）。直接子 Grid `435:2340` 没有独立 Fill。
 - Header 16/20px Primary Text，右侧 Close 是现有 32px Foundation Icon Button（内部 16px `icon/关闭`），样式与状态回到 Foundation Button；Header 分区含 0.5px 级内阴影边缘，Footer 含对应相反方向边缘，具体来源为 Figma 已登记的 Effect Style，**不新增可见 1px Border**。
 - Body 即 `435:2340`（Figma `Frame 1`）直接 Grid FRAME，横向 FILL、纵向 HUG、`clipsContent=false`，四周 Padding **12px**、两列行列 Gap **10px**。实际容器宽 400px、内宽 376px、每列 `(376−10)/2=183px`、每行 Trigger 32px；六字段内容高 `3×32+2×10=116px`，加上下内边距 **12+116+12=140px**。字段数增减时按真实内容自适应。
-- Footer 使用真正共享组件 `354:2226 / 弹窗操作`：高度 **56px**、四边 Padding **12px**、Actions Group Gap **4px**。实际 Button 内容由调用方提供，不用静态组件外面另造一套 Footer。按钮高度 32px / 主要蓝色与二级渐变表面均归 Foundation Button。
+- Footer 使用真正共享组件 `354:2226 / 弹窗操作`：高度 **56px**、四边 Padding **12px**、Actions Group Gap **4px**。实际 Button 内容由调用方提供，不用静态组件外面另造一套 Footer。按钮高度 32px / 主要蓝色与二级单色填充表面均归 Foundation Button。
 
 ## 3. 内容字段与 Filter Trigger
 
 - Figma GRID 内 `435:2341` 至 `435:2346` 有**6 个示例** Trigger（3 行×2 列），全部是 `39:2328 / 快捷筛选` 的 INSTANCE：首项 `435:2341` 使用 `39:2349 / 已选择`，另五项使用 `39:2322 / 默认`。屏幕上重复的“筛选名称”是演示 Placeholder，**不是固定六个字段**，不能当作 6 个真实业务字段。
-- 每个字段结构为 `label` + 16px Chevron，Trigger **高 32px、Radius 12px、左右 Padding 10px、文案/箭头 Gap 2px**。Default/Hover/Pressed 采用 Shared Interaction Surface 双端 Gradient/高光；Selected closed 用 Default Gradient + Primary Label + Chevron Down；Open 用 Primary 6% Solid + Chevron Up。**不应使用普通 Foundation Select 白底描边替换这些 Trigger**。
+- 每个字段结构为 `label` + 16px Chevron，Trigger **高 32px、Radius 12px、左右 Padding 10px、文案/箭头 Gap 2px**。Default/Hover/Pressed 采用 Shared Interaction Surface SOLID/高光；Selected closed 用 Default SOLID + Primary Label + Chevron Down；Open 用 Primary 6% Solid + Chevron Up。**不应使用普通 Foundation Select 白底描边替换这些 Trigger**。
 - 菜单具体选项、Single/Multi/级联与选中状态由业务 Field Schema 提供；已有 `ApplicationFilterMenu` 与 `89:3754 / 选项卡常规` 只在真实选择类型匹配时复用，弹窗 Owner 不复制第二套单/多选 Item 样式。
 - GRID 根据**真实筛选字段数**生成 0..N 个项，排列顺序由页面已登记字段 Schema 决定；无可用字段时必须显示明确 Empty/No Permission 状态而不是六个虚拟 Trigger，不执行无数据的“筛选”。候选字段不应与已配置 Quick Filter 偏好做强制四项截断。
 
@@ -82,7 +82,7 @@ onClearDraft / onApply(draftFilters)
 
 - 400px 是 Figma 参考宽度，窄屏、1024×576 和 200% Zoom 时将 Dialog 宽度限制在有效 Viewport 内并留安全间距；如果不足两列，每行降为单列，保留 10px 间距与 32px 字段 Trigger。多字段时 Body 单独滚动，Header 48px 与 Footer 56px 始终可见，不能固定弹窗高 244px 导致字段裁切。
 - 标题提供可访问名称；Close、取消、清空、筛选均有文字或 Accessible Label，Dialog 内顺序 Tab / Shift+Tab 可达，单个 Filter Menu 的 Esc 应先关闭当前菜单而不是丢弃整个弹窗，随后 Esc 才关闭弹窗；焦点在关闭后返回入口。
-- 所有 Surface、文字、渐变与选中颜色依其 **Theme Owner** 切换 Light/Dark。Figma Light 截图无法证明完整 Dark 弹窗、场景焦点或对比度已经通过；必须做实际视觉与键盘检查。
+- 所有 Surface、文字、单色填充与选中颜色依其 **Theme Owner** 切换 Light/Dark。Figma Light 截图无法证明完整 Dark 弹窗、场景焦点或对比度已经通过；必须做实际视觉与键盘检查。
 
 ## 7. 禁止事项与验收
 
@@ -90,7 +90,7 @@ onClearDraft / onApply(draftFilters)
 - 禁止复刻已删除的 `435:2339` 容器，或把直接 Grid FRAME 误作真实 SLOT；Footer 的真实 Actions SLOT 必须保留，不私有复制 Foundation Button。
 - 禁止将弹窗内「清空草稿」与 Toolbar Tag「清空已应用」混为一个即时操作；禁止自行假设 Figma 上已存在 `NODE` 打开弹层的原型。
 
-- [ ] 当前源节点 `435:2401` 400×244/R20/clip，Header48、直接 Grid Body140、Footer56，Root/标题/底部同一导航主题背景；Grid 透明无独立 Fill，纵向 HUG，不裁切。
+- [ ] 当前源节点 `435:2401` 400×244/R20/clip，Header48、直接 Grid Body140、Footer56，根与底栏用卡片色，标题用导航色；Grid 透明无独立 Fill，纵向 HUG，不裁切。
 - [ ] 2 列 GRID、10px 行列 Gap、183×32px 画板筛选 Trigger，全部复用 `ApplicationFilterMenu` 的真实五态与业务字段数据。
 - [ ] Footer `435:2347` 引用真实 `354:2226 / 弹窗操作` 与 `操作按钮#354:3` SLOT；按钮顺序取消→清空→筛选，二级/二级/主要，与真实回调一致。
 - [ ] Draft 与 Applied 分离；取消/关闭丢弃 Draft，弹窗清空只改 Draft，筛选成功才更新 Query/Feedback/Pagination；失败保留 Draft。

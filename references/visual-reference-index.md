@@ -1,8 +1,10 @@
 # 规范展示应用视觉参考索引
 
+[次要按钮 24:2110](visual-assets/foundation/button/source.png) · [普通和提示弹窗 188:686](visual-assets/foundation/dialog/source.png) · [更多筛选 435:2401](visual-assets/application-module/application-more-filters-dialog/source.png) · [详情抽屉 151:2115](visual-assets/application-module/application-detail-drawer/source.png)。参考图包含手柄溢出区域，业务尺寸按组件规范计算。
+
 [数据筛选搜索 84:2803](visual-assets/application-module/application-query-toolbar/source.png) · [二级导航 24:166](visual-assets/application-module/application-secondary-navigation/source.png)。历史画板只用于对应场景，当前装配读取这两个组件。
 
-[查询栏最新位置 84:2803](visual-assets/application-module/application-query-toolbar/source.png) 以筛选组、搜索、列表工具为序。下方 2015 系列仅记录旧画板结构，不能用来确定现行搜索位置。
+[查询栏最新位置 84:2803](visual-assets/application-module/application-query-toolbar/source.png) 左侧筛选，右侧搜索、排序、模式和设置。下方 2015 系列仅记录旧画板结构，不能用来确定现行搜索位置。
 
 > GAP Design Kit 584:3436 见[内容模式与切换预览](../components/03-application-module/application-page-layout-container/application-page-layout-container.md#内容模式与切换预览)。五个变体和框架示例的六张缩略图见对应表格。优先于下列历史页面图。
 
@@ -94,7 +96,7 @@ Figma 节点链接用于规范维护和人工校准，不是页面生成时的�
 | [foundation/tooltip](visual-assets/foundation/tooltip/source.png) | [445:2514](https://www.figma.com/design/PS4I3rCMCtVQzYouWtQtKP?node-id=445-2514) | 124×260 | [Owner](../components/01-foundation/foundation-tooltip/foundation-tooltip.md) |
 | [foundation/select-options](visual-assets/foundation/select-options/source.png) | [89:3754](https://www.figma.com/design/PS4I3rCMCtVQzYouWtQtKP?node-id=89-3754) | 674×210 | [Owner](../components/01-foundation/foundation-select/foundation-select.md) |
 | [application-module/application-query-toolbar](visual-assets/application-module/application-query-toolbar/source.png) | [84:2803](https://www.figma.com/design/PS4I3rCMCtVQzYouWtQtKP?node-id=84-2803) | 1876×108 | [Owner](../components/03-application-module/application-query-toolbar/application-query-toolbar.md) |
-| [foundation/pill-tabs](visual-assets/foundation/pill-tabs/source.png) | [544:3415](https://www.figma.com/design/PS4I3rCMCtVQzYouWtQtKP?node-id=544-3415) | 266×32 | [Owner](../components/01-foundation/foundation-tabs/foundation-tabs.md) |
+| [foundation/pill-tabs](visual-assets/foundation/pill-tabs/source.png) | [544:3415](https://www.figma.com/design/PS4I3rCMCtVQzYouWtQtKP?node-id=544-3415) | 224×32 | [Owner](../components/01-foundation/foundation-tabs/foundation-tabs.md) |
 | [foundation/pill-tab-states](visual-assets/foundation/pill-tab-states/source.png) | [544:3296](https://www.figma.com/design/PS4I3rCMCtVQzYouWtQtKP?node-id=544-3296) | 364×68 | [Owner](../components/01-foundation/foundation-tabs/foundation-tabs.md) |
 | [application-module/process-start](visual-assets/application-module/process-start/source.png) | [513:1369](https://www.figma.com/design/PS4I3rCMCtVQzYouWtQtKP?node-id=513-1369) | 336×178（含延伸线导出高 206） | [Owner](../components/03-application-module/application-record-detail-body/application-record-detail-body.md) |
 | [application-module/process-end](visual-assets/application-module/process-end/source.png) | [513:1370](https://www.figma.com/design/PS4I3rCMCtVQzYouWtQtKP?node-id=513-1370) | 336×178 | [Owner](../components/03-application-module/application-record-detail-body/application-record-detail-body.md) |
@@ -129,7 +131,7 @@ Figma 节点链接用于规范维护和人工校准，不是页面生成时的�
 | PNG | Figma Node | 源尺寸 | 更新 |
 |---|---|---|---|
 | [日期元素](visual-assets/foundation/date-elements/source.png) | 394:2748 | 360×66 | 新增：8 个正式 Variant |
-| [日期选择](visual-assets/foundation/date-picker/source.png) | 484:235 | 500×688 | 新增：单日、范围 |
+| [日期选择](visual-assets/foundation/date-picker/source.png) | 484:235 | 499×686 | 新增：单日、范围 |
 | [更多筛选](visual-assets/application-module/application-more-filters-dialog/source.png) | 435:2401 | 400×244 | 原位替换：字段文案和箭头紧邻靠左 |
 
 12 张已有核心组件源图重新导出，11 张 PNG blob SHA 一致，更多筛选发生变化。上述新增图为当前源节点原始渲染，编辑器边框不是运行时描边。日期选择 Owner 已覆盖，业务日历页面参考仍是独立待补项。10 个页面做了结构目录盘点，变量集合数量基础61、应用63不变；本次未逐项复核所有变量值或全部未入库组件，不宣称全库像素验收。源主题/真实 Dark、范围缺失变体与宿主交互仍待验收。

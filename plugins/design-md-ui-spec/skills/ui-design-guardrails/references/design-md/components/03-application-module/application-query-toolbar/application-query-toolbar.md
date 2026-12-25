@@ -178,7 +178,7 @@ Row 1 只有存在 Business View Tabs 或真实 Header Actions 时渲染；没�
 
 表达宿主明确登记的列表上下文，只保留核心结果数量、范围以及“已选 N 张”等业务计数。Figma 参考中的“已选 0 张”必须连接 Selection State，不随 Filter Tag 数量变化；不得在 Result Summary 混入金额精度、存储方式或实现说明。Summary 与筛选组 同时存在时插入 `1×20px` Divider；Summary 缺失时 Divider 不渲染。
 
-查询结果摘要组件 `39:2304` 的实例 `39:2305` 展示一种 **220×32px 的紧凑摘要胶囊视觉示例**：12px 水平 Padding、12px Radius、共享 Default 4/6% Theme Gradient 与 `按钮高光`（跨组件规则由 `06-基础通用规范/07-交互表面/交互表面.md` 持有）。它并非 `Selection Summary` 或 `Result Summary` 的唯一强制形态；只有宿主明确选择该展示模式且提供真实摘要数据时使用，宽度随文案自适应，**不强制固定 220px，不把它变成可点击 Button**。
+查询结果摘要组件 `39:2304` 的实例 `39:2305` 展示一种 **220×32px 的紧凑摘要胶囊视觉示例**：12px 水平 Padding、12px Radius、共享 Default 4% 主题填充 与 `按钮高光`（跨组件规则由 `06-基础通用规范/07-交互表面/交互表面.md` 持有）。它并非 `Selection Summary` 或 `Result Summary` 的唯一强制形态；只有宿主明确选择该展示模式且提供真实摘要数据时使用，宽度随文案自适应，**不强制固定 220px，不把它变成可点击 Button**。
 
 ### Search
 
@@ -186,7 +186,7 @@ Row 1 只有存在 Business View Tabs 或真实 Header Actions 时渲染；没�
 - 不默认逐字实时请求；
 - Clear 有明确重置行为；
 - Search 位于右侧工具组首位、Sort 之前；
-- SearchField 的尺寸、12px 圆角、共享渐变/高光使用状态与**仅 Active/Focus 可见的 Primary Inside Stroke + 低强度 Focus Ring**由 SearchField Owner 持有；QueryToolbar 不重画第二层渐变。
+- SearchField 的尺寸、12px 圆角、共享单色填充/高光使用状态与**仅 Active/Focus 可见的 Primary Inside Stroke + 低强度 Focus Ring**由 SearchField Owner 持有；QueryToolbar 不重画第二层单色填充。
 - 台账桌面校准宽度为 240px；Figma `2015:386 / 2015:480 / 2015:562` 中 Search 控件均高 32px、圆角 12px，运行时空间不足可弹性收缩或换行；不得复制第二套输入结构。
 - Figma 图层的完整搜索语义为“搜索平台编号、外部单号、往来对象或摘要”，可见紧凑 Placeholder 为“搜索编号、外部单号、对方…”。完整范围必须进入 accessible description / 搜索帮助，不只依赖被截断的 Placeholder。
 - 上述 Enter / Clear 是框架的默认 `inline-submit` 合同，不是这三个 Figma 静态节点已证明的原型连线。
@@ -202,7 +202,7 @@ Row 1 只有存在 Business View Tabs 或真实 Header Actions 时渲染；没�
 - 当前 `更多筛选#248:0` 对应 `39:2626` 的 **66×32px「更多」** Trigger，已新增独立 `435:2401 / 更多筛选` 弹窗，正式 Owner 为 `application-more-filters-dialog/application-more-filters-dialog.md`。入口获授权后打开该多字段筛选弹窗，**不是**旧版隐藏 Quick Filter 展开；Figma 仅有源组件，尚未记录从 Trigger 到 Popup 的点击连线，运行时交互以弹窗 Owner 的明确合同为准。
 - 当前 Figma 的 `更多筛选`（打开 `435:2401`）与 `自定义筛选`（仅配置最多 4 个内联字段）是两个独立显隐开关，**均不创建快捷字段展开状态**；前者的字段 GRID/取消/清空/筛选草稿生命周期只由 `ApplicationMoreFiltersDialog` 持有，后者保持独立设置行为。
 - 已生效条件必须通过 Trigger 或 Row 3 Feedback 可感知；
-- Inline Quick Filter Trigger 必须使用 `ApplicationFilterMenu / Figma 39:2328 快捷筛选`，**不是 Foundation Select**。Filter / Select Trigger 的 32px 高度、12px 圆角由对应 Owner 持有；Filter Trigger 使用 10px 水平 Padding、Label 与 16px Chevron 间距 2px，关闭 `chevron-down`、打开 `chevron-up`；Default/Hover/Pressed 采用共享交互表面，Open 为 6% Primary Solid。普通表单 Select **不使用该渐变**；不使用浏览器原生箭头、字符或 CSS 三角形；
+- Inline Quick Filter Trigger 必须使用 `ApplicationFilterMenu / Figma 39:2328 快捷筛选`，**不是 Foundation Select**。Filter / Select Trigger 的 32px 高度、12px 圆角由对应 Owner 持有；Filter Trigger 使用 10px 水平 Padding、Label 与 16px Chevron 间距 2px，关闭 `chevron-down`、打开 `chevron-up`；Default/Hover/Pressed 采用共享交互表面，Open 为 6% Primary Solid。普通表单 Select **不使用该单色填充**；不使用浏览器原生箭头、字符或 CSS 三角形；
 - 左右两组内部 Gap **4px**，Body 左右组 Gap **12px**。右组搜索与排序之后的模式和设置分别由 `内容模式切换#248:2`、`自定义列表#248:3` 与当前业务能力决定。
 
 ---
@@ -458,7 +458,7 @@ Figma LIST `1979:2`、SPLIT `1973:17259`、CARD `1998:164` 与 BOARD `1998:1087`
 
 ### GAP 2026-11-24 交互表面组合审查
 
-本模块只决定 `Context Summary → Divider → Quick Filter → Detailed Filter → Custom → Search → Sort` 位置、条件行与查询数据。摘要可按 Figma `39:2305` 使用共享 Default 4/6% 渐变加高光；SearchField 负责自身渐变与 Focus Ring；ApplicationFilterMenu 负责 Quick Filter 的渐变、打开/选中、箭头；各子组件均读取 `06-基础通用规范/07-交互表面/交互表面.md` 的唯一渐变/高光合同。不得给完整 Toolbar Surface 添加一整层渐变，也不能把应用筛选触发器的背景强加给普通 Select。应用 Theme 切换时，摘要/搜索/筛选跟随动态色标变化，原查询参数及分页保持不变。
+本模块只决定 `Context Summary → Divider → Quick Filter → Detailed Filter → Custom → Search → Sort` 位置、条件行与查询数据。摘要可按 Figma `39:2305` 使用共享 Default 4% 单色填充加高光；SearchField 负责自身单色填充与 Focus Ring；ApplicationFilterMenu 负责 Quick Filter 的单色填充、打开/选中、箭头；各子组件均读取 `06-基础通用规范/07-交互表面/交互表面.md` 的唯一单色填充/高光合同。不得给完整 Toolbar Surface 添加一整层单色填充，也不能把应用筛选触发器的背景强加给普通 Select。应用 Theme 切换时，摘要/搜索/筛选跟随动态色标变化，原查询参数及分页保持不变。
 
 
 ### GAP 2026-11-24 快捷筛选组合强制分流
@@ -468,7 +468,7 @@ Query Toolbar Body 的每个 Inline Quick Filter 都使用 `ApplicationFilterMen
 
 ### 2026-11-24 查询工具栏子组件样式禁止覆盖项
 
-`QueryToolbar` 自身的 List Surface 可使用 Theme 内容背景，但**不得将该 Surface 的 `#FFFFFF` / 中性 Border 层复制到 SearchField 或快捷筛选 Trigger 上**。SearchField 默认/Hover 仅双端渐变+高光、`stroke.visible=false`，Focus/有值画板为可见 Primary Inside Stroke + 2px outside 15% Ring（真正运行时按 Focus 决定）；快捷筛选五态 Stroke 全部隐藏。详细边框/背景顺序见 `07-交互表面`，具体状态语义见 SearchField 与 ApplicationFilterMenu 的 Owner。
+`QueryToolbar` 自身的 List Surface 可使用 Theme 内容背景，但**不得将该 Surface 的 `#FFFFFF` / 中性 Border 层复制到 SearchField 或快捷筛选 Trigger 上**。SearchField 默认/Hover 仅单色填充+高光、`stroke.visible=false`，Focus/有值画板为可见 Primary Inside Stroke + 2px outside 15% Ring（真正运行时按 Focus 决定）；快捷筛选五态 Stroke 全部隐藏。详细边框/背景顺序见 `07-交互表面`，具体状态语义见 SearchField 与 ApplicationFilterMenu 的 Owner。
 
 快捷筛选不能因为基础 Select 默认自带边框而套用 `Foundation Select`；组合层只提供字段名、查询值、菜单数据与应用状态。主题色映射与背景高光由共享 Owner 解析，模块不添加 `:hover { border-color: primary }` 之类的第二层视觉规则。
 

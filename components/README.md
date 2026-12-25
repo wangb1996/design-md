@@ -233,7 +233,7 @@ Surface = color.neutral.bg.1 (#FFFFFF)
 | 数据更新、操作 | 2 / 9 | ApplicationPageHeader（3 类型×2 布局=6）与数据更新（3 状态）；有操作真实 SLOT、12/16px 时间文字、12px 刷新图标、上下 Gradient Accent 均已校准；SystemButton 复用 Foundation Button |
 | 图标 | 4 / 74 | 图标、气泡、12 种缺省图与缺省反馈。 |
 | 标签 | 1 / 15 | Foundation Badge；3 尺寸 × 5 色调已校准 |
-| 按钮 | 1 / 21 | Foundation Button；32px 基准已校准；共享双色标与高光由跨组件交互表面 Owner 持有 |
+| 按钮 | 1 / 21 | Foundation Button；32px 基准已校准；共享状态色与高光由跨组件交互表面 Owner 持有 |
 | 搜索筛选 | **1 / 9** | 新增 `435:2401 / 更多筛选` 独立 Component（400×244 / 双列 Grid / 3 个 Footer Actions）；查询组合 `84:2803` 含根层反馈槽、Tabs 内层槽及 6 Boolean，弹窗独立 Owner |
 | 输入选择 | **12 / 61** | 表单、快捷筛选、日期元素及单日和范围面板 |
 | 列表 | **7 / 47** | `375:2350 / 表体行`分级、`375:2137 / 表格组合`与 BatchBar；`142:1535 / 分页元素`新增数字 Selected `394:2759`，现为 20 正式 Variant，56px Footer 校准 |
@@ -253,30 +253,30 @@ Surface = color.neutral.bg.1 (#FFFFFF)
 ### GAP Design Kit 2026-11-24 增量（Informative）
 
 - 相较 2026-11-23 盘点，组件从 259→260→**261**：先新增 `348:2217 / 抽屉头部`，随后新增 `354:2226 / 弹窗操作`；三种 Drawer 统一复用 Header，普通/提示 Dialog 统一复用 Actions Footer。组件集仍为 38、页面仍为 10。
-- 本地变量依次 **110→116→118→120**：六个 `按钮背景/*` 渐变端点；后新增 `容器色/5`、`主色中性色/线条浅`；再新增 `中性色/白50`、`主色中性色/文字白`。基础变量集在本轮新增四个不透明辅助背景色后现为 **61 项**、应用变量集仍为 **63 项**；效果样式维持 8 项，包含 `按钮高光`。
-- Button 目前 **15/15 个可见 Gradient 节点已绑定两端 Gradient Stop**；最后修正的 `89:3071 / 危险 Hover` 绑定 `VariableID:349:2169 / 349:2170`，并已去掉隐藏 Solid + 未绑定渐变的旧层级。2/15、11/15、14/15 为历史盘点数据。Search 5 个、Quick Filter 4 个先前核验的渐变保持共享色标规则。
+- 本地变量依次 **110→116→118→120**：六个 `按钮背景/*` 历史变量（现用其中三个）；后新增 `容器色/5`、`主色中性色/线条浅`；再新增 `中性色/白50`、`主色中性色/文字白`。基础变量集在本轮新增四个不透明辅助背景色后现为 **61 项**、应用变量集仍为 **63 项**；效果样式维持 8 项，包含 `按钮高光`。
+- Button 15/15 个共享填充变体各绑定一个 SOLID。默认、移入、按下对应 4%、8%、12%。危险 Hover `89:3071` 与 Pressed `89:3206` 同步采用该规则。
 - 当前依然为 91 个有交互的组件节点、124 条原型反应；没有新增交互连线数量的证据。
 - 以上是已核实的结构与样式变化，不能据此断言文件其它非组件节点没有微调。
 
 
 ### GAP 2026-11-24 二次深度检查（维护索引）
 
-- **跨组件表面**：Figma `24:2110` 的 Button、`39:2199` 的 Search、`39:2328` 的筛选 Trigger、`39:2304` 的 Query Result Summary 共用双色标及 `按钮高光`；新增唯一规范 `06-基础通用规范/07-交互表面/交互表面.md`，各 Owner 按自身状态采用。普通表单 Input/Select、Table、Badge 未升级为渐变。
+- **跨组件表面**：Figma `24:2110` 的 Button、`39:2199` 的 Search、`39:2328` 的筛选 Trigger、`39:2304` 的 Query Result Summary 共用状态色及 `按钮高光`；新增唯一规范 `06-基础通用规范/07-交互表面/交互表面.md`，各 Owner 按自身状态采用。普通表单 Input/Select、Table、Badge 未升级为单色填充。
 - **主题状态**：Figma 基础/应用变量总计 **124**；`线条浅` 指向 `容器色/5`，`文字白` 指向不透明 `中性色/白`，而非 `白50`。背景/前景配对不能靠相似命名推导。
-- **仍待验收的设计缺口**：Button 15/15 可见 Gradient Stop 绑定已完成，**不再存在 Button 渐变绑定债务**；但 Search `has-value` 示例含 Focus Ring、失焦+有值组合仍未单独登记，且部分 Dark 小字 Primary/Danger/三级文字对比度不足 4.5:1。上述情况仍需视觉与 A11y 验收；本次 Figma 只读核验，没有代替设计评审。
+- **仍待验收的设计缺口**：但 Search `has-value` 示例含 Focus Ring、失焦+有值组合仍未单独登记，且部分 Dark 小字 Primary/Danger/三级文字对比度不足 4.5:1。上述情况仍需视觉与 A11y 验收；本次 Figma 只读核验，没有代替设计评审。
 - **组件命名治理**：筛选激活态上收起箭头，筛选已选但未展开为下拉箭头；Figma 的 Badge `Property 1` 和 Button `类型10/类型11` 仍需设计源语义化命名。
 
 
 ### GAP Design Kit 新增 Dialog Footer（2026-11-24 最终补录）
 
-Figma `354:2226 / 弹窗操作` 是独立 Component，尺寸 680×56px，四边 Padding 12px、按钮间 Gap 4px、背景主题导航 Surface，含可复用真实 `SLOT` 属性 `操作按钮#354:3`。它已经被 `188:685 / 默认` 和 `188:687 / 提示` 弹窗复用，规范由 `components/01-foundation/foundation-dialog/foundation-dialog.md` 持有，FormDialog 只消费。Figma 左侧的“共100条数据，当前第6条”是样例文案，不允许静态生成。此段所述组件新增当时为 **261** 个 Component Nodes、38 个 Component Sets；现行总数以本文件顶部索引的 **283 Nodes / 43 Sets** 为准。
+Figma `354:2226 / 弹窗操作` 是独立 Component，尺寸 680×56px，四边 Padding 12px、按钮间 Gap 4px、背景为内容卡片色，含可复用真实 `SLOT` 属性 `操作按钮#354:3`。它已经被 `188:685 / 默认` 和 `188:687 / 提示` 弹窗复用，规范由 `components/01-foundation/foundation-dialog/foundation-dialog.md` 持有，FormDialog 只消费。Figma 左侧的“共100条数据，当前第6条”是样例文案，不允许静态生成。此段所述组件新增当时为 **261** 个 Component Nodes、38 个 Component Sets；现行总数以本文件顶部索引的 **283 Nodes / 43 Sets** 为准。
 
 
 ### 2026-11-24 早期补查（39 Sets / 263 Nodes；历史快照）
 
 - 该次历史快照为 10 页、39 组件集、263 组件节点、120 变量；图标页增至 57 个 Component Nodes，当时列表页新添 `375:2137 / 表格组合` 两态，列表页现在 6 Sets / 43 Nodes。早期表格数 5/42、库总数 38/261 已被本节替代。
 - Figma `39:2328 / 快捷筛选` **已改名**（原 `筛选/选择`），5 个状态变体（默认/移入/点击/激活/已选择），仍只有 Trigger 本体。菜单组合需使用 `89:3754 / 选项卡常规` 的 4 种单选/多选/级联选项，不可直接用普通表单 Select 冒充。
-- Figma Button 的 `类型10` / `类型11` 分别映射主要和二级的 Hover/Pressed；无可见白色底的渐变按钮须仅绘制 `visible=true` 的 Fill；双下载图标、字段名等演示内容不作为业务默认文案。
+- Figma Button 的 `类型10` / `类型11` 分别映射主要和二级的 Hover/Pressed；无可见白色底的单色填充按钮须仅绘制 `visible=true` 的 Fill；双下载图标、字段名等演示内容不作为业务默认文案。
 - 新表格组合 `375:2137` 两种 Variant：默认 `123:7771`、多选 `375:2138`；真正 `Slot#375:0` 放表体，44px Header / 56px 条件 Footer，多选仅追加 48px Action Strip。Owner 为 `application-record-list`。
 - 图标页存在两个不同节点均叫 `icon/模块切换`（含新 `367:2189`），与此前 `icon/更多` 同名异义情况一致；生成必须按业务语义与实际组件/路径确定 Icon，不以同名自动替换。
 
@@ -288,7 +288,7 @@ Figma 二级导航 Module Switcher 实际使用 `367:2189` 的特制 `icon/模�
 
 ### GAP 2026-11-24 数据更新操作与 Button 色标最终复查
 
-- Button **15/15 个可见 Gradient Variant 已完整绑定两端变量**，危险 Hover `89:3071` 的最后两个 Hover Stop 已绑定 `349:2169 / 349:2170`。危险 Pressed `89:3206` 继续使用共享 12%/16% 变量；**生成/验收规则不能再声称尚有 1 个 Gradient 未绑定**。
+- 普通和提示弹窗的标题、内容与操作区均使用内容卡片色。详情抽屉头部使用内容卡片色，外层保留导航背景。更多筛选仅标题用导航背景，根与底栏用内容卡片色。
 - `33:1059 / 数据更新、操作` 页仍为 `2 Sets / 9 Nodes`。Figma `24:1521` 的 `6` 个 Header 变体（3 类型×2 布局）中的二级页面采用[二级页面面包屑](03-application-module/application-page-header/application-page-header.md#二级页面面包屑)，样式由 `ApplicationPageHeader` 持有；`300:2325` 三态 `Default / Hover / Pressed` 的 122×16px 时间+图标均无背景/描边，文字 12/16px，Refresh Icon 12px。
 - `上下` Header 使用 4×36px `#005BB7→#56AAFF` Gradient Bar + 标题/日期双行；`左右` Header 使用 1×12px Divider。右侧 `页面操作#207:11` 是真正 SLOT（Gap 4px），不能当固定两颗示例按钮。底部 `分割线-下` 使用 0.5px `INNER_SHADOW`；系统应用操作需继承 Foundation Button 10px Padding、2px Icon Gap、Hidden Stroke / 高光规则。
 - 旧 `1996:148` 灰底 Refresh Hover、`12×12 Divider`、日期字体 16/20px、以及 Button Gradient 的 13/15 未绑定结论，均已被本次复核替代。视觉渲染、Dark Theme、响应式与无障碍仍须在生成页面中实测，不能仅因文档对齐而判定通过。
@@ -305,8 +305,8 @@ Figma 二级导航 Module Switcher 实际使用 `367:2189` 的特制 `icon/模�
 ### GAP 2026-11-24 分页组件清单历史快照（42 Sets / 273 Nodes / 124 Variables）
 
 - 该次快照记录 10 个页面合计 **42 个 Component Sets / 273 个 Component Nodes / 124 个 Variables**（Foundation 61，Application 63），取代上一轮 41/268 的当前数；页组件原型交互条数本轮未做全局重计，历史 91/124 反应计数不可当作最新。
-- 列表页现为 **7 Sets / 47 Nodes**：`142:1535 / 分页元素` 当前 **20 个正式 Variant**，较前次 19 个增加数字 `394:2759 / 状态=选中`；`142:1544 / 点击` 是暂态渐变，不能代表 Current。历史四个翻页方向“选中”节点 `394:2761 / 2763 / 2765 / 2767` **不属于当前正式组件集**，不得把本分页 set 错统计成 24 态。
-- `143:1724 / 分页行` 为 862×56px 画板参考、四边 12px Padding、4px Gap；当前页 **Primary 15% Solid + 1px INSIDE Stroke**，默认/移入/点击页码与翻页按钮采用共享双色 Gradient 与 `按钮高光`，具体唯一规则在 `components/02-application-atomic/list-table-pagination/list-table-pagination.md`。Page Size 触发器用 `39:2322` 外观，Jump 用 `89:3614` 输入，都是业务受控；画板页码、20/1094 数据为示例。
+- 列表页现为 **7 Sets / 47 Nodes**：`142:1535 / 分页元素` 当前 **20 个正式 Variant**，较前次 19 个增加数字 `394:2759 / 状态=选中`；`142:1544 / 点击` 是暂态单色填充，不能代表 Current。历史四个翻页方向“选中”节点 `394:2761 / 2763 / 2765 / 2767` **不属于当前正式组件集**，不得把本分页 set 错统计成 24 态。
+- `143:1724 / 分页行` 为 862×56px 画板参考、四边 12px Padding、4px Gap；当前页 **Primary 15% Solid + 1px INSIDE Stroke**，默认/移入/点击页码与翻页按钮采用共享单色填充 与 `按钮高光`，具体唯一规则在 `components/02-application-atomic/list-table-pagination/list-table-pagination.md`。Page Size 触发器用 `39:2322` 外观，Jump 用 `89:3614` 输入，都是业务受控；画板页码、20/1094 数据为示例。
 - 输入选择页现为 **11 Sets / 55 Nodes**：发现新增 `394:2748 / 日期元素` 4 态；该新增组件属于另一项 Figma 增量，本轮**只清点数量，不将其状态假装已经完成设计规范与视觉复核**。其它页面数量未变。
 
 
@@ -319,12 +319,12 @@ Figma 二级导航 Module Switcher 实际使用 `367:2189` 的特制 `icon/模�
 
 - 该次 Figma 10 页基线合计 **42 个 Component Sets / 279 个 Component Nodes / 124 个变量**（基础 61 / 应用 63）。搜索筛选页从 1/8 增为 **1/9**：新增 `435:2401 / 更多筛选` 独立 Component（**400×244px / Radius 20px**），不是新的 Component Set、通用 Dialog Variant 或 Page Mode。
 - `435:2401` 使用 Header `435:2336` **48px**、直接 Grid Body `435:2340` **140px**、Footer `435:2347` **56px**；Body 本身即两列 Grid `435:2340` 间距 10px、六个示例 183×32px Trigger 都复用 `39:2328 / 快捷筛选`。Footer **真实复用 `354:2226 / 弹窗操作` 和 `操作按钮#354:3` SLOT**，示例三个按钮「取消 / 清空 / 筛选」。完整结构、Theme、Draft/Applied 语义与异常处理由 `components/03-application-module/application-more-filters-dialog/application-more-filters-dialog.md` **唯一 Owner** 持有。
-- 旧 `435:2339 / 内容插槽` 已删除；`435:2340 / Frame 1` 直接归 Root，GRID FRAME 横向 FILL、纵向 HUG、12px Padding、透明无独立 Fill；Root 绑定 `VariableID:11:131`。六字段示例 Body `12+116+12=140px`，整弹窗 `48+140+56=244px`，已解决原 4px 冲突。`componentPropertyDefinitions={}` 仍无内容 SLOT；Click→Open/Overlay 仍未建立，Root paddingBottom56 不重复叠加，不谎称完整交互已验收。
+- 旧 `435:2339 / 内容插槽` 已删除；`435:2340 / Frame 1` 直接归 Root，GRID FRAME 横向 FILL、纵向 HUG、12px Padding、透明无独立 Fill；Root 绑定 `VariableID:11:132`。六字段示例 Body `12+116+12=140px`，整弹窗 `48+140+56=244px`，已解决原 4px 冲突。`componentPropertyDefinitions={}` 仍无内容 SLOT；Click→Open/Overlay 仍未建立，Root paddingBottom56 不重复叠加，不谎称完整交互已验收。
 - 输入选择页为 **11 Sets / 60 Nodes**，比上一轮多 5 个新节点；属于本次任务之外的输入/日期元素变更，只更新最新盘点数量，**不表示已按此任务完成新节点的样式、交互和生成规范同步**。其他八页组件数量未变，基础/应用变量保持 61+63=124。
 
 
 ### GAP 2026-11-25 新增 `445:2514 / 气泡`
 
 - 图标页已核对为 **3 Sets / 61 Component Nodes**（此前 2/57），本次增量为 1 Set / 4 Variants。按此前全库基线推得 **43 个 Component Sets、283 个 Component Nodes**；124 个变量及 8 个 Effect Styles 沿用此前盘点，并未在本轮重新逐页清点全部变量、样式或 Prototype。
-- `445:2513 / 下`（默认）、`445:2515 / 上`、`445:2518 / 左`、`445:2521 / 右` 为箭头方向，不是气泡所在 side。四个变体 Body 为 R12、10px Padding、14/20px、HUG、单行 40px；Arrow 为 12×12px 三角 Vector，绝对定位，Body/Arrow 均使用 `349:2171/2172` 双端变量，Body 有共享高光。
+- `445:2513 / 下`（默认）、`445:2515 / 上`、`445:2518 / 左`、`445:2521 / 右` 为箭头方向，不是气泡所在 side。四个变体 Body 为 R12、10px Padding、14/20px、HUG、单行 40px；Arrow 为 12×12px 三角 Vector，绝对定位，Body/Arrow 均使用 `349:2171` 变量，Body 有共享高光。
 - 正式 Owner 为 [`foundation-tooltip`](01-foundation/foundation-tooltip/foundation-tooltip.md)，不另造同义 Bubble Owner，也不计作图标资产、交互 Popover 或 Page Mode。旧 Tooltip 黑底白字/R8 和 Bubble R20 规则由本次正式视觉覆盖。

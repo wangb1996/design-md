@@ -48,7 +48,7 @@
 
 ### Token Owner Boundary
 
-`01-设计Token.md` 的 resolved 值是 Light 默认尺度，Dark 值由 Theme Owner 持有。Figma 应用级语义变量在单一 Mode 内引用多模式基础变量，不意味着生成时锁定 Light。跨组件双色标/高光由 Shared Interaction Surface Owner 持有；Button、SearchField、ApplicationFilterMenu、QueryToolbar 只持有各自使用条件。
+`01-设计Token.md` 的 resolved 值是 Light 默认尺度，Dark 值由 Theme Owner 持有。Figma 应用级语义变量在单一 Mode 内引用多模式基础变量，不意味着生成时锁定 Light。跨组件状态色/高光由 Shared Interaction Surface Owner 持有；Button、SearchField、ApplicationFilterMenu、QueryToolbar 只持有各自使用条件。
 
 Foundation Token 只维护：
 
@@ -74,7 +74,7 @@ GENERATIVE-SPEC.md
         ↓
 06-基础通用规范/06-主题适配/主题适配.md（按 Theme 解析）
         ↓
-06-基础通用规范/07-交互表面/交互表面.md（共享双色标/高光，按组件使用条件）
+06-基础通用规范/07-交互表面/交互表面.md（共享状态色/高光，按组件使用条件）
         ↓
 06-基础通用规范/
         ↓
@@ -327,7 +327,7 @@ Dropdown Card               = content-sized width / 4px padding / 16px radius
 Input / Selection 类控件：
 
 - 标准 Input / Select 的 Focus 使用 1px Primary Border + 2px outside Primary 15% Ring；Textarea 的焦点由自己的 Owner 单独登记，不得按旧输入框状态推断；
-- SearchField 的 Default/Hover 使用共享主题双色标与高光；真正 Focus 使用 Default 渐变（无高光）+ Primary Border + 2px outside Primary 15% Ring；Has Value 不自动等于 Focus。普通 Input / Select 仍使用主题纯色 Surface，禁止误叠加 Search 渐变；
+- SearchField 的 Default/Hover 使用共享主题状态色与高光；真正 Focus 使用 Default 单色填充（无高光）+ Primary Border + 2px outside Primary 15% Ring；Has Value 不自动等于 Focus。普通 Input / Select 仍使用主题纯色 Surface，禁止误叠加 Search 单色填充；
 - 单行下拉菜单按 DropdownMenu 的[单行选项宽度](components/01-foundation/foundation-dropdown-menu/foundation-dropdown-menu.md#单行选项宽度)装配，保留勾选位置，先撑宽再避让视口。
 - Selected Menu Item 主要使用 Check / selected state 表达，不能只依赖高饱和背景色；
 - Icon-only Action 必须有自身可见 focus-visible 反馈。
@@ -494,7 +494,8 @@ v2 发布前，仅提供 design-md Normative Markdown，至少生成并验收：
 ### 16B. GAP 2026-11-24 主题和高光增量
 
 - `基础token` 已含浅色/深色两个模式；Dark 颜色、应用 Semantic Alias 和 Theme 切换只由 `06-基础通用规范/06-主题适配/主题适配.md` 解释。
-- Button 主要状态继续使用纯蓝表面 + 高光；Secondary/Ghost/Icon、SearchField、Filter Trigger、Query Result Summary 按各自组件 Owner 的条件复用 `06-基础通用规范/07-交互表面/交互表面.md`。Button **15/15 个可见渐变均已绑定两个对应状态的 Stop 变量**；最后的 `89:3071 / 危险 Hover` 已改为单个可见 Gradient Fill，绑定 `VariableID:349:2169 / 349:2170`（8%/10%），不存在待修 Gradient Stop。生成器依旧通过 Theme 解析双色标，不硬编码 Light RGBA。Danger Pressed `89:3206` 复用 `pressed` 12%/16% 双端变量；设计源绑定完成不等于 Dark、A11y 或页面视觉验收通过。
+- Button 15/15 个共享填充变体各绑定一个 SOLID。默认、移入、按下对应 4%、8%、12%。危险 Hover `89:3071` 与 Pressed `89:3206` 同步采用该规则。 主要按钮独立用主色。共享高光只含两道内阴影，无背景模糊。
+- 普通和提示弹窗的标题、内容与操作区均使用内容卡片色。详情抽屉头部使用内容卡片色，外层保留导航背景。更多筛选仅标题用导航背景，根与底栏用内容卡片色。
 - 三类 DetailDrawer 都复用 Figma `348:2217` 的 48px 头部，左侧 Context Label + 可选业务编号，右侧仅呈现真实授权动作和 Close。
 - 主题变更不影响 L1–L5、PageMode、业务数据或权限，实际页面需在 Light/Dark 下分别进行 A11y 与视觉回归。
 
@@ -502,7 +503,7 @@ v2 发布前，仅提供 design-md Normative Markdown，至少生成并验收：
 
 - [ ] 自身足以理解和生成；
 - [ ] 无外部 repository / commit / Catalog / source path 生成提示；
-- [ ] Light Foundation 值来自 `01-设计Token.md`；Dark resolved 值与应用语义别名来自唯一 Theme Owner；共享渐变/高光只引用交互表面 Owner；
+- [ ] Light Foundation 值来自 `01-设计Token.md`；Dark resolved 值与应用语义别名来自唯一 Theme Owner；共享单色填充/高光只引用交互表面 Owner；
 - [ ] Owner-local Geometry 明确；
 - [ ] 使用当前五层模型；
 - [ ] 未指定外层时默认 `BASIC_BUSINESS_APP`，基础版固定装配只替换已登记内容；
@@ -528,7 +529,7 @@ v2 发布前，仅提供 design-md Normative Markdown，至少生成并验收：
 ### GAP 2026-11-24 主题复检（历史 120 Variables；现行 124）
 
 - Figma 基础变量现 **61 个**（Light/Dark），应用变量仍 **63 个**（仅 Light Mode + 引用）；新增 `容器色/5`/应用 `线条浅`、`中性色/白50`/应用 `文字白`，正确 Theme 语义由 Theme Owner 持有，`线条浅` 不自动映射到历史 `color.neutral.bg.4`。
-- 查询表面使用共享双端 Gradient 与高光：Search Default/Hover，Filter Trigger Default/Hover/Pressed/SelectedClosed，Query Result Summary 已登记示例；普通 Input/Select 不应用共享渐变。Filter Open = Primary 6% Solid + 上向 Chevron，Closed 为下向 Chevron。
+- 查询表面使用共享 SOLID 与高光：Search Default/Hover，Filter Trigger Default/Hover/Pressed/SelectedClosed，Query Result Summary 已登记示例；普通 Input/Select 不应用共享单色填充。Filter Open = Primary 6% Solid + 上向 Chevron，Closed 为下向 Chevron。
 - Search `hasValue` 与 `focus` 解耦；Figma HasValue 示例带 Focus Ring 并不足以确定失焦态；业务实现不保留假焦点框。
 - 按[实际背景与文字抽样](06-基础通用规范/06-主题适配/主题适配.md#实际背景与文字抽样)和[透明度回退与状态复测](06-基础通用规范/07-交互表面/交互表面.md#透明度回退与状态复测)留下浅深主题的同条件记录，区分实测通过、未测和待处理差异。
 
@@ -543,7 +544,7 @@ Figma `354:2226 / 弹窗操作`（680×56px）是独立可复用组件，`188:68
 ### GAP 2026-11-24 最终组件校准与单主分支读取规则
 
 - 最新 Figma `PS4I3rCMCtVQzYouWtQtKP`：**11 页 / 47 Component Sets / 314 Component Nodes，基础/应用变量 61+63=124**，效果样式 8；此处覆盖本规范早期的 38/261 盘点记录。只有 `main` 是后续更新的规范来源，所有生成器必须从 `main` HEAD 读取相同 Owner，不得指向未合并的 agent/codex/Beta 历史分支。
-- **Button**：Figma `类型10` 为主要按钮的 Hover/Pressed，`类型11` 为二级按钮的 Hover/Pressed；以 Button Owner 的 ID 映射归一，Secondary 等有不可见 Solid + 可见渐变的节点只渲染可见 Fill。Figma 示例双下载图标和示意文字不作为默认业务 API。
+- **Button**：Figma `类型10` 为主要按钮的 Hover/Pressed，`类型11` 为二级按钮的 Hover/Pressed；以 Button Owner 的 ID 映射归一，Secondary 只渲染一个可见 SOLID。Figma 示例双下载图标和示意文字不作为默认业务 API。
 - **快捷筛选**：Figma `39:2328 / 快捷筛选` 具有专用 32px Trigger 的五态与真实独立菜单组合。QueryToolbar 的 Inline Quick Filter 只选 `ApplicationFilterMenu`，不得把它生成成普通 Foundation Select；`89:3754` 的单/多/级联菜单只有业务显式需要才出现。
 - **表格组合**：Figma 新增 `375:2137 / 表格组合`（Default + 多选），其可替换表体 Slot、44px 表头、48px 多选工具条、56px 条件分页由 `ApplicationRecordList` 持有；列表 Canvas 仍保持统一 Surface，不新增第七种 Page Type/Mode。
 - Page Type、Page Mode 与组件均保持已登记默认和布局约束。早期允许自由选择视觉方案的设计原则仅在 Owner **已经允许**的多个合法表达之间使用，不允许绕开确定性组件几何/行为。这是从历史 `Jnfuwfdh` 分支吸收的设计选择原则，不恢复旧 `pageLayout` 模型。
@@ -569,8 +570,8 @@ Figma `354:2226 / 弹窗操作`（680×56px）是独立可复用组件，`188:68
 
 ### GAP 2026-11-24 分页最新 Figma 状态的生成硬约束
 
-- `142:1535 / 分页元素` **20 个正式 Variant**，数字页码为 Default/Hover/Pressed/Selected/Disabled，其他方向只实现组件集内登记的类型和状态。数字页码 Current 唯一来源 `394:2759 / 选中`：**15% Primary Solid + 1px INSIDE Primary Stroke**，`aria-current="page"`；旧 `142:1544 / 点击` 只是 12%/16% 渐变的暂态 Pressed，**绝不能永久充当 Current**。历史四个方向“选中”节点不在现行组件集，不能当作正式 Variant 使用。
-- Default 4%/6%、Hover 8%/10%、Pressed 12%/16% 复用 `07-交互表面` 的双色标；Default/Hover/Disabled 有准确的 `按钮高光`，Pressed/Selected 无高光，**非 Selected 均没有可见 Stroke**。Table Header/Cell 不因为分页按钮复用渐变而统一改成渐变。
+- `142:1535 / 分页元素` **20 个正式 Variant**，数字页码为 Default/Hover/Pressed/Selected/Disabled，其他方向只实现组件集内登记的类型和状态。数字页码 Current 唯一来源 `394:2759 / 选中`：**15% Primary Solid + 1px INSIDE Primary Stroke**，`aria-current="page"`；旧 `142:1544 / 点击` 只是 12% 单色填充的暂态 Pressed，**绝不能永久充当 Current**。历史四个方向“选中”节点不在现行组件集，不能当作正式 Variant 使用。
+- Default 4%、Hover 8%、Pressed 12% 复用 `07-交互表面` 的状态色；Default/Hover/Disabled 有准确的 `按钮高光`，Pressed/Selected 无高光，**非 Selected 均没有可见 Stroke**。Table Header/Cell 不因为分页按钮复用单色填充而统一改成单色填充。
 - `143:1724 / 分页行` 宽度弹性，高 **56px**、四边 Padding 12px、Gap 4px；左侧 Summary 优先 `每页 {pageSize} 条，共 {totalRecords} 条数据`（14/20px），Page Size Trigger 采用 `39:2322` / `39:2328` 的 QuickFilter **外观而非业务筛选语义**，跳页采用 `89:3614` 的 **64×32px** Form Input；选项、跳转和总页数均须真实可计算。
 - Figma Table Assembly `375:2137` 内 **Header → Body → Footer 无多余 12px Gap**；无真实分页能力时整段不生成。上一/下一在源组件集没有单独 Disabled 变体，真实边界仍须语义禁用；不得擅自补造 Figma 状态或复制画板“20 条/1094 条”的值。
 - 生成 LIST 或 SPLIT 的结果列表时，按是否渲染分页栏应用 ApplicationPageLayoutContainer 的[列表面板底部间距](components/03-application-module/application-page-layout-container/application-page-layout-container.md#列表面板底部间距)。分页组件与面板分别验收。
@@ -583,28 +584,28 @@ Figma `354:2226 / 弹窗操作`（680×56px）是独立可复用组件，`188:68
 
 完整三行参考 **108px**（32 + 8 + 32 + 8 + 28），按可见行计算。Query 左右各组内部 Gap4、左右大组 Gap12；Applied Tag 高28/Radius8、Gap4，Clear Chip 40×28。Root 1876px、四个样例 Tab、“筛选名称”、排序选项、已选数量与三枚示例快捷字段**不得硬编码**。自定义筛选 36×32；右侧模式/设置分别 66×32、36×32（真实能力下显示）。
 
-**交互与状态**：固定 Sort 不属于可隐藏 Boolean；「更多筛选」不是已经证明的旧 Quick Filter 展开动作。Tag Close 删除单项，独立「清空」只清已应用的筛选条件；同时清空搜索 Keyword 或 Sort 需真实页面合同明确授权。每次更改有效条件需按业务 Query Owner 同步结果集、分页和 Filter Trigger。Figma 此组合无 Prototype Reaction，未提供真实菜单、搜索提交或后端结果证明。视觉 Gradient、SearchField Focus、快捷筛选五态继续读取各自已有唯一 Owner。
+**交互与状态**：固定 Sort 不属于可隐藏 Boolean；「更多筛选」不是已经证明的旧 Quick Filter 展开动作。Tag Close 删除单项，独立「清空」只清已应用的筛选条件；同时清空搜索 Keyword 或 Sort 需真实页面合同明确授权。每次更改有效条件需按业务 Query Owner 同步结果集、分页和 Filter Trigger。Figma 此组合无 Prototype Reaction，未提供真实菜单、搜索提交或后端结果证明。视觉 SOLID、SearchField Focus、快捷筛选五态继续读取各自已有唯一 Owner。
 
 
 ### GAP 2026-11-25 `435:2401 / 更多筛选` 生成硬约束（Normative）
 
-当 `84:2803` 的 `更多筛选#248:0` 对应真实获授权筛选能力时，`39:2626 / 更多` 打开**独立 `435:2401` 筛选弹窗**，唯一 Owner 为 `components/03-application-module/application-more-filters-dialog/application-more-filters-dialog.md`，与 `39:2414` 自定义内联字段配置入口不同。Figma 新弹窗视觉参考 **400×244px / R20**：Header 48px、Body 140px、Footer 56px；2 列 Grid 每项 183×32px、Gap 10px；全部字段 Trigger 是 `39:2328 / 快捷筛选` Instance，Root、Header、Footer 绑定主题导航 `VariableID:11:131`，直接 Grid 无独立 Fill；主题值（Light `#FAF9F7` / Dark `#2F2D32`）。**Footer `435:2347` 真实复用 `354:2226 / 弹窗操作`**及 `操作按钮#354:3` SLOT，操作顺序为取消（Secondary）、清空（Secondary）、筛选（Primary）。
+当 `84:2803` 的 `更多筛选#248:0` 对应真实获授权筛选能力时，`39:2626 / 更多` 打开**独立 `435:2401` 筛选弹窗**，唯一 Owner 为 `components/03-application-module/application-more-filters-dialog/application-more-filters-dialog.md`，与 `39:2414` 自定义内联字段配置入口不同。Figma 新弹窗视觉参考 **400×244px / R20**：Header 48px、Body 140px、Footer 56px；2 列 Grid 每项 183×32px、Gap 10px；全部字段 Trigger 是 `39:2328 / 快捷筛选` Instance，Root 与 Footer 绑定内容卡片色，Header 绑定主题导航 `VariableID:11:131`，直接 Grid 无独立 Fill；主题值（Light `#FAF9F7` / Dark `#2F2D32`）。**Footer `435:2347` 真实复用 `354:2226 / 弹窗操作`**及 `操作按钮#354:3` SLOT，操作顺序为取消（Secondary）、清空（Secondary）、筛选（Primary）。
 
 **数据逻辑**：示例六个「筛选名称」不是业务 Schema 或字段数量限制；Popup 可包含所有获授权字段，而内联快捷区仍最多四个直显。打开时从 `appliedFilters` 初始化 `draftFilters`；取消/关闭丢草稿，「清空」只清草稿且保持弹窗，「筛选」提交成功才应用并联动结果/标签/合法页码；失败保留弹窗和错误。Toolbar 标签「清空」是独立的已应用筛选级操作，不能与弹窗清空互相偷换。Field Menu 单/多选复用 `ApplicationFilterMenu`，不重绘为白底 Form Select。
 
-**Figma Source Gap / 最新结构**：旧 `435:2339 / 内容插槽` 已删除；Root `435:2401` 的直接 `435:2340 / Frame 1` 是 GRID FRAME（横向 FILL、纵向 HUG、12px Padding、10px Gap、无独立 Fill），根组件绑定 `VariableID:11:131`。六字段示例 `12+116+12=140px`，整体 `48+140+56=244px`，旧 4px 冲突已修复。`componentPropertyDefinitions={}`，无内容 SLOT；Popup 仍无入口 Click→Open/Overlay 连线；Root `paddingBottom=56` 不得在 Footer 后重复累加。真实字段数决定 Body 高度，不固定 244px，不裁切、不谎称完整 Modal Prototype。此前盘点基线 **42 Sets / 279 Nodes / 124 Variables**；输入选择页额外五个节点未在本轮完成 Owner 审查。
+**Figma Source Gap / 最新结构**：旧 `435:2339 / 内容插槽` 已删除；Root `435:2401` 的直接 `435:2340 / Frame 1` 是 GRID FRAME（横向 FILL、纵向 HUG、12px Padding、10px Gap、无独立 Fill），根组件绑定 `VariableID:11:132`。六字段示例 `12+116+12=140px`，整体 `48+140+56=244px`，旧 4px 冲突已修复。`componentPropertyDefinitions={}`，无内容 SLOT；Popup 仍无入口 Click→Open/Overlay 连线；Root `paddingBottom=56` 不得在 Footer 后重复累加。真实字段数决定 Body 高度，不固定 244px，不裁切、不谎称完整 Modal Prototype。此前盘点基线 **42 Sets / 279 Nodes / 124 Variables**；输入选择页额外五个节点未在本轮完成 Owner 审查。
 
 
 ### GAP 2026-11-25 气泡组件（Foundation Tooltip）
 
-Figma `445:2514 / 气泡` 是 Foundation Tooltip 的正式视觉 Owner（`components/01-foundation/foundation-tooltip/foundation-tooltip.md`）：四个箭头方向 `下/上/左/右`（默认下），Body R12、四边 Padding 10px、14/20px 文字、单行 40px，宽度 HUG；12×12px 三角 Vector 绝对定位，箭头方向与气泡所在 side 相反。Body 与 Arrow 固定复用 12%/16% 双端渐变，Body 有共享高光及 12px Background Blur，Arrow 无独立高光；主文字与渐变随主题。不得继续生成旧黑底白字 R8 Tooltip 或将气泡套用 Dialog/Popover 的 R20。Tooltip 由真实 Hover/Focus 触发、无必须操作控件；交互型 Popover 保持独立 Owner。
+Figma `445:2514 / 气泡` 是 Foundation Tooltip 的正式视觉 Owner（`components/01-foundation/foundation-tooltip/foundation-tooltip.md`）：四个箭头方向 `下/上/左/右`（默认下），Body R12、四边 Padding 10px、14/20px 文字、单行 40px，宽度 HUG；12×12px 三角 Vector 绝对定位，箭头方向与气泡所在 side 相反。Body 与 Arrow 固定复用 12% 单色填充，Body 有共享高光，无背景模糊，Arrow 无独立高光；主文字与单色填充随主题。不得继续生成旧黑底白字 R8 Tooltip 或将气泡套用 Dialog/Popover 的 R20。Tooltip 由真实 Hover/Focus 触发、无必须操作控件；交互型 Popover 保持独立 Owner。
 
 本次按已核对图标页从 2 Sets / 57 Nodes 变为 3 Sets / 61 Nodes 的增量更新盘点至 43 Sets / 283 Nodes，沿用此前变量与效果样式基线，未宣称全库变量、原型或视觉回归重验。
 
 
 ### 2026-12-10 日期选择与筛选字段生成门禁
 
-日期选择须读取 `components/01-foundation/foundation-calendar/foundation-calendar.md`，区分 24px/R8 日期元素、230×290px 单日面板、458×336px 范围面板与业务 CALENDAR Page Mode。日期元素使用共享渐变及按状态高光，选中实蓝，不复用分页选中样式。更多筛选的 FILL 字段内部 Label + Chevron 必须靠左紧邻，Gap 2px，非右端对齐。范围拉伸、缺失状态和宿主交互按 Owner Gap 管理。
+日期选择须读取 `components/01-foundation/foundation-calendar/foundation-calendar.md`，区分 24px/R8 日期元素、230×290px 单日面板、458×336px 范围面板与业务 CALENDAR Page Mode。日期元素使用共享单色填充及按状态高光，选中实蓝，不复用分页选中样式。更多筛选的 FILL 字段内部 Label + Chevron 必须靠左紧邻，Gap 2px，非右端对齐。范围拉伸、缺失状态和宿主交互按 Owner Gap 管理。
 
 ## 2026-12-24 · SaaS 组件路由
 查询区有真实多视图时同时读取 Foundation Tabs 的 pill 和 ApplicationQueryToolbar。首行控制开关与内容插槽分层，检查四种组合。二级导航、抽屉和工作台保留本地变体。按[资料权限与焦点](components/03-application-module/application-primary-navigation/application-primary-navigation.md#资料权限与焦点)和[当前页签可见性与返回](components/03-application-module/application-secondary-navigation/application-secondary-navigation.md#当前页签可见性与返回)装配账户与业务导航。流程历史查 ApplicationRecordDetailBody 的起止节点与信息插槽，业务未提供流程时省略。交付前逐项记录适用性与验证证据，静态设计不证明交互已验收。

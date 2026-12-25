@@ -55,23 +55,23 @@ Figma 示例 `每页 20条，共1094条数据`、页码 `1/2/19/20`、跳转输�
 
 ## 5. 视觉状态与共享交互表面（Normative）
 
-所有正式 Pagination Element 均为 **32×32px、12px Radius、6px 四边 Padding**；数字文字 `14/20px Medium`，各方向/Icon 为 **16×16px**。默认、Hover、Pressed 复用 `06-基础通用规范/07-交互表面/交互表面.md` 的双端变量与可见效果，**不得**退化为旧的白底 + `#DBD9CE` 1px Border 或 Primary 6% 单色 Hover。
+所有正式 Pagination Element 均为 **32×32px、12px Radius、6px 四边 Padding**；数字文字 `14/20px Medium`，各方向/Icon 为 **16×16px**。默认、Hover、Pressed 复用 `06-基础通用规范/07-交互表面/交互表面.md` 的变量与可见效果，**不得**退化为旧的白底 + `#DBD9CE` 1px Border 或 Primary 6% 单色 Hover。
 
 | 状态 | Figma Surface | Foreground / Effect | 交互解释 |
 | --- | --- | --- | --- |
-| `默认` | 双端 Gradient `VariableID:349:2167/2168`（4%/6%） | `按钮高光`：两层 0.5px INNER_SHADOW + 12px BACKGROUND_BLUR；**无可见 Stroke** | 常规页码、首/末/前/后与省略项默认 |
-| `移入` / Hover | 双端 Gradient `VariableID:349:2169/2170`（8%/10%） | 同样有 `按钮高光`；数字与可交互方向图标转 Primary | Pointer Hover，不改变 `currentPage` |
-| `点击` / Pressed | 双端 Gradient `VariableID:349:2171/2172`（12%/16%） | **无高光、无可见 Stroke**；数字文字 Primary | 临时按压状态，不代表当前页 |
+| `默认` | SOLID `VariableID:349:2167`（4%） | `按钮高光`：两层 0.5px INNER_SHADOW，无背景模糊；**无可见 Stroke** | 常规页码、首/末/前/后与省略项默认 |
+| `移入` / Hover | SOLID `VariableID:349:2169`（8%） | 同样有 `按钮高光`；数字与可交互方向图标转 Primary | Pointer Hover，不改变 `currentPage` |
+| `点击` / Pressed | SOLID `VariableID:349:2171`（12%） | **无高光、无可见 Stroke**；数字文字 Primary | 临时按压状态，不代表当前页 |
 | **`选中` / Current** | **`color.primary` 15% Solid**，Figma `VariableID:89:3325 / 主色背景点击` | **1px INSIDE Primary Stroke**（`VariableID:11:136`）+ Primary 文字 `#0071E3`，没有高光 | **仅数字页码**持久表现，受控 `currentPage` + `aria-current="page"` |
-| `禁用` / Disabled | 仍为默认 4%/6% Gradient 与高光（**不是无背景白色块**） | 数字 `#B9B8B6`，方向图标遵循可访问的禁用视觉；不响应操作 | Figma 明确给出了数字、第一、最后的禁用变体；Prev/Next 禁用视觉没有独立正式变体 |
+| `禁用` / Disabled | 仍为默认 4% SOLID 与高光（**不是无背景白色块**） | 数字 `#B9B8B6`，方向图标遵循可访问的禁用视觉；不响应操作 | Figma 明确给出了数字、第一、最后的禁用变体；Prev/Next 禁用视觉没有独立正式变体 |
 
-**禁止把 `142:1544 / 点击` 的 Pressed 渐变永久当作 Selected。** 必须使用新增 `394:2759` 的 15% Primary Surface + 可见 1px 内描边，`aria-current` 与真实页码同步。Selected 的 15% 不等于旧文档写的 6%，也不得将 Selected 描边套到默认/Hover/Pressed/Disabled。
+**禁止把 `142:1544 / 点击` 的 Pressed 单色填充永久当作 Selected。** 必须使用新增 `394:2759` 的 15% Primary Surface + 可见 1px 内描边，`aria-current` 与真实页码同步。Selected 的 15% 不等于旧文档写的 6%，也不得将 Selected 描边套到默认/Hover/Pressed/Disabled。
 
 Pressed 结束后应按真实 `currentPage` 重新计算最终显示（若请求尚未完成则等待列表 Owner 状态）；Figma Prototype 中的 `MOUSE_UP` 跳转只证明视觉 Demo 连线，不代表网络请求成功或真实数据翻页已完成。
 
 ## 6. Page Size / Jump Control
 
-- `143:1724` 的 Page-size Trigger 实例是 Figma `39:2322`，来自组件集 `39:2328 / 快捷筛选`；**仅复用其 32px Gradient Trigger / Chevron 视觉**（画板当前 97×32px），实际行为是 `pageSizeOptions` 单选与 `onPageSizeChange`，不是往业务 QueryToolbar 新增一个数据筛选条件。
+- `143:1724` 的 Page-size Trigger 实例是 Figma `39:2322`，来自组件集 `39:2328 / 快捷筛选`；**仅复用其 32px SOLID Trigger / Chevron 视觉**（画板当前 97×32px），实际行为是 `pageSizeOptions` 单选与 `onPageSizeChange`，不是往业务 QueryToolbar 新增一个数据筛选条件。
 - Page Size 下拉菜单按 DropdownMenu 的[单行选项宽度](../../01-foundation/foundation-dropdown-menu/foundation-dropdown-menu.md#单行选项宽度)展开，在页脚靠右时优先调整面板位置。
 - 此 Trigger 的 Default/Hover/Pressed/Open 对应 `ApplicationFilterMenu` 的已登记视觉状态（包括箭头变化和隐藏 Stroke）。Page Size Menu 内容与选择反馈必须按实际业务选项决定，当前 Figma Footer 未展示一个可据此锁定选项数的展开菜单；不能把表单 `FoundationSelect` 白底渲染逻辑套回此 Trigger。
 - Page Size 默认标签为 `每页 {pageSize} 条`，选项只有 `pageSizeOptions` 有可信选项时才出现；选中项保留 Check/Radio 和可访问当前值语义。`pageSize` 变化是否重置到第一页由列表 Owner 统一处理，不能由视觉 Component 私自重置。
@@ -90,11 +90,11 @@ Pressed 结束后应按真实 `currentPage` 重新计算最终显示（若请求
 
 - 不固定 Figma Footer 862px 宽度；使用同一 Table Surface 中的弹性 Footer，业务真实需要时可重新排布或收起跳页和部分数字页码；200% Zoom 下摘要、前后页、当前页保持可达。
 - 不在 Footer 外新建 Card；不得将 Table 与 Footer 因 Figma 演示中的边框/颜色拆分，也不得让 Page Size Trigger 变成 QueryToolbar 的业务 Filter。
-- **不得**生成 6% Primary 的“当前页”底、永久 Pressed 渐变、普通白底中性 Border、未绑定的临时 CSS Glow，或固定的“20条/1094条”演示数据。
+- **不得**生成 6% Primary 的“当前页”底、永久 Pressed 单色填充、普通白底中性 Border、未绑定的临时 CSS Glow，或固定的“20条/1094条”演示数据。
 
 验收门禁：
 - [ ] 正式 `142:1535` 按 **20 个 Variant** 渲染，`394:2759` 是数字 Selected 唯一持久页码态，不把临时 Pressed 当 Selected；
-- [ ] Default 4/6、Hover 8/10、Pressed 12/16 共享 Gradient；Default/Hover/Disabled 有精确高光，Pressed/Selected 无高光；未选页码无可见 Stroke；
+- [ ] Default 4/6、Hover 8/10、Pressed 12/16 共享 SOLID；Default/Hover/Disabled 有精确高光，Pressed/Selected 无高光；未选页码无可见 Stroke；
 - [ ] Current Number 为 Primary **15%** Solid + **1px INSIDE** Primary Stroke + `aria-current`，不再使用旧 Primary 6% / Pressed 规则；
 - [ ] Footer **56px / 四边 Padding 12px / Gap 4px**；正文 14/20px、Item 32×32px/R12、方向 Icon 16px；
 - [ ] Page Size 使用 `39:2328` Trigger 的状态皮肤并与 Query Filter 语义隔离；Jump 使用 64×32px 正式 Form Input 与有效页码校验；

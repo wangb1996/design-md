@@ -282,7 +282,7 @@ selectionLabel
 
 分页只在真实 Result Set 支持时通过 `ListTablePagination` Owner 渲染。Figma 最新 `142:1535 / 分页元素` 为 **20 个正式 Variant**，其中新增数字「选中」`394:2759`；`143:1724 / 分页行` 为 **56px**，四边 Padding **12px**，内部 Gap **4px**、数字与方向控件 **32×32px**。
 
-当前页是 **15% Primary Solid + 1px INSIDE Primary Stroke**（`aria-current="page"`），不是旧 `142:1544 / 点击` 的 Pressed 12%/16% Gradient。默认/移入/点击则复用共享交互表面的 4%/6%、8%/10%、12%/16% 双端渐变与对应高光，普通未选页码**没有**可见中性 Border。
+当前页是 **15% Primary Solid + 1px INSIDE Primary Stroke**（`aria-current="page"`），不是旧 `142:1544 / 点击` 的 Pressed 12% SOLID。默认/移入/点击则复用共享交互表面的 4%、8%、12% 单色填充与对应高光，普通未选页码**没有**可见中性 Border。
 
 ```text
 Footer (within same Table/List Surface)

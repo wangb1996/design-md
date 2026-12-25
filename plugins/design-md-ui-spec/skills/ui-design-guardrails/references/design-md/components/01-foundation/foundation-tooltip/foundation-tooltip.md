@@ -44,13 +44,13 @@ FoundationTooltip / Bubble body
 
 | 视觉 | Figma 绑定与规则 |
 | --- | --- |
-| Body 和 Arrow | 两端 `VariableID:349:2171 / 349:2172`，0%→100% 线性渐变，Light #372916 @ 12% → #7F6D4A @ 16%；Dark #CFC2D9 @ 12% → #95599E @ 16% |
-| Body 高光 | `S:75d348450b0f57587fe43dd1e069910433363955,` 按钮高光；+0.5px 和 -0.5px 两道 INNER_SHADOW，12px BACKGROUND_BLUR |
-| Arrow | 同双端渐变，无独立 Effect Style，无 Stroke；按源方向变换，不额外叠加高光或外投影 |
+| Body 和 Arrow | 同一 `VariableID:349:2171` 单色填充，固定 12% |
+| Body 高光 | `S:75d348450b0f57587fe43dd1e069910433363955,` 按钮高光；+0.5px 和 -0.5px 两道 INNER_SHADOW，无背景模糊 |
+| Arrow | 同单色填充，无独立 Effect Style，无 Stroke；按源方向变换，不额外叠加高光或外投影 |
 | Text | `VariableID:15:185` 主文字；Light #1F1E1A / Dark #D7D5D8；14/20px，字重沿源文字样式 |
 | Padding | 10px，绑定 `VariableID:18:32`；Radius 12px（源为字面值） |
 
-共享色标与高光唯一值由 [交互表面](../../../06-基础通用规范/07-交互表面/交互表面.md) 和 Theme Owner 解析。气泡固定复用 **12%/16% 渐变 + 高光**，这只是常显表面配方，不代表气泡处于按钮 Pressed 状态。四个方向 Body 和 Arrow 共 8 个可见渐变均已核对两端绑定；Arrow 不继承 Body 高光。禁止回退到旧黑底白字/R8/12px 文字，禁止普通白底卡片、额外边框或随意外投影。Backdrop Blur 不支持或对比度不足时采用主题可读回退，由实际背景对比度验收，不伪称透明表面适合任意背景。
+共享色标与高光唯一值由 [交互表面](../../../06-基础通用规范/07-交互表面/交互表面.md) 和 Theme Owner 解析。气泡固定复用 **12% 单色填充 + 高光**，这只是常显表面配方，不代表气泡处于按钮 Pressed 状态。四个方向 Body 和 Arrow 共 8 个可见单色填充均已核对变量绑定；Arrow 不继承 Body 高光。禁止回退到旧黑底白字/R8/12px 文字，禁止普通白底卡片、额外边框或随意外投影。Backdrop Blur 不支持或对比度不足时采用主题可读回退，由实际背景对比度验收，不伪称透明表面适合任意背景。
 
 ## 5. Runtime / A11y（规范运行时合同）
 
@@ -64,7 +64,7 @@ FoundationTooltip / Bubble body
 
 - [ ] 445:2514 的 4 个方向完整，箭头方向与定位 side 正确反向映射；绝对定位向量 12×12px，边缘居中，Root 不裁切。
 - [ ] Body R12、10px 四边 Padding、14/20px 文字、单行 40px；宽度 HUG，不固定 52/84px。
-- [ ] 12%/16% 双端渐变绑定 Body 与 Arrow；Body 保留精确高光/12px Backdrop Blur、Arrow 无独立高光；无可见 Stroke。
+- [ ] 12% 单色填充绑定 Body 与 Arrow；Body 保留精确高光，无背景模糊、Arrow 无独立高光；无可见 Stroke。
 - [ ] Theme / Portal / Hover / Focus / Escape / 视口碰撞与 200% Zoom 实际验证；交互型 Popover 仍为独立 R20 Owner。
 
 

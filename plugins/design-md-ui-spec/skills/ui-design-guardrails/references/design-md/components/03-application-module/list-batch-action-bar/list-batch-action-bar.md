@@ -74,7 +74,7 @@ ListBatchActionBar, 48px (inside Table)
 | Bar Root | 高 48px、Light #FFFFFF、无 Stroke，Padding Top/Bottom 8px、Left 16px、Right 12px，Root Gap 10px / `SPACE_BETWEEN` | 继承完整 Table Surface；Dark 运行时用内容卡片 Token，不把 Figma Light 白底写死 |
 | Selection Summary | 16px Checkbox → Gap 12px → 14/20px 文案；内部 Gap 4px | 已选择/条数据 14px Regular 主文字，真实选中数量 14px Semibold Primary `#0071E3` |
 | 选择框状态 | Figma 示例为 `Property 1=部分选中` | 只有实际部分选择才 `indeterminate`，全选变 `checked`；选中数 0 时整个 Bar 不渲染 |
-| Action Group | 3 个 76×32px Secondary Button，Gap 4px，复用 Foundation Button 的 Gradient + Highlight | 三颗按钮都是**示例**，动作数量/顺序/授权/Loading 由业务传入，组件内不自行创建默认三个次要操作 |
+| Action Group | 3 个 76×32px Secondary Button，Gap 4px，复用 Foundation Button 的 SOLID + Highlight | 三颗按钮都是**示例**，动作数量/顺序/授权/Loading 由业务传入，组件内不自行创建默认三个次要操作 |
 
 Bar 内的 Figma 文案“已选择 21 条数据”只是样例；必须使用真实 `selectedCount`。没有合法 Action 时只显示真实摘要与可访问的选择/清除能力，不渲染空按钮或假动作。Header Checkbox 的 `select all / indeterminate` 作用域（当前页/已加载/全匹配，仅支持时）要与 RecordList 的选中键一致，不得全选不可见记录。
 

@@ -7,6 +7,10 @@ spec_version: v2.0.0-draft
 
 # Dialog / 弹窗
 
+## 弹层分区背景
+
+`188:685` 普通弹窗与 `188:687` 提示弹窗的根无独立填充，标题、正文和操作区 `354:2226` 各用内容卡片色 `11:132`（浅色 #FFFFFF，深色 #29272D）。标题下边和底栏上边各用 0.5px 内分隔线 `11:134`，不增加布局高度。保持圆角与手柄可用。更多筛选的独立标题使用导航色，见[更多筛选](../../03-application-module/application-more-filters-dialog/application-more-filters-dialog.md)。抽屉按[详情抽屉](../../03-application-module/application-detail-drawer/application-detail-drawer.md)分层。
+
 ## 左右调宽
 
 [188:685 默认弹窗](https://www.figma.com/design/PS4I3rCMCtVQzYouWtQtKP/GAP-Design-kit?node-id=188-685) 内容两侧复用[拖动组件](../../02-application-atomic/application-split-resize-handle/application-split-resize-handle.md#宿主与边界)。上避开 48px 标题，下避开 56px 操作区，保持视口居中。左右拖动等量改变两侧，保留草稿与焦点。新建弹窗用户确认宽度 680–1280px，优先限制在安全视口内。其他默认弹窗沿用自身可用范围，无余量不显示手柄。提示变体 `188:687` 与独立更多筛选 `435:2401` 不加手柄。
@@ -54,7 +58,7 @@ Figma `188:686 / 弹窗` 含普通 680×401px 和提示 680×240px 两种内容�
 
 ### 3.2 GAP Design Kit 可复用弹窗操作 / Dialog Action Footer（2026-11-24）
 
-Figma 新增独立 `354:2226 / 弹窗操作`，示例尺寸 **680×56px**、Auto Layout Horizontal、四边 Padding **12px**、左右组间距 **4px**、背景为主题导航 Surface（Light `#FAF9F7`，Dark `#2F2D32`）。当前 Figma `188:685 / 默认`、`188:687 / 提示` **以及新增 `435:2401 / 更多筛选` 的 `435:2347`** 均复用这一 56px Footer；第三个使用者的画板宽为 **400px**，说明共享 Footer 宽度必须由容器决定，不可锁死 680px。`435:2401` 是筛选弹窗独立 COMPONENT，**不是**通用 Dialog 第三种 Variant 或新 Page Mode。
+Figma 新增独立 `354:2226 / 弹窗操作`，示例尺寸 **680×56px**、Auto Layout Horizontal、四边 Padding **12px**、左右组间距 **4px**、背景为内容卡片色（Light `#FFFFFF`，Dark `#29272D`）。当前 Figma `188:685 / 默认`、`188:687 / 提示` **以及新增 `435:2401 / 更多筛选` 的 `435:2347`** 均复用这一 56px Footer；第三个使用者的画板宽为 **400px**，说明共享 Footer 宽度必须由容器决定，不可锁死 680px。`435:2401` 是筛选弹窗独立 COMPONENT，**不是**通用 Dialog 第三种 Variant 或新 Page Mode。
 
 ```text
 Dialog.ActionsFooter (Foundation Dialog internal shared slot)
@@ -81,7 +85,7 @@ Dialog.ActionsFooter (Foundation Dialog internal shared slot)
 
 ### 3.4 更多筛选复用边界（2026-11-25）
 
-`ApplicationMoreFiltersDialog` 的 400×244px 来源于 `435:2401`，作为业务筛选动作不受**新建对象** Dialog 680–1280px 的特殊宽度下限约束；它同样使用主题导航背景、可访问标题、Close 及 `354:2226` 的 Footer、`操作按钮#354:3` SLOT。筛选字段/Cancel/Clear/Apply 由独立业务 Owner 持有，Foundation Dialog 不应复制字段 Grid。当前 Figma 已删除旧 `435:2339 / 内容插槽`，Root 直接包含 `435:2340 / Frame 1` GRID FRAME（400×140px 示例、纵向 HUG、12px Padding、无独立 Fill），没有内容 SLOT；根组件绑定导航背景，六字段示例整体 400×244px；完整 Popup 的 Overlay/Modal 位置与触发 Click 尚未提供 Figma 连线，不得冒充已验收。
+`ApplicationMoreFiltersDialog` 的 400×244px 来源于 `435:2401`，作为业务筛选动作不受**新建对象** Dialog 680–1280px 的特殊宽度下限约束；它的标题使用导航背景，根与底栏使用内容卡片色，保留可访问标题、Close 及 `354:2226` 的 Footer、`操作按钮#354:3` SLOT。筛选字段/Cancel/Clear/Apply 由独立业务 Owner 持有，Foundation Dialog 不应复制字段 Grid。当前 Figma 已删除旧 `435:2339 / 内容插槽`，Root 直接包含 `435:2340 / Frame 1` GRID FRAME（400×140px 示例、纵向 HUG、12px Padding、无独立 Fill），没有内容 SLOT；根组件绑定内容卡片色，六字段示例整体 400×244px；完整 Popup 的 Overlay/Modal 位置与触发 Click 尚未提供 Figma 连线，不得冒充已验收。
 
 ## 4. Boundary
 

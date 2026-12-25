@@ -85,7 +85,7 @@ vertical   = 2px right line
 
 [Tabs 组合](../../../references/visual-assets/foundation/pill-tabs/source.png) · [四态](../../../references/visual-assets/foundation/pill-tab-states/source.png) · GAP Design Kit，2026-12-24。
 
-- `544:3415` 外层横向 HUG，高 32px，R12，四边 2px。使用交互表面 Owner 的默认 4%/6% 双端渐变（349:2167、349:2168）和按钮高光。仅容器绘制一次。浅深色按主题解析。
+- `544:3415` 外层横向 HUG，高 32px，R12，四边 2px。使用交互表面 Owner 的默认 4% 单色填充（349:2167）和按钮高光。仅容器绘制一次。浅深色按主题解析。
 - `544:3352` 是绑定 `Slot#576:5` 的真实 SLOT，高 28px，水平 Gap 4px。装入 `544:3296` 的实例。266px 组宽与示例四项均按内容变化，窄屏可局部横向滚动，焦点项自动进入可见区。
 - `style=pill` 单项高 28px，R10，上下 4px、左右 12px，文字 14/20px，图文间距 4px。使用 `labelText#3423:18`、默认关闭的 `icon#5339:96` 和 `Instance#544:0` 替换 16px 图标。无图标时同时释放间距。
 - 以下为单项绘制，均无底部指示线、额外描边或自身高光。焦点环单独表达。
