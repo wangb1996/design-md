@@ -194,7 +194,7 @@ View Mode
 Presentation Settings
 ```
 
-Data Update 固定在 PageHeader Leading：Title → 12×12px Divider → 32px Update Trigger。Actions 是独立条件区；没有真实动作时整个容器收起。Figma `1996:103` / `1996:126` / `1996:148` 分别校准有操作、无操作和 Refresh Hover。
+一级页默认隐藏页头，二级页有上级时显示面包屑。启用时 Data Update 固定在 PageHeader Leading：Title → 12×12px Divider → 32px Update Trigger。Actions 是独立条件区；没有真实动作时整个容器收起。Figma `1996:103` / `1996:126` / `1996:148` 分别校准有操作、无操作和 Refresh Hover。
 
 ### QueryToolbar
 

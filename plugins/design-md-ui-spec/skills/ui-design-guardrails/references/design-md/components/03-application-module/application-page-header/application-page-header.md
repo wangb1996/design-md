@@ -15,7 +15,13 @@ spec_version: v2.0.0-draft
 
 承担页面标题、数据更新时间、刷新及状态、页面级主操作和次要操作。Data Update 是 Context Area 左侧 Leading 的固定组成，不是右侧 Page Actions，也不是独立 Card / Region。对于台账（`variant='ledger'`）默认选用 **`contextLayout='inline'` 的 Title + 1×12 Divider + Data Update**；业务明确选择上下布局时改用 **`contextLayout='stacked'` 的 4×36 渐变边条 + Title/Update 双行**。页面动作只在真实存在且获授权时出现在右侧。
 
-在默认 `BASIC_BUSINESS_APP` 中，数据型 Page Type 默认以本组件作为 Context Area。生成器只替换 Page Title、真实更新时间、刷新能力与获授权 Page Actions；不得改变已选 `contextLayout` 的结构、右侧 Actions 归属、52px 桌面节奏或状态样式。只有 Page Type Owner 明确登记为非数据页面或无 Context Area 时才可省略。
+### 页头显隐
+
+2026-12-25 用户确认。先判定页面层级和是否启用，再决定变体。以下尺寸和槽位规则仅适用于已显示的页头。
+
+- 一级页面默认隐藏整个数据更新操作区（`showPageHeader=false`），包括标题、时间、刷新、渐变条、分隔线与占位。导航后直接进入内容，不扣除 52px。保留页面可访问名称和正常内容内边距。是否启用属于页面配置，无须额外弹出选择。显式启用时按现有 inline 或 stacked 布局显示一次，真实操作须有可用入口。
+- 二级页面有真实上级时显示[二级页面面包屑](#二级页面面包屑)，优先于一级页隐藏配置。按 `24:1517` 或 `281:222` 显示上级、斜线和当前页。返回保留上级上下文，时间刷新独立。分栏、切换模式、打开详情抽屉不提升页面层级。
+- 普通列表切到分栏时保留显隐配置和独立范围标题。设置分栏按[分栏标题与数据更新](../application-page-layout-container/application-page-layout-container.md#分栏标题与数据更新)决定启用时的位置。
 
 明确不承担 Business View Tabs、Search、Filters、Sort、Batch Actions、Record Actions、Presentation Settings 及 Page Mode Switch。根 Page Mode Switch 在普通 LIST/CARD/BOARD/CALENDAR 的 Data Control 右侧，在 SPLIT 左侧 Locator 标题行 右侧；SPLIT 右侧 Data Presentation Switch 独立留在右侧。任何旧文档把 Page Mode Switch 固定在 Context Area 的描述都视作已废弃。
 
@@ -84,7 +90,7 @@ Bottom Divider
 
 ## 3. API / 业务数据合同
 
-`title?`, `headerLead?`, `updatedAt`, `updatedAtMeta?`, `showUpdate?`, `showUpdateLabel?`, `variant?: 'default'|'compact'|'ledger'`, **`contextLayout?: 'inline'|'stacked'`（默认 inline）**，**`contextKind?: 'standard'|'secondary'`（默认 standard，secondary 必须有真实 parentTitle 与 `backAction`）**，`backAction?`, `refreshState?: 'idle'|'refreshing'|'success'|'error'`, `onRefresh?`, `primaryAction?`, `onPrimaryAction?`, `secondaryActions?`, `headerSupplement?`, `moreActions?`, `onMoreAction?`。
+`showPageHeader?: boolean`, `title?`, `headerLead?`, `updatedAt`, `updatedAtMeta?`, `showUpdate?`, `showUpdateLabel?`, `variant?: 'default'|'compact'|'ledger'`, **`contextLayout?: 'inline'|'stacked'`（默认 inline）**，**`contextKind?: 'standard'|'secondary'`（默认 standard，secondary 必须有真实 parentTitle 与 `backAction`）**，`backAction?`, `refreshState?: 'idle'|'refreshing'|'success'|'error'`, `onRefresh?`, `primaryAction?`, `onPrimaryAction?`, `secondaryActions?`, `headerSupplement?`, `moreActions?`, `onMoreAction?`。
 
 `updatePlacement='actions'` 与 `showUpdateLabel=true` 仅作为历史兼容输入读取，不得用于新生成结果；新结果的 Data Update 固定在 Leading，也不额外显示“更新时间”标签或时钟装饰图标。`updatedAt` 表达当前数据最后一次成功更新的业务时间，不得用不断变化的客户端当前时钟冒充；显示格式、时区和未知值策略由页面数据合同明确。
 
@@ -131,14 +137,14 @@ Bottom Divider
 
 ## 7. 强制生成与验收
 
-生成前按本文件核对 Data Update Header，并可用 Figma `1996:103`、`1996:126`、`1996:148` 及完整台账画板做视觉复核。参考图仅用于校准，本 MD 是正式生成依据。
+生成前先核对页头显隐。启用时按本文件核对 Data Update Header，并可用 Figma `1996:103`、`1996:126`、`1996:148` 及完整台账画板做视觉复核。参考图仅用于校准，本 MD 是正式生成依据。
 
 - [ ] 默认 `inline` 的 Context Area 为 Title + **1×12px 分隔线** + Data Update；显式 `stacked` 为 **4×36px 蓝色渐变饰条 + Title/Date 双行**；底部分隔效果准确且高度标准 52px。
 - [ ] Data Update 是 `122×16px` 视觉内容（时间 12/16px + 4px Gap + 12×12px 刷新 Icon），交互热区透明且至少 32px 高；Default `#696865`、Hover `#157FEB`、Pressed `#006AD5`，**三态都没有 Hover 背景或 Border**。
 - [ ] 六个 Figma 内容/布局变体正确；有操作时右侧使用真实 `页面操作#207:11` SLOT（Gap 4px）并复用 Foundation Button 最新样式；无操作时该容器完全不存在，不留占位。
 - [ ] 不存在 Query、Filters、Business View、批量操作、Page Mode Switch 或右侧视图切换进入 Header。
 - [ ] 刷新和主操作真实响应；空动作不留占位；Data Update Trigger 的加载/完成状态可见。
-- [ ] SPLIT 下 Header 不移动页面模式入口；标题与数据更新时间仍在页面上下文区。
+- [ ] SPLIT 下已启用的 Header 不移动页面模式入口；标题与数据更新时间仍在页面上下文区。
 - [ ] 样式沿用 Token 与已有 Button/Icon 合同；1024×576 和 200% zoom 核心能力可访问。
 - [ ] 默认基础版数据页面采用默认 `inline` 布局；只有明确配置才使用 `stacked` 或 `secondary`；真实返回、更新时间和获授权动作替换 Figma 演示数据。
 

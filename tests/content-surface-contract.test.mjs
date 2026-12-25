@@ -154,3 +154,15 @@ test('有统计区的列表先滚统计，停靠后只滚表体', async () => {
     assert.ok((await readRepoFile(path)).includes(owner + '.md#统计区与列表滚动'), path);
   }
 });
+
+test('一级页头按需开启，二级面包屑与列表停靠独立',async()=>{
+  const moduleDoc=id=>readRepoFile('components/03-application-module/'+id+'/'+id+'.md');
+  const h=await moduleDoc('application-page-header');
+  for(const term of ['一级页面默认隐藏','showPageHeader=false','二级页面面包屑','24:1517','281:222','不扣除 52px'])assert.ok(h.includes(term),term);
+  assert.doesNotMatch(h,/数据型 Page Type 默认以本组件/);
+  assert.match(await moduleDoc('application-page-layout-container'),/应用导航实际底边 \+ 12px.*数据更新模块实际底边 \+ 12px/);
+});
+test('业务行和显式查看共享详情，行内交互独立',async()=>{
+  const r=await readRepoFile('components/03-application-module/application-record-list/application-record-list.md');
+  for(const term of ['默认单击整行打开详情','勾选区','选中文字','无权查看','只触发一次','键盘入口','有效勾选'])assert.ok(r.includes(term),term);
+});

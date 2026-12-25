@@ -1,8 +1,10 @@
 # design-md v2.0 生成执行合同 / GENERATIVE SPEC PACKAGE
 
+> 一级页默认隐藏数据更新操作区，二级页有真实上级时使用面包屑。按[页头显隐](components/03-application-module/application-page-header/application-page-header.md#页头显隐)决定是否装配。下文画板和结构示例中的页头仅在启用时占位。可查看的业务记录按[整行打开详情](components/03-application-module/application-record-list/application-record-list.md#整行打开详情)执行。
+
 > 2026-12-25 · [组件库盘点](components/README.md#组件库复核)。查询组、搜索框、列表工具按[查询栏](components/03-application-module/application-query-toolbar/application-query-toolbar.md#搜索框位置)依次排列。详情、新建弹窗、平台导航与分栏复用[拖动组件](components/02-application-atomic/application-split-resize-handle/application-split-resize-handle.md#宿主与边界)。缺省图选择见[空状态](components/01-foundation/foundation-empty/foundation-empty.md#缺省反馈)。
 
-> [分栏标题与数据更新](components/03-application-module/application-page-layout-container/application-page-layout-container.md#分栏标题与数据更新)　常规列表切换分栏保留通栏数据更新区，右栏显示定位标题。设置页分栏沿用右栏数据更新结构。
+> [分栏标题与数据更新](components/03-application-module/application-page-layout-container/application-page-layout-container.md#分栏标题与数据更新)　常规列表切换分栏保留页头显隐选择，启用时通栏显示，右栏显示定位标题。设置页分栏沿用右栏数据更新结构。
 
 > 普通 PC SaaS 内容页默认五种页面模式，分栏右侧四种呈现，右侧禁止再次分栏。未指定时直接采用[内容模式与切换预览](components/03-application-module/application-page-layout-container/application-page-layout-container.md#内容模式与切换预览)的默认集合，初始选中项单独确定。
 
@@ -122,11 +124,11 @@ Page Type 先确定任务、允许的 Page Mode 和业务内容；Page Mode 决�
 
 导航动作按画板固定归属：基础版用户菜单位于应用一级导航末尾；集团版应用切换与用户菜单位于集团信息栏右侧；平台版用户上下文位于 `GlobalSidebar`。三种形态的二级导航均为左侧 168px 模块槽、中间业务 Tab、右侧 32×32px Navigation Settings。Module Switcher 的 Trigger 为 16px 通用切换 Icon + Label + Chevron，打开 168px 左侧菜单列（菜单项仅 Label + conditional Check），不生成 320px Popover 或 Module Icon；Navigation Settings 打开 260px 右侧设置区，显隐与排序即时应用且不生成 Save / Apply Footer。应用动作和业务 Tab 只按目标参考与应用配置生成，不能按通用后台习惯推断、补充、迁移或重排。
 
-默认基础版使用固定装配模板：48px Application Primary Navigation → 48px Application Secondary Navigation → Content Canvas。一级导航的 Identity / Global Actions、二级导航的 Module Slot / Business Tabs / Navigation Settings，以及数据页面 Context Area 的 Title / Data Update / Page Actions 均按各自 Component Owner 原样装配。生成器只替换 Logo、Title、Module、Tab、真实更新时间、获授权动作与页面业务内容；不得改动行序、行高、槽位、控件几何、状态样式、动作归属或响应式规则。没有能力或权限的动作按 Owner 条件收起，但剩余动作不得重排到其它区域。
+默认基础版使用固定装配模板：48px Application Primary Navigation → 48px Application Secondary Navigation → Content Canvas。一级导航的 Identity / Global Actions、二级导航的 Module Slot / Business Tabs / Navigation Settings，以及已启用的数据页面 Context Area 的 Title / Data Update / Page Actions 均按各自 Component Owner 原样装配。生成器只替换 Logo、Title、Module、Tab、真实更新时间、获授权动作与页面业务内容；不得改动行序、行高、槽位、控件几何、状态样式、动作归属或响应式规则。没有能力或权限的动作按 Owner 条件收起，但剩余动作不得重排到其它区域。
 
 页面类型、Page Mode、内部结构变体、默认展示方式和控制区位置必须按各自 Normative Owner 的默认值一次确定。文档中登记多个有效变体，不等于允许生成器自行混搭；缺少选择时使用 Owner 明确登记的默认项，不随机选择。若 Owner 没有默认项且不同选择会改变整体结构，应在生成前合并询问，不要先生成再靠补充组件修正。
 
-WORKBENCH 默认使用 `workbenchScene = overview`，按“52px Context Area → 6 项 Core Metrics 桌面槽位 → Main Grid”生成。Main Grid 为“左侧主列 + 右侧单列 Quick Actions Rail”；左侧主列先显示单一 Analysis Surface，再显示 Pending Surface，Quick Actions Rail 跨越两个区域的总高。不得生成“Pending / Quick Actions 约 60:40 + 底部 Analysis”，也不得把 Quick Actions 改成默认两列。
+WORKBENCH 默认使用 `workbenchScene = overview`，按“可选的 52px Context Area → 6 项 Core Metrics 桌面槽位 → Main Grid”生成。Main Grid 为“左侧主列 + 右侧单列 Quick Actions Rail”；左侧主列先显示单一 Analysis Surface，再显示 Pending Surface，Quick Actions Rail 跨越两个区域的总高。不得生成“Pending / Quick Actions 约 60:40 + 底部 Analysis”，也不得把 Quick Actions 改成默认两列。
 
 “所有待办”切换到 `workbenchScene = all-pending`，渲染“Page Header 筛选 + 同口径 Metrics + 全宽 Pending List Surface”；不以 Dialog / Drawer / Popover 承载，不继续渲染 Quick Actions / Analysis。该 Surface 内只包含工作台 Pending Type Tabs 与 RecordList，不自动生成设计中没有的完整 QueryToolbar、Search、Sort 或 Pagination。不将两个场景误登记为新 Page Type、Business View 或 COMPOSITE Variant。结构校准参考 Figma [`2026:1267 / 工作台结构`](https://www.figma.com/design/M0LYoEPnwKuqzX268RT1Fr/GAP%E5%B9%B3%E5%8F%B0?node-id=2026-1267&m=dev) 与 [`2038:2548 / 全部待办`](https://www.figma.com/design/M0LYoEPnwKuqzX268RT1Fr/GAP%E5%B9%B3%E5%8F%B0?node-id=2038-2548&m=dev)；正式生成仍以 WORKBENCH Owner 的自包含文字合同为准。
 
@@ -174,7 +176,7 @@ splitState.pageMode
 
 ### Context Area / Data Update
 
-页面 Context Area 的 Data Update 必须按 `ApplicationPageHeader` Owner 生成，以最新 Figma `24:1521`（六个类型/布局变体）和 `300:2325`（三个 Refresh 状态）为准：桌面高度 **52px**；默认 `contextLayout=inline` 为 Title → **1×12px Divider** → `122×16px` 时间+刷新内容，字体 `12/16px`、图标 `12px`；明确 `contextLayout=stacked` 时改为 **4×36px 蓝色渐变条 + Title/Date 双行**，不再生成中间 Divider。Refresh Default/Hover/Pressed 仅将时间与图标从 `#696865` → `#157FEB` → `#006AD5` 变色，Figma **没有可见 Fill/Stroke/Effect**；透明可访问热区与 Refresh Loading/Error 由业务 Owner 控制。右侧操作通过真实 `页面操作#207:11` SLOT 装配（Gap 4px），无授权动作时连 Slot 一并收起；旧 `1996:148` Hover 灰底/12×12 Divider 不能覆盖本合同。
+启用页面 Context Area 时，Data Update 必须按 `ApplicationPageHeader` Owner 生成，以最新 Figma `24:1521`（六个类型/布局变体）和 `300:2325`（三个 Refresh 状态）为准：桌面高度 **52px**；默认 `contextLayout=inline` 为 Title → **1×12px Divider** → `122×16px` 时间+刷新内容，字体 `12/16px`、图标 `12px`；明确 `contextLayout=stacked` 时改为 **4×36px 蓝色渐变条 + Title/Date 双行**，不再生成中间 Divider。Refresh Default/Hover/Pressed 仅将时间与图标从 `#696865` → `#157FEB` → `#006AD5` 变色，Figma **没有可见 Fill/Stroke/Effect**；透明可访问热区与 Refresh Loading/Error 由业务 Owner 控制。右侧操作通过真实 `页面操作#207:11` SLOT 装配（Gap 4px），无授权动作时连 Slot 一并收起；旧 `1996:148` Hover 灰底/12×12 Divider 不能覆盖本合同。
 
 禁止把 Data Update 移到右侧 Actions、把刷新图标拆成独立按钮、用客户端当前时钟冒充数据更新时间，或因有/无动作改变 Header 高度和 Leading 顺序。
 
