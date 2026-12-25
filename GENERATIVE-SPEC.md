@@ -262,7 +262,7 @@ Search 默认 Enter 或明确 Search 提交。
 
 当前 `84:2803` 的单行条件高度 32/68/72/108px，Root Gap 8px。业务视图用 pill，反馈行高 28px，Tag Gap 4px。Feedback 中每条 `84:2796` Tag 使用 Primary 6% Solid 与 12px 移除 Icon，末尾仅一个 `84:3009`「清空」40×28px 胶囊。Dropdown Overlay 不计入文档流。
 
-**类型区分**：普通 Foundation Select、NativeSelect 与 Page Mode Dropdown 默认使用正式 Lucide `chevron-down`（16×16px，16px 坐标路径 `M4 6L8 10L12 6`）；NativeSelect 保留原生语义但用 `appearance: none` + 惰性 Icon Overlay。**Inline Quick Filter** 必须使用 Figma `39:2328 / 快捷筛选` 的 `ApplicationFilterMenu`：关闭为 `chevron-down`，激活/展开为 `chevron-up`，且按其独立 Trigger State 取背景；禁止将普通 Select 的“展开箭头仍向下”规则套用于快捷筛选。所有控件均禁用浏览器默认箭头、字符、CSS 三角形或自绘近似。Figma Page Mode Dropdown Card = 短文案参考宽 136px / 五项参考高 170px / 4px padding / 16px radius / 1px Border / 4px side offset；Item = 32px min-height / 6px 12px padding / 12px radius；当前项用 Check + selected 语义。
+**类型区分**：普通 Foundation Select、NativeSelect 与 Page Mode Dropdown 默认使用正式 Lucide `chevron-down`（16×16px，16px 坐标路径 `M4 6L8 10L12 6`）；NativeSelect 保留原生语义但用 `appearance: none` + 惰性 Icon Overlay。**Inline Quick Filter** 必须使用 Figma `39:2328 / 快捷筛选` 的 `ApplicationFilterMenu`：关闭为 `chevron-down`，激活/展开为 `chevron-up`，且按其独立 Trigger State 取背景；禁止将普通 Select 的“展开箭头仍向下”规则套用于快捷筛选。所有控件均禁用浏览器默认箭头、字符、CSS 三角形或自绘近似。Figma Page Mode Dropdown Card = 短文案参考宽 140px / 五项参考高 177px / 4px padding / 2px gap / 16px radius / 0.5px 内描边 / 4px side offset；Item = 32px min-height / 6px 12px padding / 12px radius；当前项用 Check + selected 语义。
 
 ---
 
@@ -495,7 +495,7 @@ v2 发布前，仅提供 design-md Normative Markdown，至少生成并验收：
 
 - `基础token` 已含浅色/深色两个模式；Dark 颜色、应用 Semantic Alias 和 Theme 切换只由 `06-基础通用规范/06-主题适配/主题适配.md` 解释。
 - Button 15/15 个共享填充变体各绑定一个 SOLID。默认、移入、按下对应 4%、8%、12%。危险 Hover `89:3071` 与 Pressed `89:3206` 同步采用该规则。 主要按钮独立用主色。共享高光只含两道内阴影，无背景模糊。
-- 普通和提示弹窗的标题、内容与操作区均使用内容卡片色。详情抽屉头部使用内容卡片色，外层保留导航背景。更多筛选仅标题用导航背景，根与底栏用内容卡片色。
+- 所有弹窗标题统一使用导航背景，正文和操作区使用内容卡片色。详情抽屉保持卡片色标题和导航色外层。下拉卡片与用户资料卡片共用 0.5px 内描边和单层投影。
 - 三类 DetailDrawer 都复用 Figma `348:2217` 的 48px 头部，左侧 Context Label + 可选业务编号，右侧仅呈现真实授权动作和 Close。
 - 主题变更不影响 L1–L5、PageMode、业务数据或权限，实际页面需在 Light/Dark 下分别进行 A11y 与视觉回归。
 

@@ -9,7 +9,9 @@ spec_version: v2.0.0-draft
 
 ## 弹层分区背景
 
-`188:685` 普通弹窗与 `188:687` 提示弹窗的根无独立填充，标题、正文和操作区 `354:2226` 各用内容卡片色 `11:132`（浅色 #FFFFFF，深色 #29272D）。标题下边和底栏上边各用 0.5px 内分隔线 `11:134`，不增加布局高度。保持圆角与手柄可用。更多筛选的独立标题使用导航色，见[更多筛选](../../03-application-module/application-more-filters-dialog/application-more-filters-dialog.md)。抽屉按[详情抽屉](../../03-application-module/application-detail-drawer/application-detail-drawer.md)分层。
+**用户确认的全局规则**　所有弹窗标题使用导航背景 `11:131`（浅色 #FAF9F7，深色 #2F2D32）。正文与操作区 `354:2226` 使用内容卡片色 `11:132`（浅色 #FFFFFF，深色 #29272D）。标题下边和底栏上边各保留 0.5px 内分隔线 `11:134`。无底栏时不占位。详情抽屉独立按[详情抽屉](../../03-application-module/application-detail-drawer/application-detail-drawer.md)装配，标题保持卡片色。
+
+**设计来源与覆盖范围**　普通 `188:685`、提示 `188:687` 的标题 `151:2541`、`188:688` 读图时仍为卡片色。生成时按用户确认统一改用导航色，与[更多筛选](../../03-application-module/application-more-filters-dialog/application-more-filters-dialog.md)的 `435:2336` 一致。普通和提示弹窗根无独立填充，保留原有圆角和手柄规则。
 
 ## 左右调宽
 

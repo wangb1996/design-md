@@ -166,3 +166,12 @@ test('业务行和显式查看共享详情，行内交互独立',async()=>{
   const r=await readRepoFile('components/03-application-module/application-record-list/application-record-list.md');
   for(const term of ['默认单击整行打开详情','勾选区','选中文字','无权查看','只触发一次','键盘入口','有效勾选'])assert.ok(r.includes(term),term);
 });
+
+test('下拉与资料卡片共用半像素内描边和主题投影',async()=>{
+ const menu=await readRepoFile('components/01-foundation/foundation-dropdown-menu/foundation-dropdown-menu.md');
+ const nav=await readRepoFile('components/03-application-module/application-primary-navigation/application-primary-navigation.md');
+ assert.match(menu,/89:3754.*256:2170/);
+ for(const key of ['0.5px 内描边','11:132','11:134','15:189','模糊半径 12px','4.5px','8.5px','177px'])assert.ok(menu.includes(key),key);
+ assert.doesNotMatch(menu,/1px border|1px #DBD9CE|0 4px 6px -1px/);
+ assert.match(nav,/#下拉与资料卡片边框.*0.5px.*8.5px/);
+});

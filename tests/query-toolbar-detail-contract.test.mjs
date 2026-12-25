@@ -666,7 +666,8 @@ test('弹层按区域读取内容卡片与导航背景',async()=>{
   'components/03-application-module/application-detail-drawer/application-detail-drawer.md',
   'components/03-application-module/application-more-filters-dialog/application-more-filters-dialog.md',
  ].map(p=>readFile(path.join(repoRoot,p),'utf8')));
- assert.match(dialog,/188:685.*188:687.*354:2226.*11:132.*#FFFFFF.*#29272D/);
+ assert.match(dialog,/所有弹窗标题.*11:131.*#FAF9F7.*#2F2D32.*354:2226.*11:132.*#FFFFFF.*#29272D/);
+ assert.match(dialog,/188:685.*188:687.*151:2541.*188:688.*435:2336/);
  assert.match(drawer,/348:2217.*11:132.*151:2115.*11:131/);
  assert.match(filters,/435:2401.*435:2347.*11:132.*435:2336.*11:131/);
 });

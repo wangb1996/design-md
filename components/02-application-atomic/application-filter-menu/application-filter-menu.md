@@ -63,7 +63,7 @@ disabled
 | Trigger radius | `radius.12` | 12px |
 | Menu radius | `radius.16` | 16px |
 | Option item gap | `89:3754` Owner-local | 2px（Select / Combo option menu） |
-| Menu padding | `89:3754` Owner-local | 4px；Radius 16px |
+| Menu padding | `89:3754` Owner-local | 4px；Radius 16px，外框见[下拉与资料卡片边框](../../01-foundation/foundation-dropdown-menu/foundation-dropdown-menu.md#下拉与资料卡片边框) |
 
 ## 5. Local Geometry
 

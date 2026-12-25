@@ -1,5 +1,7 @@
 # 规范展示应用视觉参考索引
 
+[下拉选项](visual-assets/foundation/select-options/source.png) 与[用户资料卡片](visual-assets/application-module/application-primary-navigation/source.png)按 0.5px 内描边校准。普通及提示弹窗原图保留来源，所有弹窗标题按[弹层分区背景](../components/01-foundation/foundation-dialog/foundation-dialog.md#弹层分区背景)统一使用导航色。
+
 [次要按钮 24:2110](visual-assets/foundation/button/source.png) · [普通和提示弹窗 188:686](visual-assets/foundation/dialog/source.png) · [更多筛选 435:2401](visual-assets/application-module/application-more-filters-dialog/source.png) · [详情抽屉 151:2115](visual-assets/application-module/application-detail-drawer/source.png)。参考图包含手柄溢出区域，业务尺寸按组件规范计算。
 
 [数据筛选搜索 84:2803](visual-assets/application-module/application-query-toolbar/source.png) · [二级导航 24:166](visual-assets/application-module/application-secondary-navigation/source.png)。历史画板只用于对应场景，当前装配读取这两个组件。
