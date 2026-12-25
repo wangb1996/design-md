@@ -526,6 +526,8 @@ v2 发布前，仅提供 design-md Normative Markdown，至少生成并验收：
 - Figma 基础变量现 **61 个**（Light/Dark），应用变量仍 **63 个**（仅 Light Mode + 引用）；新增 `容器色/5`/应用 `线条浅`、`中性色/白50`/应用 `文字白`，正确 Theme 语义由 Theme Owner 持有，`线条浅` 不自动映射到历史 `color.neutral.bg.4`。
 - 查询表面使用共享双端 Gradient 与高光：Search Default/Hover，Filter Trigger Default/Hover/Pressed/SelectedClosed，Query Result Summary 已登记示例；普通 Input/Select 不应用共享渐变。Filter Open = Primary 6% Solid + 上向 Chevron，Closed 为下向 Chevron。
 - Search `hasValue` 与 `focus` 解耦；Figma HasValue 示例带 Focus Ring 并不足以确定失焦态；业务实现不保留假焦点框。
+- 按[实际背景与文字抽样](06-基础通用规范/06-主题适配/主题适配.md#实际背景与文字抽样)和[透明度回退与状态复测](06-基础通用规范/07-交互表面/交互表面.md#透明度回退与状态复测)留下浅深主题的同条件记录，区分实测通过、未测和待处理差异。
+
 - Dark 小字 Primary、Danger 和三级文字在部分官方背景上的对比度不足 4.5:1，需经合法 Token 评审/实际视觉测试修复，不编造新的蓝红色值。
 
 

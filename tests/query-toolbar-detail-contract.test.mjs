@@ -643,3 +643,19 @@ test('表单开关的两态尺寸与导航、生成入口一致',async()=>{
     assert.doesNotMatch(doc,/Switch[^\n；]*60\s*×\s*32px|Thumb 26px/);
   }
 });
+
+test('主题实测按真实背景与状态验收，区分标签上下文和透明度回退',async()=>{
+  const load=file=>readFile(path.join(repoRoot,file),'utf8');
+  for(const [file,title,terms] of [
+    ['06-主题适配/主题适配.md','实际背景与文字抽样',['文字填充','未测','4.5:1','3:1','取整','业务状态']],
+    ['07-交互表面/交互表面.md','透明度回退与状态复测',['减少透明度','按下','当前页','失焦','键盘焦点']]
+  ]){
+    const part=(await load('06-基础通用规范/'+file)).split('### '+title+'\n')[1]?.split('\n##')[0]||'';
+    for(const term of terms)assert.ok(part.includes(term),title+' '+term);
+    for(const doc of ['GENERATIVE-SPEC.md','06-基础通用规范/04-验收与治理/验收与治理.md']){
+      assert.ok((await load(doc)).includes(file+'#'+title),doc+' '+title);
+    }
+  }
+  const badge=await load('components/01-foundation/foundation-badge/foundation-badge.md');
+  for(const term of ['记录卡','20px','24px','状态文字','对比度'])assert.ok(badge.includes(term),term);
+});
