@@ -7,6 +7,14 @@ spec_version: v2.0.0-draft
 
 # 应用表单弹窗 / ApplicationFormDialog
 
+## 从查询区打开表单
+
+从[查询工具栏](../application-query-toolbar/application-query-toolbar.md#搜索框位置)发起新建时，先按权限决定是否在首行操作区提供入口。没有业务视图时仍保留已授权操作。筛选、搜索、排序和模式入口继续使用第二行的原有顺序。详情中发起编辑时，关闭表单应返回原详情及触发位置。
+
+表单沿用 [Dialog 的弹层分区背景](../../01-foundation/foundation-dialog/foundation-dialog.md#弹层分区背景)。标题使用导航色，正文和操作底栏使用卡片色。正文填满标题与底栏之间的剩余空间。短表单的底栏贴合弹窗底边，长表单在正文内滚动，滚动后仍可操作首末字段和底栏按钮。
+
+使用 [Field](../../01-foundation/foundation-field/foundation-field.md) 关联名称、必填语义与错误信息，多行内容按 [Textarea](../../01-foundation/foundation-textarea/foundation-textarea.md) 装配。提交前由调用方复核当前权限与记录状态，提交中防止重复操作。提交失败保留输入并说明恢复方式。成功后按实际业务刷新受影响的结果、数量和入口，再核对焦点。角色、审批层级、字段与金额口径由任务提供。
+
 ## 1. 定位
 
 用于新建或编辑记录的共享表单 Dialog。所有新建记录均强制使用居中模态弹窗；支持 small / large 两种业务宽度及 2 / 3 列 Schema 字段布局。

@@ -204,3 +204,16 @@ test('表格几何由 RecordList 持有，页面不重复声明旧尺寸', async
     assert.doesNotMatch(doc,/36px header|Table Header [高为] 36px|Selection 列.{0,5}42px|选择列 42px/);
   }
 });
+
+test('新建与编辑复用查询操作区、表单字段、弹窗分区和独立正文滚动', async () => {
+  const owner = await readRepoFile(
+    'components/03-application-module/application-form-dialog/application-form-dialog.md',
+  );
+  for (const key of ['首行操作区', '标题使用导航色', '底栏贴合弹窗底边', '正文内滚动',
+    '提交失败保留输入', '当前权限与记录状态', '关闭表单应返回原详情']) {
+    assert.ok(owner.includes(key), key);
+  }
+  for (const key of ['application-query-toolbar','foundation-dialog','foundation-field','foundation-textarea']) {
+    assert.ok(owner.includes('/'+key+'/'+key+'.md'),key);
+  }
+});
