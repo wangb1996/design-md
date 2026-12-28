@@ -1,0 +1,246 @@
+{
+  "schema_version": "1.0",
+  "domain": "data-visualization",
+  "rules": [
+    {
+      "id": "dashboard-background-reference",
+      "scope": "设计画布与屏幕适配",
+      "statement": "独立大屏默认采用 1920×1080 逻辑设计画布。常规屏幕按可用宽高的较小比例整体等比缩放并居中，保持内容完整可见。禁止非等比拉伸或裁切。超宽屏、竖屏等特殊比例单独规划布局与适配。",
+      "status": "confirmed",
+      "evidence_ids": [
+        "qrQylaDSdJtd3BMATiXa2I:111:6090:node",
+        "qrQylaDSdJtd3BMATiXa2I:111:6090:variables"
+      ],
+      "decision": {
+        "by": "项目需求方（用户）",
+        "at": "2026-12-21",
+        "reference": "UI 项目 · 独立大屏工作流第四阶段 · 第 01 条《设计画布与屏幕适配》逐条确认",
+        "quote": "确认第01条，继续第02条"
+      },
+      "defaults": {
+        "canvas": [
+          1920,
+          1080
+        ],
+        "fit": "contain"
+      }
+    },
+    {
+      "id": "dashboard-theme-inheritance",
+      "scope": "主题与变量继承",
+      "statement": "未指定主题时使用城投默认蓝（119:1）。另支持益民浅绿（119:0）、金牛国投深色（334:1）。首页、核心区域放大、弹窗和详情全层级继承当前主题变量，覆盖背景与装饰、文字与数据、容器渐变、发光与阴影、图表与图例、控件、遮罩、卡片及悬停、按下、焦点、选中、禁用状态。禁止随意指定颜色。正式页面默认隐藏主题切换，明确要求或测试时才展示。新增主题沿用同一变量体系。",
+      "evidence_ids": [
+        "qrQylaDSdJtd3BMATiXa2I:document:local-variables:values",
+        "qrQylaDSdJtd3BMATiXa2I:355:446:example-frame-layout",
+        "qrQylaDSdJtd3BMATiXa2I:457:2118:example-frame-layout",
+        "qrQylaDSdJtd3BMATiXa2I:458:4454:example-frame-layout"
+      ],
+      "status": "confirmed",
+      "decision": {
+        "by": "项目需求方（用户）",
+        "at": "2026-12-21",
+        "reference": "UI 项目 · 独立大屏工作流第四阶段 · 第 02 条《主题与变量继承》逐条确认",
+        "quote": "确认"
+      },
+      "defaults": {
+        "default_mode": "119:1",
+        "modes": [
+          "119:1",
+          "119:0",
+          "334:1"
+        ]
+      }
+    },
+    {
+      "id": "dashboard-home-1920-reference",
+      "scope": "1920×1080 首页默认布局",
+      "statement": "顶部大标题 1918×64。统计区从 (16,72) 开始，1888×80，默认 8 张 229×80 等宽卡，间距 8。按业务指标数量 n 调整，卡宽为 (1888−8×(n−1))/n，不虚构指标凑数。主区从 y=160 开始，高 904。左中右三栏分别从 x=16、457、1471 开始，宽 433、1006、433。左右及底部外边距 16，横纵间距 8。两侧默认各 3 个容器，左高 314、287、287，右高 255、378、255。数量和高度可按业务调整并保持对齐。中间可放地图、场景、关系图或其他图表，特殊业务可调整结构。装饰元素不得拉伸。",
+      "evidence_ids": [
+        "qrQylaDSdJtd3BMATiXa2I:355:446:example-frame-layout",
+        "qrQylaDSdJtd3BMATiXa2I:457:2118:example-frame-layout",
+        "qrQylaDSdJtd3BMATiXa2I:458:4454:example-frame-layout",
+        "qrQylaDSdJtd3BMATiXa2I:355:446:visual-reference",
+        "qrQylaDSdJtd3BMATiXa2I:457:2118:visual-reference",
+        "qrQylaDSdJtd3BMATiXa2I:458:4454:visual-reference"
+      ],
+      "status": "confirmed",
+      "decision": {
+        "by": "项目需求方（用户）",
+        "at": "2026-12-21",
+        "reference": "UI 项目 · 独立大屏工作流第四阶段 · 第 03 条《1920×1080 首页默认布局》逐条确认",
+        "quote": "确认"
+      },
+      "defaults": {
+        "title": [
+          1918,
+          64
+        ],
+        "stats": [
+          16,
+          72,
+          1888,
+          80
+        ],
+        "cards": 8,
+        "card": [
+          229,
+          80
+        ],
+        "margin": 16,
+        "gap": 8,
+        "main_y": 160,
+        "height": 904,
+        "x": [
+          16,
+          457,
+          1471
+        ],
+        "widths": [
+          433,
+          1006,
+          433
+        ],
+        "left": [
+          314,
+          287,
+          287
+        ],
+        "right": [
+          255,
+          378,
+          255
+        ]
+      }
+    },
+    {
+      "id": "dashboard-map-full-reference",
+      "scope": "通用核心区域放大模式",
+      "statement": "地图、三维场景、关系图等核心内容均可放大。保留背景与大标题。1920×1080 下统计区 1888×124，默认 4 个关键指标，可按业务调整。主区 1888×851，内容区 1880×811，筛选区高 68，内部三栏宽 300、1264、300，间距 8。左右信息区可独立隐藏，中心填满剩余空间。放大与返回保留筛选、选中对象、位置及适用的缩放级别。筛选联动数据、点位、信息与详情。Esc 优先退出最上层，再退出放大。容器标题内放大、返回、关闭图标按钮 24×24。页面级浏览器全屏按钮 32×32，两种模式独立。",
+      "evidence_ids": [
+        "qrQylaDSdJtd3BMATiXa2I:355:2957:example-core-region-layout",
+        "qrQylaDSdJtd3BMATiXa2I:457:2135:example-core-region-layout",
+        "qrQylaDSdJtd3BMATiXa2I:458:4471:example-core-region-layout",
+        "qrQylaDSdJtd3BMATiXa2I:355:2957:example-frame-layout",
+        "qrQylaDSdJtd3BMATiXa2I:355:2957:visual-reference"
+      ],
+      "status": "confirmed",
+      "decision": {
+        "by": "项目需求方（用户）",
+        "at": "2026-12-21",
+        "reference": "UI 项目 · 独立大屏工作流第四阶段 · 第 04 条《通用核心区域放大模式》逐条确认",
+        "quote": "确认"
+      },
+      "defaults": {
+        "stats": [
+          1888,
+          124
+        ],
+        "cards": 4,
+        "main": [
+          1888,
+          851
+        ],
+        "content": [
+          1880,
+          811
+        ],
+        "filter_height": 68,
+        "widths": [
+          300,
+          1264,
+          300
+        ],
+        "gap": 8
+      }
+    },
+    {
+      "id": "dashboard-core-region-slot",
+      "scope": "容器标题与独立内容区",
+      "statement": "容器标题区固定高 32，标题靠左垂直居中，可带辅助标签，按需在右侧提供操作，沿用组件装饰。首页内容区相对容器顶部从 y=36 开始，弹窗从 y=37 开始。仅标题内使用 24×24 图标按钮或高 24 的文字按钮。标题外标准图标按钮 32×32、文字按钮高 32，包括弹窗内容区返回和首页全屏。标题固定，内容区独立自适应、滚动或分页，加载、空、异常等状态沿用组件内边距。图表坐标轴、数据标签和图例完整可见，图形与装饰不得拉伸。",
+      "evidence_ids": [
+        "qrQylaDSdJtd3BMATiXa2I:355:446:example-core-region-layout",
+        "qrQylaDSdJtd3BMATiXa2I:355:2957:example-core-region-layout",
+        "qrQylaDSdJtd3BMATiXa2I:355:729:example-core-region-layout",
+        "qrQylaDSdJtd3BMATiXa2I:355:3717:example-core-region-layout",
+        "qrQylaDSdJtd3BMATiXa2I:355:1611:example-core-region-layout"
+      ],
+      "status": "confirmed",
+      "decision": {
+        "by": "项目需求方（用户）",
+        "at": "2026-12-21",
+        "reference": "UI 项目 · 独立大屏工作流第四阶段 · 第 05 条《容器标题与独立内容区》逐条确认",
+        "quote": "确认"
+      },
+      "defaults": {
+        "title_height": 32,
+        "home_y": 36,
+        "popup_y": 37,
+        "title_button": 24,
+        "standard_button": 32
+      }
+    },
+    {
+      "id": "dashboard-popup-reference-size",
+      "scope": "标准大屏弹窗尺寸与卡片布局",
+      "statement": "统计、图表、指标、清单与详情统一使用标准弹窗外壳，宽、高分别取逻辑设计画布宽、高的 90%，随画布统一缩放，禁止再按视口重复计算。独立画布 1920×1080、1440×900、2560×1440、3840×2160 对应 1728×972、1296×810、2304×1296、3456×1944。1920×1080 下默认 4 列 2 行，卡片 418×434，间距 10。按业务调整数量、行列和尺寸，溢出在内容区分页或滚动。仅可交互卡片独立响应悬停。轻量提示、告警及确认操作可复用较小组件。",
+      "evidence_ids": [
+        "qrQylaDSdJtd3BMATiXa2I:137:7700:component-properties",
+        "qrQylaDSdJtd3BMATiXa2I:document:local-variables:values",
+        "qrQylaDSdJtd3BMATiXa2I:355:729:example-core-region-layout",
+        "qrQylaDSdJtd3BMATiXa2I:355:3717:example-core-region-layout",
+        "qrQylaDSdJtd3BMATiXa2I:355:1611:example-core-region-layout",
+        "qrQylaDSdJtd3BMATiXa2I:457:2144:example-core-region-layout",
+        "qrQylaDSdJtd3BMATiXa2I:457:2163:example-core-region-layout",
+        "qrQylaDSdJtd3BMATiXa2I:457:2182:example-core-region-layout",
+        "qrQylaDSdJtd3BMATiXa2I:458:4480:example-core-region-layout",
+        "qrQylaDSdJtd3BMATiXa2I:458:4499:example-core-region-layout",
+        "qrQylaDSdJtd3BMATiXa2I:458:4518:example-core-region-layout"
+      ],
+      "status": "confirmed",
+      "decision": {
+        "by": "项目需求方（用户）",
+        "at": "2026-12-21",
+        "reference": "UI 项目 · 独立大屏工作流第四阶段 · 第 06 条《标准大屏弹窗尺寸与卡片布局》逐条确认",
+        "quote": "确认"
+      },
+      "defaults": {
+        "ratio": 0.9,
+        "columns": 4,
+        "rows": 2,
+        "card": [
+          418,
+          434
+        ],
+        "gap": 10
+      }
+    },
+    {
+      "id": "dashboard-popup-containment",
+      "scope": "弹窗定位、防裁切与返回",
+      "statement": "标准弹窗在逻辑画布内居中，左上角为 ((W−w)/2, (H−h)/2)，大写为画布尺寸，小写为弹窗尺寸。弹窗完整可见，标题和关闭入口固定可见，内容内部滚动或分页，坐标轴、数据标签与图例不裁切。全画布仅一层主题遮罩，阻断底层交互，点击遮罩默认不关闭。多级内容优先复用同一容器。返回或 Esc 每次只退出一层，关闭按钮退出整条弹窗链并恢复打开前页面，包括原有放大模式。保留筛选、页签、排序、页码、滚动位置、焦点、地图位置和缩放级别。",
+      "evidence_ids": [
+        "qrQylaDSdJtd3BMATiXa2I:355:729:example-core-region-layout",
+        "qrQylaDSdJtd3BMATiXa2I:457:2144:example-core-region-layout",
+        "qrQylaDSdJtd3BMATiXa2I:458:4480:example-core-region-layout",
+        "qrQylaDSdJtd3BMATiXa2I:355:729:visual-reference",
+        "qrQylaDSdJtd3BMATiXa2I:457:2144:visual-reference",
+        "qrQylaDSdJtd3BMATiXa2I:458:4480:visual-reference",
+        "qrQylaDSdJtd3BMATiXa2I:137:7700:component-properties"
+      ],
+      "status": "confirmed",
+      "decision": {
+        "by": "项目需求方（用户）",
+        "at": "2026-12-21",
+        "reference": "UI 项目 · 独立大屏工作流第四阶段 · 第 07 条《弹窗定位、防裁切与返回》逐条确认",
+        "quote": "确认"
+      },
+      "defaults": {
+        "placement": "center",
+        "mask_layers": 1,
+        "backdrop_dismiss": false,
+        "escape": "one-level",
+        "close": "dialog-chain"
+      }
+    }
+  ]
+}

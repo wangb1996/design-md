@@ -1,0 +1,1556 @@
+{
+  "schema_version": "1.0",
+  "domain": "data-visualization",
+  "coverage": {
+    "status": "partial",
+    "scope": "2026-12-22 全部十页定义索引，详情与新增组件的局部观测另见 code-kit/detail-source.json",
+    "limitations": [
+      "只统计本地 COMPONENT / COMPONENT_SET，示例中的实例不计为定义",
+      "未核实发布状态、属性默认值、全部图层、实际主题继承及交互",
+      "源 revision 未返回，分批读取非原子快照"
+    ]
+  },
+  "observations": [
+    {
+      "id": "qrQylaDSdJtd3BMATiXa2I:355:444:component-index",
+      "kind": "page",
+      "label": "示例",
+      "status": "observed",
+      "source": {
+        "file_key": "qrQylaDSdJtd3BMATiXa2I",
+        "node_id": "355:444",
+        "method": "Figma Plugin API read-only, page and local definitions",
+        "retrieved_at": "2026-12-22",
+        "source_revision": null
+      },
+      "facts": {
+        "nodes": [],
+        "topLevel": [
+          {
+            "id": "355:2955",
+            "name": "image 1",
+            "type": "RECTANGLE"
+          },
+          {
+            "id": "457:4452",
+            "name": "城投默认蓝",
+            "type": "SECTION"
+          },
+          {
+            "id": "457:4365",
+            "name": "益民绿",
+            "type": "SECTION"
+          },
+          {
+            "id": "458:4453",
+            "name": "金牛",
+            "type": "SECTION"
+          },
+          {
+            "id": "625:16004",
+            "name": "最终效果",
+            "type": "SECTION"
+          },
+          {
+            "id": "696:18053",
+            "name": "弹窗-益民带标签",
+            "type": "FRAME"
+          },
+          {
+            "id": "760:12679",
+            "name": "Frame 1",
+            "type": "FRAME"
+          },
+          {
+            "id": "783:12713",
+            "name": "Frame 13",
+            "type": "FRAME"
+          }
+        ]
+      }
+    },
+    {
+      "id": "qrQylaDSdJtd3BMATiXa2I:355:445:component-index",
+      "kind": "page",
+      "label": "——————————————————————————————",
+      "status": "observed",
+      "source": {
+        "file_key": "qrQylaDSdJtd3BMATiXa2I",
+        "node_id": "355:445",
+        "method": "Figma Plugin API read-only, page and local definitions",
+        "retrieved_at": "2026-12-22",
+        "source_revision": null
+      },
+      "facts": {
+        "nodes": [],
+        "topLevel": []
+      }
+    },
+    {
+      "id": "qrQylaDSdJtd3BMATiXa2I:109:967:component-index",
+      "kind": "page",
+      "label": "背景",
+      "status": "observed",
+      "source": {
+        "file_key": "qrQylaDSdJtd3BMATiXa2I",
+        "node_id": "109:967",
+        "method": "Figma Plugin API read-only, page and local definitions",
+        "retrieved_at": "2026-12-22",
+        "source_revision": null
+      },
+      "facts": {
+        "nodes": [
+          {
+            "id": "111:6090",
+            "name": "背景",
+            "type": "COMPONENT",
+            "parentId": "109:967",
+            "parentType": "PAGE"
+          },
+          {
+            "id": "444:5060",
+            "name": "地图底图",
+            "type": "COMPONENT_SET",
+            "parentId": "109:967",
+            "parentType": "PAGE"
+          },
+          {
+            "id": "444:5059",
+            "name": "模式=亮",
+            "type": "COMPONENT",
+            "parentId": "444:5060",
+            "parentType": "COMPONENT_SET"
+          },
+          {
+            "id": "444:5058",
+            "name": "模式=暗",
+            "type": "COMPONENT",
+            "parentId": "444:5060",
+            "parentType": "COMPONENT_SET"
+          }
+        ],
+        "topLevel": [
+          {
+            "id": "111:6090",
+            "name": "背景",
+            "type": "COMPONENT"
+          },
+          {
+            "id": "444:5060",
+            "name": "地图底图",
+            "type": "COMPONENT_SET"
+          }
+        ]
+      }
+    },
+    {
+      "id": "qrQylaDSdJtd3BMATiXa2I:331:442:component-index",
+      "kind": "page",
+      "label": "数据",
+      "status": "observed",
+      "source": {
+        "file_key": "qrQylaDSdJtd3BMATiXa2I",
+        "node_id": "331:442",
+        "method": "Figma Plugin API read-only, page and local definitions",
+        "retrieved_at": "2026-12-22",
+        "source_revision": null
+      },
+      "facts": {
+        "nodes": [
+          {
+            "id": "119:6887",
+            "name": "首页顶部统计",
+            "type": "COMPONENT",
+            "parentId": "331:442",
+            "parentType": "PAGE"
+          },
+          {
+            "id": "611:8375",
+            "name": "卡片内数据",
+            "type": "COMPONENT",
+            "parentId": "331:442",
+            "parentType": "PAGE"
+          }
+        ],
+        "topLevel": [
+          {
+            "id": "119:6887",
+            "name": "首页顶部统计",
+            "type": "COMPONENT"
+          },
+          {
+            "id": "611:8375",
+            "name": "卡片内数据",
+            "type": "COMPONENT"
+          }
+        ]
+      }
+    },
+    {
+      "id": "qrQylaDSdJtd3BMATiXa2I:331:204:component-index",
+      "kind": "page",
+      "label": "标题",
+      "status": "observed",
+      "source": {
+        "file_key": "qrQylaDSdJtd3BMATiXa2I",
+        "node_id": "331:204",
+        "method": "Figma Plugin API read-only, page and local definitions",
+        "retrieved_at": "2026-12-22",
+        "source_revision": null
+      },
+      "facts": {
+        "nodes": [
+          {
+            "id": "110:3588",
+            "name": "大标题",
+            "type": "COMPONENT",
+            "parentId": "331:204",
+            "parentType": "PAGE"
+          }
+        ],
+        "topLevel": [
+          {
+            "id": "110:3588",
+            "name": "大标题",
+            "type": "COMPONENT"
+          }
+        ]
+      }
+    },
+    {
+      "id": "qrQylaDSdJtd3BMATiXa2I:331:206:component-index",
+      "kind": "page",
+      "label": "按钮、Tab",
+      "status": "observed",
+      "source": {
+        "file_key": "qrQylaDSdJtd3BMATiXa2I",
+        "node_id": "331:206",
+        "method": "Figma Plugin API read-only, page and local definitions",
+        "retrieved_at": "2026-12-22",
+        "source_revision": null
+      },
+      "facts": {
+        "nodes": [
+          {
+            "id": "129:7244",
+            "name": "按钮组",
+            "type": "COMPONENT",
+            "parentId": "331:206",
+            "parentType": "PAGE"
+          },
+          {
+            "id": "129:7103",
+            "name": "全屏",
+            "type": "COMPONENT_SET",
+            "parentId": "331:206",
+            "parentType": "PAGE"
+          },
+          {
+            "id": "129:6947",
+            "name": "开关=yes",
+            "type": "COMPONENT",
+            "parentId": "129:7103",
+            "parentType": "COMPONENT_SET"
+          },
+          {
+            "id": "129:7104",
+            "name": "开关=no",
+            "type": "COMPONENT",
+            "parentId": "129:7103",
+            "parentType": "COMPONENT_SET"
+          },
+          {
+            "id": "132:7658",
+            "name": "关闭",
+            "type": "COMPONENT",
+            "parentId": "331:206",
+            "parentType": "PAGE"
+          },
+          {
+            "id": "144:7881",
+            "name": "返回",
+            "type": "COMPONENT",
+            "parentId": "331:206",
+            "parentType": "PAGE"
+          },
+          {
+            "id": "144:8046",
+            "name": "排序按钮",
+            "type": "COMPONENT_SET",
+            "parentId": "331:206",
+            "parentType": "PAGE"
+          },
+          {
+            "id": "144:8045",
+            "name": "Property 1=默认",
+            "type": "COMPONENT",
+            "parentId": "144:8046",
+            "parentType": "COMPONENT_SET"
+          },
+          {
+            "id": "144:8044",
+            "name": "Property 1=升序",
+            "type": "COMPONENT",
+            "parentId": "144:8046",
+            "parentType": "COMPONENT_SET"
+          },
+          {
+            "id": "144:8043",
+            "name": "Property 1=降序",
+            "type": "COMPONENT",
+            "parentId": "144:8046",
+            "parentType": "COMPONENT_SET"
+          },
+          {
+            "id": "271:9622",
+            "name": "卡片按钮",
+            "type": "COMPONENT_SET",
+            "parentId": "331:206",
+            "parentType": "PAGE"
+          },
+          {
+            "id": "271:9623",
+            "name": "选中=no",
+            "type": "COMPONENT",
+            "parentId": "271:9622",
+            "parentType": "COMPONENT_SET"
+          },
+          {
+            "id": "271:9625",
+            "name": "选中=yes",
+            "type": "COMPONENT",
+            "parentId": "271:9622",
+            "parentType": "COMPONENT_SET"
+          },
+          {
+            "id": "144:7797",
+            "name": "tab",
+            "type": "COMPONENT_SET",
+            "parentId": "331:206",
+            "parentType": "PAGE"
+          },
+          {
+            "id": "144:7796",
+            "name": "选中=no",
+            "type": "COMPONENT",
+            "parentId": "144:7797",
+            "parentType": "COMPONENT_SET"
+          },
+          {
+            "id": "144:7795",
+            "name": "选中=yes",
+            "type": "COMPONENT",
+            "parentId": "144:7797",
+            "parentType": "COMPONENT_SET"
+          },
+          {
+            "id": "811:16655",
+            "name": "选中=禁用",
+            "type": "COMPONENT",
+            "parentId": "144:7797",
+            "parentType": "COMPONENT_SET"
+          },
+          {
+            "id": "144:7901",
+            "name": "tab组合",
+            "type": "COMPONENT",
+            "parentId": "331:206",
+            "parentType": "PAGE"
+          },
+          {
+            "id": "413:3602",
+            "name": "二级按钮",
+            "type": "COMPONENT_SET",
+            "parentId": "331:206",
+            "parentType": "PAGE"
+          },
+          {
+            "id": "413:3595",
+            "name": "状态=默认",
+            "type": "COMPONENT",
+            "parentId": "413:3602",
+            "parentType": "COMPONENT_SET"
+          },
+          {
+            "id": "413:3603",
+            "name": "状态=移入",
+            "type": "COMPONENT",
+            "parentId": "413:3602",
+            "parentType": "COMPONENT_SET"
+          },
+          {
+            "id": "413:3607",
+            "name": "状态=点击",
+            "type": "COMPONENT",
+            "parentId": "413:3602",
+            "parentType": "COMPONENT_SET"
+          },
+          {
+            "id": "514:6365",
+            "name": "AI深",
+            "type": "COMPONENT",
+            "parentId": "331:206",
+            "parentType": "PAGE"
+          },
+          {
+            "id": "409:2391",
+            "name": "AI浅",
+            "type": "COMPONENT",
+            "parentId": "331:206",
+            "parentType": "PAGE"
+          }
+        ],
+        "topLevel": [
+          {
+            "id": "129:7244",
+            "name": "按钮组",
+            "type": "COMPONENT"
+          },
+          {
+            "id": "129:7103",
+            "name": "全屏",
+            "type": "COMPONENT_SET"
+          },
+          {
+            "id": "132:7658",
+            "name": "关闭",
+            "type": "COMPONENT"
+          },
+          {
+            "id": "144:7881",
+            "name": "返回",
+            "type": "COMPONENT"
+          },
+          {
+            "id": "144:8046",
+            "name": "排序按钮",
+            "type": "COMPONENT_SET"
+          },
+          {
+            "id": "271:9622",
+            "name": "卡片按钮",
+            "type": "COMPONENT_SET"
+          },
+          {
+            "id": "144:7797",
+            "name": "tab",
+            "type": "COMPONENT_SET"
+          },
+          {
+            "id": "144:7901",
+            "name": "tab组合",
+            "type": "COMPONENT"
+          },
+          {
+            "id": "413:3602",
+            "name": "二级按钮",
+            "type": "COMPONENT_SET"
+          },
+          {
+            "id": "514:6365",
+            "name": "AI深",
+            "type": "COMPONENT"
+          },
+          {
+            "id": "409:2391",
+            "name": "AI浅",
+            "type": "COMPONENT"
+          }
+        ]
+      }
+    },
+    {
+      "id": "qrQylaDSdJtd3BMATiXa2I:766:12800:component-index",
+      "kind": "page",
+      "label": "图标",
+      "status": "observed",
+      "source": {
+        "file_key": "qrQylaDSdJtd3BMATiXa2I",
+        "node_id": "766:12800",
+        "source_revision": null,
+        "method": "Figma Plugin API read-only, page and local definitions",
+        "retrieved_at": "2026-12-22"
+      },
+      "facts": {
+        "nodes": [
+          {
+            "id": "376:2403",
+            "name": "点位",
+            "type": "COMPONENT_SET",
+            "parentId": "766:12800",
+            "parentType": "PAGE"
+          },
+          {
+            "id": "376:2402",
+            "name": "颜色=绿色",
+            "type": "COMPONENT",
+            "parentId": "376:2403",
+            "parentType": "COMPONENT_SET"
+          },
+          {
+            "id": "376:2404",
+            "name": "颜色=橙色",
+            "type": "COMPONENT",
+            "parentId": "376:2403",
+            "parentType": "COMPONENT_SET"
+          },
+          {
+            "id": "376:2410",
+            "name": "颜色=蓝色",
+            "type": "COMPONENT",
+            "parentId": "376:2403",
+            "parentType": "COMPONENT_SET"
+          },
+          {
+            "id": "376:2416",
+            "name": "颜色=紫色",
+            "type": "COMPONENT",
+            "parentId": "376:2403",
+            "parentType": "COMPONENT_SET"
+          },
+          {
+            "id": "376:2422",
+            "name": "颜色=红色",
+            "type": "COMPONENT",
+            "parentId": "376:2403",
+            "parentType": "COMPONENT_SET"
+          },
+          {
+            "id": "409:2379",
+            "name": "icon/ai",
+            "type": "COMPONENT",
+            "parentId": "766:12800",
+            "parentType": "PAGE"
+          },
+          {
+            "id": "412:3585",
+            "name": "icon/历史",
+            "type": "COMPONENT",
+            "parentId": "766:12800",
+            "parentType": "PAGE"
+          },
+          {
+            "id": "413:3589",
+            "name": "icon/对话",
+            "type": "COMPONENT",
+            "parentId": "766:12800",
+            "parentType": "PAGE"
+          },
+          {
+            "id": "420:2487",
+            "name": "icon/发送",
+            "type": "COMPONENT",
+            "parentId": "766:12800",
+            "parentType": "PAGE"
+          },
+          {
+            "id": "432:4952",
+            "name": "icon/返回",
+            "type": "COMPONENT",
+            "parentId": "766:12800",
+            "parentType": "PAGE"
+          },
+          {
+            "id": "432:4967",
+            "name": "icon/关闭",
+            "type": "COMPONENT",
+            "parentId": "766:12800",
+            "parentType": "PAGE"
+          },
+          {
+            "id": "434:4993",
+            "name": "icon/隐私",
+            "type": "COMPONENT",
+            "parentId": "766:12800",
+            "parentType": "PAGE"
+          },
+          {
+            "id": "437:5051",
+            "name": "icon/权限",
+            "type": "COMPONENT",
+            "parentId": "766:12800",
+            "parentType": "PAGE"
+          },
+          {
+            "id": "467:6739",
+            "name": "icon/报告",
+            "type": "COMPONENT",
+            "parentId": "766:12800",
+            "parentType": "PAGE"
+          },
+          {
+            "id": "767:12932",
+            "name": "无数据",
+            "type": "COMPONENT",
+            "parentId": "766:12800",
+            "parentType": "PAGE"
+          }
+        ],
+        "topLevel": [
+          {
+            "id": "376:2403",
+            "name": "点位",
+            "type": "COMPONENT_SET"
+          },
+          {
+            "id": "409:2379",
+            "name": "icon/ai",
+            "type": "COMPONENT"
+          },
+          {
+            "id": "412:3585",
+            "name": "icon/历史",
+            "type": "COMPONENT"
+          },
+          {
+            "id": "413:3589",
+            "name": "icon/对话",
+            "type": "COMPONENT"
+          },
+          {
+            "id": "420:2487",
+            "name": "icon/发送",
+            "type": "COMPONENT"
+          },
+          {
+            "id": "432:4952",
+            "name": "icon/返回",
+            "type": "COMPONENT"
+          },
+          {
+            "id": "432:4967",
+            "name": "icon/关闭",
+            "type": "COMPONENT"
+          },
+          {
+            "id": "434:4993",
+            "name": "icon/隐私",
+            "type": "COMPONENT"
+          },
+          {
+            "id": "437:5051",
+            "name": "icon/权限",
+            "type": "COMPONENT"
+          },
+          {
+            "id": "467:6739",
+            "name": "icon/报告",
+            "type": "COMPONENT"
+          },
+          {
+            "id": "767:12932",
+            "name": "无数据",
+            "type": "COMPONENT"
+          }
+        ]
+      }
+    },
+    {
+      "id": "qrQylaDSdJtd3BMATiXa2I:331:247:component-index",
+      "kind": "page",
+      "label": "容器",
+      "status": "observed",
+      "source": {
+        "file_key": "qrQylaDSdJtd3BMATiXa2I",
+        "node_id": "331:247",
+        "method": "Figma Plugin API read-only, page and local definitions",
+        "retrieved_at": "2026-12-22",
+        "source_revision": null
+      },
+      "facts": {
+        "nodes": [
+          {
+            "id": "137:7700",
+            "name": "弹窗",
+            "type": "COMPONENT",
+            "parentId": "331:247",
+            "parentType": "PAGE"
+          },
+          {
+            "id": "413:3617",
+            "name": "AI问数",
+            "type": "COMPONENT",
+            "parentId": "331:247",
+            "parentType": "PAGE"
+          },
+          {
+            "id": "113:6513",
+            "name": "通用背景",
+            "type": "COMPONENT_SET",
+            "parentId": "331:247",
+            "parentType": "PAGE"
+          },
+          {
+            "id": "113:6512",
+            "name": "类型=图表",
+            "type": "COMPONENT",
+            "parentId": "113:6513",
+            "parentType": "COMPONENT_SET"
+          },
+          {
+            "id": "113:6514",
+            "name": "类型=有按钮",
+            "type": "COMPONENT",
+            "parentId": "113:6513",
+            "parentType": "COMPONENT_SET"
+          },
+          {
+            "id": "487:6178",
+            "name": "类型=特殊",
+            "type": "COMPONENT",
+            "parentId": "113:6513",
+            "parentType": "COMPONENT_SET"
+          },
+          {
+            "id": "150:8985",
+            "name": "弹窗统计卡背景/默认",
+            "type": "COMPONENT",
+            "parentId": "331:247",
+            "parentType": "PAGE"
+          },
+          {
+            "id": "150:8984",
+            "name": "弹窗统计卡背景/移入",
+            "type": "COMPONENT",
+            "parentId": "331:247",
+            "parentType": "PAGE"
+          },
+          {
+            "id": "663:16630",
+            "name": "角标上",
+            "type": "COMPONENT",
+            "parentId": "331:247",
+            "parentType": "PAGE"
+          },
+          {
+            "id": "663:16631",
+            "name": "角标下",
+            "type": "COMPONENT",
+            "parentId": "331:247",
+            "parentType": "PAGE"
+          },
+          {
+            "id": "663:16629",
+            "name": "弹窗统计卡背景/移入底部",
+            "type": "COMPONENT",
+            "parentId": "331:247",
+            "parentType": "PAGE"
+          },
+          {
+            "id": "663:16628",
+            "name": "弹窗统计卡背景/移入顶部",
+            "type": "COMPONENT",
+            "parentId": "331:247",
+            "parentType": "PAGE"
+          },
+          {
+            "id": "663:16627",
+            "name": "弹窗统计卡背景/默认顶部",
+            "type": "COMPONENT",
+            "parentId": "331:247",
+            "parentType": "PAGE"
+          },
+          {
+            "id": "150:9140",
+            "name": "弹窗统计卡",
+            "type": "COMPONENT_SET",
+            "parentId": "331:247",
+            "parentType": "PAGE"
+          },
+          {
+            "id": "150:9139",
+            "name": "类型=统计, 移入=yes",
+            "type": "COMPONENT",
+            "parentId": "150:9140",
+            "parentType": "COMPONENT_SET"
+          },
+          {
+            "id": "150:9187",
+            "name": "类型=统计, 移入=no",
+            "type": "COMPONENT",
+            "parentId": "150:9140",
+            "parentType": "COMPONENT_SET"
+          },
+          {
+            "id": "150:9138",
+            "name": "类型=列表, 移入=no",
+            "type": "COMPONENT",
+            "parentId": "150:9140",
+            "parentType": "COMPONENT_SET"
+          },
+          {
+            "id": "278:14872",
+            "name": "类型=列表, 移入=yes",
+            "type": "COMPONENT",
+            "parentId": "150:9140",
+            "parentType": "COMPONENT_SET"
+          },
+          {
+            "id": "206:19183",
+            "name": "类型=图表, 移入=no",
+            "type": "COMPONENT",
+            "parentId": "150:9140",
+            "parentType": "COMPONENT_SET"
+          },
+          {
+            "id": "278:14731",
+            "name": "表视角统计卡",
+            "type": "COMPONENT_SET",
+            "parentId": "331:247",
+            "parentType": "PAGE"
+          },
+          {
+            "id": "278:14730",
+            "name": "移入=no",
+            "type": "COMPONENT",
+            "parentId": "278:14731",
+            "parentType": "COMPONENT_SET"
+          },
+          {
+            "id": "278:14732",
+            "name": "移入=yes",
+            "type": "COMPONENT",
+            "parentId": "278:14731",
+            "parentType": "COMPONENT_SET"
+          },
+          {
+            "id": "339:939",
+            "name": "顶部统计背景",
+            "type": "COMPONENT_SET",
+            "parentId": "331:247",
+            "parentType": "PAGE"
+          },
+          {
+            "id": "113:6511",
+            "name": "类型=默认",
+            "type": "COMPONENT",
+            "parentId": "339:939",
+            "parentType": "COMPONENT_SET"
+          },
+          {
+            "id": "339:940",
+            "name": "类型=左",
+            "type": "COMPONENT",
+            "parentId": "339:939",
+            "parentType": "COMPONENT_SET"
+          },
+          {
+            "id": "339:947",
+            "name": "类型=倒梯形",
+            "type": "COMPONENT",
+            "parentId": "339:939",
+            "parentType": "COMPONENT_SET"
+          },
+          {
+            "id": "339:951",
+            "name": "类型=右",
+            "type": "COMPONENT",
+            "parentId": "339:939",
+            "parentType": "COMPONENT_SET"
+          },
+          {
+            "id": "519:6992",
+            "name": ".装饰重复",
+            "type": "COMPONENT",
+            "parentId": "331:247",
+            "parentType": "PAGE"
+          },
+          {
+            "id": "520:7084",
+            "name": "小标题",
+            "type": "COMPONENT",
+            "parentId": "331:247",
+            "parentType": "PAGE"
+          },
+          {
+            "id": "519:6726",
+            "name": ".标题装饰-斜",
+            "type": "COMPONENT",
+            "parentId": "331:247",
+            "parentType": "PAGE"
+          },
+          {
+            "id": "519:7035",
+            "name": ".标题高光背景",
+            "type": "COMPONENT",
+            "parentId": "331:247",
+            "parentType": "PAGE"
+          },
+          {
+            "id": "519:7046",
+            "name": ".标题边线",
+            "type": "COMPONENT",
+            "parentId": "331:247",
+            "parentType": "PAGE"
+          },
+          {
+            "id": "519:7060",
+            "name": ".标题装饰线",
+            "type": "COMPONENT",
+            "parentId": "331:247",
+            "parentType": "PAGE"
+          },
+          {
+            "id": "696:17096",
+            "name": "模块标题标签",
+            "type": "COMPONENT",
+            "parentId": "331:247",
+            "parentType": "PAGE"
+          }
+        ],
+        "topLevel": [
+          {
+            "id": "137:7700",
+            "name": "弹窗",
+            "type": "COMPONENT"
+          },
+          {
+            "id": "413:3617",
+            "name": "AI问数",
+            "type": "COMPONENT"
+          },
+          {
+            "id": "113:6513",
+            "name": "通用背景",
+            "type": "COMPONENT_SET"
+          },
+          {
+            "id": "150:8985",
+            "name": "弹窗统计卡背景/默认",
+            "type": "COMPONENT"
+          },
+          {
+            "id": "150:8984",
+            "name": "弹窗统计卡背景/移入",
+            "type": "COMPONENT"
+          },
+          {
+            "id": "663:16630",
+            "name": "角标上",
+            "type": "COMPONENT"
+          },
+          {
+            "id": "663:16631",
+            "name": "角标下",
+            "type": "COMPONENT"
+          },
+          {
+            "id": "663:16629",
+            "name": "弹窗统计卡背景/移入底部",
+            "type": "COMPONENT"
+          },
+          {
+            "id": "663:16628",
+            "name": "弹窗统计卡背景/移入顶部",
+            "type": "COMPONENT"
+          },
+          {
+            "id": "663:16627",
+            "name": "弹窗统计卡背景/默认顶部",
+            "type": "COMPONENT"
+          },
+          {
+            "id": "150:9140",
+            "name": "弹窗统计卡",
+            "type": "COMPONENT_SET"
+          },
+          {
+            "id": "278:14731",
+            "name": "表视角统计卡",
+            "type": "COMPONENT_SET"
+          },
+          {
+            "id": "339:939",
+            "name": "顶部统计背景",
+            "type": "COMPONENT_SET"
+          },
+          {
+            "id": "519:6992",
+            "name": ".装饰重复",
+            "type": "COMPONENT"
+          },
+          {
+            "id": "520:7084",
+            "name": "小标题",
+            "type": "COMPONENT"
+          },
+          {
+            "id": "519:6726",
+            "name": ".标题装饰-斜",
+            "type": "COMPONENT"
+          },
+          {
+            "id": "519:7035",
+            "name": ".标题高光背景",
+            "type": "COMPONENT"
+          },
+          {
+            "id": "519:7046",
+            "name": ".标题边线",
+            "type": "COMPONENT"
+          },
+          {
+            "id": "519:7060",
+            "name": ".标题装饰线",
+            "type": "COMPONENT"
+          },
+          {
+            "id": "696:17096",
+            "name": "模块标题标签",
+            "type": "COMPONENT"
+          }
+        ]
+      }
+    },
+    {
+      "id": "qrQylaDSdJtd3BMATiXa2I:331:420:component-index",
+      "kind": "page",
+      "label": "表单、表格",
+      "status": "observed",
+      "source": {
+        "file_key": "qrQylaDSdJtd3BMATiXa2I",
+        "node_id": "331:420",
+        "method": "Figma Plugin API read-only, page and local definitions",
+        "retrieved_at": "2026-12-22",
+        "source_revision": null
+      },
+      "facts": {
+        "nodes": [
+          {
+            "id": "119:6929",
+            "name": "表单",
+            "type": "COMPONENT_SET",
+            "parentId": "331:420",
+            "parentType": "PAGE"
+          },
+          {
+            "id": "119:6928",
+            "name": "Property 1=输入",
+            "type": "COMPONENT",
+            "parentId": "119:6929",
+            "parentType": "COMPONENT_SET"
+          },
+          {
+            "id": "119:6927",
+            "name": "Property 1=选择",
+            "type": "COMPONENT",
+            "parentId": "119:6929",
+            "parentType": "COMPONENT_SET"
+          },
+          {
+            "id": "144:8712",
+            "name": "Property 1=搜索",
+            "type": "COMPONENT",
+            "parentId": "119:6929",
+            "parentType": "COMPONENT_SET"
+          },
+          {
+            "id": "144:8053",
+            "name": "表头",
+            "type": "COMPONENT",
+            "parentId": "331:420",
+            "parentType": "PAGE"
+          },
+          {
+            "id": "144:8054",
+            "name": "单元格",
+            "type": "COMPONENT",
+            "parentId": "331:420",
+            "parentType": "PAGE"
+          },
+          {
+            "id": "537:10147",
+            "name": "下拉",
+            "type": "COMPONENT",
+            "parentId": "331:420",
+            "parentType": "PAGE"
+          },
+          {
+            "id": "524:10119",
+            "name": ".下拉选项",
+            "type": "COMPONENT_SET",
+            "parentId": "331:420",
+            "parentType": "PAGE"
+          },
+          {
+            "id": "524:10118",
+            "name": "Property 1=默认",
+            "type": "COMPONENT",
+            "parentId": "524:10119",
+            "parentType": "COMPONENT_SET"
+          },
+          {
+            "id": "524:10120",
+            "name": "Property 1=移入",
+            "type": "COMPONENT",
+            "parentId": "524:10119",
+            "parentType": "COMPONENT_SET"
+          },
+          {
+            "id": "524:10122",
+            "name": "Property 1=选中",
+            "type": "COMPONENT",
+            "parentId": "524:10119",
+            "parentType": "COMPONENT_SET"
+          },
+          {
+            "id": "799:15376",
+            "name": "分页组合",
+            "type": "COMPONENT",
+            "parentId": "331:420",
+            "parentType": "PAGE"
+          }
+        ],
+        "topLevel": [
+          {
+            "id": "119:6929",
+            "name": "表单",
+            "type": "COMPONENT_SET"
+          },
+          {
+            "id": "144:8053",
+            "name": "表头",
+            "type": "COMPONENT"
+          },
+          {
+            "id": "144:8054",
+            "name": "单元格",
+            "type": "COMPONENT"
+          },
+          {
+            "id": "537:10147",
+            "name": "下拉",
+            "type": "COMPONENT"
+          },
+          {
+            "id": "524:10119",
+            "name": ".下拉选项",
+            "type": "COMPONENT_SET"
+          },
+          {
+            "id": "799:15376",
+            "name": "分页组合",
+            "type": "COMPONENT"
+          }
+        ]
+      }
+    },
+    {
+      "id": "qrQylaDSdJtd3BMATiXa2I:517:6382:component-index",
+      "kind": "page",
+      "label": "图表",
+      "status": "observed",
+      "source": {
+        "file_key": "qrQylaDSdJtd3BMATiXa2I",
+        "node_id": "517:6382",
+        "method": "Figma Plugin API read-only, page and local definitions",
+        "retrieved_at": "2026-12-22",
+        "source_revision": null
+      },
+      "facts": {
+        "nodes": [
+          {
+            "id": "517:6506",
+            "name": "坐标系",
+            "type": "COMPONENT",
+            "parentId": "517:6382",
+            "parentType": "PAGE"
+          },
+          {
+            "id": "609:8243",
+            "name": "饼图、环形背景",
+            "type": "COMPONENT",
+            "parentId": "517:6382",
+            "parentType": "PAGE"
+          },
+          {
+            "id": "608:7716",
+            "name": "柱状、趋势",
+            "type": "COMPONENT",
+            "parentId": "517:6382",
+            "parentType": "PAGE"
+          },
+          {
+            "id": "609:8314",
+            "name": "饼图、环形",
+            "type": "COMPONENT",
+            "parentId": "517:6382",
+            "parentType": "PAGE"
+          },
+          {
+            "id": "517:6497",
+            "name": "横向坐标线",
+            "type": "COMPONENT_SET",
+            "parentId": "517:6382",
+            "parentType": "PAGE"
+          },
+          {
+            "id": "517:6467",
+            "name": "实线=no",
+            "type": "COMPONENT",
+            "parentId": "517:6497",
+            "parentType": "COMPONENT_SET"
+          },
+          {
+            "id": "517:6498",
+            "name": "实线=yes",
+            "type": "COMPONENT",
+            "parentId": "517:6497",
+            "parentType": "COMPONENT_SET"
+          },
+          {
+            "id": "517:6593",
+            "name": "饼图",
+            "type": "COMPONENT",
+            "parentId": "517:6382",
+            "parentType": "PAGE"
+          },
+          {
+            "id": "517:6662",
+            "name": "环形图-统计",
+            "type": "COMPONENT",
+            "parentId": "517:6382",
+            "parentType": "PAGE"
+          },
+          {
+            "id": "625:11284",
+            "name": "环形图",
+            "type": "COMPONENT",
+            "parentId": "517:6382",
+            "parentType": "PAGE"
+          },
+          {
+            "id": "608:7625",
+            "name": "柱状图",
+            "type": "COMPONENT",
+            "parentId": "517:6382",
+            "parentType": "PAGE"
+          },
+          {
+            "id": "609:7816",
+            "name": "趋势图",
+            "type": "COMPONENT",
+            "parentId": "517:6382",
+            "parentType": "PAGE"
+          },
+          {
+            "id": "609:8034",
+            "name": "图表分类标",
+            "type": "COMPONENT",
+            "parentId": "517:6382",
+            "parentType": "PAGE"
+          },
+          {
+            "id": "625:10757",
+            "name": "图表移入卡片",
+            "type": "COMPONENT",
+            "parentId": "517:6382",
+            "parentType": "PAGE"
+          },
+          {
+            "id": "625:10979",
+            "name": "柱子",
+            "type": "COMPONENT_SET",
+            "parentId": "517:6382",
+            "parentType": "PAGE"
+          },
+          {
+            "id": "625:10978",
+            "name": "移入=no",
+            "type": "COMPONENT",
+            "parentId": "625:10979",
+            "parentType": "COMPONENT_SET"
+          },
+          {
+            "id": "625:10980",
+            "name": "移入=yes",
+            "type": "COMPONENT",
+            "parentId": "625:10979",
+            "parentType": "COMPONENT_SET"
+          }
+        ],
+        "topLevel": [
+          {
+            "id": "517:6385",
+            "name": "背景",
+            "type": "INSTANCE"
+          },
+          {
+            "id": "517:6390",
+            "name": "弹窗",
+            "type": "INSTANCE"
+          },
+          {
+            "id": "517:6506",
+            "name": "坐标系",
+            "type": "COMPONENT"
+          },
+          {
+            "id": "609:8243",
+            "name": "饼图、环形背景",
+            "type": "COMPONENT"
+          },
+          {
+            "id": "608:7716",
+            "name": "柱状、趋势",
+            "type": "COMPONENT"
+          },
+          {
+            "id": "609:8314",
+            "name": "饼图、环形",
+            "type": "COMPONENT"
+          },
+          {
+            "id": "517:6497",
+            "name": "横向坐标线",
+            "type": "COMPONENT_SET"
+          },
+          {
+            "id": "517:6593",
+            "name": "饼图",
+            "type": "COMPONENT"
+          },
+          {
+            "id": "517:6662",
+            "name": "环形图-统计",
+            "type": "COMPONENT"
+          },
+          {
+            "id": "625:11284",
+            "name": "环形图",
+            "type": "COMPONENT"
+          },
+          {
+            "id": "608:7625",
+            "name": "柱状图",
+            "type": "COMPONENT"
+          },
+          {
+            "id": "609:7816",
+            "name": "趋势图",
+            "type": "COMPONENT"
+          },
+          {
+            "id": "609:8034",
+            "name": "图表分类标",
+            "type": "COMPONENT"
+          },
+          {
+            "id": "625:10757",
+            "name": "图表移入卡片",
+            "type": "COMPONENT"
+          },
+          {
+            "id": "625:10979",
+            "name": "柱子",
+            "type": "COMPONENT_SET"
+          }
+        ]
+      }
+    }
+  ],
+  "extraction_summary": {
+    "latest_inventory": {
+      "date": "2026-12-22",
+      "pages": 10,
+      "sets": 15,
+      "variants": 44,
+      "standalone": 51,
+      "root_count": 95,
+      "previous_commit": "3855a67a60f803f61de8632b36f45a16ba91ba8b",
+      "added": [
+        {
+          "id": "811:16655",
+          "name": "选中=禁用",
+          "type": "COMPONENT",
+          "parentId": "144:7797",
+          "parentType": "COMPONENT_SET"
+        },
+        {
+          "id": "767:12932",
+          "name": "无数据",
+          "type": "COMPONENT",
+          "parentId": "766:12800",
+          "parentType": "PAGE"
+        },
+        {
+          "id": "799:15376",
+          "name": "分页组合",
+          "type": "COMPONENT",
+          "parentId": "331:420",
+          "parentType": "PAGE"
+        }
+      ],
+      "moved": [
+        {
+          "id": "376:2403",
+          "name": "点位",
+          "type": "COMPONENT_SET",
+          "parentId": "766:12800",
+          "parentType": "PAGE"
+        },
+        {
+          "id": "409:2379",
+          "name": "icon/ai",
+          "type": "COMPONENT",
+          "parentId": "766:12800",
+          "parentType": "PAGE"
+        },
+        {
+          "id": "412:3585",
+          "name": "icon/历史",
+          "type": "COMPONENT",
+          "parentId": "766:12800",
+          "parentType": "PAGE"
+        },
+        {
+          "id": "413:3589",
+          "name": "icon/对话",
+          "type": "COMPONENT",
+          "parentId": "766:12800",
+          "parentType": "PAGE"
+        },
+        {
+          "id": "420:2487",
+          "name": "icon/发送",
+          "type": "COMPONENT",
+          "parentId": "766:12800",
+          "parentType": "PAGE"
+        },
+        {
+          "id": "432:4952",
+          "name": "icon/返回",
+          "type": "COMPONENT",
+          "parentId": "766:12800",
+          "parentType": "PAGE"
+        },
+        {
+          "id": "432:4967",
+          "name": "icon/关闭",
+          "type": "COMPONENT",
+          "parentId": "766:12800",
+          "parentType": "PAGE"
+        },
+        {
+          "id": "434:4993",
+          "name": "icon/隐私",
+          "type": "COMPONENT",
+          "parentId": "766:12800",
+          "parentType": "PAGE"
+        },
+        {
+          "id": "437:5051",
+          "name": "icon/权限",
+          "type": "COMPONENT",
+          "parentId": "766:12800",
+          "parentType": "PAGE"
+        },
+        {
+          "id": "467:6739",
+          "name": "icon/报告",
+          "type": "COMPONENT",
+          "parentId": "766:12800",
+          "parentType": "PAGE"
+        }
+      ],
+      "removed_from_current_index": []
+    },
+    "previous_inventory": {
+      "date": "2026-12-14",
+      "checkpoint": "afternoon",
+      "pages": 9,
+      "sets": 15,
+      "variants": 43,
+      "standalone": 49,
+      "root_count": 92,
+      "previous_commit": "4d5b372e9e70e2872dbcad4b344a17fe48f9b15b",
+      "added": [
+        {
+          "id": "663:16630",
+          "name": "角标上",
+          "type": "COMPONENT",
+          "parentId": "331:247",
+          "parentType": "PAGE"
+        },
+        {
+          "id": "663:16631",
+          "name": "角标下",
+          "type": "COMPONENT",
+          "parentId": "331:247",
+          "parentType": "PAGE"
+        },
+        {
+          "id": "663:16629",
+          "name": "弹窗统计卡背景/移入底部",
+          "type": "COMPONENT",
+          "parentId": "331:247",
+          "parentType": "PAGE"
+        },
+        {
+          "id": "663:16628",
+          "name": "弹窗统计卡背景/移入顶部",
+          "type": "COMPONENT",
+          "parentId": "331:247",
+          "parentType": "PAGE"
+        },
+        {
+          "id": "663:16627",
+          "name": "弹窗统计卡背景/默认顶部",
+          "type": "COMPONENT",
+          "parentId": "331:247",
+          "parentType": "PAGE"
+        },
+        {
+          "id": "696:17096",
+          "name": "模块标题标签",
+          "type": "COMPONENT",
+          "parentId": "331:247",
+          "parentType": "PAGE"
+        }
+      ],
+      "removed_from_current_index": [
+        {
+          "id": "150:8986",
+          "name": "弹窗统计卡背景",
+          "type": "COMPONENT_SET",
+          "parentId": "331:247",
+          "parentType": "PAGE"
+        }
+      ],
+      "changed": [
+        {
+          "before": {
+            "id": "150:8985",
+            "name": "移入=no",
+            "type": "COMPONENT",
+            "parentId": "150:8986",
+            "parentType": "COMPONENT_SET"
+          },
+          "after": {
+            "id": "150:8985",
+            "name": "弹窗统计卡背景/默认",
+            "type": "COMPONENT",
+            "parentId": "331:247",
+            "parentType": "PAGE"
+          }
+        },
+        {
+          "before": {
+            "id": "150:8984",
+            "name": "移入=yes",
+            "type": "COMPONENT",
+            "parentId": "150:8986",
+            "parentType": "COMPONENT_SET"
+          },
+          "after": {
+            "id": "150:8984",
+            "name": "弹窗统计卡背景/移入",
+            "type": "COMPONENT",
+            "parentId": "331:247",
+            "parentType": "PAGE"
+          }
+        }
+      ]
+    }
+  }
+}

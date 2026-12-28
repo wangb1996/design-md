@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "domains": {
+    "pc-saas": {
+      "name": "PC SaaS",
+      "status": "draft",
+      "entry": "domains/pc-saas/README.md",
+      "workflow": "04-workflows/pc-saas/README.md",
+      "contract": "GENERATIVE-SPEC.md"
+    },
+    "data-visualization": {
+      "name": "可视化大屏",
+      "status": "partial",
+      "entry": "domains/data-visualization/README.md",
+      "workflow": "04-workflows/data-visualization/README.md",
+      "sources": [
+        "candidates-候选规则.json",
+        "design-contract-大屏候选设计合同.md",
+        "token-catalog-设计变量目录.md",
+        "token-observations-Token原始观测.json",
+        "component-index-组件索引.json",
+        "gaps-规范缺口.md"
+      ],
+      "evidence_commit": "72176f186d0f76ff95aa1023d79f0081a2875346"
+    },
+    "mobile-app": {
+      "name": "移动端 App",
+      "status": "reserved",
+      "entry": "domains/mobile-app/README.md",
+      "workflow": "04-workflows/mobile-app/README.md"
+    },
+    "mini-program": {
+      "name": "小程序",
+      "status": "reserved",
+      "entry": "domains/mini-program/README.md",
+      "workflow": "04-workflows/mini-program/README.md"
+    },
+    "marketing-visual": {
+      "name": "营销与品牌视觉",
+      "status": "reserved",
+      "entry": "domains/marketing-visual/README.md",
+      "workflow": "04-workflows/marketing-visual/README.md"
+    }
+  }
+}

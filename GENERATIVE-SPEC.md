@@ -1,5 +1,7 @@
 # design-md v2.0 生成执行合同 / GENERATIVE SPEC PACKAGE
 
+> 适用范围为 PC SaaS，含业务应用内的数据看板。独立大屏、移动端、小程序和营销视觉请按[设计规范中心](README.md)选择对应领域。
+
 > 一级页默认隐藏数据更新操作区，二级页有真实上级时使用面包屑。按[页头显隐](components/03-application-module/application-page-header/application-page-header.md#页头显隐)决定是否装配。下文画板和结构示例中的页头仅在启用时占位。可查看的业务记录按[整行打开详情](components/03-application-module/application-record-list/application-record-list.md#整行打开详情)执行。
 
 > 2026-12-25 · [组件库盘点](components/README.md#组件库复核)。左侧筛选组与右侧工具组（搜索、排序、模式、设置）按[查询栏](components/03-application-module/application-query-toolbar/application-query-toolbar.md#搜索框位置)依次排列。详情、新建弹窗、平台导航与分栏复用[拖动组件](components/02-application-atomic/application-split-resize-handle/application-split-resize-handle.md#宿主与边界)。缺省图选择见[空状态](components/01-foundation/foundation-empty/foundation-empty.md#缺省反馈)。

@@ -1,4 +1,21 @@
-# design-md v2.0 UI 生成规范包
+# design-md · 全端设计规范中心
+
+先按交付对象选领域，规范、组件定义与适用范围由本仓库维护。生成、优化、审查、安装与验证由 [gongzuoliu](https://github.com/wangb1996/gongzuoliu) 执行。
+
+| 设计领域 | 当前覆盖 | 对应流程 |
+|---|---|---|
+| [PC SaaS](https://github.com/wangb1996/design-md/tree/main/domains/pc-saas) | v2.0 草案，沿用根目录合同和组件 | [工作流](https://github.com/wangb1996/gongzuoliu/tree/main/04-workflows/pc-saas) |
+| [可视化大屏](https://github.com/wangb1996/design-md/tree/main/domains/data-visualization) | 7 条已确认规则，设计变量与组件索引为观测 | [工作流](https://github.com/wangb1996/gongzuoliu/tree/main/04-workflows/data-visualization) |
+| [移动端 App](https://github.com/wangb1996/design-md/tree/main/domains/mobile-app) | 预留，尚无可执行规范 | [工作流](https://github.com/wangb1996/gongzuoliu/tree/main/04-workflows/mobile-app) |
+| [小程序](https://github.com/wangb1996/design-md/tree/main/domains/mini-program) | 预留，尚无可执行规范 | [工作流](https://github.com/wangb1996/gongzuoliu/tree/main/04-workflows/mini-program) |
+| [营销与品牌视觉](https://github.com/wangb1996/design-md/tree/main/domains/marketing-visual) | 预留，尚无可执行规范 | [工作流](https://github.com/wangb1996/gongzuoliu/tree/main/04-workflows/marketing-visual) |
+
+[领域索引](https://github.com/wangb1996/design-md/blob/main/domains/index.json)记录各领域状态与路径。跨端任务分别选取适用来源，不能自动把某一端的尺寸、组件或审批沿用到其他端。预留目录不提供生成依据。
+
+## PC SaaS · 原有 v2.0 规范入口
+
+以下内容、根目录的生成合同和现有插件仅适用于 PC SaaS。独立可视化大屏请从上表进入。
+
 
 > 一级页默认隐藏数据更新操作区，二级页有真实上级时使用面包屑。按[页头显隐](components/03-application-module/application-page-header/application-page-header.md#页头显隐)决定是否装配。下文画板和结构示例中的页头仅在启用时占位。可查看的业务记录按[整行打开详情](components/03-application-module/application-record-list/application-record-list.md#整行打开详情)执行。
 
@@ -9,7 +26,7 @@
 当前目标版本：**v2.0.0-draft**  
 生成期最高合同：`GENERATIVE-SPEC.md`
 
-本仓库是一套可独立读取、可独立生成的 PC 端业务应用 UI 规范。正式页面生成只读取本仓库 Normative Markdown；外部项目仅可由规范维护者用于校准，不是生成器运行时依赖。
+本节介绍一套可独立读取、可独立生成的 PC 端业务应用 UI 规范。正式页面生成只读取本仓库 Normative Markdown；外部项目仅可由规范维护者用于校准，不是生成器运行时依赖。
 
 ---
 
