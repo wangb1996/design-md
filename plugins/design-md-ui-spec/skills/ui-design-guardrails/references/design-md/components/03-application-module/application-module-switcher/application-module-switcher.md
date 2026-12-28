@@ -144,7 +144,7 @@ Figma `24:83 / 应用二级模块切换` 组件宽 168px、高 48px；现行 Def
 ## 10. 校准来源（不作为运行时依赖）
 
 - Figma `2010:4643`（“模块切换、tab设置”）：168px 模块菜单列、40px Module Item、Label + Selected Check 与菜单状态。
-- `references/visual-assets/standards-showcase/module-switcher-menu.png`：Shell 内模块菜单与 Navigation Settings 同时展开的视觉校准。
+- `references/visual-assets/legacy-showcase/module-switcher-menu.png` 仅存档旧场景，禁止用于当前还原。原图展示Shell 内模块菜单与 Navigation Settings 同时展开的视觉校准。
 
 
 ### 2026-11-24 Module Switch Icon 固定资源门禁

@@ -105,8 +105,8 @@ Page Type 先确定任务、允许的 Page Mode 和业务内容；Page Mode 决�
 
 执行顺序：
 
-1. 枚举该目录下所有现有参考图片，确认适用于目标 Shell、Page Type、Page Mode、组件及交互状态的素材，不允许仅凭文件名假设图片内容。
-2. 逐张查看与任务有关的截图；对工作台、台账、列表、卡片、分栏、看板、日历、详情 Drawer、导航、全局面板等，至少查看对应的参考图。生成完整应用时还应查看跨模块共享的 Shell、导航及典型页面图片。
+1. 先读 `references/visual-reference-index.md`，枚举现行场景与参考图，打开 `references/visual-assets/standards-showcase/index.html` 中对应场景（如 `#list`、`#detail`、`#split-card`），确认适用于目标 Shell、Page Type、Page Mode、组件及交互状态的素材，不允许仅凭文件名假设图片内容。
+2. 选择目标主题，用「仅看页面」检查交互与滚动，逐张查看与任务有关的同主题截图；对工作台、台账、列表、卡片、分栏、看板、日历、详情 Drawer、导航、全局面板等，至少查看对应的参考图。生成完整应用时还应查看跨模块共享的 Shell、导航及典型页面图片。
 3. 识别并记录导航层级、空间密度、留白、对齐、Surface/表格边距、控件组合、弹层层次、字体视觉节奏等；把相关截图作为**视觉校准样例**，在不违反 Normative Owner 的前提下最大程度还原。
 4. 按本规范和具体 Owner 生成，完成后以相同视口和状态对照截图验收。出现明显布局/间距/控件形态偏差时，应先修正再交付。
 5. 素材缺失、无法打开或与 Normative 冲突时，要明确记录缺口；不能宣称已完成视觉对齐，也不能凭空猜测。**Normative Markdown 优先于截图**；截图不能覆盖正式 Token、Geometry、交互和权限合同。
@@ -137,9 +137,11 @@ WORKBENCH 默认使用 `workbenchScene = overview`，按“可选的 52px Contex
 LEDGER 同时开放 LIST 与 SPLIT 时存在强制例外：即使 SPLIT 有默认物理 Variant，也不得默认猜测左侧 Locator 卡片维度。生成前必须询问“切换到分栏后，左侧卡片按什么业务维度展示”，并确认卡片 Title / Count / Meta / Sort 与右侧 Result Scope 映射；当前上下文已有明确答案时才可直接复用。未确认时不得把 SPLIT 加入可用切换项。
 
 
-### 3A.1 三级视觉参考选择（2026-11-25）
+### 3A.1 三级视觉参考选择（2026-12-28）
 
-生成前与生成后均须读取 `references/visual-reference-index.md`，根据实际使用的组件、组合和页面选择对应 PNG。`visual-assets/foundation/`、`application-atomic/`、`application-module/` 是组件/组合参考；`standards-showcase/` 是页面结构参考。最新组件源用于视觉状态校准，历史整页图仅用于未冲突的空间与结构校准；Normative Owner 始终优先。原始像素尺寸、源主题、编辑器外框不得直接复制成运行时尺寸或 Stroke。未取得匹配主题、真实宿主背景或状态参考时登记视觉校准 Gap，不声称像素一致。
+生成和验收均记录所用场景、主题、视口与缺口。排除参考工具栏与虚构业务设定。`legacy-showcase/` 只供追溯。缺少对应场景时按组件合同与可用源图校准，明确记录未验证项。
+
+生成前与生成后均须读取 `references/visual-reference-index.md`，根据实际使用的组件、组合和页面选择对应 PNG。`visual-assets/foundation/`、`application-atomic/`、`application-module/` 是组件/组合参考；`standards-showcase/` 是页面结构参考。最新组件源用于视觉状态校准，当前 HTML 和配套截图用于页面结构及密度校准；Normative Owner 始终优先。原始像素尺寸、源主题、编辑器外框不得直接复制成运行时尺寸或 Stroke。未取得匹配主题、真实宿主背景或状态参考时登记视觉校准 Gap，不声称像素一致。
 
 ---
 

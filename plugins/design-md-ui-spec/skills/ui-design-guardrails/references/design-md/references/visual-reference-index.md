@@ -1,4 +1,42 @@
-# 规范展示应用视觉参考索引
+# PC SaaS 页面与组件参考
+
+## 当前页面参考 · 2026-12-28
+
+[下载单文件 HTML](https://raw.githubusercontent.com/wangb1996/design-md/main/references/visual-assets/standards-showcase/index.html) · [仓库文件](visual-assets/standards-showcase/index.html)
+
+在 GitHub 查看下表配图，交互请保存 HTML 后用浏览器打开。用顶部菜单切换场景或主题，点「仅看页面」隐藏参考工具栏。也可在本地文件名后加 `?bare=1&theme=dark#split-card` 直达深色分栏卡片。工具栏不属于应用。
+
+![列表浅色预览](visual-assets/standards-showcase/ledger-list.png)
+
+页面来自采购申请和设备维保两份虚构演示，审批仅作交互示意。示例离线运行，重置、切换场景或刷新会清空修改。字段、日期、数据、权限和流程不可作为业务默认值。组件样式、结构与交互以对应 Normative Owner 为准，未覆盖的状态单独登记。
+
+| 分组 | 交互场景 | 浅色 | 深色 |
+|---|---|---|---|
+| 台账与呈现 | [列表 `#list`](visual-assets/standards-showcase/index.html#list) | [浅色](visual-assets/standards-showcase/ledger-list.png) | [深色](visual-assets/standards-showcase/dark/ledger-list.png) |
+| 台账与呈现 | [分栏 `#split`](visual-assets/standards-showcase/index.html#split) | [浅色](visual-assets/standards-showcase/ledger-split.png) | [深色](visual-assets/standards-showcase/dark/ledger-split.png) |
+| 台账与呈现 | [卡片 `#card`](visual-assets/standards-showcase/index.html#card) | [浅色](visual-assets/standards-showcase/ledger-card.png) | [深色](visual-assets/standards-showcase/dark/ledger-card.png) |
+| 台账与呈现 | [看板 `#board`](visual-assets/standards-showcase/index.html#board) | [浅色](visual-assets/standards-showcase/ledger-board.png) | [深色](visual-assets/standards-showcase/dark/ledger-board.png) |
+| 台账与呈现 | [日历 `#calendar`](visual-assets/standards-showcase/index.html#calendar) | [浅色](visual-assets/standards-showcase/ledger-calendar.png) | [深色](visual-assets/standards-showcase/dark/ledger-calendar.png) |
+| 台账与呈现 | [分栏 · 卡片 `#split-card`](visual-assets/standards-showcase/index.html#split-card) | [浅色](visual-assets/standards-showcase/split-card.png) | [深色](visual-assets/standards-showcase/dark/split-card.png) |
+| 台账与呈现 | [分栏 · 看板 `#split-board`](visual-assets/standards-showcase/index.html#split-board) | [浅色](visual-assets/standards-showcase/split-board.png) | [深色](visual-assets/standards-showcase/dark/split-board.png) |
+| 台账与呈现 | [分栏 · 日历 `#split-calendar`](visual-assets/standards-showcase/index.html#split-calendar) | [浅色](visual-assets/standards-showcase/split-calendar.png) | [深色](visual-assets/standards-showcase/dark/split-calendar.png) |
+| 查询与操作 | [条件反馈与下拉 `#query`](visual-assets/standards-showcase/index.html#query) | [浅色](visual-assets/standards-showcase/query-toolbar-selected-filters-dropdown.png) | [深色](visual-assets/standards-showcase/dark/query-toolbar-selected-filters-dropdown.png) |
+| 查询与操作 | [无业务视图 `#simple`](visual-assets/standards-showcase/index.html#simple) | [浅色](visual-assets/standards-showcase/query-toolbar-without-tabs.png) | [深色](visual-assets/standards-showcase/dark/query-toolbar-without-tabs.png) |
+| 查询与操作 | [更多筛选 `#filter`](visual-assets/standards-showcase/index.html#filter) | [浅色](visual-assets/standards-showcase/query-toolbar-more-filters.png) | [深色](visual-assets/standards-showcase/dark/query-toolbar-more-filters.png) |
+| 查询与操作 | [勾选与批量操作 `#selected`](visual-assets/standards-showcase/index.html#selected) | [浅色](visual-assets/standards-showcase/ledger-selected.png) | [深色](visual-assets/standards-showcase/dark/ledger-selected.png) |
+| 查询与操作 | [查询无结果 `#empty`](visual-assets/standards-showcase/index.html#empty) | [浅色](visual-assets/standards-showcase/ledger-empty.png) | [深色](visual-assets/standards-showcase/dark/ledger-empty.png) |
+| 表单与详情 | [新建表单 `#create`](visual-assets/standards-showcase/index.html#create) | [浅色](visual-assets/standards-showcase/form-create.png) | [深色](visual-assets/standards-showcase/dark/form-create.png) |
+| 表单与详情 | [详情与流程记录 `#detail`](visual-assets/standards-showcase/index.html#detail) | [浅色](visual-assets/standards-showcase/ledger-detail-drawer.png) | [深色](visual-assets/standards-showcase/dark/ledger-detail-drawer.png) |
+| 表单与详情 | [审批操作 `#review`](visual-assets/standards-showcase/index.html#review) | [浅色](visual-assets/standards-showcase/approval-actions.png) | [深色](visual-assets/standards-showcase/dark/approval-actions.png) |
+| 导航与工作台 | [二级导航设置 `#settings`](visual-assets/standards-showcase/index.html#settings) | [浅色](visual-assets/standards-showcase/secondary-navigation-settings-drawer.png) | [深色](visual-assets/standards-showcase/dark/secondary-navigation-settings-drawer.png) |
+| 导航与工作台 | [用户资料 `#profile`](visual-assets/standards-showcase/index.html#profile) | [浅色](visual-assets/standards-showcase/user-profile.png) | [深色](visual-assets/standards-showcase/dark/user-profile.png) |
+| 导航与工作台 | [工作台 `#workbench`](visual-assets/standards-showcase/index.html#workbench) | [浅色](visual-assets/standards-showcase/workbench-default.png) | [深色](visual-assets/standards-showcase/dark/workbench-default.png) |
+| 导航与工作台 | [二级页与面包屑 `#pending`](visual-assets/standards-showcase/index.html#pending) | [浅色](visual-assets/standards-showcase/workbench-pending.png) | [深色](visual-assets/standards-showcase/dark/workbench-pending.png) |
+| 局部截图 | [默认查询栏 `#list`](visual-assets/standards-showcase/index.html#list) | [浅色](visual-assets/standards-showcase/query-toolbar-default.png) | [深色](visual-assets/standards-showcase/dark/query-toolbar-default.png) |
+
+截图由同一 HTML 在 Chromium 143 离线生成，整页 1440×900、查询栏局部 1392×72，像素比 1。截图尺寸只记录当前视口。维护时在仓库根目录使用已安装 Chromium 的 Playwright Python 1.57 运行 `python3 scripts/capture-page-reference.py`。更新示例需先审查两份脱敏的虚构单文件，再运行 `python3 scripts/build-page-reference.py 维保文件路径 采购文件路径`，重新截图并更新插件镜像。原任务目录不随附。
+
+## 组件校准
 
 [下拉选项](visual-assets/foundation/select-options/source.png) 与[用户资料卡片](visual-assets/application-module/application-primary-navigation/source.png)按 0.5px 内描边校准。普通及提示弹窗原图保留来源，所有弹窗标题按[弹层分区背景](../components/01-foundation/foundation-dialog/foundation-dialog.md#弹层分区背景)统一使用导航色。
 
@@ -10,34 +48,10 @@
 
 > GAP Design Kit 584:3436 见[内容模式与切换预览](../components/03-application-module/application-page-layout-container/application-page-layout-container.md#内容模式与切换预览)。五个变体和框架示例的六张缩略图见对应表格。优先于下列历史页面图。
 
-> 历史截图由用户提供；2026-11-25 新增由 Figma 节点直接取得的原始 PNG；仅用于视觉校准，Normative Markdown 仍为结构、Token、状态、交互的唯一规范事实。
-> 来源：SupervisionPlatform / 规范展示应用与 Figma 导出；收录：2026-10-12、2026-10-28；原始图片无裁剪、无重绘。
+## 历史参考 · 不用于当前还原
 
-| 图片 | 页面/区域 | 结构或模式 | 校准要点 |
-|---|---|---|---|
-| [![workbench-default.png](visual-assets/standards-showcase/workbench-default.png)](visual-assets/standards-showcase/workbench-default.png) | WORKBENCH | `COMPOSITE / hybrid` | 默认工作台：指标、待办、快捷操作、图表 |
-| [![ledger-list.png](visual-assets/standards-showcase/ledger-list.png)](visual-assets/standards-showcase/ledger-list.png) | LEDGER | `LIST / DataTable` | 资产台账列表 |
-| [![ledger-split.png](visual-assets/standards-showcase/ledger-split.png)](visual-assets/standards-showcase/ledger-split.png) | LEDGER | `SPLIT / category-list` | 左侧分类定位与右侧数据表 |
-| [![ledger-board.png](visual-assets/standards-showcase/ledger-board.png)](visual-assets/standards-showcase/ledger-board.png) | LEDGER | `BOARD / KanbanBoard` | 按资产使用状态分组 |
-| [![ledger-calendar.png](visual-assets/standards-showcase/ledger-calendar.png)](visual-assets/standards-showcase/ledger-calendar.png) | LEDGER | `CALENDAR` | 巡查维护月历 |
-| [![ledger-detail-drawer.png](visual-assets/standards-showcase/ledger-detail-drawer.png)](visual-assets/standards-showcase/ledger-detail-drawer.png) | DETAIL | `ApplicationDetailDrawer` | 右侧资产详情抽屉 |
-| [![ledger-card.png](visual-assets/standards-showcase/ledger-card.png)](visual-assets/standards-showcase/ledger-card.png) | LEDGER | `CARD / CardList` | 资产卡片网格 |
-| [![shell-message-panel.png](visual-assets/standards-showcase/shell-message-panel.png)](visual-assets/standards-showcase/shell-message-panel.png) | SHELL | `Global Action Popover` | 消息面板 |
-| [![shell-system-settings-page.png](visual-assets/standards-showcase/shell-system-settings-page.png)](visual-assets/standards-showcase/shell-system-settings-page.png) | SHELL | `Settings Route` | 系统设置页面（非抽屉） |
-| [![shell-update-manager-panel.png](visual-assets/standards-showcase/shell-update-manager-panel.png)](visual-assets/standards-showcase/shell-update-manager-panel.png) | SHELL | `Global Action Popover` | 更新管理版本比较 |
-| [![secondary-navigation-settings-drawer.png](visual-assets/standards-showcase/secondary-navigation-settings-drawer.png)](visual-assets/standards-showcase/secondary-navigation-settings-drawer.png) | SHELL | `Secondary Navigation Drawer` | 二级导航显隐与顺序 |
-| [![module-switcher-menu.png](visual-assets/standards-showcase/module-switcher-menu.png)](visual-assets/standards-showcase/module-switcher-menu.png) | SHELL | `Module Switcher` | 模块组切换 |
-| [![query-toolbar-more-filters.png](visual-assets/standards-showcase/query-toolbar-more-filters.png)](visual-assets/standards-showcase/query-toolbar-more-filters.png) | LEDGER | `QueryToolbar / Filters` | 旧版几何参考；其中旧版快捷筛选展开动作与 Sort 可隐藏已失效，当前以“最多 4 个全部直显”的 Owner 文字合同为准 |
-
-## QueryToolbar 组件条带参考
-
-| 图片 | 对应 Figma 节点 | 状态 | 校准要点 |
-|---|---|---|---|
-| [![query-toolbar-default.png](visual-assets/standards-showcase/query-toolbar-default.png)](visual-assets/standards-showcase/query-toolbar-default.png) | `2015:480` | `Tabs + Query` | 1878×72px 导出；Row 1 / Row 2 均为 32px，中间 8px；历史排序位置，当前按 84:2803 |
-| [![query-toolbar-without-tabs.png](visual-assets/standards-showcase/query-toolbar-without-tabs.png)](visual-assets/standards-showcase/query-toolbar-without-tabs.png) | `2015:562` | `Query only` | 1878×32px 导出；Tab Row 与对应 8px Gap 同时收起 |
-| [![query-toolbar-selected-filters-dropdown.png](visual-assets/standards-showcase/query-toolbar-selected-filters-dropdown.png)](visual-assets/standards-showcase/query-toolbar-selected-filters-dropdown.png) | `2015:386` | `Tabs + Query + Feedback / dropdown open` | 历史示意，仅作业务场景参考 |
-
-以上三张条带图是对应 Figma 节点的静态导出，用于离线视觉校准；设计备注和未显示状态仍以对应 Normative Owner 的文字合同为准。
+[消息](visual-assets/legacy-showcase/shell-message-panel.png)、[系统设置](visual-assets/legacy-showcase/shell-system-settings-page.png)、[更新管理](visual-assets/legacy-showcase/shell-update-manager-panel.png)、[模块切换](visual-assets/legacy-showcase/module-switcher-menu.png) 尚缺新版整页样例。旧图仅供追溯。
+旧查询栏 [2015:480](visual-assets/legacy-showcase/query-toolbar-default.png)、[2015:562](visual-assets/legacy-showcase/query-toolbar-without-tabs.png)、[2015:386](visual-assets/legacy-showcase/query-toolbar-selected-filters-dropdown.png) 和[更多筛选](visual-assets/legacy-showcase/query-toolbar-more-filters.png) 保留原始出处。当前查询栏按 84:2803 和组件合同校准。
 
 ## Figma 节点校准
 
@@ -136,7 +150,7 @@ Figma 节点链接用于规范维护和人工校准，不是页面生成时的�
 | [日期选择](visual-assets/foundation/date-picker/source.png) | 484:235 | 499×686 | 新增：单日、范围 |
 | [更多筛选](visual-assets/application-module/application-more-filters-dialog/source.png) | 435:2401 | 400×244 | 原位替换：字段文案和箭头紧邻靠左 |
 
-12 张已有核心组件源图重新导出，11 张 PNG blob SHA 一致，更多筛选发生变化。上述新增图为当前源节点原始渲染，编辑器边框不是运行时描边。日期选择 Owner 已覆盖，业务日历页面参考仍是独立待补项。10 个页面做了结构目录盘点，变量集合数量基础61、应用63不变；本次未逐项复核所有变量值或全部未入库组件，不宣称全库像素验收。源主题/真实 Dark、范围缺失变体与宿主交互仍待验收。
+12 张已有核心组件源图重新导出，11 张 PNG blob SHA 一致，更多筛选发生变化。上述新增图为当前源节点原始渲染，编辑器边框不是运行时描边。日期选择 Owner 已覆盖，当时业务日历整页参考待补，现可查看上方日历演示，Figma 页面源仍待补。10 个页面做了结构目录盘点，变量集合数量基础61、应用63不变；本次未逐项复核所有变量值或全部未入库组件，不宣称全库像素验收。源主题/真实 Dark、范围缺失变体与宿主交互仍待验收。
 
 ## GAP 分栏调宽
 

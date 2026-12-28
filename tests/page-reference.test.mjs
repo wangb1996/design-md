@@ -1,0 +1,44 @@
+import assert from 'node:assert/strict';
+import {readFileSync, readdirSync} from 'node:fs';
+import test from 'node:test';
+
+const root = new URL('../references/', import.meta.url);
+const dir = 'visual-assets/standards-showcase/';
+const read = rel => readFileSync(new URL(rel, root));
+const html = read(dir+'index.html').toString();
+const index = read('visual-reference-index.md').toString();
+
+test('offline gallery isolates both synthetic samples', () => {
+  assert.match(html, /<iframe [^>]*sandbox="allow-scripts">/);
+  assert.match(html, /default-src 'none'.*connect-src 'none'/);
+  assert.doesNotMatch(html, /localStorage|https:\/\/|\/Users\/|fetch\(|XMLHttpRequest/);
+  const sources = JSON.parse(html.match(/^const sources=(.*);$/m)[1]);
+  assert.deepEqual(Object.keys(sources).sort(), ['maintenance','procurement']);
+  for (const src of Object.values(sources)) {
+    assert.equal(src.split('__SCENE__').length, 2);
+    assert.equal(src.split('__THEME__').length, 2);
+  }
+});
+
+test('current scene links and both PNG sets match the gallery', () => {
+  const keys = Object.values(JSON.parse(html.match(/^const groups=(.*);$/m)[1])).flat().map(([key])=>key);
+  assert.equal(new Set(keys).size,20);
+  for (const key of keys) assert.ok(index.includes(dir+'index.html#'+key+')'),key);
+  const list = sub => readdirSync(new URL(dir+sub, root)).filter(n=>n.endsWith('.png')).sort();
+  const files = list('');
+  assert.equal(files.length,keys.length+1);
+  assert.deepEqual(files,list('dark/'));
+  for (const file of files) {
+    const [light,dark]=['','dark/'].map(sub=>{
+      const rel=dir+sub+file;
+      assert.ok(index.includes('('+rel+')'), rel);
+      const png=read(rel);
+      assert.equal(png.toString('hex',0,8),'89504e470d0a1a0a');
+      assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],
+        file==='query-toolbar-default.png'?[1392,72]:[1440,900]);
+      return png;
+    });
+    assert.ok(!light.equals(dark),file);
+  }
+  assert.ok(!files.some(n=>/^(module-switcher|shell-)/.test(n)));
+});

@@ -1,0 +1,68 @@
+"""Capture the local reference in Chromium with the gallery UI hidden. Playwright 1.57."""
+from pathlib import Path
+import argparse
+import json
+from playwright.sync_api import sync_playwright
+
+ROOT=Path(__file__).resolve().parents[1]/'references/visual-assets/standards-showcase'
+# Scene, filename, expected visible state.
+SCENES={
+ 'list': ('ledger-list','#ledger-table'),
+ 'split': ('ledger-split','#locator'),
+ 'card': ('ledger-card','.card-grid .device-card'),
+ 'board': ('ledger-board','.board .lane'),
+ 'calendar': ('ledger-calendar','.calendar .event'),
+ 'split-card': ('split-card','.split-right .card-grid'),
+ 'split-board': ('split-board','.split-right .board'),
+ 'split-calendar': ('split-calendar','.split-right .calendar'),
+ 'query': ('query-toolbar-selected-filters-dropdown','#dropdown-menu'),
+ 'simple': ('query-toolbar-without-tabs','.toolbar-row'),
+ 'filter': ('query-toolbar-more-filters','#query-panel[open]'),
+ 'selected': ('ledger-selected','.selection-bar'),
+ 'empty': ('ledger-empty','.empty'),
+ 'create': ('form-create','#editor[open]'),
+ 'detail': ('ledger-detail-drawer','#detail[open] .process-node'),
+ 'review': ('approval-actions','#detail[open] #approve'),
+ 'settings': ('secondary-navigation-settings-drawer','#navigation-settings-panel'),
+ 'profile': ('user-profile','#account-card:not([hidden])'),
+ 'workbench': ('workbench-default','.workbench-metrics'),
+ 'pending': ('workbench-pending','.breadcrumb')
+}
+
+
+def capture(src,dest):
+    errors=[]
+    dest.mkdir(parents=True,exist_ok=True)
+    with sync_playwright() as pw:
+        b=pw.chromium.launch()
+        p=b.new_page(offline=True,viewport={'width':1440,'height':900},device_scale_factor=1)
+        p.set_default_timeout(4000)
+        p.on('pageerror',lambda e:errors.append(str(e)))
+        p.on('console',lambda m:errors.append(m.text) if m.type=='error' else None)
+        p.on('request',lambda r:errors.append(r.url) if r.url.startswith(('http:','https:')) else None)
+        for theme in ('light','dark'):
+            target=dest if theme=='light' else dest/'dark'
+            target.mkdir(exist_ok=True)
+            for key,(filename,sel) in SCENES.items():
+                print(theme,key,flush=True)
+                p.goto(src.as_uri()+'?bare=1&theme='+theme+'#'+key)
+                f=p.frame_locator('iframe')
+                f.locator(f'html[data-scene="{key}"][data-theme="{theme}"]').wait_for(state='attached')
+                f.locator(sel).first.wait_for()
+                frame=p.frames[1]
+                frame.evaluate("async()=>{await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode()));await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))}")
+                assert frame.evaluate('innerWidth===1440 && innerHeight===900 && document.documentElement.scrollWidth===1440')
+                assert not errors,errors
+                p.screenshot(path=target/(filename+'.png'),animations='disabled')
+                if key=='list':
+                    f.locator('.toolbar').screenshot(path=target/'query-toolbar-default.png')
+        print(json.dumps(dict(scenes=len(SCENES),chromium=b.version,errors=errors)))
+        b.close()
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--html',type=Path,default=ROOT/'index.html')
+    parser.add_argument('--out',type=Path,default=ROOT)
+    args=parser.parse_args()
+    capture(args.html.resolve(),args.out.resolve())

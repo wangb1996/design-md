@@ -18,7 +18,7 @@ async function copyTree(source, relative) {
     }
     return;
   }
-  if (!allowed.has(path.extname(src).toLowerCase())) return;
+  if (relative !== path.join('references','visual-assets','standards-showcase','index.html') && !allowed.has(path.extname(src).toLowerCase())) return;
   const out = path.join(dest, relative);
   await mkdir(path.dirname(out), { recursive: true });
   await copyFile(src, out);

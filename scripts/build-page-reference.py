@@ -1,0 +1,160 @@
+"""Create the standalone PC reference from two authorized synthetic HTML exports."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+
+DEST = Path(__file__).resolve().parents[1]/'references/visual-assets/standards-showcase/index.html'
+SCENES = {
+    '台账与呈现': [('list','列表'),('split','分栏'),('card','卡片'),('board','看板'),('calendar','日历'),
+               ('split-card','分栏 · 卡片'),('split-board','分栏 · 看板'),('split-calendar','分栏 · 日历')],
+    '查询与操作': [('query','条件反馈与下拉'),('simple','无业务视图'),('filter','更多筛选'),
+                 ('selected','勾选与批量操作'),('empty','查询无结果')],
+    '表单与详情': [('create','新建表单'),('detail','详情与流程记录'),('review','审批操作')],
+    '导航与工作台': [('settings','二级导航设置'),('profile','用户资料'),('workbench','工作台'),('pending','二级页与面包屑')]
+}
+# The frame has a unique origin, no network and no access to browser storage.
+BOOT = r"""
+const refMemory = new Map();
+const demoStore = {
+ getItem:k=>refMemory.get(k)??null,
+ setItem:(k,v)=>refMemory.set(k,String(v)),
+ removeItem:k=>refMemory.delete(k)
+};
+"""
+OPEN = r"""
+;(()=>{
+ const scene='__SCENE__';
+ const click=sel=>{const el=document.querySelector(sel);if(!el)throw Error('场景入口缺失 '+sel);el.click()};
+ const choose=(id,v)=>{click('#'+id);click('[data-option="'+v+'"]')};
+ document.documentElement.dataset.theme=refTheme;
+ if(scene.startsWith('split')){
+   choose('page-mode','SPLIT');
+   if(scene.includes('-'))choose('right-view',scene.split('-')[1].toUpperCase());
+ }else if(['card','board','calendar'].includes(scene))choose('page-mode',scene.toUpperCase());
+ else if(scene==='pending')click('#all-pending');
+ else if(scene==='detail'||scene==='review'){
+   if(scene==='review')choose('role','manager');
+   click(scene==='review'?'#view-ledger-CG-1025':'#view-ledger-CG-1023');
+ }else if(scene==='create')click('#create');
+ else if(scene==='filter')click('#more-filters');
+ else if(scene==='profile')click('#account-trigger');
+ else if(scene==='settings')click('#nav-settings');
+ else if(scene==='selected'){click('#select-CG-1025');click('#select-CG-1024')}
+ else if(scene==='query'){choose('status','review');click('#category')}
+ else if(scene==='empty'){
+   const field=document.getElementById('request-search');
+   field.value='未匹配的申请';field.dispatchEvent(new Event('input',{bubbles:true}));click('#request-search-submit');
+ }
+ document.documentElement.dataset.scene=scene;
+ window.addEventListener('message',e=>{
+   if(e.source!==parent||!['dark','light'].includes(e.data))return;
+   const mode=document.documentElement.dataset.theme;
+   if(mode!==e.data){
+     document.documentElement.dataset.theme=e.data;
+     const btn=document.getElementById('theme');
+     if(btn){btn.innerHTML=ico(e.data==='dark'?'sun':'moon');btn.title=e.data==='dark'?'切换浅色':'切换深色';btn.setAttribute('aria-label',btn.title)}
+   }
+ });
+ new MutationObserver(()=>parent.postMessage(document.documentElement.dataset.theme,'*'))
+   .observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+})();
+"""
+PAGE = r"""<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; frame-src 'self' about:; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>GAP · PC SaaS 页面参考</title>
+<style>
+*{box-sizing:border-box}body{margin:0;height:100dvh;display:flex;flex-direction:column;font:14px/20px -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#f5f5f3;color:#fcfcff}
+header,nav,.tools,.pair{display:flex;align-items:center;gap:8px}header{background:#21232a;padding:10px 16px;flex-wrap:wrap;gap:12px}
+strong{font-size:15px;font-weight:600;margin-right:8px}b{font:700 14px/20px Arial;letter-spacing:1px;color:#a8ceff;border-right:1px solid #585b65;padding-right:12px}
+select,button,a{font:inherit;border:0;display:inline-flex;align-items:center;justify-content:center;padding:0 12px;min-height:32px;cursor:pointer;border-radius:9px;color:inherit;background:#353841;text-decoration:none;white-space:nowrap}
+select{width:184px;color:#161a21;background:#fff;font-weight:500}button:hover,a:hover{background:#4b5160}button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #84bfff;outline-offset:2px}
+.tools{margin-left:auto}.tools small{color:#c2c5d0;margin-right:6px}.pair{gap:2px}.pair button{font-size:22px;width:32px}
+iframe{flex:1;width:100%;border:0;min-height:0}header[hidden]{display:none}
+@media(max-width:950px){.tools small{display:none}header{padding:8px;gap:6px}strong{font-size:14px;margin:0}nav,.tools{gap:4px}}
+@media(max-width:740px){b,strong{display:none}select{width:152px}}
+</style></head>
+<body>
+<header><b>GAP</b><strong>页面参考</strong>
+<nav aria-label="场景"><select id="scenes" aria-label="选择参考场景"></select>
+<div class="pair"><button id="prev" aria-label="上一个场景">‹</button><button id="next" aria-label="下一个场景">›</button></div></nav>
+<div class="tools"><small>虚构数据 · 重置或切换场景将清空改动</small>
+<button id="reset">重置</button><button id="theme">深色</button><a id="bare" target="_blank" rel="noopener">仅看页面 ↗</a></div></header>
+<iframe title="PC SaaS 交互示例" sandbox="allow-scripts"></iframe>
+<script>
+const groups=__GROUPS__;
+const sources=__SOURCES__;
+const qs=new URLSearchParams(location.search), select=document.querySelector('select'), frame=document.querySelector('iframe');
+let tone=qs.get('theme')==='dark'?'dark':'light';
+document.querySelector('header').hidden=qs.get('bare')==='1';
+for(const [group,items] of Object.entries(groups)){
+ const g=document.createElement('optgroup');g.label=group;
+ for(const [value,name] of items)g.append(new Option(name,value));select.append(g);
+}
+function update(){
+ document.querySelector('#theme').textContent=tone==='light'?'深色':'浅色';
+ document.querySelector('#bare').href='?bare=1&theme='+tone+'#'+select.value;
+}
+function openScene(){
+ select.value=location.hash.slice(1);
+ if(select.selectedIndex<0)select.selectedIndex=0;
+ const scene=select.value;
+ const src=['workbench','pending','simple'].includes(scene)?sources.maintenance:sources.procurement;
+ frame.srcdoc=src.replace('__SCENE__',scene).replace('__THEME__',tone);
+ document.title=select.selectedOptions[0].text+' · GAP 页面参考';update();
+}
+function step(n){location.hash=select.options[(select.selectedIndex+n+select.length)%select.length].value}
+window.onhashchange=openScene;select.onchange=()=>location.hash=select.value;
+document.querySelector('#prev').onclick=()=>step(-1);
+document.querySelector('#next').onclick=()=>step(1);
+document.querySelector('#reset').onclick=openScene;
+document.querySelector('#theme').onclick=()=>{tone=tone==='dark'?'light':'dark';frame.contentWindow.postMessage(tone,'*');update()};
+window.addEventListener('message',e=>{if(e.source===frame.contentWindow&&['light','dark'].includes(e.data)){tone=e.data;update()}});
+openScene();
+</script></body></html>
+"""
+
+
+def prepare(path, maintenance):
+    text=path.read_text(encoding='utf8')
+    if text.count('<script>')!=1 or text.count('</script>')!=1 or re.search(
+            r'https://|/Users/|fetch\(|XMLHttpRequest|document\.cookie|window\.open\(',text):
+        raise ValueError('请先复核离线来源 '+str(path))
+    text=text.replace("params.get('theme')", "refTheme")
+    text=text.replace('localStorage','demoStore').replace('history.replaceState','voidFunction')
+    text=text.replace('<script>',"<script>'use strict';\nconst refTheme='__THEME__';const voidFunction=()=>{};\n"+BOOT,1)
+    if maintenance:
+        # Only embed the fixture fields read by the page, excluding task metadata.
+        prefix,body=text.split('const CONTRACT=',1)
+        data,n=json.JSONDecoder().raw_decode(body)
+        fields={'fixture':['as_of','source_updated_at','status_labels','teams','records'],
+                'role':['label','permissions'],'workbench':['metric_ids'],'ledger':['summary_metric_ids']}
+        demo={k:{key:data[k][key] for key in keys} for k,keys in fields.items()}
+        text=prefix+'const CONTRACT='+json.dumps(demo,ensure_ascii=False)+body[n:]
+        text=text.replace("route:location.hash==='#ledger'?", "route:refScene==='simple'?")
+        text=text.replace("const voidFunction=", "const refScene='__SCENE__';const voidFunction=")
+        end=OPEN.replace("const scene='__SCENE__';","const scene=refScene;")
+    else:
+        text=text.replace('new Date()', "new Date(2026,11,28,9,0)")
+        end=OPEN
+    result=text.replace('</script>',end+'</script>')
+    if result.count('__SCENE__')!=1 or result.count('__THEME__')!=1:
+        raise ValueError('检查场景初始化')
+    return result
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('maintenance',type=Path)
+    parser.add_argument('procurement',type=Path)
+    args=parser.parse_args()
+    sources={k:prepare(v,k=='maintenance') for k,v in vars(args).items()}
+    page=PAGE.replace('__GROUPS__',json.dumps(SCENES,ensure_ascii=False))
+    page=page.replace('__SOURCES__',json.dumps(sources,ensure_ascii=False).replace('<','\\u003c'))
+    DEST.write_text(page,encoding='utf8')
+    for k,v in vars(args).items():
+        print(k,hashlib.sha256(v.read_bytes()).hexdigest())

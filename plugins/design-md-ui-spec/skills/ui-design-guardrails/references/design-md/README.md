@@ -14,6 +14,8 @@
 
 ## PC SaaS · 原有 v2.0 规范入口
 
+[PC 页面交互参考](references/visual-assets/standards-showcase/index.html) · [20 个场景及浅深配图](references/visual-reference-index.md)。下载 HTML 后可离线切换页面与主题。
+
 以下内容、根目录的生成合同和现有插件仅适用于 PC SaaS。独立可视化大屏请从上表进入。
 
 

@@ -13,7 +13,7 @@ async function collect(dir, relative='') {
   for (const ent of await readdir(dir, { withFileTypes:true })) {
     const rel=path.join(relative,ent.name);
     if (ent.isDirectory()) rows.push(...await collect(path.join(dir,ent.name),rel));
-    else if (allowed.has(path.extname(ent.name).toLowerCase())) rows.push(rel);
+    else if (rel === path.join('references','visual-assets','standards-showcase','index.html') || allowed.has(path.extname(ent.name).toLowerCase())) rows.push(rel);
   }
   return rows;
 }

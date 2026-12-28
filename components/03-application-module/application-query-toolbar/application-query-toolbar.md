@@ -30,11 +30,13 @@ Figma 视觉参考：
 - [`2015:480 / 默认`](https://www.figma.com/design/M0LYoEPnwKuqzX268RT1Fr/GAP%E5%B9%B3%E5%8F%B0?node-id=2015-480&m=dev)
 - [`2015:562 / 无 Tab 切换`](https://www.figma.com/design/M0LYoEPnwKuqzX268RT1Fr/GAP%E5%B9%B3%E5%8F%B0?node-id=2015-562&m=dev)
 
-仓库内静态参考图：
+当前页面示例见[列表](../../../references/visual-assets/standards-showcase/index.html#list)、[无业务视图](../../../references/visual-assets/standards-showcase/index.html#simple)、[选择条件](../../../references/visual-assets/standards-showcase/index.html#query)与[更多筛选](../../../references/visual-assets/standards-showcase/index.html#filter)。[浅深配图](../../../references/visual-reference-index.md)供静态对照。
 
-- [`2015:386 / 已选择筛选项、下拉卡片`](../../../references/visual-assets/standards-showcase/query-toolbar-selected-filters-dropdown.png)
-- [`2015:480 / 默认`](../../../references/visual-assets/standards-showcase/query-toolbar-default.png)
-- [`2015:562 / 无 Tab 切换`](../../../references/visual-assets/standards-showcase/query-toolbar-without-tabs.png)
+以下仅存档旧节点。
+
+- [`2015:386 / 已选择筛选项、下拉卡片`](../../../references/visual-assets/legacy-showcase/query-toolbar-selected-filters-dropdown.png)
+- [`2015:480 / 默认`](../../../references/visual-assets/legacy-showcase/query-toolbar-default.png)
+- [`2015:562 / 无 Tab 切换`](../../../references/visual-assets/legacy-showcase/query-toolbar-without-tabs.png)
 
 Figma 链接用于设计来源与在线校准；仓库图片用于离线视觉校准。结构、Token、状态、文案和交互仍以本 Owner 的自包含文字合同为准。
 
@@ -451,8 +453,8 @@ Figma LIST `1979:2`、SPLIT `1973:17259`、CARD `1998:164` 与 BOARD `1998:1087`
 - Quick Filter Trigger 固定显示字段名称，不由选项值覆盖；Custom Quick Filters 最多 4 个字段且全部直显；「更多」`39:2626` 已有新弹窗 `435:2401`，须使用独立多字段 Draft→Apply 合同而非展开旧 Quick Filter。每个 Trigger 32px 高、Radius 12px、真实选项菜单由 FilterMenu Owner 持有；Search 位于右组首位，紧接固定 Sort，不可隐藏。
 - Applied Filter Feedback 使用可移除条件标签，单条移除 / Clear All 必须同步 applied 状态、字段 Trigger、统计、分页以及结果集。搜索触发器、弹窗、筛选菜单各自维护焦点与关闭恢复。
 - SPLIT 左侧 Locator Search 不属于右侧此全局 QueryToolbar，左侧筛选仅作用左侧导航；右侧 Search / Filter 仅作用当前业务结果。
-- `references/visual-assets/standards-showcase/query-toolbar-default.png`、`query-toolbar-without-tabs.png`、`query-toolbar-selected-filters-dropdown.png` 只是旧 `2015:*` 场景的**离线历史参考**；目前完整 Toolbar 的 108px、分层 SLOT、六个显隐属性与 Tags/Clear 的实际几何只认现行 `84:2803` 与本 Owner，不得让旧截图反向覆盖。
-- `references/visual-assets/standards-showcase/query-toolbar-more-filters.png` 是旧版历史入口和反馈的视觉记录，其中自动展开隐藏快捷字段、隐藏 Sort 的机制均不属于现行事实。当前应使用独立的 `更多筛选`、`自定义筛选` Boolean 和真实字段状态，不把历史 Tooltip/弹窗描述当强制样式。
+- `references/visual-assets/legacy-showcase/query-toolbar-default.png`、`query-toolbar-without-tabs.png`、`query-toolbar-selected-filters-dropdown.png` 只是旧 `2015:*` 场景的**离线历史参考**；目前完整 Toolbar 的 108px、分层 SLOT、六个显隐属性与 Tags/Clear 的实际几何只认现行 `84:2803` 与本 Owner，不得让旧截图反向覆盖。
+- `references/visual-assets/legacy-showcase/query-toolbar-more-filters.png` 是旧版历史入口和反馈的视觉记录，其中自动展开隐藏快捷字段、隐藏 Sort 的机制均不属于现行事实。当前应使用独立的 `更多筛选`、`自定义筛选` Boolean 和真实字段状态，不把历史 Tooltip/弹窗描述当强制样式。
 
 
 
