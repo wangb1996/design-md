@@ -113,6 +113,8 @@ test('SPLIT 拖动组件由独立规范定义，装配时不叠加静态分隔�
     assert.ok((await readRepoFile(path)).includes(id), path);
   }
   const theme = await readRepoFile('06-基础通用规范/06-主题适配/主题适配.md');
+  assert.ok(doc.includes('| 默认 584:2766 | 线条深 | 内容卡片 | 线条深 |'));
+  assert.match(theme, /默认轨道与把手内描边.*11:134 → 11:94.*#DBD9CE → #423F46/);
   for (const value of ['#1D85EE', '#569FE9', '#648EB9']) assert.ok(theme.includes(value));
 });
 

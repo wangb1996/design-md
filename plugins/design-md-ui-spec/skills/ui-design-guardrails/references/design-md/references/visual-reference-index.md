@@ -154,4 +154,6 @@ Figma 节点链接用于规范维护和人工校准，不是页面生成时的�
 
 ## GAP 分栏调宽
 
+2026-12-28 已更新三态原图并复核弹窗两侧实例。默认轨道和把手内描边使用同一线条深变量，查看[新建弹窗](visual-assets/standards-showcase/index.html#create)、[详情](visual-assets/standards-showcase/index.html#detail)及[分栏](visual-assets/standards-showcase/index.html#split)。
+
 [584:2767 默认、移入与点击](visual-assets/application-atomic/application-split-resize-handle/source.png) · [拖动组件](../components/02-application-atomic/application-split-resize-handle/application-split-resize-handle.md)。组件集画布仅用于状态校准，三列之间的留白不进入页面。
