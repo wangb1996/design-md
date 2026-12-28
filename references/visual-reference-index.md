@@ -36,7 +36,7 @@
 
 截图由同一 HTML 在 Chromium 143 离线生成，整页 1440×900、查询栏局部 1392×72，像素比 1。截图尺寸只记录当前视口。维护时在仓库根目录使用已安装 Chromium 的 Playwright Python 1.57 运行 `python3 scripts/capture-page-reference.py`。更新示例需先审查两份脱敏的虚构单文件，再运行 `python3 scripts/build-page-reference.py 维保文件路径 采购文件路径`，重新截图并更新插件镜像。原任务目录不随附。
 
-[带业务操作的详情抽屉](components/03-application-module/application-detail-drawer/application-detail-drawer.md#业务操作示例)见 `#review`。桌面核对头部右侧的初审通过、退回修改、关闭。375px 视口打开“更多”核对退回修改。确认弹窗的底部按钮仅属于该弹窗。
+[带业务操作的详情抽屉](../components/03-application-module/application-detail-drawer/application-detail-drawer.md#业务操作示例)见 `#review`。桌面核对头部右侧的初审通过、退回修改、关闭。375px 视口打开“更多”核对退回修改。确认弹窗的底部按钮仅属于该弹窗。
 
 ## 组件校准
 

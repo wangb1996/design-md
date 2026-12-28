@@ -49,5 +49,5 @@ test('procurement drawer uses header actions without a footer', () => {
   assert.match(detail,/drawer-header.*detail-actions/);
   assert.match(detail,/detail-more/);
   assert.doesNotMatch(detail,/<footer|drawer-footer/);
-  assert.ok(index.includes('application-detail-drawer.md#业务操作示例'));
+  assert.ok(index.includes('(../components/03-application-module/application-detail-drawer/application-detail-drawer.md#业务操作示例)'));
 });
