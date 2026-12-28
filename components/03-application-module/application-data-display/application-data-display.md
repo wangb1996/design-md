@@ -47,12 +47,11 @@ DataTable / CardList / KanbanBoard / Calendar / Chart / Timeline 是数据展示
 ### 3.2 DataTable / Structured List
 
 - 使用单一 Table Surface，Header、Body、Pagination 属于同一视觉工作区；
-- Header 高 36px，水平 padding 12px，14/20px 常规字重；Body Cell 使用 8px padding、14/20px 正文，行高由内容自然形成；
-- Selection 列宽 42px，仅在真实支持批量操作时显示；
+- 表头、选择列和表体采用[列表密度与固定操作列](../application-record-list/application-record-list.md#长字段与固定操作列)。仅在真实支持批量操作时显示选择列。
 - 列顺序为 Selection（可选）→ Primary Identifier → Core Fields → Status / Owner / Time → Row Actions；
 - 表格内部承担横向滚动，页面 Canvas 不被表格最小宽度撑开；
 - Pagination 位于 Table Surface 底部；Footer 与 Table 连续排列，面板底部遵循[列表面板底部间距](../application-page-layout-container/application-page-layout-container.md#列表面板底部间距)，桌面分页控件高 32px；左侧表达显示范围与总数，右侧按 Page Size → Previous → Current → Next 排列；无真实分页时完全不渲染。
-- Figma LIST `1979:99` 与 SPLIT `1973:17454` 共同校准 Header 36px、Selection 42px、两行主标识 Row 57px；57px 仅用于两行内容参考，其它 Row 仍按真实内容自适应。
+- LIST 与 SPLIT 共享行类型。按真实内容决定单行、紧凑双行主标识或辅助信息组合行。
 
 ### 3.3 CardList
 

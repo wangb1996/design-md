@@ -186,3 +186,21 @@ test('控件采样区分状态，浮层按触发器顺序退出', async () => {
   assert.match(dropdown, /父弹窗的焦点循环.*Escape/);
   assert.match(navigation, /首项按 Shift\+Tab.*设置按钮.*末项按 Tab/);
 });
+
+test('表格几何由 RecordList 持有，页面不重复声明旧尺寸', async () => {
+  const base = 'components/03-application-module/';
+  const owner = await readRepoFile(base+'application-record-list/application-record-list.md');
+  assert.match(owner, /Table Header\s+height\s+= 44px[\s\S]*?14 \/ 20px Medium/);
+  assert.match(owner, /Selection Column\s+width = 48px/);
+  assert.match(owner, /长字段与固定操作列[\s\S]*首末行[\s\S]*滚动位置/);
+  for (const file of [
+    base+'application-data-display/application-data-display.md',
+    '03-页面布局/03-分栏布局/分栏布局.md',
+    '05-页面类型/01-工作台/工作台.md',
+    '05-页面类型/02-台账/台账.md',
+  ]) {
+    const doc = await readRepoFile(file);
+    assert.match(doc,/application-record-list\.md#长字段与固定操作列/);
+    assert.doesNotMatch(doc,/36px header|Table Header [高为] 36px|Selection 列.{0,5}42px|选择列 42px/);
+  }
+});
