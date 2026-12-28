@@ -175,3 +175,14 @@ test('下拉与资料卡片共用半像素内描边和主题投影',async()=>{
  assert.doesNotMatch(menu,/1px border|1px #DBD9CE|0 4px 6px -1px/);
  assert.match(nav,/#下拉与资料卡片边框.*0.5px.*8.5px/);
 });
+
+test('控件采样区分状态，浮层按触发器顺序退出', async () => {
+  const theme = await readRepoFile('06-基础通用规范/06-主题适配/主题适配.md');
+  const dropdown = await readRepoFile('components/01-foundation/foundation-dropdown-menu/foundation-dropdown-menu.md');
+  const navigation = await readRepoFile('components/03-application-module/application-secondary-navigation/application-secondary-navigation.md');
+  assert.match(theme, /非文字控件与键盘焦点[\s\S]*3:1[\s\S]*禁用控件另验/);
+  assert.match(theme, /半选短线[\s\S]*焦点返回/);
+  assert.match(dropdown, /Shift\+Tab.*触发器所在位置/);
+  assert.match(dropdown, /父弹窗的焦点循环.*Escape/);
+  assert.match(navigation, /首项按 Shift\+Tab.*设置按钮.*末项按 Tab/);
+});

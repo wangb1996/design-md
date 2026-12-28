@@ -4,6 +4,8 @@
 
 > 2026-12-25 · [组件库盘点](components/README.md#组件库复核)。左侧筛选组与右侧工具组（搜索、排序、模式、设置）按[查询栏](components/03-application-module/application-query-toolbar/application-query-toolbar.md#搜索框位置)依次排列。详情、新建弹窗、平台导航与分栏复用[拖动组件](components/02-application-atomic/application-split-resize-handle/application-split-resize-handle.md#宿主与边界)。缺省图选择见[空状态](components/01-foundation/foundation-empty/foundation-empty.md#缺省反馈)。
 
+> [非文字控件与键盘焦点](06-基础通用规范/06-主题适配/主题适配.md#非文字控件与键盘焦点)按实际相邻背景检查，分别复测下拉、弹窗和导航设置的键盘顺序。
+
 当前目标版本：**v2.0.0-draft**  
 生成期最高合同：`GENERATIVE-SPEC.md`
 
