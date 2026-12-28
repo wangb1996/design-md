@@ -292,6 +292,7 @@ GAP Design Kit 584:3436 使用 ApplicationPageLayoutContainer 的[内容模式�
 - LIST 全宽内容区。表格、查询、条件反馈和分页共用一个连续面板。分页遵循[列表面板底部间距](components/03-application-module/application-page-layout-container/application-page-layout-container.md#列表面板底部间距)。
 - 列表上方有统计区时按[统计区与列表滚动](components/03-application-module/application-page-layout-container/application-page-layout-container.md#统计区与列表滚动)处理上移、停靠和反向恢复。
 - 按[查询与展示偏好联动](components/03-application-module/application-query-toolbar/application-query-toolbar.md#查询与展示偏好联动)检查草稿、条件标签、偏好与分页。支持勾选时按[本页选择与结果变化](components/03-application-module/application-record-list/application-record-list.md#本页选择与结果变化)复核范围、权限与返回状态。
+- 详情抽屉遵循[业务操作示例](components/03-application-module/application-detail-drawer/application-detail-drawer.md#业务操作示例)，默认使用 Header Actions。主操作最多一个，关闭固定最右，宽度不足时次要操作收入“更多”。只有 PRD 明确指定底部操作栏时才允许 Footer Actions，禁止自行补充底栏或占位。复用旧代码时组件规范优先于历史案例。
 - 详情抽屉按[详情状态与请求隔离](components/03-application-module/application-detail-drawer/application-detail-drawer.md#详情状态与请求隔离)和[流程加载与空历史](components/03-application-module/application-record-detail-body/application-record-detail-body.md#流程加载与空历史)分别处理详情与历史请求，记录来源恢复策略及可见范围。
 - SPLIT 先明确定位维度和选中项对右栏结果的影响。左栏标题承载根模式切换，独立目录搜索仅筛定位项。弹性右栏承载当前范围的汇总、业务视图、查询和结果。右栏视图不修改根模式。标题操作按已确认的宿主约定装配一次。
 - CARD 保持与 LIST 相同的业务信息与查询范围，使用可重排的记录网格。BOARD 复用记录卡，按已确认的维度分列。

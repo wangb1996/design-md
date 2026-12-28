@@ -27,7 +27,7 @@
 | 查询与操作 | [查询无结果 `#empty`](visual-assets/standards-showcase/index.html#empty) | [浅色](visual-assets/standards-showcase/ledger-empty.png) | [深色](visual-assets/standards-showcase/dark/ledger-empty.png) |
 | 表单与详情 | [新建表单 `#create`](visual-assets/standards-showcase/index.html#create) | [浅色](visual-assets/standards-showcase/form-create.png) | [深色](visual-assets/standards-showcase/dark/form-create.png) |
 | 表单与详情 | [详情与流程记录 `#detail`](visual-assets/standards-showcase/index.html#detail) | [浅色](visual-assets/standards-showcase/ledger-detail-drawer.png) | [深色](visual-assets/standards-showcase/dark/ledger-detail-drawer.png) |
-| 表单与详情 | [审批操作 `#review`](visual-assets/standards-showcase/index.html#review) | [浅色](visual-assets/standards-showcase/approval-actions.png) | [深色](visual-assets/standards-showcase/dark/approval-actions.png) |
+| 表单与详情 | [详情头部审批操作 `#review`](visual-assets/standards-showcase/index.html#review) | [浅色](visual-assets/standards-showcase/approval-actions.png) | [深色](visual-assets/standards-showcase/dark/approval-actions.png) |
 | 导航与工作台 | [二级导航设置 `#settings`](visual-assets/standards-showcase/index.html#settings) | [浅色](visual-assets/standards-showcase/secondary-navigation-settings-drawer.png) | [深色](visual-assets/standards-showcase/dark/secondary-navigation-settings-drawer.png) |
 | 导航与工作台 | [用户资料 `#profile`](visual-assets/standards-showcase/index.html#profile) | [浅色](visual-assets/standards-showcase/user-profile.png) | [深色](visual-assets/standards-showcase/dark/user-profile.png) |
 | 导航与工作台 | [工作台 `#workbench`](visual-assets/standards-showcase/index.html#workbench) | [浅色](visual-assets/standards-showcase/workbench-default.png) | [深色](visual-assets/standards-showcase/dark/workbench-default.png) |
@@ -35,6 +35,8 @@
 | 局部截图 | [默认查询栏 `#list`](visual-assets/standards-showcase/index.html#list) | [浅色](visual-assets/standards-showcase/query-toolbar-default.png) | [深色](visual-assets/standards-showcase/dark/query-toolbar-default.png) |
 
 截图由同一 HTML 在 Chromium 143 离线生成，整页 1440×900、查询栏局部 1392×72，像素比 1。截图尺寸只记录当前视口。维护时在仓库根目录使用已安装 Chromium 的 Playwright Python 1.57 运行 `python3 scripts/capture-page-reference.py`。更新示例需先审查两份脱敏的虚构单文件，再运行 `python3 scripts/build-page-reference.py 维保文件路径 采购文件路径`，重新截图并更新插件镜像。原任务目录不随附。
+
+[带业务操作的详情抽屉](components/03-application-module/application-detail-drawer/application-detail-drawer.md#业务操作示例)见 `#review`。桌面核对头部右侧的初审通过、退回修改、关闭。375px 视口打开“更多”核对退回修改。确认弹窗的底部按钮仅属于该弹窗。
 
 ## 组件校准
 

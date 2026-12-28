@@ -67,7 +67,7 @@ ApplicationDetailDrawer
       └─ Content Layout / single | main-aside
 ```
 
-已登记的 Figma 校准组合都使用 Header Actions，不生成 Bottom Actions。只有业务流程明确要求持续可见的提交/办理动作时才允许增加固定 Footer；没有真实 Footer Actions 时 Footer 整体不渲染、不留占位。
+已登记的 Figma 校准组合都使用 Header Actions，不生成 Bottom Actions。只有 PRD 明确指定详情抽屉底部操作栏及持续可见的动作时才允许增加固定 Footer；没有真实 Footer Actions 时 Footer 整体不渲染、不留占位。
 
 ## 3. Foundation Token 映射
 
@@ -127,6 +127,20 @@ Header
 - Header Context Label 表达承载语义，例如“资产详情”，不重复业务主标题；旁侧 Record Identifier 仅在存在真实唯一编号且当前业务需要辨识时显示（不复制 Figma 示意编号），二者间距 10px；
 - 只渲染当前对象状态与权限允许的真实动作，不按 Figma 示例机械生成四个次要按钮；
 - 空间不足时，低优先级动作进入“更多”菜单，Primary Action 与 Close 保持可达，不允许动作覆盖标题或换行撑高 Header。
+
+### 业务操作示例
+
+详情抽屉默认使用 Header Actions。复用原型、旧页面或历史代码时以本组件合同为准。PRD 只列出“通过、退回”等业务能力时，仍使用头部右侧。抽屉内打开的独立表单或确认弹窗遵循各自的弹窗规范。
+
+[离线采购审批示例](../../../references/visual-assets/standards-showcase/index.html#review) · [浅色](../../../references/visual-assets/standards-showcase/approval-actions.png) · [深色](../../../references/visual-assets/standards-showcase/dark/approval-actions.png)
+
+| 示例状态 | 头部左侧 | 头部右侧，从左到右 | 底部 |
+|---|---|---|---|
+| 部门负责人，待初审 | 申请详情、申请编号 | 初审通过（主） → 退回修改（次） → 关闭 | 无 |
+| 同一对象，空间不足 | 申请详情，必要时隐藏编号 | 初审通过 → 更多（退回修改） → 关闭 | 无 |
+| 无操作权限但可读 | 申请详情、申请编号 | 关闭 | 无 |
+
+先按实际权限与记录状态确定操作，再按抽屉可用宽度收纳低优先级操作。窄屏示例可将浏览器调至 375px 查看。更多菜单支持键盘选择、Esc 关闭与回焦。放宽后恢复直显。这里的业务用语、按钮数量和示例视口只适用于演示。
 
 ### 5.1 独立可复用抽屉头部（2026-11-24）
 
@@ -229,7 +243,7 @@ Drawer 本身不得修改来源页 Page Mode、Query 或 Data Presentation。
 - Mutation 处理中防止重复提交；
 - 失败时保留用户输入和当前对象上下文；
 - 成功后的 Close / Stay / Navigate 由业务 Owner 明确；
-- Footer 仅在业务明确需要持续可见动作时出现，并且不得复制 Header 中的同一动作。
+- Footer Actions 仅限 PRD 明确指定的底部动作，记录原文位置，不重复头部或菜单的动作。无指定时禁止生成底栏或预留高度。
 
 ## 10. A11y / Responsive
 
@@ -271,7 +285,7 @@ Drawer 本身不得修改来源页 Page Mode、Query 或 Data Presentation。
 - [ ] 3 类 Drawer 都复用 348:2217 同一 Header 结构，Header 48px、左右 Padding 12px、左侧两段文字可选 / gap 10px；
 - [ ] Primary / Secondary 按 Button Owner 的 10px 内边距和主题样式渲染，动作顺序为 Primary → Secondary → Close；
 - [ ] Content 使用 12px Padding 并是独立 Scroll Owner；
-- [ ] 没有真实 Footer Actions 时 Footer 不渲染；
+- [ ] 次要操作在窄屏可通过“更多”访问，主操作和关闭不被遮挡。没有明确 PRD 依据时 Footer Actions 和底部占位均不存在。
 - [ ] Close 后来源状态与焦点可恢复；
 - [ ] 1024×576 / 200% zoom 下媒体、动作、Tabs 与正文可访问；
 - [ ] `main-aside` 桌面为弹性 Main + 360px Aside + 12px Gap，Compact 为 Main → Aside 单列；

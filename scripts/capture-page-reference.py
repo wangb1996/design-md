@@ -22,7 +22,7 @@ SCENES={
  'empty': ('ledger-empty','.empty'),
  'create': ('form-create','#editor[open]'),
  'detail': ('ledger-detail-drawer','#detail[open] .process-node'),
- 'review': ('approval-actions','#detail[open] #approve'),
+ 'review': ('approval-actions','#detail[open] .drawer-header #approve'),
  'settings': ('secondary-navigation-settings-drawer','#navigation-settings-panel'),
  'profile': ('user-profile','#account-card:not([hidden])'),
  'workbench': ('workbench-default','.workbench-metrics'),
@@ -49,6 +49,11 @@ def capture(src,dest):
                 f=p.frame_locator('iframe')
                 f.locator(f'html[data-scene="{key}"][data-theme="{theme}"]').wait_for(state='attached')
                 f.locator(sel).first.wait_for()
+                if key in ('detail','review'):
+                    assert f.locator('#detail footer, #detail .drawer-footer').count()==0
+                    if key=='review':
+                        assert f.locator('#detail .drawer-header button:visible').evaluate_all(
+                            'nodes=>nodes.map(n=>n.id)')==['approve','return','close-detail']
                 frame=p.frames[1]
                 frame.evaluate("async()=>{await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode()));await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))}")
                 assert frame.evaluate('innerWidth===1440 && innerHeight===900 && document.documentElement.scrollWidth===1440')

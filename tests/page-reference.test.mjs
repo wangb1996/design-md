@@ -42,3 +42,12 @@ test('current scene links and both PNG sets match the gallery', () => {
   }
   assert.ok(!files.some(n=>/^(module-switcher|shell-)/.test(n)));
 });
+
+test('procurement drawer uses header actions without a footer', () => {
+  const {procurement}=JSON.parse(html.match(/^const sources=(.*);$/m)[1]);
+  const detail=procurement.slice(procurement.indexOf('function openDetail('),procurement.indexOf('drawer.showModal()'));
+  assert.match(detail,/drawer-header.*detail-actions/);
+  assert.match(detail,/detail-more/);
+  assert.doesNotMatch(detail,/<footer|drawer-footer/);
+  assert.ok(index.includes('application-detail-drawer.md#业务操作示例'));
+});

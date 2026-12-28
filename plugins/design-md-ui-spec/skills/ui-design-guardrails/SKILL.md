@@ -39,4 +39,6 @@ description: 依据 design-md v2.0 自包含规范设计、实现或评审 PC �
 `references/design-md/` 包含与本次 main 根目录一致的 Markdown、图片和交互参考。生成前后按 `references/visual-reference-index.md` 选择 `references/visual-assets/standards-showcase/index.html` 场景与同主题配图，排除演示工具栏、示例业务与 legacy-showcase 历史图。优先从 `GENERATIVE-SPEC.md` 开始；再依照其“标准读取顺序”加载对应 Owner。仅使用本 Plugin 随包快照，或者仓库 main 的正式 Normative 文件；两者由同步脚本校验相同，不允许混入旧分支内容。
 
 ## SaaS 场景核对
+详情抽屉按 ApplicationDetailDrawer 使用头部右侧业务操作，默认不生成 Footer Actions。仅 PRD 明确指定底部操作栏时允许例外。核对窄屏更多菜单与最右关闭，旧代码不得覆盖组件合同。
+
 查询业务视图读取 Foundation Tabs 与 ApplicationQueryToolbar。按有无业务视图、有无反馈交叉验证，不挪用导航或抽屉变体。发生流程历史、账户菜单时分别读取 ApplicationRecordDetailBody、ApplicationPrimaryNavigation。按验收与治理文档逐项检查，记录证据与不适用项。
