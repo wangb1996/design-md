@@ -2,6 +2,8 @@
 
 [PC 页面交互参考](../../references/visual-assets/standards-showcase/index.html) · [20 个场景及浅深配图](../../references/visual-reference-index.md)。下载 HTML 后可离线切换页面与主题。
 
+[台账模板的组件组合](../../GENERATIVE-SPEC.md#台账模板的组件组合)覆盖查询、五种呈现、普通详情、流程详情及新建表单。
+
 适用于桌面业务应用及其中的工作台、数据看板、分析和报表。独立全屏驾驶舱转到[可视化大屏](../data-visualization/README.md)。
 
 1. 先读[生成合同](../../GENERATIVE-SPEC.md)、[框架总纲](../../00-应用UI框架总纲.md)与[设计变量](../../01-设计Token.md)。

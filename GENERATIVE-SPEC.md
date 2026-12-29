@@ -16,6 +16,20 @@
 
 ---
 
+## 台账模板的组件组合
+
+先用业务定义选内容，再按下表装配。模板可从同一份字段定义生成多种呈现。项目给出的字段名、权限、状态和顺序优先于参考案例。
+
+| 业务输入 | 装配位置 | 变化时的行为 |
+| --- | --- | --- |
+| 对象名称、唯一编号、可见字段、业务视图 | [记录列表](components/03-application-module/application-record-list/application-record-list.md)和[查询栏](components/03-application-module/application-query-toolbar/application-query-toolbar.md) | 以当前授权结果更新统计、选择和分页。切换呈现时保留已提交的查询 |
+| 左栏定位维度、看板归属、日历日期、卡片摘要 | [布局容器](components/03-application-module/application-page-layout-container/application-page-layout-container.md)和[数据呈现](components/03-application-module/application-data-display/application-data-display.md) | 同一记录在不同呈现中共用业务键。分栏只改变定位范围，右侧禁止再分栏 |
+| 普通记录或无可见历史 | [详情正文](components/03-application-module/application-record-detail-body/application-record-detail-body.md)的 single | 使用单列，不留空侧栏。流程读取失败单独处理 |
+| 有流程且需对照业务正文的记录 | [流程类左右抽屉](components/03-application-module/application-detail-drawer/application-detail-drawer.md)的 regular + main-aside | 指标通栏，主信息在左，已授权流程在右。紧凑视口按正文、流程的顺序重排。以实际事件连线，不用对象状态补造历史 |
+| 可创建字段、必填项、可选值和授权动作 | [表单弹窗](components/03-application-module/application-form-dialog/application-form-dialog.md)与[抽屉头部](components/03-application-module/application-detail-drawer/application-detail-drawer.md#业务操作示例) | 按权限与当前状态提供动作。表单提交失败保留输入，成功后更新关联呈现 |
+
+以上为已有组件的组合索引。具体几何和交互由所链接的组件定义。参考页只用于其对应场景，单列案例不覆盖有流程的左右布局。独立分析、工作台、设置及报表另选对应页面结构。
+
 ## 1. 核心原则
 
 `design-md` v2.0 是独立的 Self-contained Generative UI Specification Package。
