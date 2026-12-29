@@ -83,7 +83,11 @@ def capture(src,dest):
                     assert f.locator('#save').is_disabled()==(key=='system-settings')
                 if key in ('record-pane','record-page'):
                     assert f.locator('.line-table tbody tr').count()==4
-                    assert f.locator('.process-section').bounding_box()['width']==360
+                    main=f.locator('.record-main').bounding_box()
+                    aside=f.locator('.process-section').bounding_box()
+                    assert aside['width']==360 and abs(main['y']-aside['y'])<1 and abs(main['height']-aside['height'])<1
+                    if key=='record-page':
+                        assert f.locator('.record-context .detail-actions button:visible').all_text_contents()==['审核通过','退回修改']
                     assert not f.locator('#right-view,#detail[open],#ledger-table').count()
                     assert f.locator('#workspace').count()==(1 if key=='record-pane' else 0)
                 if key in ('report','report-detail'):

@@ -43,7 +43,7 @@
 | 汇总报表 | [销售回款汇总 `#report`](visual-assets/standards-showcase/index.html#report) | [浅色](visual-assets/standards-showcase/report.png) | [深色](visual-assets/standards-showcase/dark/report.png) |
 | 汇总报表 | [明细下钻 `#report-detail`](visual-assets/standards-showcase/index.html#report-detail) | [浅色](visual-assets/standards-showcase/report-detail.png) | [深色](visual-assets/standards-showcase/dark/report-detail.png) |
 | 记录详情 | [分栏右侧详情 `#record-pane`](visual-assets/standards-showcase/index.html#record-pane) | [浅色](visual-assets/standards-showcase/record-pane.png) | [深色](visual-assets/standards-showcase/dark/record-pane.png) |
-| 记录详情 | [独立详情页 `#record-page`](visual-assets/standards-showcase/index.html#record-page) | [浅色](visual-assets/standards-showcase/record-page.png) | [深色](visual-assets/standards-showcase/dark/record-page.png) |
+| 记录详情 | [独立详情页 · 审核人 `#record-page`](visual-assets/standards-showcase/index.html#record-page) | [浅色](visual-assets/standards-showcase/record-page.png) | [深色](visual-assets/standards-showcase/dark/record-page.png) |
 | 局部截图 | [默认查询栏 `#list`](visual-assets/standards-showcase/index.html#list) | [浅色](visual-assets/standards-showcase/query-toolbar-default.png) | [深色](visual-assets/standards-showcase/dark/query-toolbar-default.png) |
 
 截图由同一 HTML 在 Chromium 151 离线生成，整页 1440×900、查询栏局部 1392×72，像素比 1。截图尺寸只记录当前视口。维护时在仓库根目录使用已安装 Chromium 的 Playwright Python 1.60 运行 `python3 scripts/capture-page-reference.py`。更新示例需先审查五份脱敏的虚构单文件。系统设置、汇总报表和采购详情取生成器 `--example settings --example report --example detail` 的默认导出，再运行 `python3 scripts/build-page-reference.py 维保文件路径 采购文件路径 --system 设置文件路径 --report 报表文件路径 --record 采购详情文件路径 --controls ../gongzuoliu/03-skills/generation/pc-saas-generation/assets/ledger`，重新截图并更新插件镜像。原任务目录不随附。

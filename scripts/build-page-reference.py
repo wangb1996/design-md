@@ -45,7 +45,7 @@ OPEN = r"""
  else if(scene==='quick')click('#quick-settings');
  else if(scene==='columns')click('#column-settings');
  else if(scene==='profile')click('#account-trigger');
- else if(scene==='record-page')click('#open-record');
+ else if(scene==='record-page'){choose('role','reviewer');click('#open-record');}
  else if(scene==='report-detail')click('#drill-0');
  else if(scene==='settings-pending'){
    const input=document.getElementById('cfg-short_name');

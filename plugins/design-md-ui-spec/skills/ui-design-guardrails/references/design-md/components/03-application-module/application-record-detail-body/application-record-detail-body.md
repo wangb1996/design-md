@@ -130,6 +130,10 @@ Core Metrics 使用真实对象级摘要，不受来源列表 Pagination 影响�
 
 ### 4.3 `contentLayout = main-aside`
 
+**流程卡片高度**　并排显示时，流程卡片填满正文所在行，与正文顶边、底边对齐。行高随实际内容与可用空间变化，流程较长时正文卡片同步撑高。流程节点、时间和说明按内容高度排列，多余空间留在末节点下方。紧凑布局转为上下排列后，各卡片按自身内容定高。无可见历史时省略流程卡片。
+
+对照[分栏记录详情](../../../references/visual-assets/standards-showcase/index.html#record-pane)与[独立详情审核示例](../../../references/visual-assets/standards-showcase/index.html#record-page)。
+
 `contentLayout` 是详情内容内部的物理布局，不是第三种内容语义，也不是来源页 `pageMode = SPLIT`。Figma `1984:1026 / 抽屉-常规-左右分区` 正式登记为 `variant = regular` + `contentLayout = main-aside`。
 
 ```text
