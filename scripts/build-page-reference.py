@@ -128,6 +128,9 @@ def attach_panels(text, controls):
     if re.search(r'</script|</style|https?://|/Users/|fetch\(|XMLHttpRequest',js+css,re.I):
         raise ValueError('复核交互参考离线模块')
     changes=[
+        ("'排序规则'", "'排序'"),
+        ("'排序方式','sort'", "'排序','sort'"),
+        ('aria-label="${E(label)}：${E(display)}"', '''aria-label="${E(kind==='sort'?label:label+'：'+display)}"'''),
         ('</style>',css+'\n</style>'),
         ('class="pref-row"><label>', 'class="pref-row" draggable="true" data-pref-key="${k}">${prefHandle(k,name)}<label>'),
         ('queryPanel.showModal();','presentQueryPanel();'),

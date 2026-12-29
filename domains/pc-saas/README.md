@@ -2,7 +2,7 @@
 
 [PC 页面交互参考](../../references/visual-assets/standards-showcase/index.html) · [22 个场景及浅深配图](../../references/visual-reference-index.md)。下载 HTML 后可离线切换页面与主题。
 
-「更多筛选」和「自定义筛选项」在「更多」下方打开，列设置在自己的按钮下方打开。三者均为非模态浮层，无遮罩。自定义筛选项与列表列设置复用 Tab 栏的拖动排序，保存后生效。见[交互规则](../../components/03-application-module/application-query-toolbar/application-query-toolbar.md#筛选和列设置排序)。
+查询栏按钮固定显示「排序」，当前选项由悬停提示、读屏描述和菜单勾选反馈。「更多筛选」和「自定义筛选项」在「更多」下方打开，列设置在自己的按钮下方打开。三者均为非模态浮层，无遮罩。自定义筛选项与列表列设置复用 Tab 栏的拖动排序，保存后生效。见[交互规则](../../components/03-application-module/application-query-toolbar/application-query-toolbar.md#筛选和列设置排序)。
 
 [台账模板的组件组合](../../GENERATIVE-SPEC.md#台账模板的组件组合)覆盖查询、五种呈现、普通详情、流程详情及新建表单。
 

@@ -53,6 +53,7 @@ test('查询栏左侧筛选，右侧搜索、排序、模式和设置',async()=>
  assert.match(doc,/连同相邻分隔线.*占位移除/);
  assert.match(doc,/657:12771.*544:3503.*657:13072/);
  assert.match(doc,/39:1907.*39:1944/);
+ assert.match(doc,/排序入口固定显示「排序」.*可访问名称同为「排序」/);
  assert.match(doc,/39:2626.*39:2414.*657:12693.*657:12694.*70:2661.*70:2662/);
  assert.doesNotMatch(doc,/39:2323|639:12600|筛选项前|Sort → Quick Filters/);
  for(const name of ['GENERATIVE-SPEC.md','README.md','00-应用UI框架总纲.md','05-页面类型/02-台账/台账.md']){

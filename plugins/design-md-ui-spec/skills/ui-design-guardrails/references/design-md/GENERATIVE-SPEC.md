@@ -620,7 +620,7 @@ Figma `354:2226 / 弹窗操作`（680×56px）是独立可复用组件，`188:68
 
 当 `84:2803` 的 `更多筛选#248:0` 对应真实获授权筛选能力时，`39:2626 / 更多` 打开**独立 `435:2401` 筛选弹窗**，唯一 Owner 为 `components/03-application-module/application-more-filters-dialog/application-more-filters-dialog.md`，与 `39:2414` 自定义内联字段配置入口不同。Figma 新弹窗视觉参考 **400×244px / R20**：Header 48px、Body 140px、Footer 56px；2 列 Grid 每项 183×32px、Gap 10px；全部字段 Trigger 是 `39:2328 / 快捷筛选` Instance，Root 与 Footer 绑定内容卡片色，Header 绑定主题导航 `VariableID:11:131`，直接 Grid 无独立 Fill；主题值（Light `#FAF9F7` / Dark `#2F2D32`）。**Footer `435:2347` 真实复用 `354:2226 / 弹窗操作`**及 `操作按钮#354:3` SLOT，操作顺序为取消（Secondary）、清空（Secondary）、筛选（Primary）。
 
-**运行时交互（2026-12-29）**　「更多筛选」和「自定义筛选项」在「更多」下方打开，列设置在自己的按钮下方打开。三者均为非模态浮层，无遮罩。自定义筛选项与列表列设置复用 Tab 栏的拖动排序，保存后生效。按[筛选浮层定位](components/03-application-module/application-more-filters-dialog/application-more-filters-dialog.md#筛选浮层定位)与[筛选和列设置排序](components/03-application-module/application-query-toolbar/application-query-toolbar.md#筛选和列设置排序)执行。
+**运行时交互（2026-12-29）**　查询栏按钮固定显示「排序」，当前选项由悬停提示、读屏描述和菜单勾选反馈。「更多筛选」和「自定义筛选项」在「更多」下方打开，列设置在自己的按钮下方打开。三者均为非模态浮层，无遮罩。自定义筛选项与列表列设置复用 Tab 栏的拖动排序，保存后生效。按[筛选浮层定位](components/03-application-module/application-more-filters-dialog/application-more-filters-dialog.md#筛选浮层定位)与[筛选和列设置排序](components/03-application-module/application-query-toolbar/application-query-toolbar.md#筛选和列设置排序)执行。
 
 **数据逻辑**：示例六个「筛选名称」不是业务 Schema 或字段数量限制；Popup 可包含所有获授权字段，而内联快捷区仍最多四个直显。打开时从 `appliedFilters` 初始化 `draftFilters`；取消/关闭丢草稿，「清空」只清草稿且保持弹窗，「筛选」提交成功才应用并联动结果/标签/合法页码；失败保留弹窗和错误。Toolbar 标签「清空」是独立的已应用筛选级操作，不能与弹窗清空互相偷换。Field Menu 单/多选复用 `ApplicationFilterMenu`，不重绘为白底 Form Select。
 

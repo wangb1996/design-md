@@ -57,6 +57,10 @@ def capture(src,dest):
                         assert f.locator('#detail .drawer-header button:visible').evaluate_all(
                             'nodes=>nodes.map(n=>n.id)')==['approve','return','close-detail']
                 assert not f.locator('.toolbar-left .summary-chip,.toolbar-left>.divider,#pending-refresh,#query-refresh').count(),key
+                sort=f.locator('#sort')
+                if sort.count():
+                    assert sort.text_content().strip()=='排序' and sort.get_attribute('aria-label')=='排序',key
+                    assert sort.get_attribute('title'),key
                 if key in ('filter','quick','columns'):
                     panel=f.locator('#query-panel')
                     anchor=f.locator('#column-settings' if key=='columns' else '#more-filters').bounding_box()
