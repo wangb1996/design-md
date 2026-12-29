@@ -11,7 +11,7 @@ spec_version: v2.0.0-draft
 
 > 统一业务记录表 Module。负责列、记录、选择、Row Action、空状态、分页插槽与受控 Detail 行为。
 
-列表列设置按[筛选和列设置排序](../application-query-toolbar/application-query-toolbar.md#筛选和列设置排序)提供与 Tab 栏设置一致的拖动排序。保存后按同一可见列序渲染表头与每行单元格，固定列不参与重排。
+列设置在自身按钮下方以非模态浮层打开，无遮罩。按[筛选和列设置排序](../application-query-toolbar/application-query-toolbar.md#筛选和列设置排序)提供与 Tab 栏设置一致的拖动排序。保存后按同一可见列序渲染表头与每行单元格，固定列不参与重排。
 
 ## 1. 定位
 

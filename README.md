@@ -18,7 +18,7 @@
 
 [PC 页面交互参考](references/visual-assets/standards-showcase/index.html) · [22 个场景及浅深配图](references/visual-reference-index.md)。下载 HTML 后可离线切换页面与主题。
 
-「更多筛选」和「自定义筛选项」共用「更多」按钮下方的非模态浮层，无遮罩。自定义筛选项与列表列设置复用 Tab 栏的拖动排序，保存后生效。见[交互规则](components/03-application-module/application-query-toolbar/application-query-toolbar.md#筛选和列设置排序)。
+「更多筛选」和「自定义筛选项」在「更多」下方打开，列设置在自己的按钮下方打开。三者均为非模态浮层，无遮罩。自定义筛选项与列表列设置复用 Tab 栏的拖动排序，保存后生效。见[交互规则](components/03-application-module/application-query-toolbar/application-query-toolbar.md#筛选和列设置排序)。
 
 以下内容、根目录的生成合同和现有插件仅适用于 PC SaaS。独立可视化大屏请从上表进入。
 

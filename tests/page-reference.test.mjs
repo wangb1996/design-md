@@ -19,6 +19,7 @@ test('offline gallery isolates both synthetic samples', () => {
     assert.equal(src.split('__THEME__').length, 2);
     assert.match(src, /queryPanel\.show\(\)/);
     assert.match(src, /function placeFilterPanel\(/);
+    assert.match(src, /'column-settings'\]\.includes\(id\)/);
     assert.match(src, /function bindSortRows\(/);
     assert.match(src, /data-pref-key=/);
   }

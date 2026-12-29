@@ -57,12 +57,13 @@ def capture(src,dest):
                         assert f.locator('#detail .drawer-header button:visible').evaluate_all(
                             'nodes=>nodes.map(n=>n.id)')==['approve','return','close-detail']
                 assert not f.locator('.toolbar-left .summary-chip,.toolbar-left>.divider,#pending-refresh,#query-refresh').count(),key
-                if key in ('filter','quick'):
+                if key in ('filter','quick','columns'):
                     panel=f.locator('#query-panel')
-                    anchor=f.locator('#more-filters').bounding_box()
+                    anchor=f.locator('#column-settings' if key=='columns' else '#more-filters').bounding_box()
                     box=panel.bounding_box()
                     assert panel.get_attribute('aria-modal')=='false' and not panel.evaluate("n=>n.matches(':modal')")
-                    assert abs(box['x']-anchor['x'])<1 and abs(box['y']-anchor['y']-anchor['height']-4)<1
+                    left=anchor['x']+(anchor['width']-box['width'] if key=='columns' else 0)
+                    assert abs(box['x']-left)<1 and abs(box['y']-anchor['y']-anchor['height']-4)<1
                 if key in ('quick','columns'):
                     assert f.locator('.pref-row .handle[draggable=true]').count() > 1
                 if key=='pending':
