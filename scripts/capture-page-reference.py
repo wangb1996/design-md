@@ -25,6 +25,8 @@ SCENES={
  'create': ('form-create','#editor[open]'),
  'detail': ('ledger-detail-drawer','#detail[open] .process-node'),
  'review': ('approval-actions','#detail[open] .drawer-header #approve'),
+ 'report': ('report','#result-panel tfoot'),
+ 'report-detail': ('report-detail','#detail[open] .detail-table'),
  'system-settings': ('system-settings','#settings-form'),
  'settings-pending': ('system-settings-pending','#query-panel[open] #stay'),
  'settings': ('secondary-navigation-settings-drawer','#navigation-settings-panel'),
@@ -77,6 +79,10 @@ def capture(src,dest):
                     assert f.locator('#locator').bounding_box()['width']==360
                     assert f.locator('#cfg-thousands').get_attribute('aria-checked')=='true'
                     assert f.locator('#save').is_disabled()==(key=='system-settings')
+                if key in ('report','report-detail'):
+                    assert f.locator('#result-panel tbody tr').count()==10
+                    assert f.locator('#result-panel tfoot [data-metric=count]').inner_text()=='48'
+                    assert f.locator('#detail[open] tbody tr').count()==(3 if key=='report-detail' else 0)
                 if key=='pending':
                     assert f.locator('.context .update').count()==1
                 if key=='selected':

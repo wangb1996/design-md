@@ -1,6 +1,8 @@
 # PC SaaS 设计规范
 
-[PC 页面交互参考](../../references/visual-assets/standards-showcase/index.html) · [24 个场景及浅深配图](../../references/visual-reference-index.md)。下载 HTML 后可离线切换页面与主题。
+[汇总报表示例](../../05-页面类型/05-报表页面/报表页面.md#汇总报表示例) · [按维度汇总](../../references/visual-assets/standards-showcase/index.html#report) · [明细下钻](../../references/visual-assets/standards-showcase/index.html#report-detail)
+
+[PC 页面交互参考](../../references/visual-assets/standards-showcase/index.html) · [26 个场景及浅深配图](../../references/visual-reference-index.md)。下载 HTML 后可离线切换页面与主题。
 
 [独立设置页](../../05-页面类型/03-管理页面/管理页面.md#独立设置页)使用分类分栏和分组表单。查看[系统设置](../../references/visual-assets/standards-showcase/index.html#system-settings)及[未保存切换保护](../../references/visual-assets/standards-showcase/index.html#settings-pending)。
 

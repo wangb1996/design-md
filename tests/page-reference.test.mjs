@@ -13,10 +13,16 @@ test('offline gallery isolates all synthetic samples', () => {
   assert.match(html, /default-src 'none'.*connect-src 'none'/);
   assert.doesNotMatch(html, /localStorage|https:\/\/|\/Users\/|fetch\(|XMLHttpRequest/);
   const sources = JSON.parse(html.match(/^const sources=(.*);$/m)[1]);
-  assert.deepEqual(Object.keys(sources).sort(), ['maintenance','procurement','system']);
+  assert.deepEqual(Object.keys(sources).sort(), ['maintenance','procurement','report','system']);
   for (const src of Object.values(sources)) {
     assert.equal(src.split('__SCENE__').length, 2);
     assert.equal(src.split('__THEME__').length, 2);
+    if (src === sources.report) {
+      assert.match(src, /data-page-type="REPORT"/);
+      assert.match(src, /请在独立报表中导出 CSV/);
+      assert.doesNotMatch(src, /a\.click\(\)/);
+      assert.match(src, /id="result-panel"/);
+    }
     if (src === sources.system) {
       assert.match(src, /data-split-layout="settings"/);
       assert.match(src, /id="settings-form"/);
@@ -33,7 +39,7 @@ test('offline gallery isolates all synthetic samples', () => {
 
 test('current scene links and both PNG sets match the gallery', () => {
   const keys = Object.values(JSON.parse(html.match(/^const groups=(.*);$/m)[1])).flat().map(([key])=>key);
-  assert.equal(new Set(keys).size,24);
+  assert.equal(new Set(keys).size,26);
   for (const key of keys) assert.ok(index.includes(dir+'index.html#'+key+')'),key);
   const list = sub => readdirSync(new URL(dir+sub, root)).filter(n=>n.endsWith('.png')).sort();
   const files = list('');
