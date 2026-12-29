@@ -17,12 +17,16 @@ test('offline gallery isolates both synthetic samples', () => {
   for (const src of Object.values(sources)) {
     assert.equal(src.split('__SCENE__').length, 2);
     assert.equal(src.split('__THEME__').length, 2);
+    assert.match(src, /queryPanel\.show\(\)/);
+    assert.match(src, /function placeFilterPanel\(/);
+    assert.match(src, /function bindSortRows\(/);
+    assert.match(src, /data-pref-key=/);
   }
 });
 
 test('current scene links and both PNG sets match the gallery', () => {
   const keys = Object.values(JSON.parse(html.match(/^const groups=(.*);$/m)[1])).flat().map(([key])=>key);
-  assert.equal(new Set(keys).size,20);
+  assert.equal(new Set(keys).size,22);
   for (const key of keys) assert.ok(index.includes(dir+'index.html#'+key+')'),key);
   const list = sub => readdirSync(new URL(dir+sub, root)).filter(n=>n.endsWith('.png')).sort();
   const files = list('');

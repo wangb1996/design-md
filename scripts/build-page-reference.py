@@ -9,7 +9,7 @@ DEST = Path(__file__).resolve().parents[1]/'references/visual-assets/standards-s
 SCENES = {
     '台账与呈现': [('list','列表'),('split','分栏'),('card','卡片'),('board','看板'),('calendar','日历'),
                ('split-card','分栏 · 卡片'),('split-board','分栏 · 看板'),('split-calendar','分栏 · 日历')],
-    '查询与操作': [('query','条件反馈与下拉'),('simple','无业务视图'),('filter','更多筛选'),
+    '查询与操作': [('query','条件反馈与下拉'),('simple','无业务视图'),('filter','更多筛选'),('quick','自定义筛选项'),('columns','列设置'),
                  ('selected','勾选与批量操作'),('empty','查询无结果')],
     '表单与详情': [('create','新建表单'),('detail','详情与流程记录'),('review','审批操作')],
     '导航与工作台': [('settings','二级导航设置'),('profile','用户资料'),('workbench','工作台'),('pending','二级页与面包屑')]
@@ -39,6 +39,8 @@ OPEN = r"""
    click(scene==='review'?'#view-ledger-CG-1025':'#view-ledger-CG-1023');
  }else if(scene==='create')click('#create');
  else if(scene==='filter')click('#more-filters');
+ else if(scene==='quick')click('#quick-settings');
+ else if(scene==='columns')click('#column-settings');
  else if(scene==='profile')click('#account-trigger');
  else if(scene==='settings')click('#nav-settings');
  else if(scene==='selected'){click('#select-CG-1025');click('#select-CG-1024')}
@@ -119,7 +121,30 @@ openScene();
 """
 
 
-def prepare(path, maintenance):
+def attach_panels(text, controls):
+    """Use the same UI module as the generator without modifying the synthetic inputs."""
+    js=(controls/'panel.js').read_text(encoding='utf8')
+    css=(controls/'panel.css').read_text(encoding='utf8')
+    if re.search(r'</script|</style|https?://|/Users/|fetch\(|XMLHttpRequest',js+css,re.I):
+        raise ValueError('复核交互参考离线模块')
+    changes=[
+        ('</style>',css+'\n</style>'),
+        ('class="pref-row"><label>', 'class="pref-row" draggable="true" data-pref-key="${k}">${prefHandle(k,name)}<label>'),
+        ('queryPanel.showModal();','presentQueryPanel();'),
+        ('function dismissPanel(){','function dismissPanel(restore=true){releaseQueryPanel();'),
+        ("  focusKey(id);\n}\nfunction applyPanel", "  if(restore)focusKey(id);\n}\nfunction applyPanel"),
+        ("if(e.key!=='Tab'||menu)return;", "if(isFilterPanel()||e.key!=='Tab'||menu)return;"),
+        ("order:[...new Set([...prefs[type],...all])]", "order:prefs[type+'Order']?.slice()||[...new Set([...prefs[type],...all])]"),
+        ("prefs[type]=order.filter", "prefs[type+'Order']=order.slice();prefs[type]=order.filter")
+    ]
+    for old,new in changes:
+        if text.count(old)!=1:
+            raise ValueError('核对参考页面控件 '+old[:55])
+        text=text.replace(old,new)
+    return text.replace('</script>',js+'\n</script>')
+
+
+def prepare(path, maintenance, controls):
     text=path.read_text(encoding='utf8')
     if text.count('<script>')!=1 or text.count('</script>')!=1 or re.search(
             r'https://|/Users/|fetch\(|XMLHttpRequest|document\.cookie|window\.open\(',text):
@@ -148,7 +173,7 @@ def prepare(path, maintenance):
     else:
         text=text.replace('new Date()', "new Date(2026,11,28,9,0)")
         end=OPEN
-    result=text.replace('</script>',end+'</script>')
+    result=attach_panels(text,controls).replace('</script>',end+'</script>')
     if result.count('__SCENE__')!=1 or result.count('__THEME__')!=1:
         raise ValueError('检查场景初始化')
     return result
@@ -158,8 +183,10 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('maintenance',type=Path)
     parser.add_argument('procurement',type=Path)
+    parser.add_argument('--controls',type=Path,default=DEST.parents[4]/'gongzuoliu/03-skills/generation/pc-saas-generation/assets/ledger')
     args=parser.parse_args()
-    sources={k:prepare(v,k=='maintenance') for k,v in vars(args).items()}
+    controls=vars(args).pop('controls')
+    sources={k:prepare(v,k=='maintenance',controls) for k,v in vars(args).items()}
     page=PAGE.replace('__GROUPS__',json.dumps(SCENES,ensure_ascii=False))
     page=page.replace('__SOURCES__',json.dumps(sources,ensure_ascii=False).replace('<','\\u003c'))
     DEST.write_text(page,encoding='utf8')

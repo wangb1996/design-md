@@ -1,12 +1,14 @@
 # PC SaaS 页面与组件参考
 
-## 当前页面参考 · 2026-12-28
+## 当前页面参考 · 2026-12-29
 
 [下载单文件 HTML](https://raw.githubusercontent.com/wangb1996/design-md/main/references/visual-assets/standards-showcase/index.html) · [仓库文件](visual-assets/standards-showcase/index.html)
 
 在 GitHub 查看下表配图，交互请保存 HTML 后用浏览器打开。用顶部菜单切换场景或主题，点「仅看页面」隐藏参考工具栏。也可在本地文件名后加 `?bare=1&theme=dark#split-card` 直达深色分栏卡片。工具栏不属于应用。
 
 ![列表浅色预览](visual-assets/standards-showcase/ledger-list.png)
+
+「更多筛选」和「自定义筛选项」共用「更多」按钮下方的非模态浮层，无遮罩。自定义筛选项与列表列设置复用 Tab 栏的拖动排序，保存后生效。
 
 默认参考隐藏查询摘要、关联分隔线与独立刷新按钮。用户要求时按[查询摘要和独立刷新](../components/03-application-module/application-query-toolbar/application-query-toolbar.md#查询摘要和独立刷新)分别启用。
 
@@ -25,6 +27,8 @@
 | 查询与操作 | [条件反馈与下拉 `#query`](visual-assets/standards-showcase/index.html#query) | [浅色](visual-assets/standards-showcase/query-toolbar-selected-filters-dropdown.png) | [深色](visual-assets/standards-showcase/dark/query-toolbar-selected-filters-dropdown.png) |
 | 查询与操作 | [无业务视图 `#simple`](visual-assets/standards-showcase/index.html#simple) | [浅色](visual-assets/standards-showcase/query-toolbar-without-tabs.png) | [深色](visual-assets/standards-showcase/dark/query-toolbar-without-tabs.png) |
 | 查询与操作 | [更多筛选 `#filter`](visual-assets/standards-showcase/index.html#filter) | [浅色](visual-assets/standards-showcase/query-toolbar-more-filters.png) | [深色](visual-assets/standards-showcase/dark/query-toolbar-more-filters.png) |
+| 查询与操作 | [自定义筛选项 `#quick`](visual-assets/standards-showcase/index.html#quick) | [浅色](visual-assets/standards-showcase/query-quick-settings.png) | [深色](visual-assets/standards-showcase/dark/query-quick-settings.png) |
+| 查询与操作 | [列表列设置 `#columns`](visual-assets/standards-showcase/index.html#columns) | [浅色](visual-assets/standards-showcase/query-column-settings.png) | [深色](visual-assets/standards-showcase/dark/query-column-settings.png) |
 | 查询与操作 | [勾选与批量操作 `#selected`](visual-assets/standards-showcase/index.html#selected) | [浅色](visual-assets/standards-showcase/ledger-selected.png) | [深色](visual-assets/standards-showcase/dark/ledger-selected.png) |
 | 查询与操作 | [查询无结果 `#empty`](visual-assets/standards-showcase/index.html#empty) | [浅色](visual-assets/standards-showcase/ledger-empty.png) | [深色](visual-assets/standards-showcase/dark/ledger-empty.png) |
 | 表单与详情 | [新建表单 `#create`](visual-assets/standards-showcase/index.html#create) | [浅色](visual-assets/standards-showcase/form-create.png) | [深色](visual-assets/standards-showcase/dark/form-create.png) |
@@ -36,7 +40,7 @@
 | 导航与工作台 | [二级页与面包屑 `#pending`](visual-assets/standards-showcase/index.html#pending) | [浅色](visual-assets/standards-showcase/workbench-pending.png) | [深色](visual-assets/standards-showcase/dark/workbench-pending.png) |
 | 局部截图 | [默认查询栏 `#list`](visual-assets/standards-showcase/index.html#list) | [浅色](visual-assets/standards-showcase/query-toolbar-default.png) | [深色](visual-assets/standards-showcase/dark/query-toolbar-default.png) |
 
-截图由同一 HTML 在 Chromium 151 离线生成，整页 1440×900、查询栏局部 1392×72，像素比 1。截图尺寸只记录当前视口。维护时在仓库根目录使用已安装 Chromium 的 Playwright Python 1.60 运行 `python3 scripts/capture-page-reference.py`。更新示例需先审查两份脱敏的虚构单文件，再运行 `python3 scripts/build-page-reference.py 维保文件路径 采购文件路径`，重新截图并更新插件镜像。原任务目录不随附。
+截图由同一 HTML 在 Chromium 151 离线生成，整页 1440×900、查询栏局部 1392×72，像素比 1。截图尺寸只记录当前视口。维护时在仓库根目录使用已安装 Chromium 的 Playwright Python 1.60 运行 `python3 scripts/capture-page-reference.py`。更新示例需先审查两份脱敏的虚构单文件，再运行 `python3 scripts/build-page-reference.py 维保文件路径 采购文件路径 --controls ../gongzuoliu/03-skills/generation/pc-saas-generation/assets/ledger`，重新截图并更新插件镜像。原任务目录不随附。
 
 [带业务操作的详情抽屉](../components/03-application-module/application-detail-drawer/application-detail-drawer.md#业务操作示例)见 `#review`。桌面核对头部右侧的初审通过、退回修改、关闭。375px 视口打开“更多”核对退回修改。确认弹窗的底部按钮仅属于该弹窗。
 
