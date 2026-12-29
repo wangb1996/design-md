@@ -25,6 +25,8 @@ SCENES={
  'create': ('form-create','#editor[open]'),
  'detail': ('ledger-detail-drawer','#detail[open] .process-node'),
  'review': ('approval-actions','#detail[open] .drawer-header #approve'),
+ 'record-pane': ('record-pane','#workspace[data-split-layout=record] .record-main'),
+ 'record-page': ('record-page','#canvas[data-page-type=DETAIL] #record-back'),
  'report': ('report','#result-panel tfoot'),
  'report-detail': ('report-detail','#detail[open] .detail-table'),
  'system-settings': ('system-settings','#settings-form'),
@@ -79,6 +81,11 @@ def capture(src,dest):
                     assert f.locator('#locator').bounding_box()['width']==360
                     assert f.locator('#cfg-thousands').get_attribute('aria-checked')=='true'
                     assert f.locator('#save').is_disabled()==(key=='system-settings')
+                if key in ('record-pane','record-page'):
+                    assert f.locator('.line-table tbody tr').count()==4
+                    assert f.locator('.process-section').bounding_box()['width']==360
+                    assert not f.locator('#right-view,#detail[open],#ledger-table').count()
+                    assert f.locator('#workspace').count()==(1 if key=='record-pane' else 0)
                 if key in ('report','report-detail'):
                     assert f.locator('#result-panel tbody tr').count()==10
                     assert f.locator('#result-panel tfoot [data-metric=count]').inner_text()=='48'

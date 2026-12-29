@@ -1,4 +1,4 @@
-"""Create the standalone PC reference from three synthetic HTML exports."""
+"""Create the standalone PC reference from five synthetic HTML exports."""
 import argparse
 import hashlib
 import json
@@ -12,6 +12,7 @@ SCENES = {
     '查询与操作': [('query','条件反馈与下拉'),('simple','无业务视图'),('filter','更多筛选'),('quick','自定义筛选项'),('columns','列设置'),
                  ('selected','勾选与批量操作'),('empty','查询无结果')],
     '表单与详情': [('create','新建表单'),('detail','详情与流程记录'),('review','审批操作')],
+    '记录详情': [('record-pane','分栏 · 记录详情'),('record-page','独立详情页')],
     '汇总报表': [('report','销售回款汇总'),('report-detail','报表明细下钻')],
     '系统设置': [('system-settings','系统设置'),('settings-pending','未保存切换保护')],
     '导航与工作台': [('settings','二级导航设置'),('profile','用户资料'),('workbench','工作台'),('pending','二级页与面包屑')]
@@ -44,6 +45,7 @@ OPEN = r"""
  else if(scene==='quick')click('#quick-settings');
  else if(scene==='columns')click('#column-settings');
  else if(scene==='profile')click('#account-trigger');
+ else if(scene==='record-page')click('#open-record');
  else if(scene==='report-detail')click('#drill-0');
  else if(scene==='settings-pending'){
    const input=document.getElementById('cfg-short_name');
@@ -112,7 +114,7 @@ function openScene(){
  select.value=location.hash.slice(1);
  if(select.selectedIndex<0)select.selectedIndex=0;
  const scene=select.value;
- const src=['report','report-detail'].includes(scene)?sources.report:['system-settings','settings-pending'].includes(scene)?sources.system:['workbench','pending','simple'].includes(scene)?sources.maintenance:sources.procurement;
+ const src=['record-pane','record-page'].includes(scene)?sources.record:['report','report-detail'].includes(scene)?sources.report:['system-settings','settings-pending'].includes(scene)?sources.system:['workbench','pending','simple'].includes(scene)?sources.maintenance:sources.procurement;
  frame.srcdoc=src.replace('__SCENE__',scene).replace('__THEME__',tone);
  document.title=select.selectedOptions[0].text+' · GAP 页面参考';update();
 }
@@ -159,8 +161,11 @@ def prepare(path, sample, controls):
     if text.count('<script>')!=1 or text.count('</script>')!=1 or re.search(
             r'https://|/Users/|fetch\(|XMLHttpRequest|document\.cookie|window\.open\(',text):
         raise ValueError('请先复核离线来源 '+str(path))
-    if sample in ('system','report'):
-        if sample=='report':
+    if sample in ('system','report','record'):
+        if sample=='record':
+            if '"splitContent":"record"' not in text or '"detailView":"page"' not in text or '"page":"采购台账"' not in text:
+                raise ValueError('请使用已核对的采购详情虚构样例')
+        elif sample=='report':
             if '"template":"report"' not in text or 'id="report-tab"' not in text or '"page":"销售回款汇总表"' not in text:
                 raise ValueError('请使用已核对的销售回款虚构样例')
             # The gallery is sandboxed. CSV download belongs to the standalone sample.
@@ -205,6 +210,7 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('maintenance',type=Path)
     parser.add_argument('procurement',type=Path)
+    parser.add_argument('--record',type=Path,required=True)
     parser.add_argument('--report',type=Path,required=True)
     parser.add_argument('--system',type=Path,required=True)
     parser.add_argument('--controls',type=Path,default=DEST.parents[4]/'gongzuoliu/03-skills/generation/pc-saas-generation/assets/ledger')

@@ -1,5 +1,7 @@
 # design-md · 全端设计规范中心
 
+[分栏右侧记录详情](components/03-application-module/application-page-layout-container/application-page-layout-container.md#分栏右侧记录详情) · [分栏示例](references/visual-assets/standards-showcase/index.html#record-pane) · [独立详情页](references/visual-assets/standards-showcase/index.html#record-page)
+
 [汇总报表示例](05-页面类型/05-报表页面/报表页面.md#汇总报表示例) · [按维度汇总](references/visual-assets/standards-showcase/index.html#report) · [明细下钻](references/visual-assets/standards-showcase/index.html#report-detail)
 
 [查询摘要和独立刷新](components/03-application-module/application-query-toolbar/application-query-toolbar.md#查询摘要和独立刷新)默认隐藏，只有用户明确要求对应项才展示。摘要隐藏时同步移除分隔线。分页总数和勾选后的批量操作不受影响。
@@ -18,7 +20,7 @@
 
 ## PC SaaS · 原有 v2.0 规范入口
 
-[PC 页面交互参考](references/visual-assets/standards-showcase/index.html) · [26 个场景及浅深配图](references/visual-reference-index.md)。下载 HTML 后可离线切换页面与主题。
+[PC 页面交互参考](references/visual-assets/standards-showcase/index.html) · [28 个场景及浅深配图](references/visual-reference-index.md)。下载 HTML 后可离线切换页面与主题。
 
 [独立设置页](05-页面类型/03-管理页面/管理页面.md#独立设置页)使用分类分栏和分组表单。查看[系统设置](references/visual-assets/standards-showcase/index.html#system-settings)及[未保存切换保护](references/visual-assets/standards-showcase/index.html#settings-pending)。
 
