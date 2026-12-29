@@ -1,4 +1,4 @@
-"""Capture the local reference in Chromium with the gallery UI hidden. Playwright 1.57."""
+"""Capture the local reference in Chromium with the gallery UI hidden. Playwright 1.60."""
 from pathlib import Path
 import argparse
 import json
@@ -54,6 +54,11 @@ def capture(src,dest):
                     if key=='review':
                         assert f.locator('#detail .drawer-header button:visible').evaluate_all(
                             'nodes=>nodes.map(n=>n.id)')==['approve','return','close-detail']
+                assert not f.locator('.toolbar-left .summary-chip,.toolbar-left>.divider,#pending-refresh,#query-refresh').count(),key
+                if key=='pending':
+                    assert f.locator('.context .update').count()==1
+                if key=='selected':
+                    assert f.locator('#selection-count').inner_text()=='2'
                 frame=p.frames[1]
                 frame.evaluate("async()=>{await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode()));await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))}")
                 assert frame.evaluate('innerWidth===1440 && innerHeight===900 && document.documentElement.scrollWidth===1440')

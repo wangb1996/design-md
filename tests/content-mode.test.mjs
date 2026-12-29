@@ -49,13 +49,15 @@ test('GAP 分栏内容区域 584:3213 使用统一的四边内边距',async()=>{
 
 test('查询栏左侧筛选，右侧搜索、排序、模式和设置',async()=>{
  const doc=await moduleDoc('query-toolbar');
+ assert.match(doc,/查询摘要和独立刷新按钮默认隐藏.*分别由用户明确要求才展示/);
+ assert.match(doc,/连同相邻分隔线.*占位移除/);
  assert.match(doc,/657:12771.*544:3503.*657:13072/);
  assert.match(doc,/39:1907.*39:1944/);
  assert.match(doc,/39:2626.*39:2414.*657:12693.*657:12694.*70:2661.*70:2662/);
  assert.doesNotMatch(doc,/39:2323|639:12600|筛选项前|Sort → Quick Filters/);
  for(const name of ['GENERATIVE-SPEC.md','README.md','00-应用UI框架总纲.md','05-页面类型/02-台账/台账.md']){
   const text=await read(name);
-  assert.match(text,/Summary → Divider → 全部已选 Quick Filters[\s\S]{0,130}Search → Sort/);
+  assert.match(text,/\[Context Summary → Divider\] → 全部已选 Quick Filters[\s\S]{0,130}Search → Sort/);
   assert.doesNotMatch(text,/Divider → Sort|筛选项前/);
  }
 });

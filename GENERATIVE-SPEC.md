@@ -1,5 +1,7 @@
 # design-md v2.0 生成执行合同 / GENERATIVE SPEC PACKAGE
 
+[查询摘要和独立刷新](components/03-application-module/application-query-toolbar/application-query-toolbar.md#查询摘要和独立刷新)默认隐藏，只有用户明确要求对应项才展示。摘要隐藏时同步移除分隔线。分页总数和勾选后的批量操作不受影响。
+
 > 适用范围为 PC SaaS，含业务应用内的数据看板。独立大屏、移动端、小程序和营销视觉请按[设计规范中心](README.md)选择对应领域。
 
 > 一级页默认隐藏数据更新操作区，二级页有真实上级时使用面包屑。按[页头显隐](components/03-application-module/application-page-header/application-page-header.md#页头显隐)决定是否装配。下文画板和结构示例中的页头仅在启用时占位。可查看的业务记录按[整行打开详情](components/03-application-module/application-record-list/application-record-list.md#整行打开详情)执行。
@@ -261,7 +263,7 @@ Row 1 / Header (conditional)
 └─ Local Header Actions
 
 Row 2 / Body
-├─ Left   Context Summary → Divider → 全部已选 Quick Filters（最多 4 个）→ 更多筛选（可选）→ 自定义筛选（可选）
+├─ Left   [Context Summary → Divider] → 全部已选 Quick Filters（最多 4 个）→ 更多筛选（可选）→ 自定义筛选（可选）
 └─ Right  Search → Sort → Page Mode Switch (ordinary modes, optional) → Presentation-specific Settings / Local Display Actions
 
 Row 3 / Feedback (conditional)

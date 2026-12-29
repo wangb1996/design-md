@@ -7,6 +7,8 @@ spec_version: v2.0.0-draft
 
 # 筛选列表 / ApplicationFilterList
 
+[查询摘要和独立刷新](../../../components/03-application-module/application-query-toolbar/application-query-toolbar.md#查询摘要和独立刷新)默认隐藏，只有用户明确要求对应项才展示。摘要隐藏时同步移除分隔线。分页总数和勾选后的批量操作不受影响。
+
 > QueryToolbar + RecordList 的标准组合模块，用于构建统一的业务列表工作区。
 
 ## 1. 定位
@@ -32,7 +34,7 @@ ApplicationFilterList / List Surface
 ├─ ApplicationQueryToolbar
 │  ├─ Row 1 / Header (conditional)
 │  ├─ Row 2 / Body
-│  │  ├─ Left   Context Summary → Divider → 全部已选 Quick Filters（最多 4 个）→ Detailed Filter → Custom Quick Filters
+│  │  ├─ Left   [Context Summary → Divider] → 全部已选 Quick Filters（最多 4 个）→ Detailed Filter → Custom Quick Filters
 │  │  └─ Right  Search → Sort → Host Body Actions (optional)
 │  └─ Row 3 / Feedback (conditional)
 ├─ Toolbar Footer / Supplemental Control (optional, exceptional)

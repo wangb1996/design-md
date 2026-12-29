@@ -124,6 +124,13 @@ def prepare(path, maintenance):
     if text.count('<script>')!=1 or text.count('</script>')!=1 or re.search(
             r'https://|/Users/|fetch\(|XMLHttpRequest|document\.cookie|window\.open\(',text):
         raise ValueError('请先复核离线来源 '+str(path))
+    # Both archived inputs predate the opt-in policy. Adapt only the gallery copy.
+    text, count = re.subn(
+        r'      <div class="summary-chip"[^>]*>.*?</div>\s*<i class="divider" aria-hidden="true"></i>\n',
+        '', text, flags=re.S)
+    if count != 1:
+        raise ValueError('核对旧示例查询摘要、分隔线和筛选组')
+    text=text.replace('${refreshButton()}', '')
     text=text.replace("params.get('theme')", "refTheme")
     text=text.replace('localStorage','demoStore').replace('history.replaceState','voidFunction')
     text=text.replace('<script>',"<script>'use strict';\nconst refTheme='__THEME__';const voidFunction=()=>{};\n"+BOOT,1)

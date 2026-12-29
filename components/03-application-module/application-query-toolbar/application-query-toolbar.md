@@ -7,12 +7,20 @@ spec_version: v2.0.0-draft
 
 # 应用查询工具栏 / ApplicationQueryToolbar
 
+## 查询摘要和独立刷新
+
+2026-12-29 用户确认，查询摘要和独立刷新按钮默认隐藏。两项分别由用户明确要求才展示，适用于列表、分栏右侧、卡片、看板和日历。参考图里的完整控件只表示启用后的样式与顺序。
+
+- 查询摘要包括记录总数和已选数。未启用时连同相邻分隔线、间距和占位移除，左侧从第一个可用筛选项开始。存在多选能力、数据量较大、已勾选记录均不自动启用摘要。启用时总数按当前查询结果计算，已选数只在支持勾选的呈现中使用。
+- 独立刷新只在明确要求时进入操作区，刷新保留适用的查询条件和视图，失败可重试。隐藏时不生成空按钮、键盘停靠点或额外间距。业务视图、新建等操作独立控制。
+- 分页总数、勾选后的批量操作栏、统计卡片、提交后的数据联动、失败重试和二级页头已有的更新时间与刷新入口保持原有规则。工作台总览的独立刷新遵循同一默认值。
+
 ## 搜索框位置
 
 2026-12-25 用户确认全局采用 [84:2803](https://www.figma.com/design/PS4I3rCMCtVQzYouWtQtKP/GAP-Design-kit?node-id=84-2803) 的最新顺序。[当前参考](../../../references/visual-assets/application-module/application-query-toolbar/source.png) 覆盖旧画板的搜索位置。
 
 - 首行 `657:12771` 高 32px。左侧业务视图 `544:3503` 和右侧弹性操作区 `657:13072` 间距 10px。操作按权限靠右排列，间距 4px。只有两侧都为空才收起整行及行距。
-- 第二行 `39:1906` 左组 `39:1907` 填充剩余宽度，右组 `39:1944` 按内容撑开。组间 12px，各组内部 4px。左侧为摘要、分隔线、快捷筛选、更多、自定义筛选。摘要参考 220×32px，记录数 14/20px 半粗，实际已选数 12/16px。没有勾选能力时省略已选数。
+- 第二行 `39:1906` 左组 `39:1907` 填充剩余宽度，右组 `39:1944` 按内容撑开。组间 12px，各组内部 4px。左侧默认从快捷筛选开始，后接更多和自定义筛选。启用时在组首放摘要及其分隔线。摘要参考 220×32px，记录数 14/20px 半粗，实际已选数 12/16px。没有勾选能力时省略已选数。
 - 右组按 Search → Sort → 模式 → 设置排列。完整桌面参考宽 448px，高 32px。排序入口固定显示「排序规则」，当前值通过可访问名称、悬停提示和菜单勾选反馈，长选项按内容撑宽。
 - 全部内容模式及分栏右侧共用。窄屏按原顺序换行，视觉、DOM 与键盘顺序一致。缺少可选动作时移除对应占位及多余间距。分栏左侧定位搜索独立。
 
@@ -63,7 +71,7 @@ ApplicationQueryToolbar
 固定物理顺序：
 
 ```text
-Context Summary → Divider → All Selected Quick Filters (max 4) → More Filters (conditional) → Custom Quick Filters (conditional) → Search → Sort → Presentation Actions
+[Context Summary → Divider] → All Selected Quick Filters (max 4) → More Filters (conditional) → Custom Quick Filters (conditional) → Search → Sort → Presentation Actions
 ```
 
 Summary 缺失时一并收起 Divider。Sort 固定在右组搜索之后，不进入用户显隐配置。
@@ -199,7 +207,7 @@ Row 1 只有存在 Business View Tabs 或真实 Header Actions 时渲染；没�
 
 - Sort 是右组固定显示项，紧随 Search，位于模式和设置之前。用户配置不得隐藏、移动或重排 Sort；
 - Sort 只修改结果顺序；具体排序项、默认项和选中反馈由当前页面 Owner 登记，三个 Figma 节点未给出菜单内容；
-- 用户最多选择 4 个 Quick Filter，**全部直接展示**；真实已选字段按业务配置顺序放在左组摘要之后、独立「更多」之前，不折叠、不隐藏。示例的三个「筛选名称」只用于 Figma 校准，必须替换为已登记真实字段；
+- 用户最多选择 4 个 Quick Filter，**全部直接展示**；真实已选字段按业务配置顺序放在左组可选摘要之后、独立「更多」之前，不折叠、不隐藏。示例的三个「筛选名称」只用于 Figma 校准，必须替换为已登记真实字段；
 - 自定义快捷筛选最新 `39:2414` 为 **36×32px** Secondary Icon-only Button（16px `icon/更多` + 10px 左右 Padding），Hover/Focus Tooltip「自定义筛选项」与 Accessible Name 必须存在；显隐受 `自定义筛选#248:1` 和真实业务权限控制，最多 4 个快捷字段的既有约束不变。
 - 当前 `更多筛选#248:0` 对应 `39:2626` 的 **66×32px「更多」** Trigger，已新增独立 `435:2401 / 更多筛选` 弹窗，正式 Owner 为 `application-more-filters-dialog/application-more-filters-dialog.md`。入口获授权后打开该多字段筛选弹窗，**不是**旧版隐藏 Quick Filter 展开；Figma 仅有源组件，尚未记录从 Trigger 到 Popup 的点击连线，运行时交互以弹窗 Owner 的明确合同为准。
 - 当前 Figma 的 `更多筛选`（打开 `435:2401`）与 `自定义筛选`（仅配置最多 4 个内联字段）是两个独立显隐开关，**均不创建快捷字段展开状态**；前者的字段 GRID/取消/清空/筛选草稿生命周期只由 `ApplicationMoreFiltersDialog` 持有，后者保持独立设置行为。
@@ -241,9 +249,9 @@ Page Mode Switch 修改 PageState.pageMode；它与 Presentation Settings 状态
 
 Figma `2015:562` 是“无 Tab 切换”状态：Row 1 与它后面的 8px Gap 一并收起，只保留一行 32px Query Body；不得为了对齐其它页面生成空 Tab 容器。
 
-LEDGER / CARD 沿用 `1998:218` 的两行结构，搜索位置按现行组件更新：Row 1 为 Business View pill Tabs，Row 2 左侧为 Result Summary → Add Filter，右侧 240px Search → Sort → 显示“卡片”的 Page Mode Dropdown → 独立 32×32px 卡片设置。Business View 是条件行；按 `84:2803` 的条件行规则，业务没有真实 Tabs 和授权操作时，Row 1 和 8px Block Gap 一并收起。
+LEDGER / CARD 沿用 `1998:218` 的两行结构，搜索位置按现行组件更新：Row 1 为 Business View pill Tabs，Row 2 左侧为 [Result Summary] → Add Filter，右侧 240px Search → Sort → 显示“卡片”的 Page Mode Dropdown → 独立 32×32px 卡片设置。Business View 是条件行；按 `84:2803` 的条件行规则，业务没有真实 Tabs 和授权操作时，Row 1 和 8px Block Gap 一并收起。
 
-LEDGER / BOARD 沿用 `1998:1141` 的单行 32px Row 2，搜索位置按现行组件更新：左侧 Result Summary → Add Filter，右侧 240px Search → Sort → 显示“看板”的 Page Mode Dropdown → 独立 32×32px 看板设置。不得仅为了与 CARD 对齐而生成空 Business View Row。
+LEDGER / BOARD 沿用 `1998:1141` 的单行 32px Row 2，搜索位置按现行组件更新：左侧 [Result Summary] → Add Filter，右侧 240px Search → Sort → 显示“看板”的 Page Mode Dropdown → 独立 32×32px 看板设置。不得仅为了与 CARD 对齐而生成空 Business View Row。
 
 CARD 与 BOARD 的 32×32px设置入口在视觉上可为 Icon-only，但 Accessible Name 必须分别为“卡片设置”“看板设置”；Figma 图层中的历史名称不能覆盖当前 Presentation 的语义名称。
 
@@ -256,7 +264,7 @@ Figma `1973:17408` 的 LEDGER / SPLIT 右侧工具栏采用以下稳定装配：
 ```text
 List Surface / 12px top and side padding
 └─ QueryToolbar / one 32px row
-   ├─ Left   Result Summary → Add Filter
+   ├─ Left   [Result Summary] → Add Filter
    └─ Right  Search → Sort → Data Presentation Dropdown → Presentation Settings
 ```
 
@@ -394,7 +402,7 @@ PageState.pageMode
 
 - [ ] 普通模式下 Page Mode Switch 位于 Body Right Actions，且与 Presentation Settings 独立；
 - [ ] 查询区 Tabs 使用 pill，不影响二级导航 line、抽屉局部 Tabs 和工作台分类；
-- [ ] 本组合 Row 2 的 Source 顺序为 Context Summary → Divider → 全部已选 Quick Filters（最多 4 个）→ 可选「更多」Trigger → 可选自定义筛选 Icon-only → Search → Sort；右侧模式入口和设置按钮独立受控；
+- [ ] 本组合 Row 2 的 Source 顺序为 [Context Summary → Divider] → 全部已选 Quick Filters（最多 4 个）→ 可选「更多」Trigger → 可选自定义筛选 Icon-only → Search → Sort；右侧模式入口和设置按钮独立受控；
 - [ ] Sort 固定显示于右组搜索框后、模式切换前，不允许隐藏或重排；
 - [ ] 现行自定义筛选按钮是 **36×32px** Secondary Icon-only Action，Tooltip / Accessible Name「自定义筛选项」；
 - [ ] 获授权 `39:2626 / 更多`（66×32px）打开 `435:2401 / 更多筛选`；`39:2414 / 自定义筛选`（36×32px）只负责内联字段配置，二者不合并，也不生成旧隐藏快捷筛选展开态。Figma 点击连线尚未建立，运行时必须接入真实打开/关闭回调；
@@ -428,7 +436,7 @@ PageState.pageMode
 
 六个 BOOLEAN 在 Figma Main Component 的 `defaultValue=true` **仅属于画板预览状态**，不授权创建不存在的业务动作。`657:12694 / 排序规则` 没有显隐 Boolean，仍是固定 Sort。`84:2803` 本体没有 Prototype Reaction；真实 Apply/Cancel/Reset、过滤数据请求、权限校验、键盘和焦点管理须由业务合同提供。
 
-Row 2 左组：`39:2305 / 查询摘要`（220×32）→ `39:1913 / Divider`（1×20）→ 真实快捷字段 → `39:2626 / 更多`（66×32）→ `39:2414 / 自定义筛选`（36×32）。右组 `39:1944`：`657:12693 / 搜索`（240×32）→ `657:12694 / 排序规则`（94×32）→ `70:2661 / 模式`（列表 66×32）→ `70:2662 / 设置`（36×32）。示例字段、数量与 1876px 宽度不能硬编码。
+启用摘要时的 Row 2 左组：`39:2305 / 查询摘要`（220×32）→ `39:1913 / Divider`（1×20）→ 真实快捷字段 → `39:2626 / 更多`（66×32）→ `39:2414 / 自定义筛选`（36×32）。右组 `39:1944`：`657:12693 / 搜索`（240×32）→ `657:12694 / 排序规则`（94×32）→ `70:2661 / 模式`（列表 66×32）→ `70:2662 / 设置`（36×32）。示例字段、数量与 1876px 宽度不能硬编码。
 
 ## 14.3 「更多筛选」弹窗的唯一组合入口（2026-11-25）
 
@@ -449,7 +457,7 @@ Figma LIST `1979:2`、SPLIT `1973:17259`、CARD `1998:164` 与 BOARD `1998:1087`
 
 - 台账可明确选择 `query-dialog` 搜索模式：**只读搜索入口 → 综合查询 Dialog → Apply**，而非在工具栏每次输入字符就过滤。只读入口点击、Enter 或 Space 打开查询弹窗；显示当前已应用关键词，支持 Clear。未选择该模式时继续使用 `inline-submit`。
 - 综合查询 Dialog 分离编辑中 `draftKeyword / draftFilters` 与 `appliedKeyword / appliedFilters`；打开时从 applied 初始化 draft，Enter 或 Apply 提交、Cancel 关闭不保存草稿，清空已应用条件需同步刷新当前结果。
-- Business View 只在有多个业务视图时使用 32px pill 首行，Root Gap 8px；Query Row 按 Context Summary → Divider → Quick Filters → 可选「更多」 → 可选自定义筛选 → Search → Sort → 列表工具排列，右侧模式/展示设置按权限显示。Feedback 仅实际应用条件非空时插入 28px Slot（根 Gap 8px），内部 Tag Gap 4px + 独立「清空」胶囊。SPLIT 左右定位仍由独立 Owner 持有，不混用根 Page Mode；
+- Business View 只在有多个业务视图时使用 32px pill 首行，Root Gap 8px；Query Row 按 [Context Summary → Divider] → Quick Filters → 可选「更多」 → 可选自定义筛选 → Search → Sort → 列表工具排列，右侧模式/展示设置按权限显示。Feedback 仅实际应用条件非空时插入 28px Slot（根 Gap 8px），内部 Tag Gap 4px + 独立「清空」胶囊。SPLIT 左右定位仍由独立 Owner 持有，不混用根 Page Mode；
 - Quick Filter Trigger 固定显示字段名称，不由选项值覆盖；Custom Quick Filters 最多 4 个字段且全部直显；「更多」`39:2626` 已有新弹窗 `435:2401`，须使用独立多字段 Draft→Apply 合同而非展开旧 Quick Filter。每个 Trigger 32px 高、Radius 12px、真实选项菜单由 FilterMenu Owner 持有；Search 位于右组首位，紧接固定 Sort，不可隐藏。
 - Applied Filter Feedback 使用可移除条件标签，单条移除 / Clear All 必须同步 applied 状态、字段 Trigger、统计、分页以及结果集。搜索触发器、弹窗、筛选菜单各自维护焦点与关闭恢复。
 - SPLIT 左侧 Locator Search 不属于右侧此全局 QueryToolbar，左侧筛选仅作用左侧导航；右侧 Search / Filter 仅作用当前业务结果。
@@ -460,7 +468,7 @@ Figma LIST `1979:2`、SPLIT `1973:17259`、CARD `1998:164` 与 BOARD `1998:1087`
 
 ### GAP 2026-11-24 交互表面组合审查
 
-本模块只决定 `Context Summary → Divider → Quick Filter → Detailed Filter → Custom → Search → Sort` 位置、条件行与查询数据。摘要可按 Figma `39:2305` 使用共享 Default 4% 单色填充加高光；SearchField 负责自身单色填充与 Focus Ring；ApplicationFilterMenu 负责 Quick Filter 的单色填充、打开/选中、箭头；各子组件均读取 `06-基础通用规范/07-交互表面/交互表面.md` 的唯一单色填充/高光合同。不得给完整 Toolbar Surface 添加一整层单色填充，也不能把应用筛选触发器的背景强加给普通 Select。应用 Theme 切换时，摘要/搜索/筛选跟随动态色标变化，原查询参数及分页保持不变。
+本模块只决定 `[Context Summary → Divider] → Quick Filter → Detailed Filter → Custom → Search → Sort` 位置、条件行与查询数据。摘要可按 Figma `39:2305` 使用共享 Default 4% 单色填充加高光；SearchField 负责自身单色填充与 Focus Ring；ApplicationFilterMenu 负责 Quick Filter 的单色填充、打开/选中、箭头；各子组件均读取 `06-基础通用规范/07-交互表面/交互表面.md` 的唯一单色填充/高光合同。不得给完整 Toolbar Surface 添加一整层单色填充，也不能把应用筛选触发器的背景强加给普通 Select。应用 Theme 切换时，摘要/搜索/筛选跟随动态色标变化，原查询参数及分页保持不变。
 
 
 ### GAP 2026-11-24 快捷筛选组合强制分流

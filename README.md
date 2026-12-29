@@ -1,5 +1,7 @@
 # design-md · 全端设计规范中心
 
+[查询摘要和独立刷新](components/03-application-module/application-query-toolbar/application-query-toolbar.md#查询摘要和独立刷新)默认隐藏，只有用户明确要求对应项才展示。摘要隐藏时同步移除分隔线。分页总数和勾选后的批量操作不受影响。
+
 先按交付对象选领域，规范、组件定义与适用范围由本仓库维护。生成、优化、审查、安装与验证由 [gongzuoliu](https://github.com/wangb1996/gongzuoliu) 执行。
 
 | 设计领域 | 当前覆盖 | 对应流程 |
@@ -238,7 +240,7 @@ Row 1 / Header (conditional)
 └─ Local Header Actions
 
 Row 2 / Body
-├─ Left   Context Summary → Divider → 全部已选 Quick Filters（最多 4 个）→ 更多筛选（可选）→ 自定义筛选（可选）
+├─ Left   [Context Summary → Divider] → 全部已选 Quick Filters（最多 4 个）→ 更多筛选（可选）→ 自定义筛选（可选）
 └─ Right  Search → Sort → Page Mode Switch (ordinary modes, optional) → Presentation-specific Settings / Local Display Actions
 
 Row 3 / Feedback (conditional)
