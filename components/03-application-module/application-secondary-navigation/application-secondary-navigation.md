@@ -54,6 +54,8 @@ Application Secondary Navigation
 
 ---
 
+模块数量、默认入口、目标页面和未保存保护按[应用配置与切换验收](../application-module-switcher/application-module-switcher.md#应用配置与切换验收)执行。模块目录由应用配置维护，右侧设置只调整当前模块的页签显隐及顺序。
+
 ## 3. Foundation Token 映射
 
 | 语义 | Foundation Token | Value |

@@ -108,6 +108,16 @@ menu:    closed / open / scrolling
 
 每个 Module 的最后 Active Tab 可以按 `current user + application + module` 保存。没有真实偏好存储时仅保持当前会话，不伪造跨会话恢复。
 
+### 应用配置与切换验收
+
+[浅色多模块菜单](../../../references/visual-assets/application-module/application-secondary-navigation/modules-light.png) · [深色多模块菜单](../../../references/visual-assets/application-module/application-secondary-navigation/modules-dark.png)
+
+- 模块目录来自应用配置。配置者可选择每个模块对应的业务页面，调整名称、顺序和默认模块。用稳定标识关联内容，改名或排序后仍定位原模块。名称与标识应可区分。
+- 单模块保持静态。多模块时，左侧选择模块，中间只出现该模块的业务页签。右侧导航设置仅管理当前模块内的页签，不在此处修改应用模块目录。
+- 首次进入使用配置入口。返回时恢复该模块仍可见的页签和排序。无可恢复页签时按可见顺序回退。切换后同步核对模块名、选中勾、地址、页签及正文。
+- 离开有草稿的设置页前沿用未保存保护。继续编辑或校验失败时保留当前模块与草稿。保存成功或确认放弃后才进入目标模块。
+- 配图为本地虚构业务示例，模块名称、数量及数据不作为新项目默认值。
+
 ## 7. 响应式
 
 - 模块名称过长使用 ellipsis，不隐藏当前模块名称；

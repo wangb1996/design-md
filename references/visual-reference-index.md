@@ -34,6 +34,7 @@
 | 表单与详情 | [新建表单 `#create`](visual-assets/standards-showcase/index.html#create) | [浅色](visual-assets/standards-showcase/form-create.png) | [深色](visual-assets/standards-showcase/dark/form-create.png) |
 | 表单与详情 | [详情与流程记录 `#detail`](visual-assets/standards-showcase/index.html#detail) | [浅色](visual-assets/standards-showcase/ledger-detail-drawer.png) | [深色](visual-assets/standards-showcase/dark/ledger-detail-drawer.png) |
 | 表单与详情 | [详情头部审批操作 `#review`](visual-assets/standards-showcase/index.html#review) | [浅色](visual-assets/standards-showcase/approval-actions.png) | [深色](visual-assets/standards-showcase/dark/approval-actions.png) |
+| 导航与工作台 | [多模块切换](../components/03-application-module/application-module-switcher/application-module-switcher.md#应用配置与切换验收)（组件配图） | [浅色](visual-assets/application-module/application-secondary-navigation/modules-light.png) | [深色](visual-assets/application-module/application-secondary-navigation/modules-dark.png) |
 | 导航与工作台 | [二级导航设置 `#settings`](visual-assets/standards-showcase/index.html#settings) | [浅色](visual-assets/standards-showcase/secondary-navigation-settings-drawer.png) | [深色](visual-assets/standards-showcase/dark/secondary-navigation-settings-drawer.png) |
 | 导航与工作台 | [用户资料 `#profile`](visual-assets/standards-showcase/index.html#profile) | [浅色](visual-assets/standards-showcase/user-profile.png) | [深色](visual-assets/standards-showcase/dark/user-profile.png) |
 | 导航与工作台 | [工作台 `#workbench`](visual-assets/standards-showcase/index.html#workbench) | [浅色](visual-assets/standards-showcase/workbench-default.png) | [深色](visual-assets/standards-showcase/dark/workbench-default.png) |
@@ -64,7 +65,7 @@
 
 ## 历史参考 · 不用于当前还原
 
-[消息](visual-assets/legacy-showcase/shell-message-panel.png)、[系统设置](visual-assets/legacy-showcase/shell-system-settings-page.png)、[更新管理](visual-assets/legacy-showcase/shell-update-manager-panel.png)、[模块切换](visual-assets/legacy-showcase/module-switcher-menu.png) 尚缺新版整页样例。旧图仅供追溯。
+[消息](visual-assets/legacy-showcase/shell-message-panel.png)、[系统设置](visual-assets/legacy-showcase/shell-system-settings-page.png)、[更新管理](visual-assets/legacy-showcase/shell-update-manager-panel.png) 尚缺新版整页样例。旧图仅供追溯。
 旧查询栏 [2015:480](visual-assets/legacy-showcase/query-toolbar-default.png)、[2015:562](visual-assets/legacy-showcase/query-toolbar-without-tabs.png)、[2015:386](visual-assets/legacy-showcase/query-toolbar-selected-filters-dropdown.png) 和[更多筛选](visual-assets/legacy-showcase/query-toolbar-more-filters.png) 保留原始出处。当前查询栏按 84:2803 和组件合同校准。
 
 ## Figma 节点校准
