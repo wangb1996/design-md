@@ -16,7 +16,9 @@
 
 ## PC SaaS · 原有 v2.0 规范入口
 
-[PC 页面交互参考](references/visual-assets/standards-showcase/index.html) · [22 个场景及浅深配图](references/visual-reference-index.md)。下载 HTML 后可离线切换页面与主题。
+[PC 页面交互参考](references/visual-assets/standards-showcase/index.html) · [24 个场景及浅深配图](references/visual-reference-index.md)。下载 HTML 后可离线切换页面与主题。
+
+[独立设置页](05-页面类型/03-管理页面/管理页面.md#独立设置页)使用分类分栏和分组表单。查看[系统设置](references/visual-assets/standards-showcase/index.html#system-settings)及[未保存切换保护](references/visual-assets/standards-showcase/index.html#settings-pending)。
 
 查询栏按钮固定显示「排序」，当前选项由悬停提示、读屏描述和菜单勾选反馈。「更多筛选」和「自定义筛选项」在「更多」下方打开，列设置在自己的按钮下方打开。三者均为非模态浮层，无遮罩。自定义筛选项与列表列设置复用 Tab 栏的拖动排序，保存后生效。见[交互规则](components/03-application-module/application-query-toolbar/application-query-toolbar.md#筛选和列设置排序)。
 

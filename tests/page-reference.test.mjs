@@ -8,15 +8,21 @@ const read = rel => readFileSync(new URL(rel, root));
 const html = read(dir+'index.html').toString();
 const index = read('visual-reference-index.md').toString();
 
-test('offline gallery isolates both synthetic samples', () => {
+test('offline gallery isolates all synthetic samples', () => {
   assert.match(html, /<iframe [^>]*sandbox="allow-scripts">/);
   assert.match(html, /default-src 'none'.*connect-src 'none'/);
   assert.doesNotMatch(html, /localStorage|https:\/\/|\/Users\/|fetch\(|XMLHttpRequest/);
   const sources = JSON.parse(html.match(/^const sources=(.*);$/m)[1]);
-  assert.deepEqual(Object.keys(sources).sort(), ['maintenance','procurement']);
+  assert.deepEqual(Object.keys(sources).sort(), ['maintenance','procurement','system']);
   for (const src of Object.values(sources)) {
     assert.equal(src.split('__SCENE__').length, 2);
     assert.equal(src.split('__THEME__').length, 2);
+    if (src === sources.system) {
+      assert.match(src, /data-split-layout="settings"/);
+      assert.match(src, /id="settings-form"/);
+      assert.match(src, /save-leave/);
+      continue;
+    }
     assert.match(src, /queryPanel\.show\(\)/);
     assert.match(src, /function placeFilterPanel\(/);
     assert.match(src, /'column-settings'\]\.includes\(id\)/);
@@ -27,7 +33,7 @@ test('offline gallery isolates both synthetic samples', () => {
 
 test('current scene links and both PNG sets match the gallery', () => {
   const keys = Object.values(JSON.parse(html.match(/^const groups=(.*);$/m)[1])).flat().map(([key])=>key);
-  assert.equal(new Set(keys).size,22);
+  assert.equal(new Set(keys).size,24);
   for (const key of keys) assert.ok(index.includes(dir+'index.html#'+key+')'),key);
   const list = sub => readdirSync(new URL(dir+sub, root)).filter(n=>n.endsWith('.png')).sort();
   const files = list('');

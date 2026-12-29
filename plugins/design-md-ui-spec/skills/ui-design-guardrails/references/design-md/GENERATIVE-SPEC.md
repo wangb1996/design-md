@@ -1,5 +1,7 @@
 # design-md v2.0 生成执行合同 / GENERATIVE SPEC PACKAGE
 
+按分类维护配置时使用[独立设置页](05-页面类型/03-管理页面/管理页面.md#独立设置页)。右侧使用分组表单，复用设置分栏与可选页头。明确保存范围、未保存离开策略和只读权限。
+
 [查询摘要和独立刷新](components/03-application-module/application-query-toolbar/application-query-toolbar.md#查询摘要和独立刷新)默认隐藏，只有用户明确要求对应项才展示。摘要隐藏时同步移除分隔线。分页总数和勾选后的批量操作不受影响。
 
 > 适用范围为 PC SaaS，含业务应用内的数据看板。独立大屏、移动端、小程序和营销视觉请按[设计规范中心](README.md)选择对应领域。

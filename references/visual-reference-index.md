@@ -12,7 +12,7 @@
 
 默认参考隐藏查询摘要、关联分隔线与独立刷新按钮。用户要求时按[查询摘要和独立刷新](../components/03-application-module/application-query-toolbar/application-query-toolbar.md#查询摘要和独立刷新)分别启用。
 
-页面来自采购申请和设备维保两份虚构演示，审批仅作交互示意。示例离线运行，重置、切换场景或刷新会清空修改。字段、日期、数据、权限和流程不可作为业务默认值。组件样式、结构与交互以对应 Normative Owner 为准，未覆盖的状态单独登记。
+页面来自采购申请、设备维保和系统设置三份虚构演示，审批仅作交互示意。示例离线运行，重置、切换场景或刷新会清空修改。字段、日期、数据、权限和流程不可作为业务默认值。组件样式、结构与交互以对应 Normative Owner 为准，未覆盖的状态单独登记。
 
 | 分组 | 交互场景 | 浅色 | 深色 |
 |---|---|---|---|
@@ -38,9 +38,11 @@
 | 导航与工作台 | [用户资料 `#profile`](visual-assets/standards-showcase/index.html#profile) | [浅色](visual-assets/standards-showcase/user-profile.png) | [深色](visual-assets/standards-showcase/dark/user-profile.png) |
 | 导航与工作台 | [工作台 `#workbench`](visual-assets/standards-showcase/index.html#workbench) | [浅色](visual-assets/standards-showcase/workbench-default.png) | [深色](visual-assets/standards-showcase/dark/workbench-default.png) |
 | 导航与工作台 | [二级页与面包屑 `#pending`](visual-assets/standards-showcase/index.html#pending) | [浅色](visual-assets/standards-showcase/workbench-pending.png) | [深色](visual-assets/standards-showcase/dark/workbench-pending.png) |
+| 系统设置 | [系统设置 `#system-settings`](visual-assets/standards-showcase/index.html#system-settings) | [浅色](visual-assets/standards-showcase/system-settings.png) | [深色](visual-assets/standards-showcase/dark/system-settings.png) |
+| 系统设置 | [未保存切换保护 `#settings-pending`](visual-assets/standards-showcase/index.html#settings-pending) | [浅色](visual-assets/standards-showcase/system-settings-pending.png) | [深色](visual-assets/standards-showcase/dark/system-settings-pending.png) |
 | 局部截图 | [默认查询栏 `#list`](visual-assets/standards-showcase/index.html#list) | [浅色](visual-assets/standards-showcase/query-toolbar-default.png) | [深色](visual-assets/standards-showcase/dark/query-toolbar-default.png) |
 
-截图由同一 HTML 在 Chromium 151 离线生成，整页 1440×900、查询栏局部 1392×72，像素比 1。截图尺寸只记录当前视口。维护时在仓库根目录使用已安装 Chromium 的 Playwright Python 1.60 运行 `python3 scripts/capture-page-reference.py`。更新示例需先审查两份脱敏的虚构单文件，再运行 `python3 scripts/build-page-reference.py 维保文件路径 采购文件路径 --controls ../gongzuoliu/03-skills/generation/pc-saas-generation/assets/ledger`，重新截图并更新插件镜像。原任务目录不随附。
+截图由同一 HTML 在 Chromium 151 离线生成，整页 1440×900、查询栏局部 1392×72，像素比 1。截图尺寸只记录当前视口。维护时在仓库根目录使用已安装 Chromium 的 Playwright Python 1.60 运行 `python3 scripts/capture-page-reference.py`。更新示例需先审查三份脱敏的虚构单文件。系统设置取生成器 `--example settings` 的默认导出，再运行 `python3 scripts/build-page-reference.py 维保文件路径 采购文件路径 --system 设置文件路径 --controls ../gongzuoliu/03-skills/generation/pc-saas-generation/assets/ledger`，重新截图并更新插件镜像。原任务目录不随附。
 
 [带业务操作的详情抽屉](../components/03-application-module/application-detail-drawer/application-detail-drawer.md#业务操作示例)见 `#review`。桌面核对头部右侧的初审通过、退回修改、关闭。375px 视口打开“更多”核对退回修改。确认弹窗的底部按钮仅属于该弹窗。
 

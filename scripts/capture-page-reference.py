@@ -25,6 +25,8 @@ SCENES={
  'create': ('form-create','#editor[open]'),
  'detail': ('ledger-detail-drawer','#detail[open] .process-node'),
  'review': ('approval-actions','#detail[open] .drawer-header #approve'),
+ 'system-settings': ('system-settings','#settings-form'),
+ 'settings-pending': ('system-settings-pending','#query-panel[open] #stay'),
  'settings': ('secondary-navigation-settings-drawer','#navigation-settings-panel'),
  'profile': ('user-profile','#account-card:not([hidden])'),
  'workbench': ('workbench-default','.workbench-metrics'),
@@ -70,6 +72,11 @@ def capture(src,dest):
                     assert abs(box['x']-left)<1 and abs(box['y']-anchor['y']-anchor['height']-4)<1
                 if key in ('quick','columns'):
                     assert f.locator('.pref-row .handle[draggable=true]').count() > 1
+                if key in ('system-settings','settings-pending'):
+                    assert not f.locator('.context,.split-title').count()
+                    assert f.locator('#locator').bounding_box()['width']==360
+                    assert f.locator('#cfg-thousands').get_attribute('aria-checked')=='true'
+                    assert f.locator('#save').is_disabled()==(key=='system-settings')
                 if key=='pending':
                     assert f.locator('.context .update').count()==1
                 if key=='selected':
