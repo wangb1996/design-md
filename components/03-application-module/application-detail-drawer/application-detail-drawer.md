@@ -251,7 +251,7 @@ Drawer 本身不得修改来源页 Page Mode、Query 或 Data Presentation。
 
 - Drawer 使用 dialog 等价语义并拥有可访问标题；
 - 打开后焦点进入 Drawer，关闭后焦点返回来源 Trigger / Row；
-- Escape / Mask Close 是否启用按业务风险明确；
+- 按[弹层定位与关闭](../../../06-基础通用规范/07-交互表面/交互表面.md#弹层定位与关闭)，默认点击遮罩关闭。仅明确的特殊要求可覆盖。调宽或内容区起拖后在遮罩释放不关闭。Esc 依抽屉的键盘约定执行。
 - Content 支持键盘滚动；
 - 200% zoom 下 Header、Close、主要动作和正文均可达；
 - `media-summary` 在水平空间不足时改为纵向排列，媒体区最大宽度为 100%，摘要与指标在其后自然重排；

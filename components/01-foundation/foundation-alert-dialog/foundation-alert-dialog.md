@@ -64,7 +64,7 @@ border-top     = 1px
 - 高风险确认不得只靠 `color.danger` 表达危险性；
 - Confirm / Cancel 使用正式 Foundation Button；
 - Focus-visible 继承 Button / Dialog 的 Primary Focus 合同；
-- Escape / 外部点击是否允许关闭由具体风险合同显式决定；
+- 按[弹层定位与关闭](../../../06-基础通用规范/07-交互表面/交互表面.md#弹层定位与关闭)，确认提交成功、取消或关闭控件可退出。Esc 和点击遮罩均不关闭。
 - 200% zoom 下 Title、Description、Footer Actions 均可访问。
 
 ## 5. Boundary

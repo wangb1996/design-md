@@ -225,6 +225,8 @@ Dialog 打开时从 `initialSelectedIds` 恢复临时选择；每次重新打开
 
 ### Cancel / Close
 
+按[弹层定位与关闭](../../../06-基础通用规范/07-交互表面/交互表面.md#弹层定位与关闭)，成功确认、取消或关闭控件可退出。Esc 和点击遮罩均不关闭。
+
 - 不调用 `onConfirm`；
 - 清理本地 Query / Draft Selection；
 - 下次打开重新从 `initialSelectedIds` 初始化；

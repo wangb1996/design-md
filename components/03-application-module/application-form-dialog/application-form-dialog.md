@@ -116,7 +116,7 @@ Field 负责 Label / Control / Description / Error Message 关系；各 Control 
 - Submit 只回传业务事件，不在组件内保存真实业务数据；
 - Loading / validation error / permission 由调用方提供事实，本组件负责稳定承载；
 - 打开后焦点进入 Dialog，关闭后返回触发元素；
-- Escape / Mask Close 是否允许可按业务风险收紧。
+- 按[弹层定位与关闭](../../../06-基础通用规范/07-交互表面/交互表面.md#弹层定位与关闭)，只通过提交成功、取消或关闭控件退出。校验或提交失败保留输入。Esc 和点击遮罩均不关闭。
 
 ## 7. 响应式
 

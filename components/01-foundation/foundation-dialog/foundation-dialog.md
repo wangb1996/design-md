@@ -51,7 +51,7 @@ create dialog placement = exact horizontal + vertical viewport center
 - 新建 Dialog 的 Header / Body / Footer 分区稳定，正文单独滚动，主操作固定可见；
 - 打开后焦点进入 Dialog，关闭后回到触发元素；
 - Title 必须提供可访问名称；Dialog Header 默认不渲染 Description / Subtitle / Summary，只有上层业务明确提供时才按可访问关系关联；
-- Escape / 外部点击关闭策略由具体上层合同明确；
+- 按[弹层定位与关闭](../../../06-基础通用规范/07-交互表面/交互表面.md#弹层定位与关闭)，只允许提交成功、取消或关闭控件退出。Esc 和点击遮罩均不关闭。
 - Content 溢出时建立明确内部滚动，不让固定操作区遮挡内容。
 
 ### 3.1 GAP Design Kit Dialog（2026-11-23）

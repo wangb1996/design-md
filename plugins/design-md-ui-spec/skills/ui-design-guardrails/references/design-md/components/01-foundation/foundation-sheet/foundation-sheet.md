@@ -33,6 +33,7 @@ Overlay scrim 由 `color.neutral.fg.4` 的透明混合派生，不建立 `overla
 - 贴合 viewport 边缘的一侧可以保持 0 Radius，其余暴露边使用 radius.20；
 - 打开后焦点进入 Sheet，关闭后回到触发元素；
 - Body 溢出时建立内部滚动。
+- 用作带遮罩抽屉时按[弹层定位与关闭](../../../06-基础通用规范/07-交互表面/交互表面.md#弹层定位与关闭)，默认点击遮罩关闭。
 
 ## 4. Boundary
 

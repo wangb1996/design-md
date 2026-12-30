@@ -87,7 +87,7 @@ onClearDraft / onApply(draftFilters)
 ## 6. Responsive / A11y / Dark
 
 - 400px 是 Figma 参考宽度，窄屏、1024×576 和 200% Zoom 时将 Dialog 宽度限制在有效 Viewport 内并留安全间距；如果不足两列，每行降为单列，保留 10px 间距与 32px 字段 Trigger。多字段时 Body 单独滚动，Header 48px 与 Footer 56px 始终可见，不能固定弹窗高 244px 导致字段裁切。
-- 标题提供可访问名称；Close、取消、清空、筛选均有文字或 Accessible Label，Dialog 内顺序 Tab / Shift+Tab 可达，单个 Filter Menu 的 Esc 应先关闭当前菜单而不是丢弃整个弹窗，随后 Esc 才关闭弹窗；焦点在关闭后返回入口。
+- 标题提供可访问名称；Close、取消、清空、筛选均有文字或 Accessible Label，Dialog 内顺序 Tab / Shift+Tab 可达，单个 Filter Menu 的 Esc 先收起当前菜单，随后 Esc 才关闭非模态面板，见[弹层定位与关闭](../../../06-基础通用规范/07-交互表面/交互表面.md#弹层定位与关闭)。点外部目标时保留目标操作与焦点。
 - 所有 Surface、文字、单色填充与选中颜色依其 **Theme Owner** 切换 Light/Dark。Figma Light 截图无法证明完整 Dark 弹窗、场景焦点或对比度已经通过；必须做实际视觉与键盘检查。
 
 ## 7. 禁止事项与验收
