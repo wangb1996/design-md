@@ -45,3 +45,14 @@ test('prototype actions retain independent evidence and retest history', () => {
   }
   assert.ok(read('06-基础通用规范/04-验收与治理/验收与治理.md').includes('GENERATIVE-SPEC.md#原型动作与复测证据'));
 });
+
+test('business edits defer testing while maintenance keeps its verification', () => {
+  const path = '06-基础通用规范/04-验收与治理/验收与治理.md';
+  const title = '业务页面迭代与验收时机';
+  assert.ok(contract.includes(path+'#'+title));
+  const scope = read(path).split('## '+title+'\n')[1].split('\n## ')[0];
+  for (const phrase of ['未测试','累计的待测范围','单独询问测试状态','维护规范与工作流','每轮仍要严格','只读审查']) {
+    assert.ok(scope.includes(phrase),phrase);
+  }
+  assert.ok(contract.includes('用户要求验证时以相同视口和状态对照截图验收'));
+});
