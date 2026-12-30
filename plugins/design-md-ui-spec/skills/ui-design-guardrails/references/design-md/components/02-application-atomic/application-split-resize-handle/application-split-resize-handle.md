@@ -61,6 +61,8 @@ Figma 四条 CHANGE_TO 连线均为 INSTANT，延时为零。MOUSE_ENTER 从默�
 - 使用 role="separator"、tabindex="0"、aria-orientation="vertical"、aria-controls 和可访问名称。同步 aria-valuemin、aria-valuemax、aria-valuenow。键盘焦点清晰可见，方向键微调、Shift 加速、Home/End 到界、Enter 或双击复位。
 - 上下布局隐藏控件并移出焦点序列。分栏实例离开 SPLIT 时卸载。调宽不重置数据、选择、页码和滚动位置。
 
+复测时按[调宽与排序的区别](../../../06-基础通用规范/01-视口适配/视口适配.md#调宽与排序的区别)核对滚动范围及交互结束后的状态。
+
 ## 验收
 
 - [ ] 浅深主题逐态核对热区、轨道、把手、渐变端点和中心色。验证按住越界与释放、取消、焦点、复位。
