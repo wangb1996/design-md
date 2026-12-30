@@ -1,5 +1,7 @@
 # design-md · 全端设计规范中心
 
+[分析与报表的选择](05-页面类型/04-分析页面/分析页面.md#分析与报表的选择) · [联动示例](05-页面类型/04-分析页面/分析页面.md#联动示例)
+
 [主色与交互前景](06-基础通用规范/06-主题适配/主题适配.md#主色与交互前景) · [浅深色报表参考](references/visual-assets/standards-showcase/index.html#report) · [分页器状态](components/02-application-atomic/list-table-pagination/list-table-pagination.md)
 
 [分栏右侧记录详情](components/03-application-module/application-page-layout-container/application-page-layout-container.md#分栏右侧记录详情) · [分栏示例](references/visual-assets/standards-showcase/index.html#record-pane) · [独立详情页](references/visual-assets/standards-showcase/index.html#record-page)
