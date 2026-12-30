@@ -58,6 +58,8 @@
 | [报表 · REPORT](05-页面类型/05-报表页面/报表页面.md#装配与状态核对) | 复核或交付固定口径的统计结果 | 说明统计口径、合计范围与输出权限。 |
 | [详情 · DETAIL](05-页面类型/06-详情页面/详情页面.md#装配与状态核对) | 围绕单一对象查看或处理 | 正文可以复用。抽屉和内嵌正文不改变来源页的根模式。 |
 
+按[表单校验与操作反馈](06-基础通用规范/03-系统状态页面/系统状态页面.md#表单校验与操作反馈)区分校验状态、写入结果及后续读取，明确重复操作保护和批量重试范围。
+
 按[键盘操作与焦点恢复](06-基础通用规范/07-交互表面/交互表面.md#键盘操作与焦点恢复)标注入口、组内方向键、激活条件和退出落点。为错误、收纳、失效与权限变化安排可达的恢复路径。
 
 [双主题表面与状态保持](06-基础通用规范/06-主题适配/主题适配.md#双主题表面与状态保持) · [窄屏重排与缩放恢复](06-基础通用规范/01-视口适配/视口适配.md#窄屏重排与缩放恢复)　分别核对实际承色背景、独立弹层、断点两侧、真实浏览器 200% 缩放与恢复后的可操作状态。
@@ -650,7 +652,7 @@ Figma `354:2226 / 弹窗操作`（680×56px）是独立可复用组件，`188:68
 
 ### GAP 2026-11-24 数据更新与页面操作 Figma 同步门禁
 
-`数据更新、操作` Figma 页 `33:1059` 仍为 **2 Component Sets / 9 Components**：`24:1521 / 数据更新操作` 为 6 个 Root Variant（3 类 × 2 布局），`300:2325 / 数据更新` 为 3 个 Pointer 状态；尚未登记单独 Loading/Error Figma 变体。旧 `1996` 参考只用于业务流程，不可改写本规范的精确视觉规则：二级页按[二级页面面包屑](components/03-application-module/application-page-header/application-page-header.md#二级页面面包屑)用上级和当前页替换标题。首级左右 Title `16/32px` + 1×12 Divider + 12/16 Date；上下 Title `16/20px` + Date + 4×36 渐变条；Title/Date/右侧动作均不复制演示文案。数据更新仅自身文字/Icon 变色、透明视觉背景；有操作实例的 `页面操作#207:11` 是 Figma `SLOT`，使用 Foundation Button 的 10px Padding/2px Gap/最新渐变，高光和隐藏 Stroke 规则。所有入口仍由真实 `updatedAt`、`onRefresh`、`backAction` 与授权 Page Actions 驱动。
+`数据更新、操作` Figma 页 `33:1059` 仍为 **2 Component Sets / 9 Components**：`24:1521 / 数据更新操作` 为 6 个 Root Variant（3 类 × 2 布局），`300:2325 / 数据更新` 为 3 个 Pointer 状态；尚未登记单独 Loading/Error Figma 变体。旧 `1996` 参考只用于业务流程，不可改写本规范的精确视觉规则：二级页按[二级页面面包屑](components/03-application-module/application-page-header/application-page-header.md#二级页面面包屑)用上级和当前页替换标题。按[数据更新操作标题字阶](components/03-application-module/application-page-header/application-page-header.md#数据更新操作标题字阶)区分上级 400 和当前页 500。首级左右 Title `16/20px` + 1×12 Divider + 12/16 Date；上下 Title `16/20px` + Date + 4×36 渐变条；Title/Date/右侧动作均不复制演示文案。数据更新仅自身文字/Icon 变色、透明视觉背景；有操作实例的 `页面操作#207:11` 是 Figma `SLOT`，使用 Foundation Button 的 10px Padding/2px Gap/最新渐变，高光和隐藏 Stroke 规则。所有入口仍由真实 `updatedAt`、`onRefresh`、`backAction` 与授权 Page Actions 驱动。
 
 
 ### GAP 2026-11-24 事项分级行和批量操作统一生成入口（Normative）

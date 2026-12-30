@@ -15,6 +15,8 @@ spec_version: v2.0.0-draft
 
 使用 [Field](../../01-foundation/foundation-field/foundation-field.md) 关联名称、必填语义与错误信息，多行内容按 [Textarea](../../01-foundation/foundation-textarea/foundation-textarea.md) 装配。提交前由调用方复核当前权限与记录状态，提交中防止重复操作。提交失败保留输入并说明恢复方式。成功后按实际业务刷新受影响的结果、数量和入口，再核对焦点。角色、审批层级、字段与金额口径由任务提供。
 
+按[表单校验与操作反馈](../../../06-基础通用规范/03-系统状态页面/系统状态页面.md#表单校验与操作反馈)区分拒绝、未定、成功后刷新失败。不能把读取重试变成重复保存。
+
 ## 1. 定位
 
 用于新建或编辑记录的共享表单 Dialog。所有新建记录均强制使用居中模态弹窗；支持 small / large 两种业务宽度及 2 / 3 列 Schema 字段布局。

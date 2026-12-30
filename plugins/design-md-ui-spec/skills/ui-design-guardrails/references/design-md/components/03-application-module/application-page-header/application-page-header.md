@@ -45,11 +45,11 @@ spec_version: v2.0.0-draft
 | `数据更新-有操作` | `24:1520` | `281:233` | 右侧真实 `页面操作#207:11` SLOT，示例 2 个 Foundation Button |
 | `数据更新-无操作` | `24:1519` | `281:242` | **没有页面操作 Slot**，剩余 Leading 自行占用宽度 |
 
-`布局=左右`：Title `16/32px` → 8px Gap → **1×12px** 中性 Divider → 8px Gap → `122×16px` Data Update 内容；`布局=上下`：左侧 **4×36px** 不透明蓝色纵向渐变饰条（0% `#005BB7` → 100% `#56AAFF`，Figma transform `[[0,1,0],[-1,0,1]]`）；右侧 Title `16/20px` 与更新时间 `12/16px` 上下排列，之间无 Gap 和 1×12 Divider。二级页面按下节替换标题，保持数据更新时间在后。
+`布局=左右`：Title `16/20px` → 8px Gap → **1×12px** 中性 Divider → 8px Gap → `122×16px` Data Update 内容；`布局=上下`：左侧 **4×36px** 不透明蓝色纵向渐变饰条（0% `#005BB7` → 100% `#56AAFF`，Figma transform `[[0,1,0],[-1,0,1]]`）；右侧 Title `16/20px` 与更新时间 `12/16px` 上下排列，之间无 Gap 和 1×12 Divider。二级页面按下节替换标题，保持数据更新时间在后。
 
 `300:2325 / 数据更新` 是独立状态组件，并非整个 32px 点击框：
 
-| 状态 | Figma ID | 时间与刷新 Icon 同色 | 实际背景/Stroke/Effect |
+| 状态 | Figma ID | 时间与刷新 Icon 同色（浅色） | 实际背景/Stroke/Effect |
 | --- | --- | --- | --- |
 | Default | `300:2324` | `#696865` | 均无（透明） |
 | Hover | `300:2326` | `#006CD9` | 均无（透明） |
@@ -57,16 +57,31 @@ spec_version: v2.0.0-draft
 
 三态实际由 Figma `MOUSE_ENTER → MOUSE_DOWN → MOUSE_UP` 与 `MOUSE_LEAVE` 做视觉转场；**这些 Prototype 线不提供真实数据刷新 API**，`onRefresh`、Loading/Success/Error 仍需业务方实现。历史 `#EAE9E5` Hover 填充已经过期，**不能再给 Date Update 增加一个灰色 Hover Background**。
 
+### 数据更新操作标题字阶
+
+2026-12-30 核对 GAP Design Kit [数据更新操作 24:1521](https://www.figma.com/design/PS4I3rCMCtVQzYouWtQtKP/GAP-Design-kit?node-id=24-1521)。以文字图层为准。六个变体的**当前页名称统一为 PingFang SC Medium 500，16/20px**，字距 0，文字主要 `15:185`。仅在二级页面显示的**上级名称及斜杠为 Regular 400，16/20px**，文字次要 `15:186`。右侧按钮高 32px，不能用作标题行高。此规则仅适用于已启用的数据更新操作区，不改分栏右侧独立标题或弹窗标题。
+
+| 文字图层 | 左右 | 上下 |
+| --- | --- | --- |
+| 二级页上级名称及斜杠 | `614:12375` | `281:227` |
+| 二级页当前名称 | `614:12376` | `614:12372` |
+| 有操作页当前名称 | `24:1443` | `281:236` |
+| 无操作页当前名称 | `24:1492` | `281:245` |
+
+桌面单行左右布局中，标题、分隔线、时间与操作围绕 52px 页头中线对齐，标题顶距 16px，时间顶距 18px。上下布局中，标题顶距 8px，时间顶距 28px。外层左右布局间距 12px，上下布局间距 8px。窄屏重排不固定这些坐标。
+
+[数据更新 300:2325](https://www.figma.com/design/PS4I3rCMCtVQzYouWtQtKP/GAP-Design-kit?node-id=300-2325)的时间保持 Regular 400，12/16px。时间及图标按默认 `15:186`、移入 `11:139`、按下 `11:142` 同步解析。三态表中的颜色为浅色示例。深色依次为 `#BEBBBF`、`#66B4FF`、`#3897F5`。按实际背景另验对比度。留档参考图的当前页字重及旧交互色不参与判定。
+
 ### 二级页面面包屑
 
-GAP Design Kit [24:1521](https://www.figma.com/design/PS4I3rCMCtVQzYouWtQtKP/GAP-Design-kit?node-id=24-1521) 的两个二级页变体共用同一标题结构。首级页面仍然只显示当前标题。此规则仅适用于数据更新操作组件，独立详情的返回按钮及抽屉关闭入口沿用各自合同。
+GAP Design Kit [24:1521](https://www.figma.com/design/PS4I3rCMCtVQzYouWtQtKP/GAP-Design-kit?node-id=24-1521) 的两个二级页变体共用同一标题结构。一级页仅在显式启用页头时显示当前标题。此规则仅适用于数据更新操作组件，独立详情的返回按钮及抽屉关闭入口沿用各自合同。
 
 | 布局 | 层级与位置 |
 | --- | --- |
 | 左右 24:1517 | 标题组 614:12374（614:12375、614:12376）→ 8px → 1×12px 分隔线 → 8px → 时间与刷新图标。整体垂直居中。 |
 | 上下 281:222 | 4×36px 渐变饰条右侧间隔 8px。标题组 614:12371（281:227、614:12372）下方紧接 16px 高的更新时间行，不显示中间分隔线。 |
 
-- 两段文字均为常规 16/20px。第一段为“上级名称/”，斜杠紧跟名称，使用文字次要（浅色 #696865）。间距 4px 后显示当前页名，使用文字主要（浅色 #1F1E1A）。深色跟随语义变量。保持单行，长名称省略时仍提供全称。移除旧返回图标与独立按钮占位。
+- 两段文字均为 16/20px，按[数据更新操作标题字阶](#数据更新操作标题字阶)分别使用上级 400 和当前页 500。第一段为“上级名称/”，斜杠紧跟名称，使用文字次要（浅色 #696865）。间距 4px 后显示当前页名，使用文字主要（浅色 #1F1E1A）。深色跟随语义变量。保持单行，长名称省略时仍提供全称。移除旧返回图标与独立按钮占位。
 - 只在有真实上级名称和返回目标时使用 secondary。导航区有可访问名称，上级支持点击及键盘激活，绑定 backAction，恢复来源筛选、选择、滚动和焦点。当前页不可点击，作为页面标题并标记 aria-current="page"。数据更新与页面操作各自独立，不触发返回。以上行为由业务合同提供，设计节点只提供样式和层级。
 - 桌面标准高度 52px，水平内边距 12px，垂直内边距 8px。右侧按权限装配真实操作，空时收起。回归覆盖两种布局、双主题、窄屏、返回与刷新失败重试。
 
@@ -102,7 +117,7 @@ Bottom Divider
 | --- | --- | --- |
 | Header Root | `1878×52px` Figma 示例、背景 `#F5F5F3`、水平 Padding `12px`、纵向 Padding `8px` | 运行时宽度弹性；52px 为桌面标准行高，宽度不足可安全重排 |
 | Bottom separator | Figma Effect Style `分割线-下`，**INNER_SHADOW offset (0,-0.5px)**、Blur 0、Spread 0、`#DBD9CE` | `box-shadow: inset 0 -0.5px 0 0 var(--line)`，不是另外生成的 1px 实体 Border |
-| Inline / 左右 | 首级 Title `16/32px`，中间 **1×12px** Divider，两个间隔各 `8px` | 仅此布局显示中间 Divider；日期视觉内容 `122×16px`，跟随业务文本自适应 |
+| Inline / 左右 | 首级 Title `16/20px`，中间 **1×12px** Divider，两个间隔各 `8px` | 仅此布局显示中间 Divider；日期视觉内容 `122×16px`，跟随业务文本自适应 |
 | Stacked / 上下 | 前导 **4×36px** 不透明 Gradient Bar：`#005BB7 → #56AAFF`；Title `16/20px` + Date `12/16px`，Gap 0 | 不出现中间 Divider；Gradient Bar 仅属于 stacked；不得将 4×36 视为普通线性 Icon |
 | Secondary Page | [二级页面面包屑](#二级页面面包屑)替换 Title，左右和上下均用 16/20px | 仅有真实返回目标时生成；返回操作不等于右侧 Page Actions |
 | Data Update Content | 时间 `106×16px` 示例 + `4px` Gap + Refresh Icon `12×12px`，合计 `122×16px` | 字体 `12/16px`；文案宽度随真实时间变化。三态无 Fill/Stroke/Effect，仅时间与图标变色 |
@@ -169,6 +184,8 @@ Figma `24:1521` 的六个组件变体、`300:2325` 的三态及 Header `分割�
 
 
 ## 视觉参考资源（Informative / 2026-11-25）
+
+以下留档图仅用于结构定位。标题字重、行高与刷新三态以[本次图层复核](#数据更新操作标题字阶)为准。
 
 - [Figma 源 PNG：application-module/application-page-header](../../../references/visual-assets/application-module/application-page-header/source.png)
 - [Figma 源 PNG：application-module/data-update](../../../references/visual-assets/application-module/data-update/source.png)

@@ -1,5 +1,7 @@
 # PC SaaS 页面与组件参考
 
+2026-12-30 · [数据更新操作标题字阶](../components/03-application-module/application-page-header/application-page-header.md#数据更新操作标题字阶)　24:1521 六个变体的当前页均用 16/20px Medium 500，上级含斜杠用 16/20px Regular 400。留档页头图、时间三态图及整页示例只作结构参考，字重、行高与刷新色按本次复核。
+
 ## 当前页面参考 · 2026-12-29
 
 [下载单文件 HTML](https://raw.githubusercontent.com/wangb1996/design-md/main/references/visual-assets/standards-showcase/index.html) · [仓库文件](visual-assets/standards-showcase/index.html)

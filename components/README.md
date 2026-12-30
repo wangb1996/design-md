@@ -230,7 +230,7 @@ Surface = color.neutral.bg.1 (#FFFFFF)
 | Figma 页面 | Component Sets / Nodes | 主要对应 Normative Owner / 处理结果 |
 | --- | ---: | --- |
 | 框架结构 | 15 / 59 | 外层与导航、Tabs、用户资料、拖动组件、内容卡片、五种内容模式、看板状态。切换预览图不计入组件。 |
-| 数据更新、操作 | 2 / 9 | ApplicationPageHeader（3 类型×2 布局=6）与数据更新（3 状态）；有操作真实 SLOT、12/16px 时间文字、12px 刷新图标、上下 Gradient Accent 均已校准；SystemButton 复用 Foundation Button |
+| 数据更新、操作 | 2 / 9 | ApplicationPageHeader（3 类型×2 布局=6）与数据更新（3 状态）；有操作真实 SLOT、12/16px 时间文字、[标题字阶](03-application-module/application-page-header/application-page-header.md#数据更新操作标题字阶)、12px 刷新图标、上下 Gradient Accent 均已校准；SystemButton 复用 Foundation Button |
 | 图标 | 4 / 74 | 图标、气泡、12 种缺省图与缺省反馈。 |
 | 标签 | 1 / 15 | Foundation Badge；3 尺寸 × 5 色调已校准 |
 | 按钮 | 1 / 21 | Foundation Button；32px 基准已校准；共享状态色与高光由跨组件交互表面 Owner 持有 |

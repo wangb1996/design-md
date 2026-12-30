@@ -673,3 +673,27 @@ test('弹层按区域读取内容卡片与导航背景',async()=>{
  assert.match(drawer,/348:2217.*11:132.*151:2115.*11:131/);
  assert.match(filters,/435:2401.*435:2347.*11:132.*435:2336.*11:131/);
 });
+
+test('数据更新操作六变体区分当前页、上级与时间的字阶', async () => {
+  const load = file => readFile(path.join(repoRoot,file),'utf8');
+  const owner = 'components/03-application-module/application-page-header/application-page-header.md';
+  const text = await load(owner);
+  const rules = text.split('### 数据更新操作标题字阶')[1].split('### 二级页面面包屑')[0];
+  for (const expected of ['614:12376','614:12372','24:1443','24:1492','281:236','281:245',
+    '614:12375','281:227','Medium 500，16/20px','Regular 400，16/20px','Regular 400，12/16px']) {
+    assert.ok(rules.includes(expected), expected);
+  }
+  for (const file of [owner,'GENERATIVE-SPEC.md','README.md','06-基础通用规范/04-验收与治理/验收与治理.md']) {
+    const doc = await load(file);
+    assert.doesNotMatch(doc,/Title.{0,8}16\/32|两段文字均为常规 16\/20/);
+    assert.ok(doc.includes('#数据更新操作标题字阶'),file);
+  }
+});
+
+test('表单区分异步校验、结果未定与保存后读取失败', async () => {
+  const doc = await readFile(path.join(repoRoot,'06-基础通用规范/03-系统状态页面/系统状态页面.md'),'utf8');
+  const section = doc.split('## 表单校验与操作反馈')[1].split('## 跨页面切换与恢复')[0];
+  for (const fact of ['A 改为 B 再改回 A','明确拒绝','结果未知','只重试读取','成功项不重复执行','未定项先核实']) {
+    assert.ok(section.includes(fact),fact);
+  }
+});
