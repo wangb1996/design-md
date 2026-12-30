@@ -24,3 +24,16 @@ test('page type index and owners match the plugin documents', () => {
     assert.ok(read(path) === read(mirror+path), path);
   }
 });
+
+test('joint review distinguishes equivalent states from permitted changes', () => {
+  const owner = '06-基础通用规范/04-验收与治理/验收与治理.md';
+  const title = '全局视觉一致性联合验收';
+  const body = read(owner).split('## '+title+'\n')[1].split('\n## ')[0];
+  for (const phrase of ['#六类页面选择','稳定对象键','哪些要相同','哪些允许变化','#局部证据的适用范围']) {
+    assert.ok(body.includes(phrase),phrase);
+  }
+  for (const file of ['README.md','domains/pc-saas/README.md','GENERATIVE-SPEC.md']) {
+    assert.ok(read(file).includes(owner+'#'+title),file);
+  }
+  assert.equal(read(owner),read('plugins/design-md-ui-spec/skills/ui-design-guardrails/references/design-md/'+owner));
+});
