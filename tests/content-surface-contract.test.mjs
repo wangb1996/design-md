@@ -219,3 +219,18 @@ test('新建与编辑复用查询操作区、表单字段、弹窗分区和独�
     assert.ok(owner.includes('/'+key+'/'+key+'.md'),key);
   }
 });
+
+test('复杂内容区分菜单撑宽、表格省略、数值口径和全文权限',async()=>{
+  const viewport = await readRepoFile('06-基础通用规范/01-视口适配/视口适配.md');
+  const section = viewport.split('## 复杂内容与极端场景')[1].split('## 10. Overlay')[0];
+  for (const fact of ['先按最长项撑宽','不能只靠鼠标移入','不得截断有效数字','稳定对象键',
+    '按各自权限保留脱敏','图像失败','固定区和滚动区','真实 200% 缩放']) {
+    assert.ok(section.includes(fact),fact);
+  }
+  const menu = await readRepoFile('components/01-foundation/foundation-dropdown-menu/foundation-dropdown-menu.md');
+  assert.ok(menu.includes('文字不换行') && menu.includes('#全文查看与信息边界'));
+  for (const file of ['GENERATIVE-SPEC.md','06-基础通用规范/04-验收与治理/验收与治理.md',
+    'components/03-application-module/application-record-list/application-record-list.md']) {
+    assert.ok((await readRepoFile(file)).includes('视口适配.md#复杂内容与极端场景'),file);
+  }
+});
