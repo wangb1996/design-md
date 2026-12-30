@@ -1,5 +1,7 @@
 # design-md · 全端设计规范中心
 
+[六类页面选择与状态核对](GENERATIVE-SPEC.md#六类页面选择)
+
 [分析与报表的选择](05-页面类型/04-分析页面/分析页面.md#分析与报表的选择) · [联动示例](05-页面类型/04-分析页面/分析页面.md#联动示例)
 
 [主色与交互前景](06-基础通用规范/06-主题适配/主题适配.md#主色与交互前景) · [浅深色报表参考](references/visual-assets/standards-showcase/index.html#report) · [分页器状态](components/02-application-atomic/list-table-pagination/list-table-pagination.md)
