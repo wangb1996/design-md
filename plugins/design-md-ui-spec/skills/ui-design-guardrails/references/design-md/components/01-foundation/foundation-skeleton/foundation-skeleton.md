@@ -27,6 +27,8 @@ spec_version: v2.0.0-draft
 - 动效如使用 shimmer / pulse，应保持低强度并尊重 `prefers-reduced-motion`；
 - Skeleton 的宽高应近似真实内容结构，避免加载完成时大幅跳动。
 
+按[全局动效与中断恢复](../../../06-基础通用规范/07-交互表面/交互表面.md#全局动效与中断恢复)核对减少动态效果、中途取消和最终可操作状态。
+
 ## 4. Boundary
 
 - Skeleton 不持有请求、错误、重试或业务 Loading 判断；

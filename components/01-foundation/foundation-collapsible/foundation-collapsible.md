@@ -25,6 +25,8 @@ Collapsible 自身**不需要消费 Foundation Surface / Border / Radius Token**
 - open / closed 不得只依赖图标旋转表达；
 - 展开内容在关闭时不应继续占据不可见布局空间。
 
+按[全局动效与中断恢复](../../../06-基础通用规范/07-交互表面/交互表面.md#全局动效与中断恢复)核对减少动态效果、中途取消和最终可操作状态。
+
 ## 4. Boundary
 
 - Collapsible 不持有业务数据、权限、路由或内容样式；
