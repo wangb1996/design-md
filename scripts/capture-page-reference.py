@@ -57,6 +57,12 @@ def capture(src,dest):
                 f=p.frame_locator('iframe')
                 f.locator(f'html[data-scene="{key}"][data-theme="{theme}"]').wait_for(state='attached')
                 f.locator(sel).first.wait_for()
+                assert f.locator('.secondary-nav .module-slot').evaluate('''el=>{
+                    const s=getComputedStyle(el.querySelector('span'));
+                    return el.offsetWidth===168 && el.offsetHeight===48 &&
+                      s.fontSize==='14px' && s.lineHeight==='20px' && s.fontWeight==='600';
+                }'''),key
+                assert f.locator('.secondary-nav #nav-settings').evaluate('el=>el.offsetWidth===32 && el.offsetHeight===32'),key
                 if key in ('detail','review'):
                     assert f.locator('#detail footer, #detail .drawer-footer').count()==0
                     if key=='review':

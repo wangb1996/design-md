@@ -176,6 +176,10 @@ def prepare(path, sample, controls):
         text=text.replace('<script>',"<script>\nconst refTheme='__THEME__';\n"+BOOT,1)
         text=text.replace('document.documentElement.dataset.theme = spec.theme;', 'document.documentElement.dataset.theme = refTheme;')
         return text.replace('</script>',OPEN+'</script>')
+    # Update only the module label in gallery copies. Keep the archived inputs intact.
+    text,n=re.subn(r'(\.secondary-nav \.module-slot\s*\{[^}]*?font:)500(?= 14px/20px)',r'\g<1>600',text)
+    if n!=1:
+        raise ValueError('核对归档样例的模块槽字重')
     # Both archived inputs predate the opt-in policy. Adapt only the gallery copy.
     text, count = re.subn(
         r'      <div class="summary-chip"[^>]*>.*?</div>\s*<i class="divider" aria-hidden="true"></i>\n',

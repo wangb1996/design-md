@@ -225,7 +225,7 @@ Surface = color.neutral.bg.1 (#FFFFFF)
 
 设计来源：Figma `PS4I3rCMCtVQzYouWtQtKP`。本节仅用于规范维护与覆盖审计；**生成时关键尺寸、状态、交互仍以对应唯一 Owner 文档为准**，不因本索引复制造型参数。
 
-2026-12-25 逐页读取 11 页，**47 个组件集、314 个组件节点**（含 241 个变体与 73 个独立组件），124 个变量（基础 61，应用 63），8 个效果样式。组件集与节点分开计数，不计实例、示例画板和插槽。此前总数与旧分表不完全相符，差值不能作为新增或删除的证据。此表仅说明结构覆盖，未逐个复验全部样式和交互。
+2026-12-30 逐页复核 11 页，与 2026-12-25 分表一致。共计 **47 个组件集、314 个组件节点**（含 241 个变体与 73 个独立组件），124 个变量（基础 61，应用 63），8 个效果样式。组件集与节点分开计数，不计实例、示例画板和插槽。此前总数与旧分表不完全相符，差值不能作为新增或删除的证据。此表仅说明结构覆盖，未逐个复验全部样式和交互。
 
 | Figma 页面 | Component Sets / Nodes | 主要对应 Normative Owner / 处理结果 |
 | --- | ---: | --- |
@@ -269,7 +269,7 @@ Surface = color.neutral.bg.1 (#FFFFFF)
 
 ### GAP Design Kit 新增 Dialog Footer（2026-11-24 最终补录）
 
-Figma `354:2226 / 弹窗操作` 是独立 Component，尺寸 680×56px，四边 Padding 12px、按钮间 Gap 4px、背景为内容卡片色，含可复用真实 `SLOT` 属性 `操作按钮#354:3`。它已经被 `188:685 / 默认` 和 `188:687 / 提示` 弹窗复用，规范由 `components/01-foundation/foundation-dialog/foundation-dialog.md` 持有，FormDialog 只消费。Figma 左侧的“共100条数据，当前第6条”是样例文案，不允许静态生成。此段所述组件新增当时为 **261** 个 Component Nodes、38 个 Component Sets；现行总数以本文件顶部索引的 **283 Nodes / 43 Sets** 为准。
+Figma `354:2226 / 弹窗操作` 是独立 Component，尺寸 680×56px，四边 Padding 12px、按钮间 Gap 4px、背景为内容卡片色，含可复用真实 `SLOT` 属性 `操作按钮#354:3`。它已经被 `188:685 / 默认` 和 `188:687 / 提示` 弹窗复用，规范由 `components/01-foundation/foundation-dialog/foundation-dialog.md` 持有，FormDialog 只消费。Figma 左侧的“共100条数据，当前第6条”是样例文案，不允许静态生成。此段所述组件新增当时为 **261** 个 Component Nodes、38 个 Component Sets；后续 283 Nodes / 43 Sets 同属历史快照。当前数量见[组件库复核](#组件库复核)。
 
 
 ### 2026-11-24 早期补查（39 Sets / 263 Nodes；历史快照）

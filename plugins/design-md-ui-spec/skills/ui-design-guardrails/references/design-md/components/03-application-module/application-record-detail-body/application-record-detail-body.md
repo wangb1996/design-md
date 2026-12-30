@@ -176,7 +176,7 @@ Main 承载对象的主要详情任务；其 Tabs 只切换 Main 内部 Section�
 
 ### 4.4 GAP Design Kit 图文详情与分栏组合（2026-11-23）
 
-新版 Figma `151:1096 / 常规`、`151:1941 / 流程类左右`、`151:2115 / 图文详情` 都采用 1278px 宽/48px Header 的全高右侧抽屉示例；其中主辅区示例 Main 882px + Gap 12px + Aside 360px。`151:2115` 为正式的 `media-summary + main-aside` 组合：顶部 Media 240×160px 与文字摘要同行，下方分离独立 Main 和 Aside。没有真实 Media 时回退 regular；没有真实 Aside 时回退 single。不能从截图强制生成六个指标。
+当前[抽屉外壳](../application-detail-drawer/application-detail-drawer.md)统一定位 `151:2115`，参考宽 1278px、头部高 48px。主辅区示例 Main 882px + Gap 12px + Aside 360px。若业务满足 `media-summary + main-aside` 条件，可按以下组合展示：顶部 Media 240×160px 与文字摘要同行，下方分离独立 Main 和 Aside。没有真实 Media 时回退 regular；没有真实 Aside 时回退 single。不能从截图强制生成六个指标。
 
 ### 4.5 Drawer Tab 本地几何
 

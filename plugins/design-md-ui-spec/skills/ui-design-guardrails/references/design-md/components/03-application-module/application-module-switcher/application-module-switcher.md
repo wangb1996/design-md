@@ -43,7 +43,7 @@ Module Menu Region 是从 Secondary Navigation 下边缘延伸到可用视口底
 | 语义 | Foundation Token | Value |
 | --- | --- | --- |
 | Font | `font.family.default` | PingFang SC / Microsoft YaHei / Arial / sans-serif |
-| Module name | `font.size.16 / line.height.20` | 16 / 20px |
+| Module name | `font.size.14 / line.height.20` | 14 / 20px，600 |
 | Menu item | `font.size.14 / line.height.20` | 14 / 20px |
 | Text | `color.neutral.fg.4` | #1F1E1A |
 | Secondary | `color.neutral.fg.3` | #9A9994 |
@@ -113,7 +113,7 @@ menu:    closed / open / scrolling
 [浅色多模块菜单](../../../references/visual-assets/application-module/application-secondary-navigation/modules-light.png) · [深色多模块菜单](../../../references/visual-assets/application-module/application-secondary-navigation/modules-dark.png)
 
 - 模块目录来自应用配置。配置者可选择每个模块对应的业务页面，调整名称、顺序和默认模块。用稳定标识关联内容，改名或排序后仍定位原模块。名称与标识应可区分。
-- 单模块保持静态。多模块时，左侧选择模块，中间只出现该模块的业务页签。右侧导航设置仅管理当前模块内的页签，不在此处修改应用模块目录。
+- 单模块保持静态。左槽名称按 `24:83` 的 `15:360`、`299:2247`、`299:2259` 使用 14/20px、600。静态名称、默认、移入和展开共用该值。即使名称与应用栏重复也保留左槽。多模块时，左侧选择模块，中间只出现该模块的业务页签。右侧导航设置仅管理当前模块内的页签，不在此处修改应用模块目录。
 - 首次进入使用配置入口。返回时恢复该模块仍可见的页签和排序。无可恢复页签时按可见顺序回退。切换后同步核对模块名、选中勾、地址、页签及正文。
 - 离开有草稿的设置页前沿用未保存保护。继续编辑或校验失败时保留当前模块与草稿。保存成功或确认放弃后才进入目标模块。
 - 配图为本地虚构业务示例，模块名称、数量及数据不作为新项目默认值。
@@ -139,7 +139,7 @@ menu:    closed / open / scrolling
 
 ## 9. 验收
 
-- [ ] 多模块 Trigger = 16px 通用切换 Icon → Label → Chevron，单模块 Static Anchor 保留 16px 模块切换图标与 14/20px、500 的名称，无 Chevron / Empty Menu；
+- [ ] 多模块 Trigger = 16px 通用切换 Icon → Label → Chevron，单模块 Static Anchor 保留 16px 模块切换图标与 14/20px、600 的名称，无 Chevron / Empty Menu；
 - [ ] Module Menu = 168px / Secondary Bottom → Viewport Bottom / 4px Padding / 2px Row Gap / 1px Right Divider / 0px Radius；
 - [ ] Module Item = 40px / 8px 12px Padding / 8px Gap / 12px Radius / conditional 16px Check / no Icon；
 - [ ] default / hover / open / focus-visible / disabled / selected 状态可辨识；

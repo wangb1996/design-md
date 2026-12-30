@@ -100,7 +100,7 @@ content                  = min-height: 0 / independent vertical scroll owner
 content padding          = 12px
 ```
 
-设计目标宽度 1280px 为历史取整参考，当前 GAP Design Kit `151:1096 / 151:1941 / 151:2115` 的组件画板实测为 1278px；960–1280px 是业务允许范围。实际宽度必须满足：
+设计目标宽度 1280px 为历史取整参考，当前 GAP Design Kit 抽屉 `151:2115` 的组件画板实测为 1278px；960–1280px 是业务允许范围。实际宽度必须满足：
 
 ```text
 actual width <= min(chosen design width, viewport width - 64px)  # desktop
@@ -144,7 +144,7 @@ Header
 
 ### 5.1 独立可复用抽屉头部（2026-11-24）
 
-Figma 新增**独立 `COMPONENT`**：`348:2217 / 抽屉头部`，设计参考为 1278×48px；`151:1096 / 常规`、`151:1941 / 流程类左右`、`151:2115 / 图文详情` 三个抽屉变体的 Header 都已换成同一组件实例。设计文件仍只保留三个 Drawer Variant，此次没有新增第 4 种抽屉。
+当前抽屉外壳 `151:2115` 使用独立头部 `348:2217`，设计参考为 1278×48px。常规、流程、媒体摘要均复用头部，正文由内容语义和布局共同决定。
 
 ```text
 ApplicationDetailDrawer.Header (shared reusable slot)
@@ -199,7 +199,9 @@ Detail Surface 或 Main / Aside Surfaces 填充剩余可用高度，但不得用
 
 正文超过可用高度时由 Drawer Content 纵向滚动；Main / Aside 默认共用该滚动上下文，不各自创建整列纵向滚动。内部 Table、Timeline 或媒体查看器只有确有需要时建立自己的局部滚动，不得形成无法操作的双重滚动。
 
-### 6.1 GAP Design Kit 抽屉三种设计基准（2026-11-23）
+### 6.1 抽屉历史示例（2026-11-23）
+
+2026-12-30 复核时旧节点 `151:1096` 和 `151:1941` 均未挂在当前页面树上。以下为历史构图记录，当前外壳以[抽屉 151:2115](https://www.figma.com/design/PS4I3rCMCtVQzYouWtQtKP/GAP-Design-kit?node-id=151-2115)为准。按第 1 节选择正文布局，不根据历史名称强制生成媒体区。
 
 - `151:1096 / 常规`：参考 1278×900px、Header 48px、单一内容工作区；
 - `151:1941 / 流程类左右`：主内容 882px + Gap 12px + Aside 360px；
