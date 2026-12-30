@@ -213,7 +213,7 @@ Row 1 只有存在 Business View Tabs 或真实 Header Actions 时渲染；没�
 - Figma 图层的完整搜索语义为“搜索平台编号、外部单号、往来对象或摘要”，可见紧凑 Placeholder 为“搜索编号、外部单号、对方…”。完整范围必须进入 accessible description / 搜索帮助，不只依赖被截断的 Placeholder。
 - 上述 Enter / Clear 是框架的默认 `inline-submit` 合同，不是这三个 Figma 静态节点已证明的原型连线。
 
-需要在一次提交中组合关键词与多项条件时，可选择 `query-dialog`：Toolbar 显示只读搜索入口，入口展示当前已应用关键词或提示文案；点击、Enter 或 Space 打开居中综合查询弹窗。弹窗内编辑草稿关键词与条件，Apply 或弹窗内 Enter 才提交，Cancel 关闭且不改变已应用条件，Clear 同步清空关键词、条件、反馈标签、页码与结果集。两种模式必须由页面合同明确选择，不能在同一搜索入口混用。
+需要在一次提交中组合关键词与多项条件时，可选择 `query-dialog`：Toolbar 显示只读搜索入口，入口展示当前已应用关键词或提示文案；点击、Enter 或 Space 打开居中综合查询弹窗。弹窗内编辑草稿关键词与条件，用 Apply 提交，明确启用的查询关键词框也可用 Enter 提交查询。按[键盘操作与焦点恢复](../../../06-基础通用规范/07-交互表面/交互表面.md#键盘操作与焦点恢复)先处理输入法和候选选择，不能在弹窗根节点把任意回车绑定为提交或关闭。查询提交成功后才按约定退出，Cancel 关闭且不改变已应用条件，Clear 同步清空关键词、条件、反馈标签、页码与结果集。两种模式必须由页面合同明确选择，不能在同一搜索入口混用。
 
 ### Sort / Quick Filters / Custom / Detailed
 
@@ -468,7 +468,7 @@ Figma LIST `1979:2`、SPLIT `1973:17259`、CARD `1998:164` 与 BOARD `1998:1087`
 ## 台账项目已验证的 Query Search / Filter 交互合同（2026-10）
 
 - 台账可明确选择 `query-dialog` 搜索模式：**只读搜索入口 → 综合查询 Dialog → Apply**，而非在工具栏每次输入字符就过滤。只读入口点击、Enter 或 Space 打开查询弹窗；显示当前已应用关键词，支持 Clear。未选择该模式时继续使用 `inline-submit`。
-- 综合查询 Dialog 分离编辑中 `draftKeyword / draftFilters` 与 `appliedKeyword / appliedFilters`；打开时从 applied 初始化 draft，Enter 或 Apply 提交、Cancel 关闭不保存草稿，清空已应用条件需同步刷新当前结果。
+- 综合查询 Dialog 分离编辑中 `draftKeyword / draftFilters` 与 `appliedKeyword / appliedFilters`；打开时从 applied 初始化 draft，按本组件的综合查询规则提交，Cancel 关闭不保存草稿，清空已应用条件需同步刷新当前结果。
 - Business View 只在有多个业务视图时使用 32px pill 首行，Root Gap 8px；Query Row 按 [Context Summary → Divider] → Quick Filters → 可选「更多」 → 可选自定义筛选 → Search → Sort → 列表工具排列，右侧模式/展示设置按权限显示。Feedback 仅实际应用条件非空时插入 28px Slot（根 Gap 8px），内部 Tag Gap 4px + 独立「清空」胶囊。SPLIT 左右定位仍由独立 Owner 持有，不混用根 Page Mode；
 - Quick Filter Trigger 固定显示字段名称，不由选项值覆盖；Custom Quick Filters 最多 4 个字段且全部直显；「更多」`39:2626` 已有新弹窗 `435:2401`，须使用独立多字段 Draft→Apply 合同而非展开旧 Quick Filter。每个 Trigger 32px 高、Radius 12px、真实选项菜单由 FilterMenu Owner 持有；Search 位于右组首位，紧接固定 Sort，不可隐藏。
 - Applied Filter Feedback 使用可移除条件标签，单条移除 / Clear All 必须同步 applied 状态、字段 Trigger、统计、分页以及结果集。搜索触发器、弹窗、筛选菜单各自维护焦点与关闭恢复。
