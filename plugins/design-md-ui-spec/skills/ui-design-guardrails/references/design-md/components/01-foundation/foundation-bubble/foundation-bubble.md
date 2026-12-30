@@ -20,7 +20,7 @@ spec_version: v2.0.0-draft
 | Text | `color.neutral.fg.4` | #1F1E1A |
 | Meta | `color.neutral.fg.2` | #696865 |
 | Border | `color.neutral.bg.5` | #DBD9CE |
-| Accent Surface reference | `color.primary` | #0071E3 |
+| Accent Surface reference | `color.primary` | #0063C8 |
 | Padding | `space.2 / space.3` | 8 / 12px |
 | Radius | `radius.20` | 20px |
 

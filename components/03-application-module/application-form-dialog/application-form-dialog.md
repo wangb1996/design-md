@@ -48,7 +48,7 @@ ApplicationFormDialog 默认使用“Title only” Header。只有业务需求�
 | Secondary | `color.neutral.fg.3` | #9A9994 |
 | Muted | `color.neutral.fg.2` | #696865 |
 | Border / Divider | `color.neutral.bg.5` | #DBD9CE |
-| Primary / Focus | `color.primary` | #0071E3 |
+| Primary / Focus | `color.primary` | #0063C8 |
 | Content padding | `space.4` | 16px |
 | Field gap | `space.3` | 12px |
 | Action gap (shared Dialog Footer) | Foundation Dialog Owner-local | 4px |

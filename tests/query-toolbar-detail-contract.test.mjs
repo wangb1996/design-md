@@ -133,7 +133,9 @@ test('GAP 2026-11-24 主题、交互表面、搜索筛选与抽屉 Header 规范
   assert.match(theme, /#4E4B52/);
   assert.match(theme, /中性色\/白50/);
   assert.match(theme, /主色中性色\/文字白/);
-  assert.match(theme, /3\.14:1/);
+  assert.match(theme, /#54ABFF.*6\.08:1/);
+  for (const color of ['#0063C8','#54ABFF','#006CD9','#66B4FF','#0059B5','#3897F5']) assert.ok(theme.includes(color));
+  assert.match(button, /容器色\/1.*11:91/);
   assert.match(theme, /4\.01:1/);
   assert.match(surface, /按钮高光/);
   assert.match(surface, /349:2167.*4%/);
@@ -273,8 +275,8 @@ test('GAP 2026-11-24 Data Update/Actions 六个 PageHeader 变体与三态颜色
   assert.match(header,/1×12px/);
   assert.match(header,/12\/16px/);
   assert.match(header,/#696865/);
-  assert.match(header,/#157FEB/);
-  assert.match(header,/#006AD5/);
+  assert.match(header,/#006CD9/);
+  assert.match(header,/#0059B5/);
   assert.match(header,/分割线-下/);
   assert.match(header,/无（透明）/);
   assert.match(header,/10px 横向 Padding \/ 2px 内容 Gap/);

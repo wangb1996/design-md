@@ -20,7 +20,7 @@ spec_version: v2.0.0-draft
 | Text | `color.neutral.fg.4` | #1F1E1A |
 | Description | `color.neutral.fg.2` | #696865 |
 | Border | `color.neutral.bg.5` | #DBD9CE |
-| Info | `color.primary` | #0071E3 |
+| Info | `color.primary` | #0063C8 |
 | Success | `color.success` | #0DBE73 |
 | Warning | `color.warning` | #FF7B00 |
 | Danger | `color.danger` | #E11919 |

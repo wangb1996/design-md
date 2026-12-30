@@ -77,7 +77,7 @@ directorySettings?: optional action
 | Secondary | `color.neutral.fg.3` | #9A9994 |
 | Muted | `color.neutral.fg.2` | #696865 |
 | Border / Divider | `color.neutral.bg.5` | #DBD9CE |
-| Active / Focus | `color.primary` | #0071E3 |
+| Active / Focus | `color.primary` | #0063C8 |
 | Item gap | `space.2` | 8px |
 | Section gap | `space.3` | 12px |
 | Sidebar padding | `space.3` | 12px |
@@ -98,7 +98,7 @@ Locator Item / 70px desktop reference
 
 - Item 间距 8px，桌面参考高度 70px，内边距 12px，圆角 12px；内容增长时允许自然增高；
 - 默认 Item 为白色 Surface，无装饰性 Border；
-- Current Item 使用 `rgba(0,113,227,0.06)` 低强度背景与 1px Primary Border；
+- Current Item 使用 `color-mix(in srgb, var(--primary) 6%, transparent)` 低强度背景与 1px Primary Border；
 - Count 位于首行末端，使用 Primary 文字，不用独立实底 Badge；
 - “全部”项的说明可表达“当前查询范围”，其它项说明应解释定位维度，不能复制无意义占位文案。
 

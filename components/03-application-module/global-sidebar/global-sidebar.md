@@ -50,7 +50,7 @@ GlobalSidebar
 | Secondary | `color.neutral.fg.3` | #9A9994 |
 | Muted | `color.neutral.fg.2` | #696865 |
 | Divider | `color.neutral.bg.5` | #DBD9CE |
-| Active / Focus | `color.primary` | #0071E3 |
+| Active / Focus | `color.primary` | #0063C8 |
 | Group gap | `space.3` | 12px |
 | Item gap | `space.2` | 8px |
 | Sidebar padding | `space.3` | 12px |

@@ -139,7 +139,7 @@ Batch Actions
 | Surface | `color.neutral.bg.1` | #FFFFFF |
 | Subtle / Hover | `color.neutral.bg.3` | #F5F5F3 |
 | Border / Divider | `color.neutral.bg.5` | #DBD9CE |
-| Active / Focus | `color.primary` | #0071E3 |
+| Active / Focus | `color.primary` | #0063C8 |
 | Query Tabs | [Foundation Tabs · pill](../../01-foundation/foundation-tabs/foundation-tabs.md) | 实例 32px，内层真 SLOT 28px，Gap **4px** |
 | Query Left / Applied Chip gap | Figma Local | **4px**；Root Row gap 另为 8px |
 | Major group gap | `space.3` | 12px |

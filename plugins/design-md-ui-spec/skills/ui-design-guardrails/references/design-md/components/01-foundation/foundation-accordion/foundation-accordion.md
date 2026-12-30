@@ -22,7 +22,7 @@ spec_version: v2.0.0-draft
 | Secondary | `color.neutral.fg.2` | #696865 |
 | Divider | `color.neutral.bg.5` | #DBD9CE |
 | Hover | `color.neutral.bg.3` | #F5F5F3 |
-| Focus | `color.primary` | #0071E3 |
+| Focus | `color.primary` | #0063C8 |
 | Item radius | `radius.16` | 16px |
 | Content gap | `space.2 / space.3` | 8 / 12px |
 

@@ -22,7 +22,7 @@ spec_version: v2.0.0-draft
 | Placeholder | Figma Owner-local | #B9B8B6 |
 | Disabled text | `color.neutral.fg.2` | #696865 |
 | Border | `color.neutral.bg.5` | #DBD9CE |
-| Focus / checked cue | `color.primary` | #0071E3 |
+| Focus / checked cue | `color.primary` | #0063C8 |
 | Invalid | `color.danger` | #E11919 |
 | Trigger radius | `radius.12` | 12px |
 | Panel radius | `radius.16` | 16px |
@@ -65,7 +65,7 @@ item padding     = 6px 10px
 check / cascade indicator = 16px, inline-end (or checkbox slot)
 ```
 
-Figma `89:3720 / 选项卡-原子`：Item 高 32px、圆角 12px、左右 Padding 10px、上下 Padding 6px、Gap 4px。Default 透明背景；Hover 为 `#1F1E1A` 6% 背景；Selected 为 `#0071E3` 6% 背景 + Primary 文字和 16px Check / Checkbox / Cascade Indicator。单选、多选与级联 yes/no 具有独立变体，不能把级联箭头当成单选对勾。
+Figma `89:3720 / 选项卡-原子`：Item 高 32px、圆角 12px、左右 Padding 10px、上下 Padding 6px、Gap 4px。Default 透明背景；Hover 为 `#1F1E1A` 6% 背景；Selected 为 `#0063C8` 6% 背景 + Primary 文字和 16px Check / Checkbox / Cascade Indicator。单选、多选与级联 yes/no 具有独立变体，不能把级联箭头当成单选对勾。
 
 Figma `89:3754 / 选项卡常规` 的四种菜单组合使用 16px 圆角、4px Popup Padding、2px Item Gap；140px 为示例宽度而非统一强制宽度。Selected 必须有 ARIA/checked 语义。
 ### 4.1 GAP Design Kit Trigger 校准（2026-11-23）
@@ -79,7 +79,7 @@ Active / Open 与真正已选值分别受控；Focus Ring、选项键盘导航�
 `default / hover / open / focus-visible / disabled / invalid / highlighted-option / selected-option`
 
 - Trigger 与展开 Panel 使用不同圆角层级；
-- Focus-visible 为 1px Primary Border + 2px outside `#0071E3` at 15% Ring（Figma `89:3600`），不改变控件布局；
+- Focus-visible 为 1px Primary Border + 2px outside `#0063C8` at 15% Ring（Figma `89:3600`），不改变控件布局；
 - Selected Option 通过 Check Indicator + selected/checked state 表达，不只依赖颜色；
 - Disabled 降低可见强度并阻止交互；
 - Invalid 使用 `color.danger (#E11919)` 并提供文本或可访问错误描述。

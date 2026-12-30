@@ -62,7 +62,7 @@ Accessible Name 应明确动作目标；当 Visible Label 不是完整动作句�
 | Weight | `font.weight.extrabold` | 800 |
 | Text | `color.neutral.fg.4` | #1F1E1A |
 | Hover derivation | `color.neutral.fg.4` at 6% | local interaction color |
-| Focus | `color.primary` | #0071E3 |
+| Focus | `color.primary` | #0063C8 |
 | Gap | `space.0` | 0px |
 | Radius | `radius.12` | 12px |
 
@@ -119,7 +119,7 @@ Hover 不改变文字、图标、Padding 或 Border Geometry。
 
 ### Focus-visible
 
-使用明确 Focus Ring / Border，颜色映射 `color.primary (#0071E3)`。
+使用明确 Focus Ring / Border，颜色映射 `color.primary (#0063C8)`。
 
 ### Disabled
 

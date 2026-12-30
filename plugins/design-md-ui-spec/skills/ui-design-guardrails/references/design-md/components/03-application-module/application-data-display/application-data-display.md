@@ -111,7 +111,7 @@ ApplicationDataDisplay 以本文件的文字合同定义各 Presentation 的共�
 | Primary text | `color.neutral.fg.4` | #1F1E1A |
 | Secondary text | `color.neutral.fg.3` | #9A9994 |
 | Muted | `color.neutral.fg.2` | #696865 |
-| Accent / Focus | `color.primary` | #0071E3 |
+| Accent / Focus | `color.primary` | #0063C8 |
 | Standard internal gap | `space.3` | 12px |
 | Compact gap | `space.2` | 8px |
 | Body | `font.size.14 / line.height.20` | 14 / 20px |

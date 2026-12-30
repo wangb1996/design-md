@@ -208,7 +208,7 @@ splitState.pageMode
 
 ### Context Area / Data Update
 
-启用页面 Context Area 时，Data Update 必须按 `ApplicationPageHeader` Owner 生成，以最新 Figma `24:1521`（六个类型/布局变体）和 `300:2325`（三个 Refresh 状态）为准：桌面高度 **52px**；默认 `contextLayout=inline` 为 Title → **1×12px Divider** → `122×16px` 时间+刷新内容，字体 `12/16px`、图标 `12px`；明确 `contextLayout=stacked` 时改为 **4×36px 蓝色渐变条 + Title/Date 双行**，不再生成中间 Divider。Refresh Default/Hover/Pressed 仅将时间与图标从 `#696865` → `#157FEB` → `#006AD5` 变色，Figma **没有可见 Fill/Stroke/Effect**；透明可访问热区与 Refresh Loading/Error 由业务 Owner 控制。右侧操作通过真实 `页面操作#207:11` SLOT 装配（Gap 4px），无授权动作时连 Slot 一并收起；旧 `1996:148` Hover 灰底/12×12 Divider 不能覆盖本合同。
+启用页面 Context Area 时，Data Update 必须按 `ApplicationPageHeader` Owner 生成，以最新 Figma `24:1521`（六个类型/布局变体）和 `300:2325`（三个 Refresh 状态）为准：桌面高度 **52px**；默认 `contextLayout=inline` 为 Title → **1×12px Divider** → `122×16px` 时间+刷新内容，字体 `12/16px`、图标 `12px`；明确 `contextLayout=stacked` 时改为 **4×36px 蓝色渐变条 + Title/Date 双行**，不再生成中间 Divider。Refresh Default/Hover/Pressed 仅将时间与图标从 `#696865` → `#006CD9` → `#0059B5` 变色，Figma **没有可见 Fill/Stroke/Effect**；透明可访问热区与 Refresh Loading/Error 由业务 Owner 控制。右侧操作通过真实 `页面操作#207:11` SLOT 装配（Gap 4px），无授权动作时连 Slot 一并收起；旧 `1996:148` Hover 灰底/12×12 Divider 不能覆盖本合同。
 
 禁止把 Data Update 移到右侧 Actions、把刷新图标拆成独立按钮、用客户端当前时钟冒充数据更新时间，或因有/无动作改变 Header 高度和 Leading 顺序。
 
@@ -566,7 +566,7 @@ v2 发布前，仅提供 design-md Normative Markdown，至少生成并验收：
 - Search `hasValue` 与 `focus` 解耦；Figma HasValue 示例带 Focus Ring 并不足以确定失焦态；业务实现不保留假焦点框。
 - 按[实际背景与文字抽样](06-基础通用规范/06-主题适配/主题适配.md#实际背景与文字抽样)和[透明度回退与状态复测](06-基础通用规范/07-交互表面/交互表面.md#透明度回退与状态复测)留下浅深主题的同条件记录，区分实测通过、未测和待处理差异。
 
-- Dark 小字 Primary、Danger 和三级文字在部分官方背景上的对比度不足 4.5:1，需经合法 Token 评审/实际视觉测试修复，不编造新的蓝红色值。
+- Dark 主色按[主色与交互前景](06-基础通用规范/06-主题适配/主题适配.md#主色与交互前景)解析。Danger 和三级文字在部分背景上的对比度可能不足 4.5:1，需经合法 Token 评审/实际视觉测试修复，不编造新的蓝红色值。
 
 
 ### GAP 2026-11-24 可复用弹窗 Footer 补录

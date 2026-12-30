@@ -20,7 +20,7 @@ spec_version: v2.0.0-draft
 | Control Surface | `color.neutral.bg.1` | #FFFFFF |
 | Border | `color.neutral.bg.5` | #DBD9CE |
 | Hover | `color.neutral.bg.3` | #F5F5F3 |
-| Focus | `color.primary` | #0071E3 |
+| Focus | `color.primary` | #0063C8 |
 | Slide gap | `space.3` | 12px |
 | Control radius | `radius.16` | 16px |
 

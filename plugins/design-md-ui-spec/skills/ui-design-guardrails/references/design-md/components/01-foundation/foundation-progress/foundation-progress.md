@@ -16,7 +16,7 @@ spec_version: v2.0.0-draft
 | 语义 | Foundation Token | Value |
 | --- | --- | --- |
 | Track | `color.neutral.bg.4` | #EAE9E5 |
-| Indicator | `color.primary` | #0071E3 |
+| Indicator | `color.primary` | #0063C8 |
 | Success reference | `color.success` | #0DBE73 |
 | Warning reference | `color.warning` | #FF7B00 |
 | Danger reference | `color.danger` | #E11919 |

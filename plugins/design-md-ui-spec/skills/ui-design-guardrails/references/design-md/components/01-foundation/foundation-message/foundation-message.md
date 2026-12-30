@@ -20,7 +20,7 @@ spec_version: v2.0.0-draft
 | Meta | `color.neutral.fg.2` | #696865 |
 | Border / divider | `color.neutral.bg.5` | #DBD9CE |
 | Hover action area | `color.neutral.bg.3` | #F5F5F3 |
-| Focus | `color.primary` | #0071E3 |
+| Focus | `color.primary` | #0063C8 |
 | Region gap | `space.2 / space.3` | 8 / 12px |
 
 ## 3. Boundary

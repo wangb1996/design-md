@@ -18,7 +18,7 @@ spec_version: v2.0.0-draft
 | Divider / handle | `color.neutral.bg.5` | #DBD9CE |
 | Handle hover | `color.neutral.bg.3` | #F5F5F3 |
 | Handle text / icon | `color.neutral.fg.3` | #9A9994 |
-| Focus / dragging cue | `color.primary` | #0071E3 |
+| Focus / dragging cue | `color.primary` | #0063C8 |
 | Handle radius | `radius.8` | 8px |
 | Internal control gap | `space.1` | 4px |
 

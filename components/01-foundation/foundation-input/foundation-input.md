@@ -20,7 +20,7 @@ spec_version: v2.0.0-draft
 | Text | `color.neutral.fg.4` | #1F1E1A |
 | Placeholder | Figma Owner-local | #B9B8B6 |
 | Border | `color.neutral.bg.5` | #DBD9CE |
-| Focus / file control accent | `color.primary` | #0071E3 |
+| Focus / file control accent | `color.primary` | #0063C8 |
 | Invalid | `color.danger` | #E11919 |
 | Radius | `radius.12` | 12px |
 
@@ -36,11 +36,11 @@ background         = #FFFFFF (default / hover / focus); #FAF9F7 (pressed / disab
 
 这些值属于 Input Primitive，不进入 Foundation Token。
 
-`type="file"` 时，文件选择子控件沿用输入框排版，并使用 `color.primary (#0071E3)` 作为文件控件边界强调，不创建第二套业务样式。
+`type="file"` 时，文件选择子控件沿用输入框排版，并使用 `color.primary (#0063C8)` 作为文件控件边界强调，不创建第二套业务样式。
 
 ### 3.1 GAP Design Kit 状态校准（2026-11-23）
 
-Figma `39:2309 / 表单输入`：默认 320×32px 参考尺寸，左右 10px Padding、12px Radius、1px `#DBD9CE` Border；Hover 改为 `#0071E3` Border；Pressed 背景为 `#FAF9F7` 且保留 Primary Border；Active / Focus 为白色背景 + 1px Primary Border，并增加 2px outside `#0071E3` at 15% Focus Ring；Disabled 为 `#FAF9F7` 背景 + Neutral Border + `#696865` 文字；Error 为 `#E11919` Border 与错误提示。Placeholder 使用 `#B9B8B6`，已输入文字 `#1F1E1A`。
+Figma `39:2309 / 表单输入`：默认 320×32px 参考尺寸，左右 10px Padding、12px Radius、1px `#DBD9CE` Border；Hover 改为 `#0063C8` Border；Pressed 背景为 `#FAF9F7` 且保留 Primary Border；Active / Focus 为白色背景 + 1px Primary Border，并增加 2px outside `#0063C8` at 15% Focus Ring；Disabled 为 `#FAF9F7` 背景 + Neutral Border + `#696865` 文字；Error 为 `#E11919` Border 与错误提示。Placeholder 使用 `#B9B8B6`，已输入文字 `#1F1E1A`。
 
 Pressed 为指针按下态而不是提交后长期状态；Error 文本必须进入表单的可访问错误反馈，不得仅依赖红色边框。
 
@@ -50,7 +50,7 @@ Pressed 为指针按下态而不是提交后长期状态；Error 文本必须进
 
 - Default：白色背景 + `color.neutral.bg.5 (#DBD9CE)` Border；
 - Placeholder：`#B9B8B6`；
-- **Focus-visible：现有 Border 切换为 1px `#0071E3`，同时绘制外侧 2px `#0071E3` at 15% Ring；输入框内层不得重复绘制第二道 Ring。**
+- **Focus-visible：现有 Border 切换为 1px `#0063C8`，同时绘制外侧 2px `#0063C8` at 15% Ring；输入框内层不得重复绘制第二道 Ring。**
 - Focus 不得改变控件几何；
 - Disabled：禁止指针交互，允许通过降低透明度与弱化输入面表达不可用；
 - Invalid：Border 使用 `color.danger (#E11919)`；可以叠加错误 ring，但必须同时提供文本或可访问错误描述，不能只依赖颜色；
@@ -76,7 +76,7 @@ Pressed 为指针按下态而不是提交后长期状态；Error 文本必须进
 
 ## GAP Design Kit 交互证据（2026-11-23）
 
-Figma `89:3623` 的激活态有独立 `Rectangle 1` 焦点框：`strokeWeight=2px`、`strokeAlign=OUTSIDE`、`#0071E3` 15% opacity，叠加 1px Primary 边框。Disabled 使用 `#FAF9F7` Surface 和 `#696865` 文本；Error 必须保留红框与可访问错误信息。旧版“Focus 只改 Border、不加 Ring”已被本校准取代。
+Figma `89:3623` 的激活态有独立 `Rectangle 1` 焦点框：`strokeWeight=2px`、`strokeAlign=OUTSIDE`、`#0063C8` 15% opacity，叠加 1px Primary 边框。Disabled 使用 `#FAF9F7` Surface 和 `#696865` 文本；Error 必须保留红框与可访问错误信息。旧版“Focus 只改 Border、不加 Ring”已被本校准取代。
 
 
 ## GAP 2026-11-24 纯色输入合同保留

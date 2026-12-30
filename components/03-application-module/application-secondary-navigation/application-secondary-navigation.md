@@ -67,7 +67,7 @@ Application Secondary Navigation
 | Navigation background | `color.neutral.bg.2` | #FAF9F7 |
 | Tab hover | neutral overlay | 6% |
 | Divider | `color.neutral.bg.5` | #DBD9CE |
-| Active / focus / drop indicator | `color.primary` | #0071E3 |
+| Active / focus / drop indicator | `color.primary` | #0063C8 |
 | Tab item gap (`line`) | `space.2` | 8px |
 | Icon / Label gap | `space.1` | 4px |
 | Settings gap | `space.2` | 8px |

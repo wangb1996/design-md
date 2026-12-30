@@ -19,7 +19,7 @@ spec_version: v2.0.0-draft
 | Disabled / secondary | `color.neutral.fg.2` | #696865 |
 | Surface | `color.neutral.bg.1` | #FFFFFF |
 | Border | `color.neutral.bg.5` | #DBD9CE |
-| Checked / focus | `color.primary` | #0071E3 |
+| Checked / focus | `color.primary` | #0063C8 |
 | Invalid | `color.danger` | #E11919 |
 | Item gap | `space.2` | 8px |
 | Group gap | `space.3` | 12px |
@@ -36,7 +36,7 @@ radio control size = 16 × 16px
 
 `unchecked / checked / focus-visible / disabled / invalid`
 
-- Checked 与 Focus 使用 `color.primary (#0071E3)`；
+- Checked 与 Focus 使用 `color.primary (#0063C8)`；
 - 互斥关系必须通过 RadioGroup 原生/ARIA 语义表达；
 - Invalid 使用 `color.danger (#E11919)`，并配合错误说明；
 - 键盘方向键在组内移动选择，不把焦点行为交给业务页面重写。

@@ -115,7 +115,7 @@ Toolbar、Table、Batch、Pagination 在视觉上属于同一个 List 工作区�
 | Secondary | `color.neutral.fg.3` | #9A9994 |
 | Label / tertiary | `color.neutral.fg.2` | #696865 |
 | Border / divider | `color.neutral.bg.5` | #DBD9CE |
-| Focus / action accent | `color.primary` | #0071E3 |
+| Focus / action accent | `color.primary` | #0063C8 |
 | Cell compact spacing | `space.2` | 8px |
 | Header inline spacing | `space.3` | 12px |
 | Table container spacing | `space.3` | 12px |
@@ -203,7 +203,7 @@ GAP Design Kit `123:5788` 普通表体与 `221:492` 金额表体是 16/20px Regu
 
 ### 6.1 行内操作与分页
 
-Figma `303:2672` 的列表操作使用 16/20px Regular，颜色随 Default/Hover/Pressed 分别为 `#0071E3` / `#157FEB` / `#006AD5`。Figma `143:1724` Footer 总高 56px，内部页码、导航与 Page Size 是 32px；完整 Footer 不应压成单行 32px 无上下 Padding。
+Figma `303:2672` 的列表操作使用 16/20px Regular，颜色随 Default/Hover/Pressed 分别为 `#0063C8` / `#006CD9` / `#0059B5`。Figma `143:1724` Footer 总高 56px，内部页码、导航与 Page Size 是 32px；完整 Footer 不应压成单行 32px 无上下 Padding。
 
 ## 7. Cell Rendering
 

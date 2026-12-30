@@ -65,12 +65,17 @@ def capture(src,dest):
                 assert f.locator('.secondary-nav #nav-settings').evaluate('el=>el.offsetWidth===32 && el.offsetHeight===32'),key
                 current=f.locator('.pagination .page-btn[aria-current=page]')
                 if current.count():
-                    assert current.evaluate('''el=>{
+                    ink='rgb(0, 99, 200)' if theme=='light' else 'rgb(84, 171, 255)'
+                    assert current.evaluate('''(el, ink)=>{
                         const s=getComputedStyle(el);
-                        return s.fontWeight==='400' && s.color==='rgb(0, 113, 227)' &&
-                          s.backgroundColor==='rgba(0, 113, 227, 0.15)' &&
-                          s.boxShadow==='rgb(0, 113, 227) 0px 0px 0px 1px inset';
-                    }'''),key
+                        const ref=document.createElement('div');
+                        ref.style.backgroundColor='color-mix(in srgb,'+ink+' 15%,transparent)';
+                        document.body.append(ref);
+                        const fill=getComputedStyle(ref).backgroundColor;
+                        ref.remove();
+                        return s.fontWeight==='400' && s.color===ink && s.backgroundColor===fill &&
+                          s.boxShadow===ink+' 0px 0px 0px 1px inset';
+                    }''',ink),key
                 if key in ('detail','review'):
                     assert f.locator('#detail footer, #detail .drawer-footer').count()==0
                     if key=='review':

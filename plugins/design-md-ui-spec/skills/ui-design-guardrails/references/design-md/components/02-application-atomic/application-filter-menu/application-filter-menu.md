@@ -58,8 +58,8 @@ disabled
 | Trigger Surface | Shared `InteractionSurface` | Default 4%、Hover 8%、Pressed 12%  主题填充 + Highlight |
 | Shared visual Owner | `06-基础通用规范/07-交互表面/交互表面.md` | 仅 Trigger；不覆盖 Menu Item / 普通 Select |
 | Trigger Stroke Token（当前全部隐藏） | `主色中性色/线条深` / `Primary` | Figma 五态 `strokes[0].visible=false`，Token 色值仅为图层元数据，**无可见 Border** |
-| Active / Focus | `color.primary` | #0071E3 |
-| Active Surface | `color.primary` 6% mix | rgba(0, 113, 227, 0.06) |
+| Active / Focus | `color.primary` | #0063C8 |
+| Active Surface | `color.primary` 6% mix | color-mix(in srgb, var(--primary) 6%, transparent) |
 | Trigger radius | `radius.12` | 12px |
 | Menu radius | `radius.16` | 16px |
 | Option item gap | `89:3754` Owner-local | 2px（Select / Combo option menu） |

@@ -134,6 +134,28 @@ def attach_panels(text, controls):
     """Use the same UI module as the generator without modifying the synthetic inputs."""
     js=(controls/'panel.js').read_text(encoding='utf8')
     css=(controls/'panel.css').read_text(encoding='utf8')+'\n'+(controls/'pagination.css').read_text(encoding='utf8')
+    # The gallery's two legacy inputs keep their fixtures, but share current theme colors.
+    shell=(controls/'shell.css').read_text(encoding='utf8')
+    tokens=re.findall(r'--primary:#[0-9a-f]{6};--hoverblue:#[0-9a-f]{6};--pressblue:#[0-9a-f]{6};',shell)
+    if len(tokens)!=2:
+        raise ValueError('核对生成器浅深主色')
+    text=re.sub(r'--primary:#[0-9a-f]{6};--hoverblue:#[0-9a-f]{6};--pressblue:#[0-9a-f]{6};',tokens[0],text)
+    text=text.replace('color-scheme:dark;', 'color-scheme:dark;'+tokens[1])
+    text=re.sub(r'#(?:006fe0|409bfa|1d85ee)', 'var(--primary)',text)
+    for alpha in (6,15):
+        for rgb in ('0,113,227','29,133,238'):
+            replacement='color-mix(in srgb,var(--primary) '+str(alpha)+'%,transparent)'
+            text=text.replace(f'rgba({rgb},.{alpha:02d})',replacement)
+            text=text.replace('rgb('+rgb.replace(',',' ')+f' / {alpha}%)',replacement)
+    css+='''
+    :root,[data-theme=dark] {--action-ink:var(--primary);--accenttext:var(--primary)}
+    .brand i {background:var(--card)}
+    .metric-card.highlight,.metric-card.highlight :is(.metric-label,.metric-meta,.metric-unit,.icon),
+    .btn.primary,#query-panel .primary,.date-nums button[aria-pressed=true] {color:var(--card)}
+    [data-theme] :is(.metric-card.highlight,.btn.primary,#query-panel .primary) {background:var(--primary);border-color:var(--primary)}
+    [data-theme] :is(.btn.primary,#query-panel .primary):hover {background:var(--hoverblue)}
+    [data-theme] :is(.btn.primary,#query-panel .primary):active {background:var(--pressblue)}
+    '''
     # Legacy contrast overrides compete with current-page typography and ink.
     text,n=re.subn(r'(?m)^(?:  \[data-theme=dark\] )?\.pagination \.page-btn\[aria-current=page\][^{]+\{[^}]*\}\n','',text)
     if n!=2:

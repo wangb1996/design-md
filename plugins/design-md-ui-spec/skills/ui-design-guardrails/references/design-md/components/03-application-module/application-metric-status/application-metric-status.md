@@ -32,7 +32,7 @@ spec_version: v2.0.0-draft
 | Success | `color.success` | #0DBE73 |
 | Warning | `color.warning` | #FF7B00 |
 | Danger | `color.danger` | #E11919 |
-| Info | `color.info` | #0071E3 |
+| Info | `color.info` | #0063C8 |
 | Padding | `space.4` | 16px |
 | Gap | `space.2` | 8px |
 | Radius | `radius.20` | 20px |

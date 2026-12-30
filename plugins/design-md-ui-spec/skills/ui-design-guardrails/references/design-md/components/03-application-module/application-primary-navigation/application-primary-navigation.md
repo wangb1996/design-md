@@ -41,7 +41,7 @@ Application Primary Navigation
 | Navigation background | `color.neutral.bg.2` | #FAF9F7 |
 | Logo surface / neutral hover | `color.neutral.bg.3` | #F5F5F3 |
 | Divider | `color.neutral.bg.5` | #DBD9CE |
-| Accent / Focus | `color.primary` | #0071E3 |
+| Accent / Focus | `color.primary` | #0063C8 |
 | Identity gap | `space.1` | 4px |
 | Action group gap | `space.1` | 4px |
 | Row vertical padding | `space.2` | 8px |

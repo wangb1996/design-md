@@ -62,7 +62,7 @@ Figma 示例 `每页 20条，共1094条数据`、页码 `1/2/19/20`、跳转输�
 | `默认` | SOLID `VariableID:349:2167`（4%） | `按钮高光`：两层 0.5px INNER_SHADOW，无背景模糊；**无可见 Stroke** | 常规页码、首/末/前/后与省略项默认 |
 | `移入` / Hover | SOLID `VariableID:349:2169`（8%） | 同样有 `按钮高光`；数字与可交互方向图标转 Primary | Pointer Hover，不改变 `currentPage` |
 | `点击` / Pressed | SOLID `VariableID:349:2171`（12%） | **无高光、无可见 Stroke**；数字与可用方向图标 Primary | 临时按压状态，不代表当前页 |
-| **`选中` / Current** | **`color.primary` 15% Solid**，Figma `VariableID:89:3325 / 主色背景点击` | **1px INSIDE Primary Stroke**（`VariableID:11:136`）+ Primary 文字 `#0071E3`，没有高光 | **仅数字页码**持久表现，受控 `currentPage` + `aria-current="page"` |
+| **`选中` / Current** | **`color.primary` 15% Solid**，Figma `VariableID:89:3325 / 主色背景点击` | **1px INSIDE Primary Stroke**（`VariableID:11:136`）+ Primary 文字 `#0063C8`，没有高光 | **仅数字页码**持久表现，受控 `currentPage` + `aria-current="page"` |
 | `禁用` / Disabled | 仍为默认 4% SOLID 与高光（**不是无背景白色块**） | 数字 `#B9B8B6`，方向图标遵循可访问的禁用视觉；不响应操作 | Figma 明确给出了数字、第一、最后的禁用变体；Prev/Next 禁用视觉没有独立正式变体 |
 
 **禁止把 `142:1544 / 点击` 的 Pressed 单色填充永久当作 Selected。** 必须使用新增 `394:2759` 的 15% Primary Surface + 可见 1px 内描边，`aria-current` 与真实页码同步。Selected 的 15% 不等于旧文档写的 6%，也不得将 Selected 描边套到默认/Hover/Pressed/Disabled。

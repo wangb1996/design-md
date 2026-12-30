@@ -354,7 +354,7 @@ CreateSchedule
 | Secondary | `color.neutral.fg.3` | #9A9994 |
 | Muted | `color.neutral.fg.2` | #696865 |
 | Border / grid line | `color.neutral.bg.5` | #DBD9CE |
-| Current / Focus | `color.primary` | #0071E3 |
+| Current / Focus | `color.primary` | #0063C8 |
 | Region gap | `space.3` | 12px |
 | Compact gap | `space.2` | 8px |
 | Surface padding | `space.4` | 16px |

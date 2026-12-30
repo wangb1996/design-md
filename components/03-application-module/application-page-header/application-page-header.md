@@ -52,8 +52,8 @@ spec_version: v2.0.0-draft
 | 状态 | Figma ID | 时间与刷新 Icon 同色 | 实际背景/Stroke/Effect |
 | --- | --- | --- | --- |
 | Default | `300:2324` | `#696865` | 均无（透明） |
-| Hover | `300:2326` | `#157FEB` | 均无（透明） |
-| Pressed | `300:2333` | `#006AD5` | 均无（透明） |
+| Hover | `300:2326` | `#006CD9` | 均无（透明） |
+| Pressed | `300:2333` | `#0059B5` | 均无（透明） |
 
 三态实际由 Figma `MOUSE_ENTER → MOUSE_DOWN → MOUSE_UP` 与 `MOUSE_LEAVE` 做视觉转场；**这些 Prototype 线不提供真实数据刷新 API**，`onRefresh`、Loading/Success/Error 仍需业务方实现。历史 `#EAE9E5` Hover 填充已经过期，**不能再给 Date Update 增加一个灰色 Hover Background**。
 
@@ -140,7 +140,7 @@ Bottom Divider
 生成前先核对页头显隐。启用时按本文件核对 Data Update Header，并可用 Figma `1996:103`、`1996:126`、`1996:148` 及完整台账画板做视觉复核。参考图仅用于校准，本 MD 是正式生成依据。
 
 - [ ] 默认 `inline` 的 Context Area 为 Title + **1×12px 分隔线** + Data Update；显式 `stacked` 为 **4×36px 蓝色渐变饰条 + Title/Date 双行**；底部分隔效果准确且高度标准 52px。
-- [ ] Data Update 是 `122×16px` 视觉内容（时间 12/16px + 4px Gap + 12×12px 刷新 Icon），交互热区透明且至少 32px 高；Default `#696865`、Hover `#157FEB`、Pressed `#006AD5`，**三态都没有 Hover 背景或 Border**。
+- [ ] Data Update 是 `122×16px` 视觉内容（时间 12/16px + 4px Gap + 12×12px 刷新 Icon），交互热区透明且至少 32px 高；Default `#696865`、Hover `#006CD9`、Pressed `#0059B5`，**三态都没有 Hover 背景或 Border**。
 - [ ] 六个 Figma 内容/布局变体正确；有操作时右侧使用真实 `页面操作#207:11` SLOT（Gap 4px）并复用 Foundation Button 最新样式；无操作时该容器完全不存在，不留占位。
 - [ ] 不存在 Query、Filters、Business View、批量操作、Page Mode Switch 或右侧视图切换进入 Header。
 - [ ] 刷新和主操作真实响应；空动作不留占位；Data Update Trigger 的加载/完成状态可见。

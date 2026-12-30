@@ -24,7 +24,7 @@ spec_version: v2.0.0-draft
 | Secondary | `color.neutral.fg.3` | #9A9994 |
 | Muted | `color.neutral.fg.2` | #696865 |
 | Border | `color.neutral.bg.5` | #DBD9CE |
-| Active / Focus | `color.primary` | #0071E3 |
+| Active / Focus | `color.primary` | #0063C8 |
 | Panel padding | `space.4` | 16px |
 | Item gap | `space.2` | 8px |
 | Panel radius | `radius.20` | 20px |

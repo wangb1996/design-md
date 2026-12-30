@@ -22,7 +22,7 @@ spec_version: v2.0.0-draft
 | Default / Hover effect | `按钮高光` | 两道 0.5px 内阴影，无背景模糊，Pressed 不带高光 |
 | Selected surface | `VariableID:89:3325 / 主色背景点击` | **Primary 15% Solid** |
 | Selected stroke | `VariableID:11:136 / color.primary` | **1px INSIDE Primary Stroke** |
-| Foreground | Primary `#0071E3` / Theme Owner | Selected 文字主色；禁用数字示例 `#B9B8B6` |
+| Foreground | Primary `#0063C8` / Theme Owner | Selected 文字主色；禁用数字示例 `#B9B8B6` |
 | Item radius / gap | Foundation Button / Local | **12px** / **4px** |
 
 ```text

@@ -21,7 +21,7 @@ spec_version: v2.0.0-draft
 | Secondary | `color.neutral.fg.2` | #696865 |
 | Border | `color.neutral.bg.5` | #DBD9CE |
 | Hover / highlighted | `color.neutral.bg.3` | #F5F5F3 |
-| Focus / current cue | `color.primary` | #0071E3 |
+| Focus / current cue | `color.primary` | #0063C8 |
 | Panel radius | `radius.16` | 16px |
 | Item gap | `space.2 / space.3` | 8 / 12px |
 

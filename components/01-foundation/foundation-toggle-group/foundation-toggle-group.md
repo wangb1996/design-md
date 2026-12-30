@@ -15,7 +15,7 @@ spec_version: v2.0.0-draft
 
 - Group gap：`space.1 (4px)`；
 - Divider / Border：`color.neutral.bg.5 (#DBD9CE)`；
-- Selected / Focus：`color.primary (#0071E3)`；
+- Selected / Focus：`color.primary (#0063C8)`；
 - Font：`font.family.default`。
 
 子项字体、Padding、Radius、Hover 等由 `foundation-toggle` 持有。

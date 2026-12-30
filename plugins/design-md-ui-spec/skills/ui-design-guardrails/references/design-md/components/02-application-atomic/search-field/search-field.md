@@ -36,7 +36,7 @@ SearchField
 | Muted | `color.neutral.fg.2` | #696865 |
 | Focus / input content | Shared gradient Default 4% (Focus Ring separate) | Theme-aware surface |
 | Default / Hover surface and highlight | `06-基础通用规范/07-交互表面/交互表面.md` | Default 4% + highlight; Hover 8% + highlight |
-| Focus accent | `color.primary` | #0071E3 |
+| Focus accent | `color.primary` | #0063C8 |
 | Body | `font.size.14 / line.height.20` | 14 / 20px |
 | Input/Icon layout | Owner-local arrangement | 24px icon area + flexible text field in 240px desktop reference |
 | Internal gap | `space.1` | 4px |
@@ -54,7 +54,7 @@ input height          = 32px
 search icon           = 16px
 clear action hit box  = 24px
 border                = DEFAULT / HOVER hidden; FOCUS / FIGMA HAS VALUE 1px INSIDE Primary
-focus ring            = 2px outside / #0071E3 at 15% opacity
+focus ring            = 2px outside / #0063C8 at 15% opacity
 radius                = 12px
 transition            = 160ms color/background/shadow
 ```
@@ -85,14 +85,14 @@ has-value
 
 ### Hover
 
-- Surface 改为共享 **Hover 8% 单色填充 + 按钮高光**，Figma `39:2200` 即使 Stroke Token 已指向 Primary `#0071E3`，其 `visible=false`，**不显示蓝色 Hover Border**；
+- Surface 改为共享 **Hover 8% 单色填充 + 按钮高光**，Figma `39:2200` 即使 Stroke Token 已指向 Primary `#0063C8`，其 `visible=false`，**不显示蓝色 Hover Border**；
 - 不改变布局、Radius 或控件高度。
 
 ### Focus-within
 
-- Border 切换为 `color.primary (#0071E3)`；
+- Border 切换为 `color.primary (#0063C8)`；
 - Background 使用共享 **Default 4% 单色填充、无按钮高光**；Figma `39:2207` 聚焦节点确实有该单色填充，但 `effectStyleId` 为空；
-- 增加 2px outside、15% 透明 `#0071E3` Ring（Figma `39:2207`），不再使用旧 3px Ring；
+- 增加 2px outside、15% 透明 `#0063C8` Ring（Figma `39:2207`），不再使用旧 3px Ring；
 - Input 本身清除浏览器/框架额外 outline 与 ring，避免双重焦点框。
 
 这取代旧的“Focus 只切换 Border、不允许 Ring”合同。
@@ -150,7 +150,7 @@ Figma `2015:386 / 2015:480 / 2015:562` 是静态视觉状态，未证明 Enter�
 - [ ] Default 为共享 Theme 单色填充 4% + 高光；Stroke 存在但 `visible=false`，**无可见 1px 中性 Border**；
 - [ ] Hover 为共享 8% 单色填充 + 高光；`stroke.visible=false`，**无可见 Primary Border**；
 - [ ] 真正 Focus 为 4% 单色填充（无高光） + 外侧 Primary Ring；有值不自动等于焦点；
-- [ ] Focus = Primary Border + Default 单色填充（无高光） + 2px outside `#0071E3` at 15% Ring；
+- [ ] Focus = Primary Border + Default 单色填充（无高光） + 2px outside `#0063C8` at 15% Ring；
 - [ ] Input 不绘制第二个 outline / ring；
 - [ ] Clear Action 有独立可访问名称与键盘焦点反馈；
 - [ ] 不存在历史颜色 Token 引用；

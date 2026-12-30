@@ -17,7 +17,7 @@ spec_version: v2.0.0-draft
 | --- | --- | --- |
 | Surface | `color.neutral.bg.1` | #FFFFFF |
 | Border | `color.neutral.bg.5` | #DBD9CE |
-| Checked / focus | `color.primary` | #0071E3 |
+| Checked / focus | `color.primary` | #0063C8 |
 | On checked | `color.neutral.bg.1` | #FFFFFF |
 | Disabled | `color.neutral.fg.2` | #696865 |
 | Invalid | `color.danger` | #E11919 |
@@ -36,7 +36,7 @@ control size = 16 × 16px
 
 `unchecked / hover / checked / indeterminate / disabled-unchecked / disabled-checked / disabled-indeterminate / focus-visible / invalid`
 
-- checked 与 indeterminate 使用 `color.primary (#0071E3)` 控制面；
+- checked 与 indeterminate 使用 `color.primary (#0063C8)` 控制面；
 - focus-visible 使用 `color.primary`；
 - 状态必须通过原生/ARIA checked 语义表达，不能只依赖颜色；
 - Invalid 使用 `color.danger (#E11919)`，并配合错误说明。

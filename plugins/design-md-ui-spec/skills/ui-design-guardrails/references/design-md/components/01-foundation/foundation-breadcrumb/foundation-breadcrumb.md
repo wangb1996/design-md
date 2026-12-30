@@ -20,7 +20,7 @@ spec_version: v2.0.0-draft
 | Current text | `color.neutral.fg.4` | #1F1E1A |
 | Ancestor / separator | `color.neutral.fg.2` | #696865 |
 | Hover | `color.neutral.bg.3` | #F5F5F3 |
-| Focus | `color.primary` | #0071E3 |
+| Focus | `color.primary` | #0063C8 |
 | Item gap | `space.2` | 8px |
 | Interactive radius | `radius.8` | 8px |
 

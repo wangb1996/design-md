@@ -23,7 +23,7 @@ spec_version: v2.0.0-draft
 | Muted / disabled | `color.neutral.fg.2` | #696865 |
 | Shared interaction surface | `06-基础通用规范/07-交互表面/交互表面.md` | Default / Hover / Pressed 单色填充，高光由共享 Owner 持有 |
 | Border Token (only when visible) | `color.neutral.bg.5` | #DBD9CE；Figma Secondary/Danger 等实际 `stroke.visible=false`，**不是常驻 1px Border** |
-| Primary / Focus | `color.primary` | #0071E3 |
+| Primary / Focus | `color.primary` | #0063C8 |
 | Danger | `color.danger` | #E11919 |
 | Horizontal padding | Owner-local | 10px |
 | Icon / label gap | Owner-local | 2px |
@@ -60,7 +60,7 @@ spec_version: v2.0.0-draft
 default / secondary / destructive / ghost-primary / ghost / icon（以及经业务单独登记的 link）
 ```
 
-- `default`：主要动作，使用 `#0071E3` 背景与白色文字；Hover `#157FEB`；Pressed `#006AD5`；Disabled 背景 `#569FE9`。
+- `default`：主要动作，使用 `#0063C8` 背景。默认、移入、按下的文字及左右图标统一绑定 `容器色/1`（11:91，浅色白、深色深灰），随[主色与交互前景](../../../06-基础通用规范/06-主题适配/主题适配.md#主色与交互前景)切换；Hover `#006CD9`；Pressed `#0059B5`；Disabled 背景 `#569FE9`。
 - `outline`：仅为兼容 API，不是新版 Figma 单独登记的按钮 Variant；视觉复用已登记的 `secondary`，业务若需独立 Outline 必须另登记。
 - `secondary`：仅绘制**可见的单色填充层** + 高光，**不显示 1px 中性 Border**（Figma `stroke.visible=false`）；不要叠加白底。Default/Hover/Pressed 使用主题动态色标，随 Default / Hover / Pressed 增强；Hover / Pressed 使用 Primary 文字。
 - `ghost-primary`：默认透明、Primary 文字；Hover / Pressed 使用当前主题的低透明度单色填充与按钮高光，不再用单色 6%/15% Primary 底。
@@ -84,7 +84,7 @@ Figma `24:2110` 具有 21 个 Button 组件节点、32px 默认高度、12px 圆
 
 | Button Variant | Default | Hover | Pressed | Disabled |
 | --- | --- | --- | --- | --- |
-| Primary | `#0071E3` | `#157FEB` | `#006AD5` | 主色弱化；不可激活 |
+| Primary | `#0063C8` | `#006CD9` | `#0059B5` | 主色弱化；不可激活 |
 | Secondary | 共享 `default` 单色填充 + 高光，Stroke 隐藏 | 共享 `hover` 单色填充 + 高光，Stroke 隐藏 | 共享 `pressed` 单色填充 + 高光，Stroke 隐藏 | 保持可识别形态，不执行交互 |
 | Ghost / Ghost Primary | 透明且无高光 | 共享 `hover` 单色填充 + 高光 | 共享 `pressed` 单色填充 + 高光 | 不允许 Hover 或提交 |
 | Icon-only | 共享 `default` 单色填充 + 高光 | 共享 `hover` 单色填充 + 高光 | 共享 `pressed` 单色填充 + 高光 | Disabled 不可操作 |
@@ -147,7 +147,7 @@ default / hover / active / focus-visible / disabled / aria-expanded / aria-inval
 - [ ] Icon-only 同步支持对应四档；
 - [ ] Radius = 12px；
 - [ ] Default padding = 10px，Icon/Label gap = 2px；
-- [ ] Primary / Focus 使用 `color.primary (#0071E3)`；
+- [ ] Primary / Focus 使用 `color.primary (#0063C8)`；
 - [ ] Destructive 使用 `color.danger (#E11919)`；
 - [ ] Secondary / Ghost / Icon 的单色填充 Default、Hover、Pressed 根据当前 Theme 解析，不复用旧纯色 Hover；
 - [ ] Primary 保持蓝色单色面，无共享高光；Ghost Default 保持透明且无高光。

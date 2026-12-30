@@ -21,7 +21,7 @@ spec_version: v2.0.0-draft
 | Secondary | `color.neutral.fg.2` | #696865 |
 | Border | `color.neutral.bg.5` | #DBD9CE |
 | Hover / active-neutral | `color.neutral.bg.3` | #F5F5F3 |
-| Focus / selected cue | `color.primary` | #0071E3 |
+| Focus / selected cue | `color.primary` | #0063C8 |
 | Item radius | `radius.16` | 16px |
 | Group / item gap | `space.2 / space.3` | 8 / 12px |
 

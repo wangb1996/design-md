@@ -30,7 +30,7 @@ spec_version: v2.0.0-draft
 | Primary text | `color.neutral.fg.4` | #1F1E1A |
 | Secondary text | `color.neutral.fg.3` | #9A9994 |
 | Muted | `color.neutral.fg.2` | #696865 |
-| Accent / Focus | `color.primary` | #0071E3 |
+| Accent / Focus | `color.primary` | #0063C8 |
 | Section gap | `space.3` | 12px |
 | Internal gap | `space.2` | 8px |
 | Padding | `space.4` | 16px |

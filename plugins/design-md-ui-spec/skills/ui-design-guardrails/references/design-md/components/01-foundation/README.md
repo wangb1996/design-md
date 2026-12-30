@@ -31,7 +31,7 @@ Padding = space.3 (12px)
 Radius = radius.16 (16px)
 Surface = color.neutral.bg.1 (#FFFFFF)
 Text = color.neutral.fg.4 (#1F1E1A)
-Primary / Focus = color.primary (#0071E3)
+Primary / Focus = color.primary (#0063C8)
 Danger = color.danger (#E11919)
 ```
 
@@ -76,7 +76,7 @@ v2 Foundation Token 不提供全局 `surface / text / accent / danger / success`
 Surface = color.neutral.bg.1 (#FFFFFF)
 Text = color.neutral.fg.4 (#1F1E1A)
 Border = color.neutral.bg.5 (#DBD9CE)
-Primary / Focus = color.primary (#0071E3)
+Primary / Focus = color.primary (#0063C8)
 Success = color.success (#0DBE73)
 Warning = color.warning (#FF7B00)
 Danger = color.danger (#E11919)

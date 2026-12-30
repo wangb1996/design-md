@@ -16,7 +16,7 @@ spec_version: v2.0.0-draft
 | 语义 | Foundation Token | Value |
 | --- | --- | --- |
 | Track | `color.neutral.bg.4` | #EAE9E5 |
-| Active range / focus | `color.primary` | #0071E3 |
+| Active range / focus | `color.primary` | #0063C8 |
 | Thumb Surface | `color.neutral.bg.1` | #FFFFFF |
 | Thumb Border | `color.neutral.bg.5` | #DBD9CE |
 | Disabled | `color.neutral.fg.2` | #696865 |

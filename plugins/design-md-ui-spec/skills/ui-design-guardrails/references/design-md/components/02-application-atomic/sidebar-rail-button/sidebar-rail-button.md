@@ -30,7 +30,7 @@ spec_version: v2.0.0-draft
 | Text | `color.neutral.fg.4` | #1F1E1A |
 | Muted | `color.neutral.fg.2` | #696865 |
 | Border | `color.neutral.bg.5` | #DBD9CE |
-| Active / Focus | `color.primary` | #0071E3 |
+| Active / Focus | `color.primary` | #0063C8 |
 | Content gap | `space.2` | 8px |
 | Radius | `radius.16` | 16px |
 

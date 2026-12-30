@@ -246,7 +246,7 @@ Dialog 打开时从 `initialSelectedIds` 恢复临时选择；每次重新打开
 | Secondary | `color.neutral.fg.3` | #9A9994 |
 | Muted | `color.neutral.fg.2` | #696865 |
 | Border | `color.neutral.bg.5` | #DBD9CE |
-| Selected / Focus | `color.primary` | #0071E3 |
+| Selected / Focus | `color.primary` | #0063C8 |
 | Section gap | `space.3` | 12px |
 | Item gap | `space.2` | 8px |
 | Dialog padding | `space.4` | 16px |

@@ -80,7 +80,7 @@ ApplicationDetailDrawer
 | Primary text | `color.neutral.fg.4` | #1F1E1A |
 | Secondary text | `color.neutral.fg.3` | #9A9994 |
 | Border / Divider | `color.neutral.bg.5` | #DBD9CE |
-| Primary action / Focus | `color.primary` | #0071E3 |
+| Primary action / Focus | `color.primary` | #0063C8 |
 | Content padding | `space.3` | 12px |
 | Header action gap | `space.1` | 4px |
 | Full-height Drawer radius | `radius.0` | 0px |

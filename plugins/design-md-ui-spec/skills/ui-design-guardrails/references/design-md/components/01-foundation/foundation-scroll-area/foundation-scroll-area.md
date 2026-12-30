@@ -18,7 +18,7 @@ spec_version: v2.0.0-draft
 | Thumb | `color.neutral.bg.5` | #DBD9CE |
 | Thumb hover | `color.neutral.fg.1` | #B9B8B6 |
 | Track | `color.neutral.bg.2` | #FAF9F7 |
-| Focus | `color.primary` | #0071E3 |
+| Focus | `color.primary` | #0063C8 |
 | Thumb radius | `radius.16` | 16px |
 
 ## 3. Local Geometry / Scroll Contract

@@ -51,7 +51,7 @@ spec_version: v2.0.0-draft
 | Secondary | `color.neutral.fg.3` | #9A9994 |
 | Muted | `color.neutral.fg.2` | #696865 |
 | Border | `color.neutral.bg.5` | #DBD9CE |
-| Accent / Focus | `color.primary` | #0071E3 |
+| Accent / Focus | `color.primary` | #0063C8 |
 | Section gap | `space.3` | 12px |
 | Surface / Compact padding | `space.3` | 12px |
 | Summary inner gap | `space.2` | 8px |

@@ -83,7 +83,7 @@ MetricItem
 | Secondary | `color.neutral.fg.3` | #9A9994 |
 | Muted | `color.neutral.fg.2` | #696865 |
 | Border | `color.neutral.bg.5` | #DBD9CE |
-| Focus | `color.primary` | #0071E3 |
+| Focus | `color.primary` | #0063C8 |
 | Gap | `space.3` | 12px |
 | Card padding | `space.4` | 16px |
 | Card radius | `radius.20` | 20px |

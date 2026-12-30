@@ -21,7 +21,7 @@ spec_version: v2.0.0-draft
 | Secondary / shortcut | `color.neutral.fg.2` | #696865 |
 | Border / divider | `color.neutral.bg.5` | #DBD9CE |
 | Highlight | `color.neutral.bg.3` | #F5F5F3 |
-| Focus / selected cue | `color.primary` | #0071E3 |
+| Focus / selected cue | `color.primary` | #0063C8 |
 | Danger command | `color.danger` | #E11919 |
 | Panel radius | `radius.16` | 16px |
 | Item horizontal padding | `space.3` | 12px |

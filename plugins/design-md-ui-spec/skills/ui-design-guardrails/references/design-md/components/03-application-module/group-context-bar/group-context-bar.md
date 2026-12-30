@@ -43,7 +43,7 @@ generation_policy: normative-document
 | Muted | `color.neutral.fg.2` | #696865 |
 | Hover | `color.neutral.bg.3` | #F5F5F3 |
 | Divider | `color.neutral.bg.5` | #DBD9CE |
-| Focus | `color.primary` | #0071E3 |
+| Focus | `color.primary` | #0063C8 |
 | Inline padding | `space.3` | 12px |
 | Identity item gap | `space.2` | 8px |
 | Trial / contact gap | 6px | 6px |

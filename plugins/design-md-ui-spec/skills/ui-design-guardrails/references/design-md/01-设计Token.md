@@ -158,8 +158,8 @@ Foundation Token
 
 | Token | Value |
 | --- | --- |
-| `color.primary` | `#0071E3` |
-| `color.info` | `#0071E3` |
+| `color.primary` | `#0063C8` |
+| `color.info` | `#0063C8` |
 | `color.success` | `#0DBE73` |
 | `color.warning` | `#FF7B00` |
 | `color.danger` | `#E11919` |
@@ -176,11 +176,11 @@ Foundation Token
 
 - 容器色：`#FFFFFF`、`#FAF9F7`、`#F5F5F3`、`#DBD9CE`。
 - 主要文字 `#1F1E1A`；二级 `#696865`；三级 `#9A9994`；浅色 `#B9B8B6`。
-- 主要操作色 `#0071E3`；Hover `#157FEB`；Pressed `#006AD5`；禁用表面 `#569FE9`。
+- [主色与交互前景](06-基础通用规范/06-主题适配/主题适配.md#主色与交互前景)按主题解析。浅色主要操作色 `#0063C8`；Hover `#006CD9`；Pressed `#0059B5`；禁用表面 `#569FE9`。
 - 业务辅助色：成功 `#0DBE73`、等待 `#FF7B00`、进行 `#0066FF`、危险 `#E11919`。蓝色状态徽标采用 `#0066FF`，不要把它与主操作蓝色混为同一色值。
 - 组件的 Hover、透明度与状态映射仍由自身 Owner 负责；Figma 中的应用语义变量不因此升级为 Foundation 组件状态 Token。
 - 2026-11-24 新增的 `按钮背景/*` 六个色标变量已经在 Button / SearchField / Filter Trigger / Query Summary 间共享，属于 `06-基础通用规范/07-交互表面/交互表面.md` 的跨组件状态视觉，不在这里新增六个 Foundation Primitive。
-- Figma `基础token` 当前为 57 项（Light / Dark），`应用token` 63 项（仅 Light + Alias）。其中新增的 `容器色/5` 基础值 Light `#EBE9E1` / Dark `#4E4B52`，经应用 `主色中性色/线条浅` 引用；`中性色/白50` 为半透明基础色，不能替代不透明的 `主色中性色/文字白`。
+- Figma `基础token` 当前为 61 项（Light / Dark），`应用token` 63 项（仅 Light + Alias）。其中新增的 `容器色/5` 基础值 Light `#EBE9E1` / Dark `#4E4B52`，经应用 `主色中性色/线条浅` 引用；`中性色/白50` 为半透明基础色，不能替代不透明的 `主色中性色/文字白`。
 - 历史 `color.neutral.bg.4 (#EAE9E5)` 与 Figma 新 `容器色/5 (#EBE9E1)` 并不相同；未正式迁移 ID 前不得无条件将其重命名、覆盖或拿来填补 Dark 缺失值。两模式映射由 Theme Owner 持有。
 
 ## 7. 引用方式
@@ -197,7 +197,7 @@ Foundation Token
 Button horizontal padding = Owner-local (10px)
 Content background Card radius = radius.20 (20px)
 Body text = font.size.14 (14px) / line.height.20 (20px)
-Primary focus color = color.primary (#0071E3)
+Primary focus color = color.primary (#0063C8)
 ```
 
 这样任何人只阅读 Markdown 就能获得最终数值，不需要解析 CSS 变量链。

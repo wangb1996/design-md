@@ -31,7 +31,7 @@ SystemButton 是 Foundation Button 之上的应用动作语义适配器，负责
 | Muted / disabled | `color.neutral.fg.2` | #696865 |
 | Surface (semantic; Foundation owns actual) | Foundation Button / Shared Interaction Surface | Secondary / Icon 采用可见 SOLID，不固定为 #FFFFFF |
 | Border (only where actually visible) | Foundation Button | Figma Secondary / Danger 1px Stroke 均隐藏，不默认绘制 Outline |
-| Primary / Focus | `color.primary` | #0071E3 |
+| Primary / Focus | `color.primary` | #0063C8 |
 | Destructive | `color.danger` | #E11919 |
 | Horizontal padding | Foundation Button default | **10px** |
 | Icon / label gap | Foundation Button default | **2px** |
@@ -58,7 +58,7 @@ icon    -> Button icon    = 32 × 32px
 
 ```text
 Foundation Button variant = default
-background                 = color.primary (#0071E3)
+background                 = color.primary (#0063C8)
 text                       = on-primary / white
 ```
 
@@ -78,7 +78,7 @@ surface                    = shared default/hover/pressed solid fill + highlight
 
 ### Link
 
-映射 Foundation Button `link`，文字使用 `color.primary (#0071E3)`。
+映射 Foundation Button `link`，文字使用 `color.primary (#0063C8)`。
 
 ### Destructive
 
@@ -166,7 +166,7 @@ disabled?: boolean
 - [ ] Default = 32px；Compact = 28px；Icon = 32×32px；
 - [ ] Radius = 12px；
 - [ ] Padding / Gap 继承 Foundation Button；
-- [ ] Primary 使用 `color.primary (#0071E3)`；
+- [ ] Primary 使用 `color.primary (#0063C8)`；
 - [ ] Destructive 使用 `color.danger (#E11919)`；
 - [ ] Neutral Hover 与 Foundation Button 一致；
 - [ ] Focus-visible 与 Foundation Button 一致；

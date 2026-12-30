@@ -21,7 +21,7 @@ spec_version: v2.0.0-draft
 | Text | `color.neutral.fg.4` | #1F1E1A |
 | Helper / muted | `color.neutral.fg.2` | #696865 |
 | Border reference | `color.neutral.bg.5` | #DBD9CE |
-| Focus reference | `color.primary` | #0071E3 |
+| Focus reference | `color.primary` | #0063C8 |
 | Error | `color.danger` | #E11919 |
 | Required indicator | `color.danger` | #E11919 |
 | Label-Control gap | Owner-local | 6px |

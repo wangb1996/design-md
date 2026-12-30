@@ -18,7 +18,7 @@ spec_version: v2.0.0-draft
 | Off / On track | Owner-local | #1F1E1A at 6% opacity |
 | Off thumb | Owner-local | #B9B8B6 |
 | On thumb | Owner-local | #0DBE73 |
-| Focus cue | `color.primary` | #0071E3 |
+| Focus cue | `color.primary` | #0063C8 |
 | Disabled | `color.neutral.fg.2` | #696865 |
 | Label text | `color.neutral.fg.4` | #1F1E1A |
 | Label gap | `space.2` | 8px |

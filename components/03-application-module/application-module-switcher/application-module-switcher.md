@@ -52,7 +52,7 @@ Module Menu Region 是从 Secondary Navigation 下边缘延伸到可用视口底
 | Menu surface | `color.neutral.bg.2` | #FAF9F7 |
 | Hover / selected surface | `color.neutral.bg.3` | #F5F5F3 |
 | Border | `color.neutral.bg.5` | #DBD9CE |
-| Active / Focus | `color.primary` | #0071E3 |
+| Active / Focus | `color.primary` | #0063C8 |
 | Internal gap | `space.2` | 8px |
 | Menu padding | `space.1` | 4px |
 | Menu row gap | local | 2px |

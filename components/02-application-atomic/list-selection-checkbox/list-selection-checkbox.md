@@ -30,7 +30,7 @@ spec_version: v2.0.0-draft
 | Border | `color.neutral.bg.5` | #DBD9CE |
 | Text / glyph | `color.neutral.fg.4` | #1F1E1A |
 | Muted | `color.neutral.fg.2` | #696865 |
-| Checked / Focus | `color.primary` | #0071E3 |
+| Checked / Focus | `color.primary` | #0063C8 |
 | Radius | `radius.4` | 4px |
 | Adjacent gap | `space.2` | 8px |
 
@@ -57,7 +57,7 @@ Checkbox 复用 Foundation Checkbox 的 16×16px Control Size；Selection Column
 ## 6. 验收
 
 - [ ] Radius 使用 `radius.4 (4px)`；
-- [ ] Checked / Focus 使用 `color.primary (#0071E3)`；
+- [ ] Checked / Focus 使用 `color.primary (#0063C8)`；
 - [ ] Border 使用 `color.neutral.bg.5 (#DBD9CE)`；
 - [ ] Checkbox 操作不触发行详情；
 - [ ] 不依赖外部源码或历史 Token alias。

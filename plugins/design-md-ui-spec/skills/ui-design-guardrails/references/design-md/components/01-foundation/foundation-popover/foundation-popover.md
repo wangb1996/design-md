@@ -19,7 +19,7 @@ spec_version: v2.0.0-draft
 | Text | `color.neutral.fg.4` | #1F1E1A |
 | Secondary | `color.neutral.fg.2` | #696865 |
 | Border | `color.neutral.bg.5` | #DBD9CE |
-| Focus | `color.primary` | #0071E3 |
+| Focus | `color.primary` | #0063C8 |
 | Padding | `space.3` | 12px |
 | Internal gap | `space.2` | 8px |
 | Radius | `radius.20` | 20px |
