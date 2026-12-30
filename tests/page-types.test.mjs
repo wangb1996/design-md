@@ -50,6 +50,9 @@ test('business edits defer testing while maintenance keeps its verification', ()
   const path = '06-基础通用规范/04-验收与治理/验收与治理.md';
   const title = '业务页面迭代与验收时机';
   assert.ok(contract.includes(path+'#'+title));
+  const entry = read('plugins/design-md-ui-spec/skills/ui-design-guardrails/SKILL.md');
+  assert.ok(entry.includes(path+'#'+title) && entry.includes('业务修改默认明确反馈「未测试」'));
+  assert.ok(!entry.includes('在交付前按 Owner 文档验证'));
   const scope = read(path).split('## '+title+'\n')[1].split('\n## ')[0];
   for (const phrase of ['未测试','累计的待测范围','单独询问测试状态','维护规范与工作流','每轮仍要严格','只读审查']) {
     assert.ok(scope.includes(phrase),phrase);

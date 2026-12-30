@@ -13,7 +13,7 @@ description: 依据 design-md v2.0 自包含规范设计、实现或评审 PC �
 2. 明确或标注假设：Page Mission、`pageType`、角色/权限、可用及默认 `pageMode`、`businessView`、`dataControl`、`dataPresentation`、页面/批量/记录动作、状态矩阵和目标交付格式。
 3. 按此顺序读取所需 Owner 文档：Shell → Page Type → Page Mode 或特殊结构 → 所用组件 → 集成模式（仅嵌入时）。使用 `rg --files references/design-md` 定位具体 Markdown；只加载与当前页面有关的文件。
 4. 将规范转译为目标产物（方案、Figma 结构或代码）。保持页面的五层运行时模型：`pageType`、`pageMode`、`businessView`、`dataControl`、`dataPresentation`。
-5. 在交付前按 Owner 文档验证结构、状态、几何、图标资产、响应式、键盘与读屏行为；若缺少确定性答案，列出 Spec Gap 和需要补充的 Owner。
+5. 按[业务页面迭代与验收时机](references/design-md/06-基础通用规范/04-验收与治理/验收与治理.md#业务页面迭代与验收时机)执行。业务修改默认明确反馈「未测试」，累计到用户要求测试或验证时再实测。明确委托的审查立即进行，规范与工作流维护每轮严格验证。验证阶段按 Owner 文档验证结构、状态、几何、图标资产、响应式、键盘与读屏行为；若缺少确定性答案，列出 Spec Gap 和需要补充的 Owner。
 
 ## 结构规则
 
