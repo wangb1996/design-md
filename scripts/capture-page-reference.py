@@ -63,6 +63,14 @@ def capture(src,dest):
                       s.fontSize==='14px' && s.lineHeight==='20px' && s.fontWeight==='600';
                 }'''),key
                 assert f.locator('.secondary-nav #nav-settings').evaluate('el=>el.offsetWidth===32 && el.offsetHeight===32'),key
+                current=f.locator('.pagination .page-btn[aria-current=page]')
+                if current.count():
+                    assert current.evaluate('''el=>{
+                        const s=getComputedStyle(el);
+                        return s.fontWeight==='400' && s.color==='rgb(0, 113, 227)' &&
+                          s.backgroundColor==='rgba(0, 113, 227, 0.15)' &&
+                          s.boxShadow==='rgb(0, 113, 227) 0px 0px 0px 1px inset';
+                    }'''),key
                 if key in ('detail','review'):
                     assert f.locator('#detail footer, #detail .drawer-footer').count()==0
                     if key=='review':

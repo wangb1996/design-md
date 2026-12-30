@@ -55,17 +55,19 @@ Figma 示例 `每页 20条，共1094条数据`、页码 `1/2/19/20`、跳转输�
 
 ## 5. 视觉状态与共享交互表面（Normative）
 
-所有正式 Pagination Element 均为 **32×32px、12px Radius、6px 四边 Padding**；数字文字 `14/20px Medium`，各方向/Icon 为 **16×16px**。默认、Hover、Pressed 复用 `06-基础通用规范/07-交互表面/交互表面.md` 的变量与可见效果，**不得**退化为旧的白底 + `#DBD9CE` 1px Border 或 Primary 6% 单色 Hover。
+所有正式 Pagination Element 均为 **32×32px、12px Radius、6px 四边 Padding**；数字文字 `14/20px Regular（400）`，各方向/Icon 为 **16×16px**。默认、Hover、Pressed 复用 `06-基础通用规范/07-交互表面/交互表面.md` 的变量与可见效果，**不得**退化为旧的白底 + `#DBD9CE` 1px Border 或 Primary 6% 单色 Hover。
 
 | 状态 | Figma Surface | Foreground / Effect | 交互解释 |
 | --- | --- | --- | --- |
 | `默认` | SOLID `VariableID:349:2167`（4%） | `按钮高光`：两层 0.5px INNER_SHADOW，无背景模糊；**无可见 Stroke** | 常规页码、首/末/前/后与省略项默认 |
 | `移入` / Hover | SOLID `VariableID:349:2169`（8%） | 同样有 `按钮高光`；数字与可交互方向图标转 Primary | Pointer Hover，不改变 `currentPage` |
-| `点击` / Pressed | SOLID `VariableID:349:2171`（12%） | **无高光、无可见 Stroke**；数字文字 Primary | 临时按压状态，不代表当前页 |
+| `点击` / Pressed | SOLID `VariableID:349:2171`（12%） | **无高光、无可见 Stroke**；数字与可用方向图标 Primary | 临时按压状态，不代表当前页 |
 | **`选中` / Current** | **`color.primary` 15% Solid**，Figma `VariableID:89:3325 / 主色背景点击` | **1px INSIDE Primary Stroke**（`VariableID:11:136`）+ Primary 文字 `#0071E3`，没有高光 | **仅数字页码**持久表现，受控 `currentPage` + `aria-current="page"` |
 | `禁用` / Disabled | 仍为默认 4% SOLID 与高光（**不是无背景白色块**） | 数字 `#B9B8B6`，方向图标遵循可访问的禁用视觉；不响应操作 | Figma 明确给出了数字、第一、最后的禁用变体；Prev/Next 禁用视觉没有独立正式变体 |
 
 **禁止把 `142:1544 / 点击` 的 Pressed 单色填充永久当作 Selected。** 必须使用新增 `394:2759` 的 15% Primary Surface + 可见 1px 内描边，`aria-current` 与真实页码同步。Selected 的 15% 不等于旧文档写的 6%，也不得将 Selected 描边套到默认/Hover/Pressed/Disabled。
+
+[分页元素 142:1535](https://www.figma.com/design/PS4I3rCMCtVQzYouWtQtKP/GAP-Design-kit?node-id=142-1535)的数字各态均用 14/20px Regular。移入其他页码或可用方向键时，文字或图标转主色，当前页仍保留主色数字、15% 主色底与 1px 内描边。指针停留在当前页时保留选中样式。按下非当前页仅显示临时按压态，松开并切页成功后再转移选中态。焦点轮廓独立显示。禁用项不响应悬停和按压。
 
 Pressed 结束后应按真实 `currentPage` 重新计算最终显示（若请求尚未完成则等待列表 Owner 状态）；Figma Prototype 中的 `MOUSE_UP` 跳转只证明视觉 Demo 连线，不代表网络请求成功或真实数据翻页已完成。
 
@@ -94,7 +96,7 @@ Pressed 结束后应按真实 `currentPage` 重新计算最终显示（若请求
 
 验收门禁：
 - [ ] 正式 `142:1535` 按 **20 个 Variant** 渲染，`394:2759` 是数字 Selected 唯一持久页码态，不把临时 Pressed 当 Selected；
-- [ ] Default 4/6、Hover 8/10、Pressed 12/16 共享 SOLID；Default/Hover/Disabled 有精确高光，Pressed/Selected 无高光；未选页码无可见 Stroke；
+- [ ] Default 4%、Hover 8%、Pressed 12% 共享 SOLID；Default/Hover/Disabled 有精确高光，Pressed/Selected 无高光；未选页码无可见 Stroke；
 - [ ] Current Number 为 Primary **15%** Solid + **1px INSIDE** Primary Stroke + `aria-current`，不再使用旧 Primary 6% / Pressed 规则；
 - [ ] Footer **56px / 四边 Padding 12px / Gap 4px**；正文 14/20px、Item 32×32px/R12、方向 Icon 16px；
 - [ ] Page Size 使用 `39:2328` Trigger 的状态皮肤并与 Query Filter 语义隔离；Jump 使用 64×32px 正式 Form Input 与有效页码校验；

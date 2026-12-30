@@ -133,7 +133,12 @@ openScene();
 def attach_panels(text, controls):
     """Use the same UI module as the generator without modifying the synthetic inputs."""
     js=(controls/'panel.js').read_text(encoding='utf8')
-    css=(controls/'panel.css').read_text(encoding='utf8')
+    css=(controls/'panel.css').read_text(encoding='utf8')+'\n'+(controls/'pagination.css').read_text(encoding='utf8')
+    # Legacy contrast overrides compete with current-page typography and ink.
+    text,n=re.subn(r'(?m)^(?:  \[data-theme=dark\] )?\.pagination \.page-btn\[aria-current=page\][^{]+\{[^}]*\}\n','',text)
+    if n!=2:
+        raise ValueError('核对归档样例分页当前页样式')
+    text=text.replace(':is(.btn,.dropdown,.page-btn):active:not(',':is(.btn,.dropdown):active:not(')
     if re.search(r'</script|</style|https?://|/Users/|fetch\(|XMLHttpRequest',js+css,re.I):
         raise ValueError('复核交互参考离线模块')
     changes=[

@@ -17,7 +17,7 @@ spec_version: v2.0.0-draft
 
 | 语义 | Figma / 规范 Owner | 当前值 |
 | --- | --- | --- |
-| Typography | `font.family.default / font.size.14 / line.height.20` | 14/20px，数字 Medium |
+| Typography | `font.family.default / font.size.14 / line.height.20` | 14/20px，数字 Regular（400） |
 | Default / Hover / Pressed surface | Shared Interaction Surface | SOLID **4%、8%、12%** |
 | Default / Hover effect | `按钮高光` | 两道 0.5px 内阴影，无背景模糊，Pressed 不带高光 |
 | Selected surface | `VariableID:89:3325 / 主色背景点击` | **Primary 15% Solid** |
@@ -26,11 +26,11 @@ spec_version: v2.0.0-draft
 | Item radius / gap | Foundation Button / Local | **12px** / **4px** |
 
 ```text
-default page/arrow -> 32×32px Default 4%/6% gradient + shared highlight; no visible stroke
-hover page/arrow   -> 32×32px Hover 8%/10% gradient + shared highlight; no visible stroke
-pressed page/arrow -> 32×32px Pressed 12% gradient; no highlight or visible stroke
+default page/arrow -> 32×32px Default 4% solid + shared highlight; no visible stroke
+hover page/arrow   -> 32×32px Hover 8% solid + Primary text/icon + shared highlight; no visible stroke
+pressed page/arrow -> 32×32px Pressed 12% solid + Primary text/icon; no highlight or visible stroke
 current number     -> 32×32px Primary 15% Solid + 1px INSIDE Primary Stroke + Primary text
-disabled supported -> default gradient + muted label/icon; semantically noninteractive
+disabled supported -> default solid + muted label/icon; semantically noninteractive
 ```
 
 **Selected 不等于 Pressed。** Figma `142:1544 / 点击` 是临时按压的共享 SOLID，不能被用作当前页；只有正式 `394:2759 / 选中` 表达持久的 `aria-current="page"`。默认、移入、点击与禁用没有常驻中性色描边，禁止再套 `#FFFFFF + #DBD9CE` 的历史 Owner-local Skin。
@@ -52,7 +52,7 @@ ellipsis icon        = 16px
 
 `default / hover / pressed / selected(current number) / focus-visible / disabled`
 
-- **Current**：真实数字页码使用 `394:2759` 的 Primary **15% Solid + 1px INSIDE Stroke**，提供 `aria-current="page"`；焦点可见，但不得用 Hover 或 Pressed 冒充持久 Current。
+- **Current**：真实数字页码使用 `394:2759` 的 Primary **15% Solid + 1px INSIDE Stroke**，采用主色数字，提供 `aria-current="page"`；焦点可见，但不得用 Hover 或 Pressed 冒充持久 Current。
 - **Default / Hover / Pressed**：Figma `142:1535` 复用共享 4%、8%、12% 单色填充；Default、Hover 有高光，Pressed 无高光；三态都**没有可见中性 Border**。
 - **Disabled**：保持已有默认 SOLID 与弱化文字/Icon，禁用点击及键盘激活。Figma 有数字、第一、最后的正式 Disabled；上一/下一没有独立正式 Disabled Variant，不可伪称源 Figma 已覆盖。
 - **Keyboard / Focus**：继承 Foundation Button 的可见焦点、键盘 Enter/Space 触发及主题规则；页码控件需明确可访问名称。
