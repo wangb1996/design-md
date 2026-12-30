@@ -37,3 +37,11 @@ test('joint review distinguishes equivalent states from permitted changes', () =
   }
   assert.equal(read(owner),read('plugins/design-md-ui-spec/skills/ui-design-guardrails/references/design-md/'+owner));
 });
+
+test('prototype actions retain independent evidence and retest history', () => {
+  const part = contract.split('### 原型动作与复测证据')[1].split('## 六类页面选择')[0];
+  for (const term of ['分别清点入口','明确决定','业务等价','视觉符合','接入情况','相邻正常路径','新证据']) {
+    assert.ok(part.includes(term),term);
+  }
+  assert.ok(read('06-基础通用规范/04-验收与治理/验收与治理.md').includes('GENERATIVE-SPEC.md#原型动作与复测证据'));
+});
