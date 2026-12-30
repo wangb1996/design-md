@@ -97,6 +97,9 @@ def capture(src,dest):
                     assert not f.locator('#right-view,#detail[open],#ledger-table').count()
                     assert f.locator('#workspace').count()==(1 if key=='record-pane' else 0)
                 if key in ('report','report-detail'):
+                    head = f.locator('#result-panel thead')
+                    assert head.evaluate('h => [...h.rows].map(r=>r.offsetHeight)') == [44,44]
+                    assert head.locator('th[rowspan]').evaluate('c=>c.offsetHeight') == 88
                     assert f.locator('#result-panel tbody tr').count()==10
                     assert f.locator('#result-panel tfoot [data-metric=count]').inner_text()=='48'
                     assert f.locator('#detail[open] tbody tr').count()==(3 if key=='report-detail' else 0)

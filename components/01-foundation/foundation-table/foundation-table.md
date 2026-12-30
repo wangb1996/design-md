@@ -54,6 +54,8 @@ Table 的行高、列最小宽度、密度 Variant、sticky header / column 等�
 ## 6. GAP Design Kit 表格结构补充
 
 - `123:5624`：普通表头支持左、中、右、金额对齐；`239:1046`：多级表头具有对应四种对齐变体，组合行 `240:1110` 高 88px，仅真实多级列启用。
+- [多级表头单元格](https://www.figma.com/design/PS4I3rCMCtVQzYouWtQtKP/GAP-Design-kit?node-id=239-1046)与[组合行](https://www.figma.com/design/PS4I3rCMCtVQzYouWtQtKP/GAP-Design-kit?node-id=240-1110)采用导航背景、主要文字色、14/20px Medium。两层各 44px，跨行维度占满 88px 并垂直居中。内边距上下 12px、左右 16px，组合行上角 16px。表格单元格间距为 0，下边与列间使用线条色 0.5px 内描边，跨行单元格中部不画横线。
+- 中间列的普通文字距左边 16px，金额变体靠右。组件中的「中」表示中间位置，文字按实例的起始边排列。右侧固定列变体仅用于确有右侧固定列的表格，左缘使用 16px 渐变。
 - `123:5789`：选择、常规、金额、可编辑、标签、辅助内容、操作七种 Cell；`183:425` 可编辑 Cell 参考高 56px，包含 32px Input；`123:7599` 标签 Cell 复用 Badge Owner；`303:2672` 行内动作参考 16/20px，Default `#0071E3`、Hover `#157FEB`、Pressed `#006AD5`。
 - Table 不强制所有业务页面采用 16px 数据文字。原台账两行主标识的 14/20px + 12/16px 层级属于 ApplicationRecordList 的另一个已登记内容密度；不得用单行 Cell 例子覆盖该业务行。
 
