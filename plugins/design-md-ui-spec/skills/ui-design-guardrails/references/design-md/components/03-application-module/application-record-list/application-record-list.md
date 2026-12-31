@@ -341,6 +341,8 @@ Footer (within same Table/List Surface)
 ---
 ## 11. Empty / Loading / Error
 
+按[列表空结果与加载失败](../../../06-基础通用规范/03-系统状态页面/系统状态页面.md#列表空结果与加载失败)核对结果区与查询栏、选择栏和分页。当前页无行先核对总数与页码，失败时不能把未知总数显示为零。
+
 ### Empty
 
 - 明确“当前结果为空”；
@@ -355,7 +357,7 @@ Footer (within same Table/List Surface)
 
 ### Error
 
-- 提供 Retry；
+- 可恢复的读取失败提供「重试」，其他情况说明可行的返回路径。
 - 保留当前 Query / Page Context；
 - 不把 Error 当 Empty。
 

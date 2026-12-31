@@ -75,3 +75,23 @@ test('report configuration reuses the existing layout and page contracts', () =>
   assert.ok(read('05-页面类型/03-管理页面/管理页面.md').includes(layout+'#配置与预览工作区'));
   assert.ok(read('05-页面类型/04-分析页面/分析页面.md').includes(layout+'#配置与预览工作区'));
 });
+
+test('ledger recovery separates a successful empty read, no matches and failure', () => {
+  const path = '06-基础通用规范/03-系统状态页面/系统状态页面.md';
+  const title = '列表空结果与加载失败';
+  const section = read(path).split('### '+title+'\n')[1]?.split('\n### ')[0];
+  assert.ok(section);
+  const rows = section.split('\n').filter(line => line.startsWith('| '));
+  for (const [state, marker, action] of [
+    ['EMPTY','01 暂无数据','新建'], ['EMPTY','02 搜索无结果','调整'],
+    ['ERROR','加载失败','重试'], ['PARTIAL_FAILURE','局部','重试'],
+  ]) {
+    assert.ok(rows.some(row => row.includes('`'+state+'`') && row.includes(marker) && row.includes(action)), marker);
+  }
+  for (const file of ['GENERATIVE-SPEC.md','05-页面类型/02-台账/台账.md',
+    'components/01-foundation/foundation-empty/foundation-empty.md',
+    'components/03-application-module/application-record-list/application-record-list.md',
+    'components/03-application-module/application-query-toolbar/application-query-toolbar.md']) {
+    assert.ok(read(file).includes(path+'#'+title), file);
+  }
+});
