@@ -59,3 +59,19 @@ test('business edits defer testing while maintenance keeps its verification', ()
   }
   assert.ok(contract.includes('用户要求验证时以相同视口和状态对照截图验收'));
 });
+
+test('report configuration reuses the existing layout and page contracts', () => {
+  const layout = '03-页面布局/07-复合布局/复合布局.md';
+  const report = '05-页面类型/05-报表页面/报表页面.md';
+  const query = 'components/03-application-module/application-query-toolbar/application-query-toolbar.md';
+  const guide = read(layout);
+  const output = read(report);
+  assert.ok(contract.includes(layout+'#配置与预览工作区'));
+  assert.ok(contract.includes(report+'#报表模板与结果视图'));
+  for (const key of ['可用宽度','一层业务定位','滚动','恢复','配置与预览工作区']) assert.ok(guide.includes(key),key);
+  for (const key of ['模板版本','来源字段','导出列名','工作表','只读','字段来源','查看权']) assert.ok(output.includes(key),key);
+  assert.ok(output.includes(query+'#条件组与已保存视图'));
+  for (const key of ['组间关系','组内关系','恢复原筛选','另存','覆盖']) assert.ok(read(query).includes(key),key);
+  assert.ok(read('05-页面类型/03-管理页面/管理页面.md').includes(layout+'#配置与预览工作区'));
+  assert.ok(read('05-页面类型/04-分析页面/分析页面.md').includes(layout+'#配置与预览工作区'));
+});
