@@ -130,7 +130,7 @@ Bottom Divider
 ## 5. Refresh / Action 交互
 
 - 整个 Data Update Trigger 有明确 `aria-label='刷新数据，最近更新时间 …'`；时间文字与刷新图标共享同一交互目标。仅在提供 `onRefresh` 时可触发刷新，没有回调时展示只读更新时间且不伪装为 Button。
-- 刷新经过 `idle → loading → success → idle` 可感知状态；加载期间避免重复点击。异常由业务页提供反馈，不将错误吞掉后误报成功。
+- 刷新沿用 `refreshState`。成功路径为 `idle → refreshing → success → idle`，失败进入 `error`，重试时回到 `refreshing`。按[列表刷新与数据时间](../../../06-基础通用规范/03-系统状态页面/系统状态页面.md#列表刷新与数据时间)核对重复触发、状态提示与数据归属。
 - 刷新成功后才更新 `updatedAt`；失败时保留上一次成功更新时间，并提供可感知错误反馈。
 - 刷新不清空 Business View、Search、Filters、Sort、Page Mode、当前 Locator、滚动与来源状态。
 - Primary Action 有且最多一个；「新建」按钮的后续操作载体使用全局规定的**水平、垂直居中 Dialog，680–1280px 宽、540px–80vh 高**，不可使用详情 Drawer 冒充新建窗。Dialog Header 未获明确业务输入时只显示 Title，不自动生成辅助信息。

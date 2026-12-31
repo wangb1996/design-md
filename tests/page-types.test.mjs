@@ -95,3 +95,21 @@ test('ledger recovery separates a successful empty read, no matches and failure'
     assert.ok(read(file).includes(path+'#'+title), file);
   }
 });
+
+test('list refresh uses the existing header state and preserves the last successful data time', () => {
+  const path = '06-基础通用规范/03-系统状态页面/系统状态页面.md';
+  const title = '列表刷新与数据时间';
+  const section = read(path).split('### '+title+'\n')[1]?.split('\n### ')[0];
+  assert.ok(section);
+  for (const phrase of ['首次读取','连续触发','上次成功','局部刷新','旧响应','撤权','焦点']) {
+    assert.ok(section.includes(phrase), phrase);
+  }
+  const module = 'components/03-application-module/';
+  for (const name of ['application-page-header','application-query-toolbar','application-record-list']) {
+    assert.ok(read(module+name+'/'+name+'.md').includes(path+'#'+title), name);
+  }
+  const header = read(module+'application-page-header/application-page-header.md');
+  assert.ok(header.includes('idle → refreshing → success → idle'));
+  assert.ok(!header.includes('idle → loading → success'));
+  assert.ok(contract.includes(path+'#'+title));
+});
