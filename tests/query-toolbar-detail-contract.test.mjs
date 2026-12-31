@@ -822,3 +822,19 @@ test('跨页勾选区分本页复选框、全部匹配和批量操作范围', as
     assert.ok((await load(doc)).includes('application-record-list.md#'+title),doc);
   }
 });
+
+test('列表视图切换与返回区分查询、呈现偏好与来源定位', async () => {
+  const module = 'components/03-application-module';
+  const owner = 'application-query-toolbar/application-query-toolbar.md';
+  const title = '列表视图切换与返回';
+  const read = (file) => readFile(path.join(repoRoot, file), 'utf8');
+  const spec = await read(module + '/' + owner);
+  const section = spec.split('### ' + title + '\n')[1]?.split('\n## ')[0];
+  assert.ok(section);
+  for (const term of ['业务视图', '已保存视图', 'LIST', 'SPLIT', '定位约束', '列设置', '有效页码', '记录键', '撤权']) {
+    assert.ok(section.includes(term), term);
+  }
+  for (const component of ['application-page-layout-container', 'application-record-list']) {
+    assert.ok((await read(module + '/' + component + '/' + component + '.md')).includes('../' + owner + '#' + title));
+  }
+});
