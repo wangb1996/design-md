@@ -697,3 +697,128 @@ test('表单区分异步校验、结果未定与保存后读取失败', async ()
     assert.ok(section.includes(fact),fact);
   }
 });
+
+test('断网与恢复沿用已登记组件，分别说明读取、草稿与提交结果', async () => {
+  const load = file => readFile(path.join(repoRoot,file),'utf8');
+  const file = '06-基础通用规范/03-系统状态页面/系统状态页面.md';
+  const heading = '断网与恢复时的界面反馈';
+  const section = (await load(file)).split('### '+heading)[1]?.split('\n## ')[0];
+  assert.ok(section,heading);
+  for (const term of ['foundation-alert.md','foundation-empty.md#缺省反馈','09 网络断开',
+    '部分内容','尚未发送','提交结果未知','已保存','连接已恢复','键盘焦点']) {
+    assert.ok(section.includes(term),term);
+  }
+  const empty = await load('components/01-foundation/foundation-empty/foundation-empty.md');
+  assert.match(empty,/09 网络断开.*node-id=583-2591/);
+  for (const path of ['README.md','GENERATIVE-SPEC.md','06-基础通用规范/04-验收与治理/验收与治理.md']) {
+    assert.ok((await load(path)).includes('系统状态页面.md#'+heading),path);
+  }
+});
+
+test('长错误与摘要在表单、焦点规则和组件中共用同一入口', async () => {
+  const load = file => readFile(path.join(repoRoot,file),'utf8');
+  const title = '长错误提示与表单错误摘要';
+  const file = '06-基础通用规范/03-系统状态页面/系统状态页面.md';
+  const form = (await load(file)).split('## 表单校验与操作反馈\n')[1].split('\n## ')[0];
+  const rules = form.split('### '+title+'\n')[1]?.split('\n### ')[0];
+  assert.ok(rules,title);
+  for (const key of ['foundation-field.md','foundation-alert.md','同名字段','正文','底栏','键盘',
+    '阅读顺序','展开','仅在显式提交','有效说明','不可编辑','无空格','不自动提交']) {
+    assert.ok(rules.includes(key),key);
+  }
+  for (const doc of ['README.md','GENERATIVE-SPEC.md','06-基础通用规范/04-验收与治理/验收与治理.md',
+    '06-基础通用规范/07-交互表面/交互表面.md','components/01-foundation/foundation-field/foundation-field.md',
+    'components/01-foundation/foundation-alert/foundation-alert.md',
+    'components/03-application-module/application-form-dialog/application-form-dialog.md']) {
+    assert.ok((await load(doc)).includes('系统状态页面.md#'+title),doc);
+  }
+});
+
+test('长表单按任务分组，跨步骤回改后仅重验受影响内容', async () => {
+  const load = file => readFile(path.join(repoRoot,file),'utf8');
+  const heading = '长表单分组与跨步骤校验';
+  const file = '06-基础通用规范/03-系统状态页面/系统状态页面.md';
+  const section = (await load(file)).split('### '+heading+'\n')[1]?.split('\n### ')[0];
+  assert.ok(section,heading);
+  for (const key of ['application-form-dialog.md','foundation-field.md','字段数量','组标题','阅读顺序',
+    '下一步','上一步','返回修改','待复核','最终提交','隐藏','未保存','#长错误提示与表单错误摘要',
+    '#有修改时离开','#权限变化与迟到响应']) assert.ok(section.includes(key),key);
+  for (const entry of ['README.md','GENERATIVE-SPEC.md','06-基础通用规范/04-验收与治理/验收与治理.md',
+      'components/03-application-module/application-form-dialog/application-form-dialog.md']) {
+    assert.ok((await load(entry)).includes('系统状态页面.md#'+heading),entry);
+  }
+});
+
+test('明细行按稳定标识编辑，合计区分范围、精度与结果来源', async () => {
+  const load = file => readFile(path.join(repoRoot,file),'utf8');
+  const title = '明细行编辑与合计联动';
+  const file = '06-基础通用规范/03-系统状态页面/系统状态页面.md';
+  const form = (await load(file)).split('## 表单校验与操作反馈\n')[1].split('\n## ')[0];
+  const rules = form.split('### '+title+'\n')[1]?.split('\n### ')[0];
+  assert.ok(rules,title);
+  for (const fact of ['foundation-table.md','foundation-field.md','稳定标识','新增','复制','删除',
+    '最少行数','原行','行号','键盘','跨行','迟到','固定列','币种','舍入','未完成','服务端',
+    '本页小计','整单合计','#长错误提示与表单错误摘要']) assert.ok(rules.includes(fact),fact);
+  for (const doc of ['README.md','GENERATIVE-SPEC.md','06-基础通用规范/04-验收与治理/验收与治理.md',
+    'components/01-foundation/foundation-table/foundation-table.md',
+    'components/03-application-module/application-form-dialog/application-form-dialog.md',
+    'components/03-application-module/application-invoice-document/application-invoice-document.md']) {
+    assert.ok((await load(doc)).includes('系统状态页面.md#'+title),doc);
+  }
+});
+
+test('附件按对象、文件版本和操作权限反馈，传输与单据保存分别确认', async () => {
+  const load = file => readFile(path.join(repoRoot,file),'utf8');
+  const title = '附件操作与权限';
+  const file = '06-基础通用规范/03-系统状态页面/系统状态页面.md';
+  const form = (await load(file)).split('## 表单校验与操作反馈\n')[1].split('\n## ')[0];
+  const rules = form.split('### '+title+'\n')[1]?.split('\n### ')[0];
+  assert.ok(rules,title);
+  for (const fact of ['application-record-detail-body.md','foundation-progress.md','foundation-spinner.md',
+    'foundation-empty.md','同名','键盘','扩展名','上传','单据保存','预览','下载','替换','原版本',
+    '解除关联','结果未知','撤权','迟到','03 暂无文件','#权限变化与迟到响应']) assert.ok(rules.includes(fact),fact);
+  for (const doc of ['README.md','GENERATIVE-SPEC.md','06-基础通用规范/04-验收与治理/验收与治理.md',
+    'components/03-application-module/application-record-detail-body/application-record-detail-body.md',
+    'components/03-application-module/application-form-dialog/application-form-dialog.md']) {
+    assert.ok((await load(doc)).includes('系统状态页面.md#'+title),doc);
+  }
+});
+
+test('危险操作区分确认范围、取消、执行结果及撤销资格', async () => {
+  const load = file => readFile(path.join(repoRoot,file),'utf8');
+  const file = '06-基础通用规范/03-系统状态页面/系统状态页面.md';
+  const title = '危险操作确认与撤销';
+  const section = (await load(file)).split('## 表单校验与操作反馈\n')[1].split('\n## ')[0];
+  const rules = section.split('### '+title+'\n')[1]?.split('\n### ')[0];
+  assert.ok(rules,title);
+  for (const fact of ['foundation-alert-dialog.md','foundation-button.md','foundation-sonner.md',
+    'list-batch-action-bar.md','安全操作','当前页','全部匹配','重新确认','提交前','申请取消',
+    '结果未知','部分成功','撤销失败','已过期','键盘','#弹层定位与关闭','#批量结果']) {
+    assert.ok(rules.includes(fact),fact);
+  }
+  for (const doc of ['README.md','GENERATIVE-SPEC.md','06-基础通用规范/04-验收与治理/验收与治理.md',
+    'components/01-foundation/foundation-alert-dialog/foundation-alert-dialog.md',
+    'components/01-foundation/foundation-sonner/foundation-sonner.md',
+    'components/03-application-module/list-batch-action-bar/list-batch-action-bar.md']) {
+    assert.ok((await load(doc)).includes('系统状态页面.md#'+title),doc);
+  }
+});
+
+test('跨页勾选区分本页复选框、全部匹配和批量操作范围', async () => {
+  const load = file => readFile(path.join(repoRoot,file),'utf8');
+  const record = 'components/03-application-module/application-record-list/application-record-list.md';
+  const title = '跨页勾选与全选匹配结果';
+  const rules = (await load(record)).split('### '+title+'\n')[1]?.split('\n## ')[0];
+  assert.ok(rules,title);
+  for (const term of ['本页可选','稳定记录键','半选','没有可选','排除项','重新勾选','已选 98 条',
+    '清空全部选择','已应用','筛选草稿','同数','撤权','可执行','重新确认','键盘']) {
+    assert.ok(rules.includes(term),term);
+  }
+  for (const doc of ['README.md','GENERATIVE-SPEC.md','06-基础通用规范/04-验收与治理/验收与治理.md',
+    '06-基础通用规范/03-系统状态页面/系统状态页面.md',
+    'components/02-application-atomic/list-selection-checkbox/list-selection-checkbox.md',
+    'components/02-application-atomic/list-table-pagination/list-table-pagination.md',
+    'components/03-application-module/list-batch-action-bar/list-batch-action-bar.md']) {
+    assert.ok((await load(doc)).includes('application-record-list.md#'+title),doc);
+  }
+});

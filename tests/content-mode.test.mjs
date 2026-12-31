@@ -76,7 +76,10 @@ test('拖动按宿主配置边缘和范围，不改变提示及更多筛选',asy
  for(const node of ['631:12577','631:12581','631:12585','631:12589','631:12596'])assert.ok(handle.includes(node));
  assert.match(await moduleDoc('detail-drawer'),/960–1280px 连续调节/);
  assert.match(await read('components/01-foundation/foundation-dialog/foundation-dialog.md'),/680–1280px.*188:687.*435:2401.*不加手柄/);
- assert.match(await read('components/03-application-module/global-sidebar/global-sidebar.md'),/76px、260px 两档/);
+ const sidebar=await read('components/03-application-module/global-sidebar/global-sidebar.md');
+ assert.match(sidebar,/52px、260px 两档/);
+ assert.match(sidebar,/24-1070.*52 [|] 40 × 40 [|] 52 × 48 [|] 112 [|] 46 至 58 [|] 52/);
+ assert.match(sidebar,/x=6 到 x=46，范围为 40×40px/);
 });
 test('逐页组件数与清单一致，保留缺省反馈语义',async()=>{
  const index=await read('components/README.md');

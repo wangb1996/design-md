@@ -25,16 +25,16 @@ spec_version: v2.0.0-draft
 | --- | --- | --- |
 | Font | `font.family.default` | PingFang SC / Microsoft YaHei / Arial / sans-serif |
 | Body | `font.size.14 / line.height.20` | 14 / 20px |
-| Surface | `color.neutral.bg.1` | #FFFFFF |
-| Hover | `color.neutral.bg.3` | #F5F5F3 |
+| 默认 | 透明 | 透出导航底色 |
+| Hover / 选中 | `主色中性色/中性背景` | [功能行悬停与选中](../../03-application-module/global-sidebar/global-sidebar.md#功能行悬停与选中) |
 | Text | `color.neutral.fg.4` | #1F1E1A |
 | Muted | `color.neutral.fg.2` | #696865 |
 | Border | `color.neutral.bg.5` | #DBD9CE |
-| Active / Focus | `color.primary` | #0063C8 |
-| Content gap | `space.2` | 8px |
-| Radius | `radius.16` | 16px |
+| Focus-visible | `color.primary` | #0063C8 |
+| 图标盒与名称间距 | `space.1` | 4px |
+| Radius | `radius.12` | 12px |
 
-Control size、折叠态尺寸、Badge 几何属于 SidebarRailButton / GlobalSidebar 的局部合同，不进入 Foundation Token。
+平台功能行遵循[平台侧栏占位](../../03-application-module/global-sidebar/global-sidebar.md#41-平台侧栏占位)。收起态 40×40px，图标盒 28×28px 居中。功能行在 52px 外框内居中，两侧各留 6px。移入和选中底色均止于行边缘。图标盒、行宽和外框宽分别测量。
 
 ## 4. 交互
 

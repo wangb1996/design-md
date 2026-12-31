@@ -43,6 +43,8 @@ Button 内部视觉由 `Foundation Button`（及 SystemButton 应用包装）持
 - 批量动作不改变 Page Mode；
 - 执行动作后由列表 Owner 决定保留或清空 Selection。
 
+涉及危险动作时按[危险操作确认与撤销](../../../06-基础通用规范/03-系统状态页面/系统状态页面.md#危险操作确认与撤销)核对实际影响对象、排除项和可执行数量。确认后改变勾选不能改变已发起的批次。
+
 ## 5. 响应式
 
 空间不足时 Action Group 可换行或把低频动作收纳到 More，但选择摘要和清除能力保持可访问。200% zoom 下不遮挡 DataTable 关键内容。
@@ -76,7 +78,7 @@ ListBatchActionBar, 48px (inside Table)
 | 选择框状态 | Figma 示例为 `Property 1=部分选中` | 只有实际部分选择才 `indeterminate`，全选变 `checked`；选中数 0 时整个 Bar 不渲染 |
 | Action Group | 3 个 76×32px Secondary Button，Gap 4px，复用 Foundation Button 的 SOLID + Highlight | 三颗按钮都是**示例**，动作数量/顺序/授权/Loading 由业务传入，组件内不自行创建默认三个次要操作 |
 
-Bar 内的 Figma 文案“已选择 21 条数据”只是样例；必须使用真实 `selectedCount`。没有合法 Action 时只显示真实摘要与可访问的选择/清除能力，不渲染空按钮或假动作。Header Checkbox 的 `select all / indeterminate` 作用域（当前页/已加载/全匹配，仅支持时）要与 RecordList 的选中键一致，不得全选不可见记录。
+Bar 内的 Figma 文案“已选择 21 条数据”只是样例；必须使用真实 `selectedCount`。没有合法 Action 时只显示真实摘要与可访问的选择/清除能力，不渲染空按钮或假动作。本页表头不隐式选中其他页。明确支持扩大范围时，按[跨页勾选与全选匹配结果](../application-record-list/application-record-list.md#跨页勾选与全选匹配结果)提供独立入口。跨页摘要反映全部已选记录，本页勾选数为零不代表跨页已选数为零。
 
 Figma Bar 的 `#FFFFFF` 目前是直接 Solid Fill，仅查到 Padding 变量绑定，**未核验背景已绑定 Dark Token**。规范运行时 Dark 按 `color.neutral.bg.1` 切换到 `#29272D`；这是 Theme 适配要求，尚未通过该批量条的 Figma Dark 实景截图认证，保留源设计绑定/视觉验收缺口。该情况不影响等级行背景的 3 个双模式 Token 已绑定事实。
 

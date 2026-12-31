@@ -20,6 +20,8 @@ spec_version: v2.0.0-draft
 
 ## 3. Foundation Token 映射
 
+平台列表行的默认底色、移入、选中、圆角和间距由 GlobalSidebar 统一定义，见[功能行悬停与选中](../../03-application-module/global-sidebar/global-sidebar.md#功能行悬停与选中)。下表中的 Surface、Hover、Active、Internal gap 与 Radius 仅用于卡片。
+
 | 语义 | Foundation Token | Value |
 | --- | --- | --- |
 | Font | `font.family.default` | PingFang SC / Microsoft YaHei / Arial / sans-serif |
@@ -35,7 +37,7 @@ spec_version: v2.0.0-draft
 | Internal gap | `space.2` | 8px |
 | Radius | `radius.16` | 16px |
 
-列表态/卡片态的具体宽度、padding 和图标盒由 `GlobalSidebar` 与本组件 Owner 登记，不进入 Foundation Token。
+平台收起时使用列表入口，按[平台侧栏占位](../../03-application-module/global-sidebar/global-sidebar.md#41-平台侧栏占位)放入居中的 40×40px 功能行，应用标识盒为 28×28px，移入和选中底色覆盖功能行。卡片展示不改变平台侧栏的外框宽度。
 
 ## 4. 交互
 

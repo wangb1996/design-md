@@ -44,6 +44,8 @@ Checkbox 复用 Foundation Checkbox 的 16×16px Control Size；Selection Column
 - Focus 必须清晰可见；
 - 批量选择、跨页选择与批量动作由列表/Batch Action Owner 决定。
 
+按[跨页勾选与全选匹配结果](../../../components/03-application-module/application-record-list/application-record-list.md#跨页勾选与全选匹配结果)核对作用范围。表头的半选按本页可选行判断，不能直接使用跨页已选总数。
+
 ## 5. 使用边界
 
 通常由 `ApplicationRecordList` / DataTable 组合使用，不单独管理 Selection 数据集。

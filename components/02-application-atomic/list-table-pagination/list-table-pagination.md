@@ -88,6 +88,8 @@ Pressed 结束后应按真实 `currentPage` 重新计算最终显示（若请求
 - 省略项只是当前 Figma 的 Default 图标组件；没有证实其具有打开菜单或跳页行为，默认用于呈现省略范围。只有产品真实定义跳页交互时才变成可操作控件。
 - 若 `showPageJump` 为真但未提供有效 `onPageJump`，不生成可提交的假输入；所有边界变化、加载中状态和错误回显仍由真实分页数据/动作管理。
 
+按[跨页勾选与全选匹配结果](../../../components/03-application-module/application-record-list/application-record-list.md#跨页勾选与全选匹配结果)核对换页和调整每页条数后的勾选。分页组件只展示查询结果总数，不自行清空或扩展选择。
+
 ## 8. 响应式、禁止事项与验收
 
 - 不固定 Figma Footer 862px 宽度；使用同一 Table Surface 中的弹性 Footer，业务真实需要时可重新排布或收起跳页和部分数字页码；200% Zoom 下摘要、前后页、当前页保持可达。

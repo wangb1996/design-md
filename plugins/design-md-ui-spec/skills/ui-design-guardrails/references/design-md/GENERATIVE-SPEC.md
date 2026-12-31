@@ -71,7 +71,13 @@
 
 按[复杂内容与极端场景](06-基础通用规范/01-视口适配/视口适配.md#复杂内容与极端场景)为关键字段标注文案边界、换行或省略方式、完整查看入口与滚动范围。保留数值口径、对象身份和可见权限。
 
-按[表单校验与操作反馈](06-基础通用规范/03-系统状态页面/系统状态页面.md#表单校验与操作反馈)区分校验状态、写入结果及后续读取，明确重复操作保护和批量重试范围。
+按[表单校验与操作反馈](06-基础通用规范/03-系统状态页面/系统状态页面.md#表单校验与操作反馈)区分校验状态、写入结果及后续读取，明确重复操作保护和批量重试范围。按[长错误提示与表单错误摘要](06-基础通用规范/03-系统状态页面/系统状态页面.md#长错误提示与表单错误摘要)安排字段提示、跨区跳转与固定操作区，说明校验前后的焦点位置。
+
+按[长表单分组与跨步骤校验](06-基础通用规范/03-系统状态页面/系统状态页面.md#长表单分组与跨步骤校验)选择同页分组或分步办理，列出前置条件、回改影响、返回位置和真实写入时点。明细录入按[明细行编辑与合计联动](06-基础通用规范/03-系统状态页面/系统状态页面.md#明细行编辑与合计联动)明确可复制字段、删除方式、行内与跨行校验、合计范围和计算依据。
+
+有单据材料时按[附件操作与权限](06-基础通用规范/03-系统状态页面/系统状态页面.md#附件操作与权限)明确可见内容和操作，区分上传、关联、替换生效与单据保存，核对同名文件和权限变化。
+
+按[危险操作确认与撤销](06-基础通用规范/03-系统状态页面/系统状态页面.md#危险操作确认与撤销)标明实际后果、受影响对象和允许恢复的条件，区分提交前取消、执行中申请取消和成功后撤销。
 
 按[键盘操作与焦点恢复](06-基础通用规范/07-交互表面/交互表面.md#键盘操作与焦点恢复)标注入口、组内方向键、激活条件和退出落点。为错误、收纳、失效与权限变化安排可达的恢复路径。
 
@@ -87,7 +93,7 @@
 
 先按[组件视觉状态组合](06-基础通用规范/07-交互表面/交互表面.md#组件视觉状态组合)核对具体控件的默认外观、当前值、临时操作、键盘焦点与恢复。对照相同宿主下的浅深主题。
 
-按[异常与空状态选择](06-基础通用规范/03-系统状态页面/系统状态页面.md#异常与空状态选择)逐区写明数据和权限依据，区分业务范围为空、查询无匹配、读取失败与操作失败，说明恢复时保留的条件。
+按[异常与空状态选择](06-基础通用规范/03-系统状态页面/系统状态页面.md#异常与空状态选择)逐区写明数据和权限依据，区分业务范围为空、查询无匹配、读取失败与操作失败，说明恢复时保留的条件。涉及连接中断时按[断网与恢复时的界面反馈](06-基础通用规范/03-系统状态页面/系统状态页面.md#断网与恢复时的界面反馈)选择提示位置，分别记录可见旧数据、可继续编辑的内容和提交结果。
 
 涉及模块切换、离开编辑或返回时，按[跨页面切换与恢复](06-基础通用规范/03-系统状态页面/系统状态页面.md#跨页面切换与恢复)写明来源、保存范围、有效权限、目标和失败后的落点。
 
@@ -221,7 +227,7 @@ Page Type 先确定任务、允许的 Page Mode 和业务内容；Page Mode 决�
 | --- | --- | --- |
 | 基础版业务应用 | 应用一级导航 48px → 应用二级导航 48px → 内容区域 | 不生成 `GlobalSidebar`、集团信息栏或左侧占位 |
 | 集团版业务应用 | 集团信息栏 48px → 应用一级导航 48px → 应用二级导航 48px → 内容区域 | 不生成 `GlobalSidebar` 或其它额外行 |
-| 平台版 | 左侧 `GlobalSidebar` + 右侧应用一级导航 48px → 应用二级导航 48px → 内容区域 | 视口宽度 （默认）>1180px 时侧栏 260px，<=1180px 时 76px；不生成集团信息栏 |
+| 平台版 | 左侧 `GlobalSidebar` + 右侧应用一级导航 48px → 应用二级导航 48px → 内容区域 | 视口宽度 （默认）>1180px 时侧栏 260px，<=1180px 时 52px；不生成集团信息栏 |
 
 用户未明确指定外层形态时，默认 `applicationShell = BASIC_BUSINESS_APP`，不再把外层版本作为前置询问项。只有用户明确要求“集团版”或“平台版”时才分别使用 `GROUP_BUSINESS_APP` 或 `PLATFORM_APP`。不得根据页面复杂度、模块数量、业务名称、视觉偏好或响应式状态自动升级外层；不得使用其它外层名称替代上述三种形态，也不得组合出额外外层。`GlobalSidebar` 只属于平台版；集团信息栏只属于集团版。
 
@@ -392,7 +398,7 @@ GAP Design Kit 584:3436 使用 ApplicationPageLayoutContainer 的[内容模式�
 
 - LIST 全宽内容区。表格、查询、条件反馈和分页共用一个连续面板。分页遵循[列表面板底部间距](components/03-application-module/application-page-layout-container/application-page-layout-container.md#列表面板底部间距)。
 - 列表上方有统计区时按[统计区与列表滚动](components/03-application-module/application-page-layout-container/application-page-layout-container.md#统计区与列表滚动)处理上移、停靠和反向恢复。
-- 按[查询与展示偏好联动](components/03-application-module/application-query-toolbar/application-query-toolbar.md#查询与展示偏好联动)检查草稿、条件标签、偏好与分页。支持勾选时按[本页选择与结果变化](components/03-application-module/application-record-list/application-record-list.md#本页选择与结果变化)复核范围、权限与返回状态。
+- 按[查询与展示偏好联动](components/03-application-module/application-query-toolbar/application-query-toolbar.md#查询与展示偏好联动)检查草稿、条件标签、偏好与分页。支持勾选时按[本页选择与结果变化](components/03-application-module/application-record-list/application-record-list.md#本页选择与结果变化)复核范围、权限与返回状态。明确支持跨页选择时按[跨页勾选与全选匹配结果](components/03-application-module/application-record-list/application-record-list.md#跨页勾选与全选匹配结果)核对本页状态、全量范围、排除项与实际提交对象。
 - 详情抽屉遵循[业务操作示例](components/03-application-module/application-detail-drawer/application-detail-drawer.md#业务操作示例)，默认使用 Header Actions。主操作最多一个，关闭固定最右，宽度不足时次要操作收入“更多”。只有 PRD 明确指定底部操作栏时才允许 Footer Actions，禁止自行补充底栏或占位。复用旧代码时组件规范优先于历史案例。
 - 详情抽屉按[详情状态与请求隔离](components/03-application-module/application-detail-drawer/application-detail-drawer.md#详情状态与请求隔离)和[流程加载与空历史](components/03-application-module/application-record-detail-body/application-record-detail-body.md#流程加载与空历史)分别处理详情与历史请求，记录来源恢复策略及可见范围。
 - SPLIT 先明确定位维度和选中项对右栏结果的影响。左栏标题承载根模式切换，独立目录搜索仅筛定位项。弹性右栏承载当前范围的汇总、业务视图、查询和结果。右栏视图不修改根模式。标题操作按已确认的宿主约定装配一次。
@@ -595,7 +601,7 @@ v2 发布前，仅提供 design-md Normative Markdown，至少生成并验收：
 
 ## 16A. GAP Design Kit 校准覆盖范围（2026-11-23）
 
-本次规范维护对照 Figma `PS4I3rCMCtVQzYouWtQtKP`，已确认并更新 Foundation Token、Button、Badge、Input、Select、Switch、SearchField、Table、Pagination、FilterMenu、PageHeader、RecordList、DetailDrawer、RecordDetailBody、Shell 与 Navigation 的对应 Owner，并新增业务发票视图 Owner。最新 Button 32px：Padding 10px / Gap 2px；Badge Small/Regular/Large：20/24/32px 与 Radius 20px；表头高 44px、表体标准示例 56px、选择列宽 48px；平台侧栏折叠外框 76px；Data Update 局部刷新图标 12px。以上事项以已更新的组件 Owner 为唯一最终尺寸来源，文档中尚未迁移的旧例子与旧绝对数值不得覆盖 Owner。
+本次规范维护对照 Figma `PS4I3rCMCtVQzYouWtQtKP`，已确认并更新 Foundation Token、Button、Badge、Input、Select、Switch、SearchField、Table、Pagination、FilterMenu、PageHeader、RecordList、DetailDrawer、RecordDetailBody、Shell 与 Navigation 的对应 Owner，并新增业务发票视图 Owner。最新 Button 32px：Padding 10px / Gap 2px；Badge Small/Regular/Large：20/24/32px 与 Radius 20px；表头高 44px、表体标准示例 56px、选择列宽 48px；平台侧栏折叠外框 52px；Data Update 局部刷新图标 12px。以上事项以已更新的组件 Owner 为唯一最终尺寸来源，文档中尚未迁移的旧例子与旧绝对数值不得覆盖 Owner。
 
 该校准尚不代表整份设计库全部组件与业务图层已经过设计验收。未核对的组件、额外变体和跨组件视觉影响需要继续按照本规范的 Spec Gap / Isolation Test 处理；不要把新 Figma 的展示尺寸当作业务强制固定宽度。
 
@@ -631,7 +637,7 @@ v2 发布前，仅提供 design-md Normative Markdown，至少生成并验收：
 
 ### GAP Design Kit 2026-11-23 完整校准变更
 
-当前生成必须以对应 Owner 最新合同为准：Primary Application Identity 112×32px、Logo 24×24px、平台 Sidebar 折叠态 76px；Button 默认 Padding 10px / Icon Gap 2px；Input/Select/SearchField Focus 为 1px Primary Border + 2px outside Primary 15% Ring；Switch 40×22px、Thumb 16px；QueryToolbar 32/68/72/108px，Applied Filter Tag 28px；Table Header 44px，普通单行 16/20px、历史业务双行密度由业务合同选择；Pagination Footer 56px；Drawer Aside 360px / Media 240×160px，显式支持 `media-summary + main-aside`；电子发票只读/编辑两种视图由独立 Invoice Owner 约束。静态画板不证明保存、税务校验或真实权限；未登记业务操作仍须按 Spec Gap 处理。
+当前生成必须以对应 Owner 最新合同为准：Primary Application Identity 112×32px、Logo 24×24px、[平台侧栏](components/03-application-module/global-sidebar/global-sidebar.md#41-平台侧栏占位)收起外宽 52px（6 + 40 + 6），展开外宽 260px（12 + 236 + 12），拖动热区叠放，右侧只扣一次外宽；Button 默认 Padding 10px / Icon Gap 2px；Input/Select/SearchField Focus 为 1px Primary Border + 2px outside Primary 15% Ring；Switch 40×22px、Thumb 16px；QueryToolbar 32/68/72/108px，Applied Filter Tag 28px；Table Header 44px，普通单行 16/20px、历史业务双行密度由业务合同选择；Pagination Footer 56px；Drawer Aside 360px / Media 240×160px，显式支持 `media-summary + main-aside`；电子发票只读/编辑两种视图由独立 Invoice Owner 约束。静态画板不证明保存、税务校验或真实权限；未登记业务操作仍须按 Spec Gap 处理。
 
 
 ### GAP 2026-11-24 主题复检（历史 120 Variables；现行 124）

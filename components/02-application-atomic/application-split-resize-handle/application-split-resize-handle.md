@@ -16,7 +16,7 @@ spec_version: v2.0.0-draft
 | 分栏 | 584:3434 内 | 左右栏交界，沿用分栏规则 |
 | [详情](../../03-application-module/application-detail-drawer/application-detail-drawer.md) | 631:12577 | 左边缘通高，右端固定 |
 | [普通弹窗](../../01-foundation/foundation-dialog/foundation-dialog.md) | 631:12581、631:12585 | 内容区左右各一个，关于中心对称 |
-| [平台侧栏](../../03-application-module/global-sidebar/global-sidebar.md) | 631:12589、631:12596 | 展开和收起均在右边缘通高 |
+| [平台侧栏](../../03-application-module/global-sidebar/global-sidebar.md) | 631:12589、631:12596 | 热区宽 12px，通高叠放，中心对齐展开 260px / 收起 52px 的右边缘。主区起点取中心线 |
 
 不同宿主分别管理尺寸与复位。平台两档切换，其余按对应范围调节。下文左栏指分栏场景。
 

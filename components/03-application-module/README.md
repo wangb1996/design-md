@@ -248,7 +248,7 @@ SPLIT
 
 ## 7. Navigation Module
 
-应用外层采用三种互斥形态：基础版两行 48px、集团版三行 48px（第一行为集团信息栏）、平台版左侧 `GlobalSidebar` 加右侧两行 48px。平台侧栏在视口宽度大于 1180px 时为 260px，不超过 1180px 时为 76px；基础版和集团版没有左侧导航，平台版没有集团信息栏。默认宽度由断点决定，手动切换按 GlobalSidebar 执行。
+应用外层采用三种互斥形态：基础版两行 48px、集团版三行 48px（第一行为集团信息栏）、平台版左侧 `GlobalSidebar` 加右侧两行 48px。平台侧栏在视口宽度大于 1180px 时为 260px，不超过 1180px 时为 52px；基础版和集团版没有左侧导航，平台版没有集团信息栏。默认宽度由断点决定，手动切换按 GlobalSidebar 执行。
 
 Application Primary Navigation 在三种形态中均为 48px，身份区为 112×32px（24×24px Logo + 14/20px Title），不含 Title Description。Application Secondary Navigation 为 48px，左侧模块槽固定 168px，业务 Tab 使用 16×16px Icon + Visible Label，右侧固定 32×32px Navigation Settings；账号及其它 Shell Utility 不进入本行。
 
