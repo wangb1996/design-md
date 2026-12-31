@@ -113,3 +113,19 @@ test('list refresh uses the existing header state and preserves the last success
   assert.ok(!header.includes('idle → loading → success'));
   assert.ok(contract.includes(path+'#'+title));
 });
+
+test('record table width changes keep column geometry separate from query and split resizing', () => {
+  const module = 'components/03-application-module/';
+  const path = module+'application-record-list/application-record-list.md';
+  const title = '列宽调整与固定列';
+  const section = read(path).split('### '+title+'\n')[1]?.split('\n### ')[0];
+  assert.ok(section);
+  for (const term of ['字段标识','最小宽度','取消','固定列','横向滚动','200%','焦点','分栏']) {
+    assert.ok(section.includes(term),term);
+  }
+  for (const file of ['GENERATIVE-SPEC.md','05-页面类型/02-台账/台账.md',
+    '06-基础通用规范/01-视口适配/视口适配.md',
+    module+'application-query-toolbar/application-query-toolbar.md']) {
+    assert.ok(read(file).includes('application-record-list/application-record-list.md#'+title), file);
+  }
+});
